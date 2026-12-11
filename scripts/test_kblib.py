@@ -93,6 +93,13 @@ class PureTests(unittest.TestCase):
             ("wire grommets", "./img/grommets.webp", "Page › Electrical"),
             ("", "https://x.test/a.png", "Page › Electrical")])
 
+    def test_chunk_markdown_drops_html_comments(self):
+        text = '<!-- kb: {"key": "x", "mechanisms": []} -->\n# T\n\n## A\n\nBody <!-- inline note --> text.\n'
+        bodies = " ".join(c["body"] for c in kblib.chunk_markdown(text))
+        self.assertNotIn("kb:", bodies)
+        self.assertNotIn("inline note", bodies)
+        self.assertIn("Body", bodies)
+
     def test_chunk_markdown_strips_tags_keeps_text(self):
         text = ('<a href="https://cad.onshape.com/x"><ContentFigure src="./a.webp" alt="Drive">'
                 'Swerve drivetrain with MK4i modules</ContentFigure></a>\n\n'
@@ -204,6 +211,14 @@ class PureTests(unittest.TestCase):
         self.assertTrue(kblib.validate_study(good.replace("## How it fits", "## Notes")))
         self.assertTrue(kblib.validate_study("# no header\n## How it fits\n"))
 
+    def test_validate_study_instance_statuses(self):
+        base = ('<!-- kb: {"key": "469-2026", "mechanisms": [{"kind": "shooter", "summary": "s"}], '
+                '"instances": {"SHT4000_V2": "as-built", "SHT0000": "superseded", "INT0000": "unknown"}} -->\n'
+                "## How it fits\n")
+        self.assertEqual(kblib.validate_study(base), [])
+        self.assertTrue(kblib.validate_study(base.replace('"superseded"', '"maybe"')))
+        self.assertEqual(kblib.validate_study(base.replace('"unknown"', '"excluded"')), [])
+
     def test_validate_exemplars(self):
         ok = {"robots": [{"key": "4946-2026", "team": 4946, "year": 2026, "url": "https://cad.onshape.com/documents/"
                           "705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
@@ -213,6 +228,35 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.validate_exemplars(ok), [])
         bad = {"robots": [dict(ok["robots"][0], status="done"), dict(ok["robots"][1], status="todo")]}
         self.assertEqual(len(kblib.validate_exemplars(bad)), 2)  # bad status; todo without a url
+
+    def _fact(self, **kw):
+        f = {"id": "swerve-mk4i-wheelbase", "topic": "swerve", "mechanism_kind": "swerve",
+             "statement": "Wheelbase is frame length minus about 5 in for corner modules.",
+             "value": {"typical": 22.75, "unit": "in"}, "era": "modern", "confidence": "medium",
+             "evidence": [{"url": "https://example.org/a", "robot": "9001-2024", "where": "study notes"}]}
+        f.update(kw)
+        return f
+
+    def test_validate_fact(self):
+        self.assertEqual(kblib.validate_fact(self._fact()), [])
+        self.assertTrue(kblib.validate_fact(self._fact(evidence=[])))
+        self.assertTrue(kblib.validate_fact(self._fact(confidence="high")))  # high needs 2 evidence items
+        two = [{"url": "https://example.org/a", "where": "x"}, {"url": "https://example.org/b", "where": "y"}]
+        self.assertEqual(kblib.validate_fact(self._fact(confidence="high", evidence=two)), [])
+        self.assertTrue(kblib.validate_fact(self._fact(mechanism_kind="hovercraft")))
+        self.assertTrue(kblib.validate_fact(self._fact(era="ancient")))
+        self.assertTrue(kblib.validate_fact(self._fact(value={"typical": 3})))  # a value needs a unit
+
+    def test_validate_pattern(self):
+        good = ('<!-- kb: {"kind": "intake-ground", "references": [{"robot": "4946-2026"}]} -->\n# Ground intake\n'
+                "## What it is\nx\n## Typical parts\nx\n## Dimensions seen\nx\n## Fit checklist\n- a\n"
+                "## Reference robots\nx\n")
+        self.assertEqual(kblib.validate_pattern(good), [])
+        self.assertTrue(kblib.validate_pattern(good.replace("## Fit checklist\n- a\n", "")))
+        self.assertTrue(kblib.validate_pattern(good.replace("## Fit checklist\n- a", "## Fit checklist\nprose")))
+        self.assertTrue(kblib.validate_pattern(good.replace('"intake-ground"', '"hovercraft"')))
+        self.assertEqual(kblib.validate_pattern(good.replace('"intake-ground"', '"workflow"')), [])
+        self.assertTrue(kblib.validate_pattern(good.replace('"references": [{"robot": "4946-2026"}]', '"references": []')))
 
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})
@@ -308,7 +352,7 @@ class ClientTests(unittest.TestCase):
         out = kblib.rerank("elevator belt tension", docs, stub_config(self.stub), top_n=2)
         self.assertEqual([i for i, _ in out], [1, 0])
         sent = self.stub.posts("/rerank")[0]["body"]
-        self.assertEqual(len(sent["documents"][0]), 4000)
+        self.assertEqual(len(sent["documents"][0]), 1000)  # the mw1max reranker takes <= 512 tokens per query + document
         self.assertEqual(sent["model"], "Qwen3-Reranker-0.6B-Q8")
         self.assertEqual(sent["top_n"], 2)
 

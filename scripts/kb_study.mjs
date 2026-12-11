@@ -10,7 +10,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
-import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug } from "./lib/study.mjs";
+import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
+  tabType, orderTabs, parseInstanceTitle } from "./lib/study.mjs";
 
 // Onshape view shortcuts (verified in the KB spike): Shift+3 is Left, Shift+4 is Right.
 const VIEWS = { iso: "Shift+7", front: "Shift+1", right: "Shift+4", top: "Shift+5" };
@@ -33,9 +34,18 @@ const note = (where, e) => errors.push(`${where}: ${String(e?.message ?? e).spli
 const { browser, context } = await connect();
 const page = context.pages()[0] ?? (await context.newPage());
 
-/** Wait until the document tabs exist and graphics stop refining (bounded). */
+const noticeTexts = () => page.evaluate(() =>
+  [...document.querySelectorAll("osx-message-bubble, .os-message-bubble, [class*='message-bubble']")]
+    .filter((e) => e.offsetWidth).map((e) => e.innerText.trim()));
+
+/** Wait until the document tabs exist and graphics stop refining (bounded). Reloads after a session timeout,
+ *  whose backdrop dims the page and swallows every click. */
 async function settle(maxMs = 90000) {
   await page.waitForSelector("tab-list-item.os-tab-bar-tab", { timeout: maxMs });
+  for (let i = 0; i < 2 && needsReconnect(await noticeTexts()); i++) {
+    await page.reload();
+    await page.waitForSelector("tab-list-item.os-tab-bar-tab", { timeout: maxMs });
+  }
   const t0 = Date.now();
   await page.waitForTimeout(4000);
   while (Date.now() - t0 < maxMs) {
@@ -51,9 +61,20 @@ async function settle(maxMs = 90000) {
 const readTabs = () => page.evaluate(() => [...document.querySelectorAll("tab-list-item.os-tab-bar-tab")].map((t) => ({
   name: t.querySelector(".os-tab-name")?.textContent.trim() ?? "",
   eid: t.getAttribute("data-id"),
-  type: /assembly/i.test(t.getAttribute("data-icon-src") ?? "") ? "assembly"
-    : /part/i.test(t.getAttribute("data-icon-src") ?? "") ? "partstudio" : (t.getAttribute("data-icon-src") ?? "other"),
-})));
+  icon: t.getAttribute("data-icon-src") ?? "",
+}))).then((tabs) => tabs.map(({ icon, ...t }) => ({ ...t, type: tabType(icon) })));
+
+const toolTitles = () => page.evaluate(() =>
+  [...document.querySelectorAll("[data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title")));
+
+/** Rows of the open Variable Studio: {name, value, description}. */
+const readVariables = () => page.evaluate(() => {
+  const cell = (td) => { const i = td.querySelector("input, textarea"); return (i ? i.value : td.innerText).trim(); };
+  return [...document.querySelectorAll(".variable-tables-container .os-tbody .os-tr")].map((tr) => {
+    const c = [...tr.querySelectorAll(".os-td")].map(cell);
+    return { name: c[0] ?? "", value: c[2] ?? "", description: c[3] ?? "" };
+  }).filter((v) => v.name);
+});
 
 function elementUrl(eid) {
   const m = page.url().match(/^(https:\/\/[^/]+\/documents\/[0-9a-f]{24}\/[wvm]\/[0-9a-f]{24})/);
@@ -66,42 +87,80 @@ async function openElement(eid) {
   await settle();
 }
 
+/** Crop a canvas screenshot to the model (zoom-to-fit frames hidden instances too, so isolated subsystems come out
+ *  small), ignoring the view cube and the tree toggle, which are drawn over the canvas. */
+async function trimShot(png) {
+  // CDP string evaluation is not subject to the page's CSP, so this installs contentBox in the page.
+  await page.evaluate(`window.__kbContentBox = ${contentBox.toString()}`);
+  const b64 = await page.evaluate(async (b64) => {
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const bmp = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+    const dpr = devicePixelRatio;
+    const c = new OffscreenCanvas(bmp.width, bmp.height);
+    const ctx = c.getContext("2d");
+    ctx.drawImage(bmp, 0, 0);
+    const exclude = [{ x: bmp.width - 180 * dpr, y: 0, w: 180 * dpr, h: 180 * dpr }, { x: 0, y: 0, w: 40 * dpr, h: bmp.height }];
+    ctx.fillStyle = "#fff";  // the view cube and tree toggle are UI, not model: blank them before cropping
+    for (const r of exclude) ctx.fillRect(r.x, r.y, r.w, r.h);
+    const { data } = ctx.getImageData(0, 0, bmp.width, bmp.height);
+    const r = window.__kbContentBox(data, bmp.width, bmp.height, { pad: Math.round(24 * dpr), exclude });
+    if (!r) return null;
+    const out = new OffscreenCanvas(r.w, r.h);
+    out.getContext("2d").drawImage(c, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+    const buf = new Uint8Array(await (await out.convertToBlob({ type: "image/png" })).arrayBuffer());
+    let s = "";
+    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return btoa(s);
+  }, png.toString("base64"));
+  return b64 ? Buffer.from(b64, "base64") : png;
+}
+
 /** Screenshots of the graphics area (minus the bottom toolbar) in the given views. */
 async function shoot(subject, views) {
   const out = [];
   await page.keyboard.press("Escape");
+  // Notice bubbles cover the canvas. visibility (not display) keeps their size, so needsReconnect still sees them.
+  await page.addStyleTag({ content: "osx-message-bubble, .os-message-bubble, [class*='message-bubble'] { visibility: hidden !important; }" })
+    .catch(() => {});
   const box = await page.locator("canvas").first().boundingBox();
   if (!box) throw new Error("no graphics canvas");
+  const corner = [box.x + 4, box.y + 4];  // empty canvas: hovering geometry (or the tree) highlights parts in shots
   for (const view of views) {
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.move(...corner);
     await page.keyboard.press(VIEWS[view]);
     await page.waitForTimeout(1500);
     await page.keyboard.press("f");
     await page.waitForTimeout(2500);
-    await page.mouse.move(Math.max(box.x - 120, 5), box.y + box.height - 40);
+    await page.mouse.move(corner[0] + 2, corner[1] + 2);  // a canvas mousemove clears any hover highlight
     await page.waitForTimeout(700);
     const file = join(shotDir, `${slug(subject)}-${view}.png`);
-    await page.screenshot({ path: file, clip: { x: box.x, y: box.y, width: box.width, height: Math.max(box.height - 100, 100) } });
+    const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.width, height: Math.max(box.height - 100, 100) } });
+    writeFileSync(file, await trimShot(png));
     out.push({ file: relative(REPO_ROOT, file), view, subject });
   }
   return out;
 }
 
+// Top-level instances with their state; the row tooltip carries "(Suppressed)", "(Hidden)", "(Rigid)".
 const readInstances = () => page.evaluate(() =>
-  [...document.querySelectorAll(".ns-assembly-instance-row .assemblyTreeName")].map((e) => e.textContent.trim())
-    .filter((n) => /<\d+>$/.test(n)));
+  [...document.querySelectorAll(".ns-assembly-instance-row.is-on-root")].map((r) => {
+    const name = r.querySelector(".assemblyTreeName")?.textContent.trim() ?? "";
+    return r.querySelector("[data-bs-original-title]")?.getAttribute("data-bs-original-title") || name;
+  }).filter((t) => /<\d+>/.test(t))).then((titles) => titles.map(parseInstanceTitle));
 
 async function readBom() {
-  const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"]').first();
+  const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"], ' +
+    '[data-automation="content-pane-toggle-bom-table-button"]').first();
   await tool.click();
   await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
   await page.waitForTimeout(3000);
   await page.selectOption("select.bom-type-selector", { label: "Structured" }).catch((e) => note("bom structured", e));
   await page.waitForTimeout(2500);
   try {
-    await page.locator("a.os-table-more-button-control").first().click();
+    // The table's scroll container overlaps this header button, so a pointer click never lands: use a DOM click.
+    await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
     await page.waitForTimeout(700);
-    await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click();
+    await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click({ timeout: 5000 });
     await page.waitForTimeout(3000);
   } catch (e) { note("bom expand", e); await page.keyboard.press("Escape"); }
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
@@ -114,29 +173,32 @@ async function readBom() {
     } catch (e) { note("bom name column", e); await page.keyboard.press("Escape"); }
   }
   const header = await headers();
-  const read = () => page.evaluate(() => {
-    const groups = [...document.querySelectorAll("os-table.os-bom-table .os-tbody")];
-    const per = groups.map((g) => [...g.querySelectorAll(".os-tr")].map((tr) => [...tr.querySelectorAll(".os-td")]
-      .map((td) => { const i = td.querySelector("input"); return (i ? i.value : td.innerText).trim(); })));
-    const n = Math.max(0, ...per.map((r) => r.length));
-    return Array.from({ length: n }, (_, i) => per.flatMap((g) => g[i] || []));
-  });
+  const read = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-tbody")].map((g) =>
+    [...g.querySelectorAll(".os-tr")].map((tr) => ({ id: tr.getAttribute("data-id"), cells: [...tr.querySelectorAll(".os-td")]
+      .map((td) => { const i = td.querySelector("input"); return (i ? i.value : td.innerText).trim(); }) }))));
+  const scroll = (to) => page.evaluate((to) => {
+    const s = document.querySelector("div.tables-container");
+    if (!s) return true;
+    const before = s.scrollTop;
+    s.scrollTop = to === "top" ? 0 : s.scrollTop + s.clientHeight * 0.8;
+    return s.scrollTop === before;
+  }, to);
+  await scroll("top");  // the panel remembers its last scroll position
+  await page.waitForTimeout(1000);
   const rows = new Map();
-  for (let i = 0; i < 300; i++) {
-    for (const r of await read()) rows.set(r[0], r);
-    const done = await page.evaluate(() => {
-      const s = document.querySelector("div.tables-container");
-      if (!s) return true;
-      const before = s.scrollTop;
-      s.scrollTop += s.clientHeight * 0.8;
-      return s.scrollTop === before;
-    });
-    await page.waitForTimeout(300);
-    if (done) { for (const r of await read()) rows.set(r[0], r); break; }
+  for (let i = 0; i < 400; i++) {
+    joinBomGroups(rows, await read());
+    const done = await scroll("down");
+    await page.waitForTimeout(350);
+    if (done) { joinBomGroups(rows, await read()); break; }
   }
   await tool.click().catch(() => {});  // close the panel so the canvas is full width again
   await page.waitForTimeout(1500);
   return normalizeBomRows([...rows.values()], header);
+}
+
+async function ensureConnected() {
+  if (needsReconnect(await noticeTexts())) { note("session", "timed out; reloaded"); await page.reload(); await settle(); }
 }
 
 async function contextMenu(clickTarget, item) {
@@ -149,8 +211,10 @@ async function contextMenu(clickTarget, item) {
   return true;
 }
 
-async function isolatedShots(name) {
+async function isolatedShots(name, hidden = false) {
   const row = page.locator(".ns-assembly-instance-row .assemblyTreeName").filter({ hasText: name }).first();
+  // Display changes are safe: the study refuses editable workspaces, so this is a version or a view-only link.
+  if (hidden) await contextMenu(() => row.click({ button: "right" }), "Show");
   if (!(await contextMenu(() => row.click({ button: "right" }), "Hide other instances"))) throw new Error("no Hide other instances");
   const shots = await shoot(name.replace(/\s*<\d+>$/, ""), ["iso", "front"]);
   const box = await page.locator("canvas").first().boundingBox();
@@ -160,11 +224,19 @@ async function isolatedShots(name) {
   return shots;
 }
 
-let tabs = [], instances = [], bom = [], shots = [], mainAssembly = null;
+let tabs = [], instances = [], bom = [], shots = [], variables = [], mainAssembly = null;
 const features = {};
 try {
   if (!page.url().startsWith(opts.url.split("?")[0])) await page.goto(opts.url);
   await settle();
+  if (isEditableWorkspace(page.url(), await toolTitles())) {
+    await browser.close().catch(() => {});
+    console.error("refusing: this is an editable workspace, and a study's view changes (hidden instances, BOM " +
+      "columns) could persist for its owners. Open a version (Versions and history) and pass its /v/ URL.");
+    process.exit(2);
+  }
+  await page.evaluate(() => document.querySelectorAll(".model-flyout-versions-history [class*='close'], " +
+    ".document-panel [class*='close-button']").forEach((b) => b.offsetWidth && b.click()));
   tabs = await readTabs();
   const urlEid = opts.url.match(/\/e\/([0-9a-f]{24})/)?.[1];
   const main = tabs.find((t) => t.eid === urlEid && t.type === "assembly") ?? pickMainAssembly(tabs);
@@ -173,16 +245,20 @@ try {
     await openElement(main.eid);
     instances = await readInstances();
     shots.push(...await shoot("main", ["iso", "front", "right", "top"]));
-    try { bom = await readBom(); } catch (e) { note("bom", e); }
-    for (const name of instances.slice(0, opts.maxElements)) {
-      try { shots.push(...await isolatedShots(name)); } catch (e) { note(`isolate ${name}`, e); }
+    try { await ensureConnected(); bom = await readBom(); } catch (e) { note("bom", e); }
+    for (const inst of instances.filter((i) => !i.suppressed).slice(0, opts.maxElements)) {
+      try { await ensureConnected(); shots.push(...await isolatedShots(inst.name, inst.hidden)); } catch (e) { note(`isolate ${inst.name}`, e); }
     }
   } else {
     note("main", "no assembly tab; studying Part Studios only");
   }
-  for (const tab of tabs.filter((t) => t.eid !== main?.eid && t.type !== "other").slice(0, opts.maxElements)) {
+  for (const tab of orderTabs(tabs, main?.eid).slice(0, opts.maxElements)) {
     try {
       await openElement(tab.eid);
+      if (tab.type === "variables") {
+        variables.push(...(await readVariables()).map((v) => ({ studio: tab.name, ...v })));
+        continue;
+      }
       if (tab.type === "partstudio") {
         features[tab.name] = [...new Set(await page.evaluate(() =>
           [...document.querySelectorAll(".os-list-item-label")].map((e) => e.innerText.trim()).filter(Boolean)))].slice(0, 300);
@@ -194,7 +270,7 @@ try {
   note("study", e);
 }
 
-const record = studyRecord({ url: opts.url, key: opts.key, tabs, mainAssembly, instances, bom, features, variables: [],
+const record = studyRecord({ url: opts.url, key: opts.key, tabs, mainAssembly, instances, bom, features, variables,
   shots, errors });
 writeFileSync(join(studyDir, "study.json"), JSON.stringify(record, null, 1) + "\n");
 await browser.close().catch(() => {});

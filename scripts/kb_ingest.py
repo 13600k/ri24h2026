@@ -601,24 +601,63 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     for group, lines in _bom_summary(study.get("bom", [])):
         for piece in kblib.chunk_text("\n".join(lines)):
             chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
-    if study.get("instances"):
+    statuses = header.get("instances") or {}
+    insts = [i if isinstance(i, dict) else {"name": i} for i in study.get("instances") or []]
+
+    def inst_label(inst: dict) -> Optional[str]:
+        if inst.get("suppressed"):
+            return "suppressed"
+        return statuses.get(kblib.instance_base(inst["name"]))
+
+    live = [i for i in insts if not i.get("suppressed")]
+    variants = sorted({kblib.instance_base(i["name"]) for i in live
+                       if inst_label(i) in ("superseded", "alternative", "unknown", "excluded")})
+    insts = [i for i in insts if statuses.get(kblib.instance_base(i["name"])) != "excluded"]
+    if insts:
         chunks.append({"heading": "%s › top-level instances" % title,
-                       "body": "Top-level instances of %s: %s" % (study.get("mainAssembly") or "the robot assembly",
-                                                                  "; ".join(study["instances"]))})
+                       "body": "Top-level instances of %s: %s" % (
+                           study.get("mainAssembly") or "the robot assembly",
+                           "; ".join(i["name"] + (" [%s]" % inst_label(i) if inst_label(i) else "") for i in insts))
+                       + ("\nNot all of these existed at once on the real robot; not as-built: %s."
+                          % ", ".join(v for v in variants if statuses.get(v) != "excluded") if any(
+                              statuses.get(v) != "excluded" for v in variants) else "")})
+    by_studio: dict = {}
+    for v in study.get("variables") or []:
+        by_studio.setdefault(v.get("studio") or "variables", []).append(
+            "%s = %s%s" % (v["name"], v["value"], " (%s)" % v["description"] if v.get("description") else ""))
+    for studio, lines in by_studio.items():
+        for piece in kblib.chunk_text("\n".join(lines)):
+            chunks.append({"heading": "%s › variables › %s" % (title, studio), "body": piece})
     for studio, names in (study.get("features") or {}).items():
         for piece in kblib.chunk_text("; ".join(names)):
             chunks.append({"heading": "%s › features › %s" % (title, studio), "body": piece})
     res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="study", robot_id=robot_id)
+    kb_db.prune_chunks(conn, src, chunks, ctype="study")  # edited notes replace, never accumulate
     out = {"chunks": len(chunks), "mechanisms": len(mech_ids), "images": 0, "embed_failed": res["embed_failed"]}
     overview = " ".join(c["body"] for c in chunks[:2])[:400]
-    shots = [s for s in study.get("shots", []) if Path(s["file"]).exists() or (kblib.REPO / s["file"]).exists()]
+    shots = [s for s in study.get("shots", []) if (Path(s["file"]).exists() or (kblib.REPO / s["file"]).exists())
+             and statuses.get(kblib.instance_base(s.get("subject") or "")) != "excluded"]
     jobs = []
     for s in shots:
         path = Path(s["file"]) if Path(s["file"]).exists() else kblib.REPO / s["file"]
         subject = s.get("subject") or "main"
-        context = "%s, %s view of %s. %s" % (title, s.get("view", "iso"), "the whole robot" if subject == "main"
-                                              else "subsystem '%s'" % subject, overview)
-        jobs.append((path, s, context))
+        status = statuses.get(kblib.instance_base(subject))
+        whole = subject == "main" or subject.startswith("tab ")
+        if whole and variants:
+            label = "overlapping variants"
+            warn = ("This view overlays CAD versions that never coexisted on the real robot (not on the as-built "
+                    "robot: %s); do not read it as the as-built robot. " % ", ".join(variants))
+        elif status:
+            label = status
+            warn = {"superseded": "This subassembly is a superseded version, not on the as-built robot. ",
+                    "alternative": "This subassembly is an alternative design, not on the as-built robot. ",
+                    "unknown": "Whether this subassembly was on the real robot is unknown. "}.get(status, "")
+        else:
+            label, warn = None, ""
+        context = "%s%s, %s view of %s. %s" % (warn, title, s.get("view", "iso"), "the whole robot" if subject == "main"
+                                                else "subsystem '%s'" % subject, overview)
+        heading = "%s › %s%s" % (title, subject, " [%s]" % label if label else "")
+        jobs.append((path, dict(s, heading=heading), context))
     caps = [None] * len(jobs)
     if captions:
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -626,10 +665,69 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     for (path, s, context), cap in zip(jobs, caps):
         kinds = kblib.guess_kinds(s.get("subject") or "")
         mech = next((mech_ids[k] for k in kinds if k in mech_ids), None)
-        if store_image(conn, cfg, path, source_id=src, url=study["url"], heading="%s › %s" % (title, s.get("subject")),
+        if store_image(conn, cfg, path, source_id=src, url=study["url"], heading=s["heading"],
                        context=context, era=era, media_dir="studies", robot_id=robot_id, mechanism_id=mech,
                        view=s.get("view"), caption=cap if cap else False, media_root=media_root) is not None:
             out["images"] += 1
     if robot_id is not None:
         kb_db.mark_studied(conn, robot_id)
     return out
+
+
+# ---------------------------------------------------------------- curated facts and patterns (committed, Claude-written)
+
+CURATED = kblib.REPO / "kb" / "curated"
+
+
+def _fact_text(f: dict) -> str:
+    v = f.get("value") or {}
+    rng = ", ".join("%s %s" % (k, v[k]) for k in ("min", "typical", "max") if k in v)
+    ev = "; ".join("%s%s (%s)" % (e.get("robot", "") + " " if e.get("robot") else "", e["where"], e["url"])
+                   for e in f["evidence"])
+    return "%s%s\nConfidence: %s. Era: %s. Evidence: %s" % (
+        f["statement"], (" [%s %s]" % (rng, v["unit"])) if rng else "", f["confidence"], f["era"], ev)
+
+
+def ingest_curated(conn, cfg: kblib.Config, *, curated_dir: Optional[Path] = None) -> dict:
+    """Load kb/curated/facts/*.json and patterns/*.md. One source per file; edits replace, never accumulate."""
+    root = curated_dir or CURATED
+    out = {"facts": 0, "patterns": 0}
+    for path in sorted((root / "facts").glob("*.json")):
+        facts = json.loads(path.read_text())["facts"]
+        problems = ["%s: %s" % (f.get("id"), p) for f in facts for p in kblib.validate_fact(f)]
+        if problems:
+            raise ValueError("%s: %s" % (path, "; ".join(problems)))
+        rel = _rel(path)
+        src = kb_db.upsert_source(conn, kind="curated", url="repo:" + rel, title="Curated facts: " + path.stem)
+        for f in facts:
+            kb_db.upsert_fact(conn, f, rel)
+        chunks = [{"heading": "Fact › %s › %s" % (f["topic"], f["id"]), "body": _fact_text(f), "fact_id": f["id"],
+                   "era": f["era"], "kinds": [f["mechanism_kind"]] if f.get("mechanism_kind") else [],
+                   "url": f["evidence"][0]["url"]} for f in facts]
+        kb_db.upsert_chunks(conn, src, chunks, cfg, era="any", ctype="fact")
+        kb_db.prune_chunks(conn, src, chunks)
+        ids = [f["id"] for f in facts]
+        conn.execute("DELETE FROM fact WHERE from_file = %s AND NOT (id = ANY(%s))", (rel, ids))
+        out["facts"] += len(facts)
+    for path in sorted((root / "patterns").glob("*.md")):
+        text = path.read_text()
+        problems = kblib.validate_pattern(text)
+        if problems:
+            raise ValueError("%s: %s" % (path, "; ".join(problems)))
+        kind = kblib.parse_kb_header(text)["kind"]
+        title = kblib.frontmatter_title(text) or path.stem
+        src = kb_db.upsert_source(conn, kind="curated", url="repo:" + _rel(path), title="Pattern: " + title,
+                                  meta={"kind": kind})
+        chunks = [{"heading": "Pattern › %s%s" % (title, " › " + c["heading"] if c["heading"] else ""), "body": c["body"],
+                   "kinds": [kind] if kind in kblib.MECHANISM_KINDS else []} for c in kblib.chunk_markdown(text)]
+        kb_db.upsert_chunks(conn, src, chunks, cfg, era="any", ctype="pattern")
+        kb_db.prune_chunks(conn, src, chunks)
+        out["patterns"] += 1
+    return out
+
+
+def _rel(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(kblib.REPO))
+    except ValueError:
+        return str(path)

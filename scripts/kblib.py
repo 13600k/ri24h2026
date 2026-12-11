@@ -37,7 +37,7 @@ GENERIC_FIT_CHECKLIST = [
 ]
 
 EMBED_BATCH = 32
-RERANK_MAX_CHARS = 4000
+RERANK_MAX_CHARS = 1000  # mw1max llama.cpp reranker: batch 512 tokens for query + document
 USER_AGENT = "frc-cad-reference/0.1 (personal research)"
 
 DEFAULTS = {
@@ -233,7 +233,7 @@ def _pack(paragraphs: List[str], max_chars: int) -> List[str]:
 
 def chunk_markdown(text: str, max_chars: int = 1600) -> List[dict]:
     """Split markdown/MDX into [{"heading": "H1 › H2", "body"}], each body at most max_chars."""
-    text = _strip_frontmatter(text)
+    text = re.sub(r"<!--.*?-->", "", _strip_frontmatter(text), flags=re.S)  # kb headers and authoring notes
     stack: List[Tuple[int, str]] = []
     sections: List[Tuple[str, List[str]]] = []
     lines: List[str] = []
@@ -310,7 +310,7 @@ def embed(texts: Sequence[str], cfg: Config, *, query: bool = False) -> List[Lis
 
 
 def rerank(query: str, docs: Sequence[str], cfg: Config, top_n: int) -> List[Tuple[int, float]]:
-    """[(doc index, relevance score)] best first. Documents are cut to 4,000 characters. Raises ModelError."""
+    """[(doc index, relevance score)] best first. Documents are cut to RERANK_MAX_CHARS. Raises ModelError."""
     body = {"model": cfg.rerank_model, "query": query,
             "documents": [d[:RERANK_MAX_CHARS] for d in docs], "top_n": top_n}
     reply = _post_json(cfg.rerank_url, body, cfg.embed_key, timeout=120)
@@ -679,6 +679,16 @@ def parse_kb_header(text: str) -> Optional[dict]:
     return obj if isinstance(obj, dict) else None
 
 
+# How a top-level subassembly in a study relates to the real robot: CAD often overlays versions that never coexisted.
+# "excluded": never on the real robot and to be ignored entirely (no shots, not listed).
+INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded")
+
+
+def instance_base(name: str) -> str:
+    """'SHT0000 <1>' -> 'SHT0000'."""
+    return re.sub(r"\s*<\d+>\s*$", "", name or "").strip()
+
+
 def validate_study(text: str) -> List[str]:
     """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section."""
     problems = []
@@ -698,6 +708,9 @@ def validate_study(text: str) -> List[str]:
                 problems.append("header: mechanisms[%d].summary is required" % i)
             elif not isinstance(m.get("params", {}), dict):
                 problems.append("header: mechanisms[%d].params must be an object" % i)
+    inst = head.get("instances", {})
+    if not isinstance(inst, dict) or any(v not in INSTANCE_STATUSES for v in inst.values()):
+        problems.append("header: instances must map subassembly names to one of " + ", ".join(INSTANCE_STATUSES))
     if not re.search(r"^## How it fits\b", text, re.M):
         problems.append("a '## How it fits' section is required")
     return problems
@@ -726,4 +739,70 @@ def validate_exemplars(obj) -> List[str]:
             problems.append(where + ": %s needs an Onshape url" % r["status"])
         if not (r.get("why") or "").strip():
             problems.append(where + ": why is required")
+    return problems
+
+
+ERAS = ("modern", "transition", "legacy", "any")
+CONFIDENCES = ("high", "medium", "low")
+PATTERN_SECTIONS = ("What it is", "Typical parts", "Dimensions seen", "Fit checklist", "Reference robots")
+
+
+def validate_fact(f) -> List[str]:
+    """Problems with one curated fact (empty list = valid)."""
+    if not isinstance(f, dict):
+        return ["not an object"]
+    problems = []
+    for key in ("id", "topic", "statement"):
+        if not (isinstance(f.get(key), str) and f[key].strip()):
+            problems.append("%s is required" % key)
+    if f.get("mechanism_kind") is not None and f["mechanism_kind"] not in MECHANISM_KINDS:
+        problems.append("mechanism_kind must be null or one of MECHANISM_KINDS")
+    if f.get("era") not in ERAS:
+        problems.append("era must be one of " + ", ".join(ERAS))
+    if f.get("confidence") not in CONFIDENCES:
+        problems.append("confidence must be one of " + ", ".join(CONFIDENCES))
+    value = f.get("value")
+    if value is not None:
+        if not isinstance(value, dict) or not value.get("unit"):
+            problems.append("value must be null or an object with a unit")
+        elif not any(isinstance(value.get(k), (int, float)) for k in ("min", "typical", "max")):
+            problems.append("value needs a numeric min, typical or max")
+    evidence = f.get("evidence")
+    if not isinstance(evidence, list) or not evidence:
+        problems.append("at least 1 evidence item is required")
+    else:
+        for i, e in enumerate(evidence):
+            if not isinstance(e, dict) or not (e.get("url") or "").startswith(("http://", "https://")) \
+                    or not (e.get("where") or "").strip():
+                problems.append("evidence[%d] needs an http(s) url and where" % i)
+        if f.get("confidence") == "high" and len(evidence) < 2:
+            problems.append("high confidence needs at least 2 evidence items")
+    return problems
+
+
+def validate_pattern(text: str) -> List[str]:
+    """Problems with a curated pattern .md (kb header, required sections, bullet fit checklist)."""
+    head = parse_kb_header(text)
+    if head is None:
+        return ["pattern must start with <!-- kb: {\"kind\": ..., \"references\": [...]} -->"]
+    problems = []
+    if head.get("kind") not in MECHANISM_KINDS + ("workflow",):
+        problems.append("kind must be one of MECHANISM_KINDS or 'workflow'")
+    refs = head.get("references")
+    if not isinstance(refs, list) or not refs or not all(isinstance(r, dict) and r.get("robot") for r in refs):
+        problems.append("references must be a non-empty list of {\"robot\": ...}")
+    sections = {}
+    current = None
+    for line in text.splitlines():
+        m = re.match(r"^## (.+?)\s*$", line)
+        if m:
+            current = m.group(1)
+            sections[current] = []
+        elif current:
+            sections[current].append(line)
+    for name in PATTERN_SECTIONS:
+        if name not in sections:
+            problems.append("missing section '## %s'" % name)
+    if "Fit checklist" in sections and not any(re.match(r"^\s*[-*] \S", l) for l in sections["Fit checklist"]):
+        problems.append("'## Fit checklist' must be a bullet list")
     return problems

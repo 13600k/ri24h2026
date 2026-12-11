@@ -205,7 +205,9 @@ class StudyTests(DbTestCase):
                          "name": "Elevator", "vendor": ""},
                         {"item": "1.1", "depth": 1, "isAssembly": False, "qty": 2, "partNumber": "WCP-0941",
                          "description": "Kraken X44", "name": "Kraken X44 Brushless Motor", "vendor": ""}],
-                "features": {}, "variables": [], "errors": [],
+                "features": {}, "errors": [],
+                "variables": [{"studio": "masterVariables", "name": "chassisWidth", "value": "29 in",
+                               "description": "module to module chassis width"}],
                 "shots": [{"file": str(shot), "view": "iso", "subject": "main"}]}))
             (sdir / "notes.md").write_text(
                 '<!-- kb: {"key": "9001-2024", "mechanisms": [{"kind": "elevator", "summary": "two-stage cascade", '
@@ -220,6 +222,224 @@ class StudyTests(DbTestCase):
         self.assertGreaterEqual(types.get("study", 0), 3)  # notes + BOM summary + instance list
         bom = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%BOM%%'").fetchone()[0]
         self.assertIn("2 × Kraken X44 Brushless Motor (WCP-0941)", bom)
+        var = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%variables%%'").fetchone()[0]
+        self.assertIn("chassisWidth = 29 in (module to module chassis width)", var)
+
+
+class StudyVariantTests(DbTestCase):
+    def test_study_labels_variants_that_never_coexisted(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9002-2026"
+            sdir.mkdir()
+            shots = []
+            for subject in ("main", "SHT0000", "SHT4000_V2", "CLM1010"):
+                f = Path(tmp) / ("%s.png" % subject)
+                f.write_bytes(b"\x89PNG\r\n\x1a\n" + subject.encode())
+                shots.append({"file": str(f), "view": "iso", "subject": subject})
+            (sdir / "study.json").write_text(json.dumps({
+                "version": 1, "key": "9002-2026", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "mainAssembly": "Robot",
+                "instances": [{"name": "SHT0000 <1>", "suppressed": False, "hidden": False},
+                              {"name": "SHT4000_V2 <1>", "suppressed": False, "hidden": False},
+                              {"name": "CLM0000 <1>", "suppressed": True, "hidden": False},
+                              {"name": "CLM1010 <1>", "suppressed": False, "hidden": False}],
+                "bom": [], "features": {}, "variables": [], "errors": [], "shots": shots}))
+            (sdir / "notes.md").write_text(
+                '<!-- kb: {"key": "9002-2026", "mechanisms": [{"kind": "shooter", "summary": "V2 flywheel"}], '
+                '"instances": {"SHT4000_V2": "as-built", "SHT0000": "superseded", "CLM1010": "excluded", '
+                '"CLM0000": "excluded"}} -->\n# 9002\n\n## How it fits\n\nx\n')
+            kb_ingest.ingest_study(self.conn, self.cfg, "9002-2026", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "media")
+        heads = dict(self.conn.execute("SELECT path, heading FROM image").fetchall())
+        by_subject = {h.split(" › ")[1].split(" ")[0]: h for h in heads.values()}
+        self.assertIn("[superseded]", by_subject["SHT0000"])
+        self.assertIn("[as-built]", by_subject["SHT4000_V2"])
+        self.assertIn("[overlapping variants]", by_subject["main"])
+        inst = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%top-level instances%%'").fetchone()[0]
+        self.assertIn("SHT0000 <1> [superseded]", inst)
+        self.assertNotIn("CLM", inst)  # excluded: never on the real robot, ignored entirely
+        self.assertNotIn("CLM1010", by_subject)
+        main_ctx = self.conn.execute("SELECT heading FROM image WHERE heading LIKE '%%main%%'").fetchone()[0]
+        self.assertIn("[overlapping variants]", main_ctx)
+
+
+class StudyReingestTests(DbTestCase):
+    def test_reingest_replaces_edited_notes_and_keeps_captions(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9003-2025"
+            sdir.mkdir()
+            shot = Path(tmp) / "main-iso.png"
+            shot.write_bytes(b"\x89PNG\r\n\x1a\nreingest")
+            (sdir / "study.json").write_text(json.dumps({
+                "version": 1, "key": "9003-2025", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "instances": [], "bom": [],
+                "features": {}, "variables": [], "errors": [], "shots": [{"file": str(shot), "view": "iso", "subject": "main"}]}))
+            notes = ('<!-- kb: {"key": "9003-2025", "mechanisms": [{"kind": "elevator", "summary": "cascade"}]} -->\n'
+                     "# 9003\n\n## How it fits\n\n%s\n")
+            (sdir / "notes.md").write_text(notes % "First draft of the fit notes.")
+            cap = {"caption": "iso render of an elevator robot", "kinds": ["elevator"], "view": "iso", "model": "test"}
+            orig = kb_ingest.caption_image
+            kb_ingest.caption_image = lambda path, context: cap
+            try:
+                kb_ingest.ingest_study(self.conn, self.cfg, "9003-2025", studies_dir=Path(tmp), media_root=Path(tmp) / "m")
+                (sdir / "notes.md").write_text(notes % "Second draft replaces the first.")
+                kb_ingest.ingest_study(self.conn, self.cfg, "9003-2025", studies_dir=Path(tmp), media_root=Path(tmp) / "m")
+            finally:
+                kb_ingest.caption_image = orig
+        bodies = [b for (b,) in self.conn.execute("SELECT body FROM chunk WHERE ctype = 'study'").fetchall()]
+        self.assertFalse(any("First draft" in b for b in bodies), bodies)
+        self.assertTrue(any("Second draft" in b for b in bodies))
+        self.assertEqual(kb_db.stats(self.conn)["chunks_by_type"].get("caption"), 1)
+
+
+class CuratedTests(DbTestCase):
+    def _write(self, root, statement):
+        import json
+        (root / "facts").mkdir(parents=True, exist_ok=True)
+        (root / "patterns").mkdir(parents=True, exist_ok=True)
+        (root / "facts" / "swerve.json").write_text(json.dumps({"facts": [
+            {"id": "swerve-test-1", "topic": "swerve", "mechanism_kind": "swerve", "statement": statement,
+             "value": {"typical": 4, "unit": "in"}, "era": "any", "confidence": "medium",
+             "evidence": [{"url": "https://example.org/x", "where": "test"}]}]}))
+        (root / "patterns" / "swerve.md").write_text(
+            '<!-- kb: {"kind": "swerve", "references": [{"robot": "9001-2024"}]} -->\n# Swerve\n\n'
+            "## What it is\n\nFour modules.\n\n## Typical parts\n\nMK4i.\n\n## Dimensions seen\n\n4 in wheels.\n\n"
+            "## Fit checklist\n\n- bumper clears wheels\n\n## Reference robots\n\n9001.\n")
+
+    def test_ingest_curated_is_idempotent_and_prunes_edits(self):
+        import tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write(root, "Swerve wheels are 4 in in diameter.")
+            self.assertEqual(kb_ingest.ingest_curated(self.conn, self.cfg, curated_dir=root), {"facts": 1, "patterns": 1})
+            first = kb_db.stats(self.conn)["chunks_by_type"]
+            kb_ingest.ingest_curated(self.conn, self.cfg, curated_dir=root)
+            self.assertEqual(kb_db.stats(self.conn)["chunks_by_type"], first)
+            self._write(root, "Swerve wheels are usually 4 in.")  # edited statement: the old chunk must go
+            kb_ingest.ingest_curated(self.conn, self.cfg, curated_dir=root)
+        self.assertEqual(kb_db.stats(self.conn)["chunks_by_type"], first)
+        body, fact_id, era = self.conn.execute("SELECT body, fact_id, era FROM chunk WHERE ctype = 'fact'").fetchone()
+        self.assertIn("usually 4 in", body)
+        self.assertEqual((fact_id, era), ("swerve-test-1", "any"))
+        self.assertEqual(self.conn.execute("SELECT statement FROM fact").fetchone()[0], "Swerve wheels are usually 4 in.")
+        self.assertGreaterEqual(first.get("pattern", 0), 5)
+
+
+class SearchTests(DbTestCase):
+    def _seed(self, extra=()):
+        src = kb_db.upsert_source(self.conn, kind="manual", url="https://example.org/search", title="search fixture")
+        chunks = [{"heading": "Elevator", "body": "Bearing block elevator with 2x1 tube stages and a cascade rig."},
+                  {"heading": "Swerve", "body": "MAXSwerve modules bolt to a 1/8 in bellypan."},
+                  {"heading": "Climber", "body": "Hook climber on a #10-32 bolted gusset at 3:1 reduction."}]
+        kb_db.upsert_chunks(self.conn, src, chunks, self.cfg, era="modern")
+        for era, body in extra:
+            kb_db.upsert_chunks(self.conn, src, [{"heading": "Old", "body": body}], self.cfg, era=era)
+
+    def test_search_modes(self):
+        self._seed()
+        for mode in ("fts", "hybrid", "rerank"):
+            res = kb_db.search(self.conn, self.cfg, "bearing block elevator", mode=mode)
+            self.assertTrue(res["hits"], mode)
+            self.assertIn("Bearing block elevator", res["hits"][0]["snippet"], mode)
+            self.assertEqual(res["notes"], [], mode)
+            hit = res["hits"][0]
+            for key in ("chunk_id", "type", "heading", "snippet", "url", "source_kind", "era", "kinds", "image_path",
+                        "related_images", "score"):
+                self.assertIn(key, hit)
+
+    def test_related_images_prefer_studies(self):
+        import tempfile
+        import kb_ingest
+        rid = kb_db.upsert_robot(self.conn, team=9004, year=2025, name="Comp Robot", cad_links=[])
+        cd = kb_db.upsert_source(self.conn, kind="chiefdelphi", url="https://example.org/cd", title="cd")
+        st = kb_db.upsert_source(self.conn, kind="study", url="https://example.org/st", title="st")
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, src, view in (("cd.jpg", cd, "photo"), ("study.png", st, "iso")):
+                f = Path(tmp) / name
+                f.write_bytes(name.encode())
+                kb_ingest.store_image(self.conn, self.cfg, f, source_id=src, url="https://example.org/x", heading=name,
+                                      context="", era="modern", media_dir="t", robot_id=rid, view=view, caption=False,
+                                      media_root=Path(tmp) / "m")
+        kb_db.upsert_chunks(self.conn, cd, [{"heading": "Release", "body": "Turret slip ring release thread."}],
+                            self.cfg, era="modern", robot_id=rid)
+        hit = kb_db.search(self.conn, self.cfg, "turret slip ring", mode="fts")["hits"][0]
+        self.assertTrue(hit["related_images"][0].endswith(".png"), hit["related_images"])
+
+    def test_search_falls_back_without_vectors(self):
+        self._seed()
+        self.stub.close()
+        res = kb_db.search(self.conn, self.cfg, "bearing block elevator", mode="rerank")
+        self.assertIn("Bearing block elevator", res["hits"][0]["snippet"])
+        self.assertTrue(any("vectors skipped" in n for n in res["notes"]), res["notes"])
+
+    def test_search_hostile_punctuation(self):
+        self._seed()
+        for q in ("#10-32", '1/2" hex', "2x1", '"MAXSwerve"', "R: 3:1", "", "&|!()"):
+            kb_db.search(self.conn, self.cfg, q, mode="rerank")
+
+    def test_era_default_excludes_legacy(self):
+        self._seed(extra=[("legacy", "Bearing block elevator from 2015 in kitbot channel."),
+                          ("any", "Fact: bearing block elevator stages overlap by 4 in.")])
+        bodies = [h["snippet"] for h in kb_db.search(self.conn, self.cfg, "bearing block elevator", mode="fts")["hits"]]
+        self.assertFalse(any("2015" in b for b in bodies))
+        self.assertTrue(any("overlap" in b for b in bodies))  # era-neutral curated facts always count
+        bodies = [h["snippet"] for h in kb_db.search(self.conn, self.cfg, "bearing block elevator", eras=None,
+                                                    mode="fts")["hits"]]
+        self.assertTrue(any("2015" in b for b in bodies))
+
+
+class QueryTests(DbTestCase):
+    def test_brief_assembles_pattern_facts_images_exemplars_and_checklist(self):
+        import json, tempfile
+        import kb_ingest, kb_query
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "facts").mkdir()
+            (root / "patterns").mkdir()
+            (root / "facts" / "intake.json").write_text(json.dumps({"facts": [
+                {"id": "intake-roller-gap", "topic": "intake", "mechanism_kind": "intake-ground",
+                 "statement": "Roller-to-bumper gap is about 1 in.", "value": {"typical": 1, "unit": "in"},
+                 "era": "modern", "confidence": "medium", "evidence": [{"url": "https://example.org/i", "where": "t"}]}]}))
+            (root / "patterns" / "intake-ground.md").write_text(
+                '<!-- kb: {"kind": "intake-ground", "references": [{"robot": "9001-2024"}]} -->\n# Ground intake\n\n'
+                "## What it is\n\nFull-width rollers.\n\n## Typical parts\n\nCompliant wheels.\n\n## Dimensions seen\n\n"
+                "2.25 in wheels.\n\n## Fit checklist\n\n- roller clears the bumper by 1 in\n\n## Reference robots\n\n9001.\n")
+            kb_ingest.ingest_curated(self.conn, self.cfg, curated_dir=root)
+            rid = kb_db.upsert_robot(self.conn, team=9001, year=2024, name="Comp Robot", cad_links=[])
+            src = kb_db.upsert_source(self.conn, kind="study", url="https://example.org/study", title="study")
+            kb_db.add_mechanism(self.conn, robot_id=rid, kind="intake-ground", summary="over-bumper roller intake",
+                                params={}, source_id=src)
+            kb_db.mark_studied(self.conn, rid)
+            shot = root / "intake-iso.png"
+            shot.write_bytes(b"\x89PNG\r\n\x1a\nintake-shot")
+            kb_ingest.store_image(self.conn, self.cfg, shot, source_id=src, url="https://example.org/study",
+                                  heading="Study 9001-2024 › intake", context="intake", era="modern",
+                                  media_dir="studies", robot_id=rid, view="iso", media_root=root / "media",
+                                  caption={"caption": "Ground intake roller iso view", "kinds": ["intake-ground"],
+                                           "view": "iso", "model": "test"})
+            md = kb_query.brief(self.conn, self.cfg, "intake-ground", curated_dir=root)
+        self.assertIn("Full-width rollers.", md)
+        self.assertIn("Roller-to-bumper gap is about 1 in.", md)
+        self.assertIn("media/studies", md)
+        self.assertIn("9001 2024", md)
+        self.assertIn("roller clears the bumper by 1 in", md)
+        self.assertIn(kblib.GENERIC_FIT_CHECKLIST[0], md)
+        self.assertIn("No curated pattern", kb_query.brief(self.conn, self.cfg, "climber", curated_dir=Path("/nonexistent")))
+
+    def test_evaluate_reports_hit_at_k_per_mode(self):
+        import kb_query
+        src = kb_db.upsert_source(self.conn, kind="manual", url="https://example.org/elevator", title="e")
+        kb_db.upsert_chunks(self.conn, src, [{"heading": "Elevator", "body": "Cascade elevator rigging with Dyneema."}],
+                            self.cfg, era="modern")
+        res = kb_query.evaluate(self.conn, self.cfg, [{"q": "cascade elevator rigging", "expect": ["example.org/elevator"]},
+                                                     {"q": "turret slip ring", "expect": ["nowhere"]}], k=5)
+        self.assertEqual(res["fts"]["hit@5"], 0.5)
+        self.assertEqual(set(res), {"fts", "hybrid", "rerank"})
 
 
 class SpectrumIngestTests(DbTestCase):

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug } from "./lib/study.mjs";
+import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
+  parseInstanceTitle } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
@@ -43,4 +44,69 @@ test("studyRecord stamps version and time; slug makes safe file names", () => {
   assert.equal(r.version, 1);
   assert.match(r.takenAt, /^\d{4}-\d\d-\d\dT/);
   assert.equal(slug("!V5.0 Assembly Main <1>"), "v5-0-assembly-main-1");
+});
+
+test("needsReconnect spots Onshape's session-timeout notice and nothing else", () => {
+  assert.equal(needsReconnect(["This document was shared via a link and is view only.",
+    "Your Onshape session has timed out. Your document is saved. Click here to reconnect."]), true);
+  assert.equal(needsReconnect(["This document was shared via a link and is view only."]), false);
+  assert.equal(needsReconnect([]), false);
+});
+
+test("joinBomGroups joins column groups by row id, not position, and keeps first-seen order", () => {
+  const rows = new Map();
+  joinBomGroups(rows, [[{ id: "a", cells: ["⌄ 1"] }, { id: "b", cells: ["1.1"] }],
+    [{ id: "b", cells: ["2", "P-1", "", "Bearing"] }, { id: "a", cells: ["1", "", "", "Intake"] }]]);
+  joinBomGroups(rows, [[{ id: "b", cells: ["1.1"] }, { id: "c", cells: ["2"] }],
+    [{ id: "c", cells: ["1", "", "", "Arm"] }]]);  // c's item group arrives before its data group: still joined
+  assert.deepEqual([...rows.values()], [["⌄ 1", "1", "", "", "Intake"], ["1.1", "2", "P-1", "", "Bearing"],
+    ["2", "1", "", "", "Arm"]]);
+});
+
+function canvas(w, h, dark) {  // RGBA white image with dark pixels at the given [x, y] points
+  const data = new Uint8ClampedArray(w * h * 4).fill(255);
+  for (const [x, y] of dark) data.set([20, 20, 20, 255], (y * w + x) * 4);
+  return data;
+}
+
+test("contentBox finds the dark-pixel bounds, pads them, and clamps to the image", () => {
+  assert.deepEqual(contentBox(canvas(100, 80, [[40, 30], [59, 49]]), 100, 80, { pad: 5 }), { x: 35, y: 25, w: 30, h: 30 });
+  assert.deepEqual(contentBox(canvas(100, 80, [[2, 1], [98, 78]]), 100, 80, { pad: 5 }), { x: 0, y: 0, w: 100, h: 80 });
+});
+
+test("contentBox ignores excluded rectangles (view cube) and returns null for a blank image", () => {
+  const img = canvas(100, 80, [[40, 30], [59, 49], [95, 5]]);  // [95, 5] sits in the view-cube corner
+  assert.deepEqual(contentBox(img, 100, 80, { pad: 0, exclude: [{ x: 80, y: 0, w: 20, h: 20 }] }), { x: 40, y: 30, w: 20, h: 20 });
+  assert.equal(contentBox(canvas(10, 10, []), 10, 10, {}), null);
+});
+
+test("isEditableWorkspace: a /w/ URL whose page offers Create version is someone's live workspace", () => {
+  const w = "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/w/b8aee3c855e8d1801b4421e4/e/d17fd334947ea0fe6ee0e20d";
+  assert.equal(isEditableWorkspace(w, ["Versions and history", "Create version…"]), true);
+  assert.equal(isEditableWorkspace(w, ["Versions and history"]), false);  // view-only link share
+  assert.equal(isEditableWorkspace(w.replace("/w/", "/v/"), ["Create version…"]), false);
+});
+
+test("tabType maps Onshape tab icons to kinds, unknown ones to other", () => {
+  assert.equal(tabType("https://x/images/assembly-tab.svg"), "assembly");
+  assert.equal(tabType("https://x/partstudio.svg"), "partstudio");
+  assert.equal(tabType("variable-studio-element"), "variables");
+  assert.equal(tabType("folder"), "other");
+  assert.equal(tabType("drawing"), "other");
+  assert.equal(tabType(null), "other");
+});
+
+test("orderTabs puts layout and variables first, drops the main tab and anything not CAD", () => {
+  const tabs = [{ name: "Main", type: "assembly", eid: "m" }, { name: "Part Studio 4", type: "partstudio", eid: "a" },
+    { name: "CAM", type: "other", eid: "b" }, { name: "SHT4000_V2", type: "assembly", eid: "c" },
+    { name: "469_2026A_GEO", type: "partstudio", eid: "d" }, { name: "masterVariables", type: "variables", eid: "e" }];
+  assert.deepEqual(orderTabs(tabs, "m").map((t) => t.eid), ["d", "e", "a", "c"]);
+});
+
+test("parseInstanceTitle reads suppressed, hidden and rigid flags from the tree row tooltip", () => {
+  assert.deepEqual(parseInstanceTitle("CLM0000 <1> (Suppressed)"), { name: "CLM0000 <1>", suppressed: true, hidden: false, rigid: false });
+  assert.deepEqual(parseInstanceTitle("INT0000 <1> (Hidden)"), { name: "INT0000 <1>", suppressed: false, hidden: true, rigid: false });
+  assert.deepEqual(parseInstanceTitle("469_2026A_DTN_0000 <1> (Rigid)"),
+    { name: "469_2026A_DTN_0000 <1>", suppressed: false, hidden: false, rigid: true });
+  assert.deepEqual(parseInstanceTitle("SHT0000 <1>"), { name: "SHT0000 <1>", suppressed: false, hidden: false, rigid: false });
 });

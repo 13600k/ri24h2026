@@ -15,6 +15,7 @@ Load the `onshape-cad` skill before any Onshape work (documents, FeatureScript, 
 - "Test Robot" (`robots.test-robot`, named "ri24h2026 Robot" until 2026-12-11) is a test document, not a real design. Experiment there freely, but start each real design in a new document. "Scratch" (`scratch`) is for spikes and premade-feature smoke tests.
 - The `.fs` files in `onshape/featurescript/<doc>/` are the source of truth. Push them with `node scripts/onshape_push.mjs` and commit each one once it regenerates cleanly. Never hand-edit an agent-owned Feature Studio in Onshape.
 - Read `onshape/registry.json` and `onshape/catalog/*.json` before searching for documents, parts or features, and add what you find.
+- Reference before modelling: `uv run scripts/kb.py brief <kind>` (FRC CAD reference KB; setup and rules in the onshape-cad skill's `references/knowledge-base.md`).
 - Prefer premade features to hand-written geometry: if `onshape/catalog/features.json` has a feature for the job (box tube, pocketed plate, motor bolt pattern, gears, belts and chain, labels, wiring), import it and call its wrapper (`node scripts/premade.mjs sync <file>`).
 - Build each subsystem as a Part Studio positioned in robot coordinates (master skeleton), so the top-level assembly needs only whole-Part-Studio inserts and a fasten. Mates are only for moving mechanisms.
 - Browser automation is supervised only: one headed window, light use, the user's own documents (Onshape Terms §4.2.9).

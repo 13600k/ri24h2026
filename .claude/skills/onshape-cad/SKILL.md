@@ -25,6 +25,9 @@ Repeat step 3, so the ledger matches Onshape. Commit any changed `.fs` files and
 | Task | Route | API calls |
 |---|---|---|
 | Start a new robot design | Browser: open the "Claude FRC Robots" folder (URL in the registry), then Create → Document there. The dialog otherwise defaults to the team space, so check it says "Claude FRC Robots". Add a Feature Studio and a Part Studio per subsystem, then add `robots.<key>` (`status: active`) to the registry and create `onshape/featurescript/<key>/`. `npm test` checks that the registry and the directories agree. | 0 |
+| Reference before modelling a mechanism | `uv run scripts/kb.py brief <kind>`, open 2–4 of its images with Read, list them in `onshape/featurescript/<robot>/REFERENCES.md` ([knowledge base](references/knowledge-base.md)) | 0 |
+| How do humans build X (dimensions, parts, layout) | `uv run scripts/kb.py search "<question>"` | 0 |
+| Study a real robot's CAD | `node scripts/kb_study.mjs --url <version or view-only url> --key <team-year>`, then `notes.md` and `kb.py ingest study` (≤ 5 per session) | 0 |
 | Model or modify robot geometry | Edit `onshape/featurescript/<robot>/<subsystem>.fs`, then [push loop](references/push-loop.md) | 0 |
 | Standard FRC geometry: box tube, pocketed plate, motor bolt pattern, gear, pulleys and belt, chain, label, wire run | Catalogued premade feature: its import line, `node scripts/premade.mjs sync <file>`, then a one-line wrapper call ([premade features](references/premade-features.md)) | 0 |
 | Check compile and runtime errors | `onshape_push.mjs` output: notices pane plus Part Studio feature list | 0 |
@@ -46,6 +49,7 @@ Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API 
 
 ## Rules that bite
 
+- **Reference before modelling.** Run `kb.py brief <kind>` and look at its reference images before writing a mechanism's FeatureScript; after each `--shots` push, compare against them and the fit checklist ([knowledge base](references/knowledge-base.md)).
 - **Premade before hand-written.** Check `onshape/catalog/features.json` before writing geometry. If a premade feature does the job, call its wrapper; hand-write FeatureScript only for what none covers. Never edit a `// BEGIN premade` block: change the catalog and rerun `premade.mjs sync`.
 - Only the agent edits agent-owned Feature Studios. A push replaces the whole text.
 - Never send REST calls from the browser session to get around metering.

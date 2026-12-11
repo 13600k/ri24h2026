@@ -128,7 +128,7 @@ def upsert_chunks(conn, source_id: int, chunks: Sequence[dict], cfg: kblib.Confi
                   kinds: Optional[Sequence[str]] = None) -> dict:
     """Insert chunks (idempotent on (source_id, content_hash)) and embed any without a vector.
 
-    Each chunk is {"heading", "body", "url"?, "robot_id"?, "kinds"?}; per-chunk robot_id/kinds override the
+    Each chunk is {"heading", "body", "url"?, "robot_id"?, "kinds"?, "fact_id"?, "era"?}; per-chunk values override the
     keyword arguments, so one call can carry many robots and embed them in batches. An embedding failure
     never raises: the rows keep embedding NULL for `kb.py embed`, and the count is returned as embed_failed.
     """
@@ -140,6 +140,7 @@ def upsert_chunks(conn, source_id: int, chunks: Sequence[dict], cfg: kblib.Confi
         if ks is None:
             ks = list(kinds) if kinds is not None else kblib.guess_kinds(heading + " " + body)
         chunk_robot = c.get("robot_id", robot_id)
+        chunk_fact, chunk_era = c.get("fact_id", fact_id), c.get("era", era)
         row = conn.execute(
             """INSERT INTO chunk (source_id, robot_id, mechanism_id, image_id, fact_id, ctype, heading, body, url,
                                   era, kinds, content_hash)
@@ -151,7 +152,7 @@ def upsert_chunks(conn, source_id: int, chunks: Sequence[dict], cfg: kblib.Confi
                  fact_id = COALESCE(EXCLUDED.fact_id, chunk.fact_id),
                  ctype = EXCLUDED.ctype, url = EXCLUDED.url, era = EXCLUDED.era, kinds = EXCLUDED.kinds
                RETURNING id, (xmax = 0) AS inserted, embedding IS NULL AS unembedded""",
-            (source_id, chunk_robot, mechanism_id, image_id, fact_id, ctype, heading, body, c.get("url"), era, ks,
+            (source_id, chunk_robot, mechanism_id, image_id, chunk_fact, ctype, heading, body, c.get("url"), chunk_era, ks,
              kblib.content_hash(heading + "\n" + body))).fetchone()
         out["inserted" if row[1] else "existing"] += 1
         if row[2]:
@@ -211,3 +212,129 @@ def stats(conn) -> dict:
 
 def mark_studied(conn, robot_id: int) -> None:
     conn.execute("UPDATE robot SET exemplar = true, study_status = 'studied' WHERE id = %s", (robot_id,))
+
+
+def prune_chunks(conn, source_id: int, keep: Sequence[dict], ctype: Optional[str] = None) -> int:
+    """Delete a source's chunks (of one ctype, if given) not in `keep` (chunks as passed to upsert_chunks)."""
+    hashes = [kblib.content_hash((c.get("heading") or "") + "\n" + c["body"]) for c in keep]
+    return conn.execute("DELETE FROM chunk WHERE source_id = %s AND NOT (content_hash = ANY(%s))"
+                        " AND (%s::text IS NULL OR ctype = %s)", (source_id, hashes, ctype, ctype)).rowcount
+
+
+def upsert_fact(conn, f: dict, from_file: str) -> None:
+    conn.execute(
+        """INSERT INTO fact (id, topic, mechanism_kind, statement, value, era, confidence, evidence, from_file)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+           ON CONFLICT (id) DO UPDATE SET topic = EXCLUDED.topic, mechanism_kind = EXCLUDED.mechanism_kind,
+             statement = EXCLUDED.statement, value = EXCLUDED.value, era = EXCLUDED.era,
+             confidence = EXCLUDED.confidence, evidence = EXCLUDED.evidence, from_file = EXCLUDED.from_file""",
+        (f["id"], f["topic"], f.get("mechanism_kind"), f["statement"], json.dumps(f.get("value")), f["era"],
+         f["confidence"], json.dumps(f["evidence"]), from_file))
+
+
+# ---------------------------------------------------------------- search
+
+DEFAULT_ERAS = ("modern", "transition")
+SEARCH_MODES = ("fts", "hybrid", "rerank")
+
+
+def _filters(kinds, eras, sources, images_only):
+    where, params = [], []
+    if eras is not None:  # era-neutral curated chunks ("any") always count
+        where.append("c.era = ANY(%s)")
+        params.append(list(eras) + ["any"])
+    if kinds:
+        where.append("c.kinds && %s")
+        params.append(list(kinds))
+    if sources:
+        where.append("s.kind = ANY(%s)")
+        params.append(list(sources))
+    if images_only:
+        where.append("c.image_id IS NOT NULL")
+    return (" AND ".join(where) or "true"), params
+
+
+def search(conn, cfg: kblib.Config, query: str, *, kinds=None, eras=DEFAULT_ERAS, sources=None, images_only=False,
+           k: int = 8, mode: str = "rerank") -> dict:
+    """Full-text and vector top 50 fused with RRF, then (mode="rerank") the top 30 reranked.
+
+    Degrades instead of failing: without the embedding endpoint it notes "vectors skipped", without the reranker
+    "rerank skipped", and returns what full-text found."""
+    if mode not in SEARCH_MODES:
+        raise ValueError("mode must be one of %s" % (SEARCH_MODES,))
+    notes: List[str] = []
+    q = (query or "").strip()
+    if not q:
+        return {"hits": [], "notes": ["empty query"]}
+    filt, params = _filters(kinds, eras, sources, images_only)
+    base = "FROM chunk c JOIN source s ON s.id = c.source_id"
+    rankings = [[r[0] for r in conn.execute(
+        "SELECT c.id %s, websearch_to_tsquery('english', %%s) tq WHERE c.tsv @@ tq AND %s "
+        "ORDER BY ts_rank_cd(c.tsv, tq) DESC, c.id LIMIT 50" % (base, filt), [q] + params).fetchall()]]
+    if mode != "fts":
+        try:
+            vec = kblib.embed([q], cfg, query=True)[0]
+            rankings.append([r[0] for r in conn.execute(
+                "SELECT c.id %s WHERE c.embedding IS NOT NULL AND %s ORDER BY c.embedding <=> %%s::halfvec LIMIT 50"
+                % (base, filt), params + [vec_literal(vec)]).fetchall()])
+        except kblib.ModelError as exc:
+            notes.append("vectors skipped: %s" % exc)
+    fused = kblib.rrf(rankings)
+    order = [(cid, score) for cid, score in fused]
+    rows = _hit_rows(conn, [cid for cid, _ in order[:30 if mode == "rerank" else k]])
+    if mode == "rerank" and order:
+        cands = [cid for cid, _ in order[:30] if cid in rows]
+        try:
+            ranked = kblib.rerank(q, [_rerank_text(rows[cid]) for cid in cands], cfg, top_n=min(k, len(cands)))
+            order = [(cands[i], score) for i, score in ranked]
+        except kblib.ModelError as exc:
+            notes.append("rerank skipped: %s" % exc)
+    hits = []
+    for cid, score in order[:k]:
+        row = rows.get(cid)
+        if row is None:
+            continue
+        hit = dict(row, score=round(float(score), 4))
+        hit["related_images"] = _related_images(conn, row, hit["image_path"])
+        hit.pop("_robot_id"), hit.pop("_mechanism_id"), hit.pop("_body")
+        hits.append(hit)
+    return {"hits": hits, "notes": notes}
+
+
+def _rerank_text(row: dict) -> str:
+    return ((row["heading"] or "") + "\n" + row["_body"]).strip()
+
+
+def _abs_media(path: Optional[str]) -> Optional[str]:
+    if not path:
+        return None
+    from pathlib import Path
+    p = Path(path)
+    return str(p if p.is_absolute() else kblib.REPO / p)
+
+
+def _hit_rows(conn, ids: Sequence[int]) -> dict:
+    if not ids:
+        return {}
+    rows = conn.execute(
+        """SELECT c.id, c.ctype, c.heading, c.body, COALESCE(c.url, s.url), s.kind, r.team, r.year, c.era, c.kinds,
+                  i.path, c.robot_id, c.mechanism_id
+           FROM chunk c JOIN source s ON s.id = c.source_id
+           LEFT JOIN robot r ON r.id = c.robot_id LEFT JOIN image i ON i.id = c.image_id
+           WHERE c.id = ANY(%s)""", (list(ids),)).fetchall()
+    return {r[0]: {"chunk_id": r[0], "type": r[1], "heading": r[2], "snippet": r[3][:300], "url": r[4],
+                   "source_kind": r[5], "team": r[6], "year": r[7], "era": r[8], "kinds": list(r[9] or []),
+                   "image_path": _abs_media(r[10]), "_robot_id": r[11], "_mechanism_id": r[12], "_body": r[3]}
+            for r in rows}
+
+
+def _related_images(conn, row: dict, own: Optional[str]) -> List[str]:
+    if row["_robot_id"] is None:
+        return []
+    paths = [_abs_media(p) for (p,) in conn.execute(
+        """SELECT i.path FROM image i LEFT JOIN source s ON s.id = i.source_id WHERE i.robot_id = %s
+             AND COALESCE(i.heading, '') NOT LIKE '%%[superseded]%%'
+           ORDER BY (s.kind = 'study') DESC, (i.mechanism_id IS NOT DISTINCT FROM %s) DESC, (i.view IS NOT NULL) DESC,
+                    i.id LIMIT 4""",
+        (row["_robot_id"], row["_mechanism_id"])).fetchall()]
+    return [p for p in paths if p != own][:3]

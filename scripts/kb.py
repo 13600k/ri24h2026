@@ -7,6 +7,7 @@
   uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
   uv run scripts/kb.py ingest spectrum|frcdesign [--refresh] [--no-captions]
   uv run scripts/kb.py cd-candidates [--pages N]; ingest chiefdelphi  (curated list only)
+  uv run scripts/kb.py ingest curated                (kb/curated facts + patterns)
   uv run scripts/kb.py ingest study <key> | --all   (after node scripts/kb_study.mjs and notes.md)
   uv run scripts/kb.py ingest youtube <url> [--no-captions] [--crop w:h:x:y --threshold 0.1]
 
@@ -25,7 +26,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import kb_db  # noqa: E402
-import kb_ingest  # noqa: E402
+import kb_ingest
+import kb_query  # noqa: E402
 import kblib  # noqa: E402
 
 # Offline re-ingest steps for `rebuild`, in order: (name, function(conn, cfg) -> dict). Later tasks add to it.
@@ -37,6 +39,7 @@ REBUILD_STEPS: list = [
                                    for v in kb_ingest.load_videos()}),
     ("chiefdelphi", lambda conn, cfg: kb_ingest.ingest_chiefdelphi(conn, cfg) if kb_ingest.CD_LIST.exists() else {}),
     ("studies", lambda conn, cfg: {k: kb_ingest.ingest_study(conn, cfg, k) for k in study_keys()}),
+    ("curated", kb_ingest.ingest_curated),
 ]
 
 
@@ -91,6 +94,8 @@ def cmd_ingest(conn, cfg, args):
             raise SystemExit("usage: kb.py ingest youtube <url>")
         emit(kb_ingest.ingest_youtube(conn, cfg, args.target, slides=not args.no_captions, crop=args.crop,
                                       threshold=args.threshold))
+    elif args.source == "curated":
+        emit(kb_ingest.ingest_curated(conn, cfg))
     elif args.source == "study":
         keys = study_keys() if args.all else [args.target]
         if not keys or keys == [None]:
@@ -106,6 +111,39 @@ def cmd_cd_candidates(conn, cfg, args):
     emit(kb_ingest.cd_candidates(conn, cfg, pages=args.pages))
 
 
+def cmd_search(conn, cfg, args):
+    eras = None if args.era == "all" else ((args.era,) if args.era != "default" else kb_db.DEFAULT_ERAS)
+    res = kb_db.search(conn, cfg, args.query, kinds=[args.kind] if args.kind else None, eras=eras,
+                       sources=args.source.split(",") if args.source else None, images_only=args.images, k=args.k,
+                       mode=args.mode)
+    if args.json:
+        emit(res)
+    else:
+        sys.stdout.write(kb_query.render_hits(res, args.query))
+
+
+def cmd_brief(conn, cfg, args):
+    if args.kind not in kblib.MECHANISM_KINDS:
+        raise SystemExit("kind must be one of: " + ", ".join(kblib.MECHANISM_KINDS))
+    sys.stdout.write(kb_query.brief(conn, cfg, args.kind))
+
+
+def cmd_robot(conn, cfg, args):
+    sys.stdout.write(kb_query.robot_card(conn, args.team, args.year))
+
+
+def cmd_images(conn, cfg, args):
+    emit(kb_query.images(conn, kind=args.kind, view=args.view, limit=args.limit))
+
+
+def cmd_eval(conn, cfg, args):
+    queries = json.loads(EVAL_FILE.read_text())["queries"]
+    emit(kb_query.evaluate(conn, cfg, queries, k=args.k))
+
+
+EVAL_FILE = kblib.REPO / "kb" / "eval" / "queries.json"
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="kb.py", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -115,7 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
     p.set_defaults(func=cmd_embed)
     p = sub.add_parser("ingest", help="ingest one source")
-    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube", "chiefdelphi", "study"])
+    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube", "chiefdelphi", "study", "curated"])
     p.add_argument("--all", action="store_true", help="study: every kb/studies/<key>/ with a study.json")
     p.add_argument("target", nargs="?", help="youtube: the talk's URL; study: a study key or --all")
     p.add_argument("--refresh", action="store_true", help="re-fetch instead of using kb/raw")
@@ -126,6 +164,32 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("cd-candidates", help="list candidate Chief Delphi CAD-release threads (<= 5 tag pages)")
     p.add_argument("--pages", type=int, default=5, choices=range(1, 6))
     p.set_defaults(func=cmd_cd_candidates)
+    p = sub.add_parser("search", help="hybrid search: full-text + vectors, fused, reranked")
+    p.add_argument("query")
+    p.add_argument("--kind", choices=kblib.MECHANISM_KINDS)
+    p.add_argument("--era", default="default", choices=["default", "modern", "transition", "legacy", "all"],
+                   help="default = modern + transition (curated facts always count)")
+    p.add_argument("--source", help="comma list of source kinds, e.g. study,chiefdelphi,frcdesign")
+    p.add_argument("--images", action="store_true", help="image captions only")
+    p.add_argument("--k", type=int, default=8)
+    p.add_argument("--mode", default="rerank", choices=kb_db.SEARCH_MODES)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_search)
+    p = sub.add_parser("brief", help="pre-modelling reference brief for a mechanism kind")
+    p.add_argument("kind")
+    p.set_defaults(func=cmd_brief)
+    p = sub.add_parser("robot", help="everything the KB has on one robot")
+    p.add_argument("team", type=int)
+    p.add_argument("year", type=int)
+    p.set_defaults(func=cmd_robot)
+    p = sub.add_parser("images", help="list indexed images (exemplars first)")
+    p.add_argument("--kind", choices=kblib.MECHANISM_KINDS)
+    p.add_argument("--view")
+    p.add_argument("--limit", type=int, default=20)
+    p.set_defaults(func=cmd_images)
+    p = sub.add_parser("eval", help="hit@k per search mode over kb/eval/queries.json")
+    p.add_argument("--k", type=int, default=5)
+    p.set_defaults(func=cmd_eval)
     sub.add_parser("dump", help="pg_dump into kb/backups/").set_defaults(func=cmd_dump)
     sub.add_parser("rebuild", help="drop everything and re-ingest from kb/raw and the committed files"
                    ).set_defaults(func=cmd_rebuild)
