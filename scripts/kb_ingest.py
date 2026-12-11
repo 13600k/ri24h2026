@@ -308,21 +308,14 @@ def _record_video(url: str) -> None:
 def _extract_slides(vid: str, folder: Path) -> list:
     """Scene-change frames of the talk as [{"file", "t"}], cached in frames.json; the video is deleted after."""
     index = folder / "frames.json"
-    if index.exists():
+    if index.exists() and json.loads(index.read_text()):
         return json.loads(index.read_text())
     video = folder / ("%s.video.mp4" % vid)
     subprocess.run(["yt-dlp", "-q", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]", "-o", str(video),
                     "https://www.youtube.com/watch?v=" + vid], check=True, timeout=3600)
     if not video.exists():  # yt-dlp may pick another container
         video = next(folder.glob("%s.video.*" % vid))
-    frames_dir = folder / "frames"
-    frames_dir.mkdir(exist_ok=True)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "info", "-i", str(video), "-vf",
-                        "select='gt(scene,0.3)',showinfo", "-vsync", "vfr", str(frames_dir / "frame_%04d.jpg")],
-                       capture_output=True, text=True, timeout=3600)
-    times = kblib.parse_showinfo_times(r.stderr)
-    files = sorted(frames_dir.glob("frame_*.jpg"))
-    frames = [{"file": str(f.relative_to(folder)), "t": t} for f, t in zip(files, times)]
+    frames = [{"file": "frames/" + f["file"], "t": f["t"]} for f in kblib.scene_frames(video, folder / "frames")]
     if len(frames) > MAX_SLIDES:
         step = len(frames) / MAX_SLIDES
         frames = [frames[int(i * step)] for i in range(MAX_SLIDES)]

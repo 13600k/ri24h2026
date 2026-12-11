@@ -529,3 +529,21 @@ _YT_RE = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|sho
 def youtube_id(url: str) -> Optional[str]:
     m = _YT_RE.search(url or "")
     return m.group(1) if m else None
+
+
+def scene_frames(video: Path, frames_dir: Path, threshold: float = 0.3) -> List[dict]:
+    """Save a JPEG at every scene change of `video` (ffmpeg, no model): [{"file", "t"}], file relative to frames_dir.
+
+    Raises RuntimeError when ffmpeg fails, so an empty result always means "no scene changes".
+    """
+    import subprocess  # local: only this helper shells out
+    frames_dir = Path(frames_dir)
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "info", "-y", "-i", str(video), "-vf",
+                        "select='gt(scene,%s)',showinfo" % threshold, "-fps_mode", "vfr",
+                        str(frames_dir / "frame_%04d.jpg")], capture_output=True, text=True)
+    files = sorted(frames_dir.glob("frame_*.jpg"))
+    if r.returncode != 0 and not files:
+        raise RuntimeError("ffmpeg failed on %s: %s" % (video, r.stderr.strip()[-400:]))
+    times = parse_showinfo_times(r.stderr)
+    return [{"file": f.name, "t": t} for f, t in zip(files, times)]

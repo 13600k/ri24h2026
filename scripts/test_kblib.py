@@ -171,6 +171,27 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.load_config({"KB_EMBED_MODEL": "x"}).embed_model, "x")
 
 
+@unittest.skipUnless(__import__("shutil").which("ffmpeg"), "ffmpeg not installed")
+class SceneFrameTests(unittest.TestCase):
+    def test_scene_frames_finds_a_cut(self):
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                            "color=c=red:s=160x120:d=1:r=10", "-f", "lavfi", "-i", "color=c=blue:s=160x120:d=1:r=10",
+                            "-filter_complex", "[0][1]concat=n=2:v=1", str(video)], check=True)
+            frames = kblib.scene_frames(video, Path(tmp) / "frames")
+            self.assertGreaterEqual(len(frames), 1)
+            self.assertTrue((Path(tmp) / "frames" / frames[0]["file"]).exists())
+            self.assertAlmostEqual(frames[0]["t"], 1.0, delta=0.2)
+
+    def test_scene_frames_raises_when_ffmpeg_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):
+                kblib.scene_frames(Path(tmp) / "missing.mp4", Path(tmp) / "frames")
+
+
 class ClientTests(unittest.TestCase):
     def setUp(self):
         self.stub = None
