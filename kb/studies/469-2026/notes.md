@@ -30,7 +30,7 @@ Captured: top assembly `469_2026A_0000` (9 top-level instances), a 521-row struc
 
 A square swerve robot with a turreted flywheel shooter on top of a holed-tube superstructure, a funnel hopper feeding the turret, a pivoting ground intake (hidden in V16's display state), and three Limelights.
 
-Top-level instances in V16 and how they relate to the real robot. These labels are inferred from V16 and still need the user's confirmation.
+Top-level instances in V16 and how they relate to the real robot. The user confirmed these labels on 2026-12-11; the cameras are DTN4481, what and whit.
 
 - **SHT0000:** turret, shooter, hopper funnel and the superstructure uprights. As-built.
 - **469_2026A_DTN_0000:** drivetrain, electronics and bumpers. As-built.
