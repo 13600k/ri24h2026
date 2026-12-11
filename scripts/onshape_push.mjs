@@ -5,9 +5,10 @@
 //   node scripts/onshape_push.mjs --file <fs> --url <featureStudioUrl> [--partstudio <url>] [--shots <dir>]
 //
 // Prints {"ok": bool, "errors": [str], "screenshots": [path]}. Exit 0 if ok, 2 if not, 1 on bad arguments.
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
-import { connect } from "./lib/browser.mjs";
+import { connect, REPO_ROOT } from "./lib/browser.mjs";
+import { premadeProblems } from "./lib/premade.mjs";
 import { parsePushArgs, pushResult, elementIdFromUrl } from "./lib/push.mjs";
 
 // After a proven commit, time for the compile notices to refresh.
@@ -23,6 +24,16 @@ try {
   process.exit(1);
 }
 const source = readFileSync(opts.file, "utf8");
+
+// Premade-feature wrappers are generated from onshape/catalog/features.json: never push stale ones.
+const catalogPath = join(REPO_ROOT, "onshape", "catalog", "features.json");
+if (existsSync(catalogPath)) {
+  const problems = premadeProblems(source, JSON.parse(readFileSync(catalogPath, "utf8")));
+  if (problems.length) {
+    console.log(JSON.stringify({ ok: false, errors: problems.map((p) => `${opts.file}: ${p}`), screenshots: [] }, null, 1));
+    process.exit(2);
+  }
+}
 
 const sameElement = (a, b) => a.split(/[?#]/)[0].replace(/\/$/, "") === b.split(/[?#]/)[0].replace(/\/$/, "");
 
