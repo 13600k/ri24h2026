@@ -149,6 +149,43 @@ class ImageTests(DbTestCase):
         self.assertEqual(kinds, ["elevator"])
 
 
+class ChiefDelphiTests(DbTestCase):
+    def test_cd_ingest_skips_404(self):
+        import json, tempfile
+        import kb_ingest
+        lst = {"threads": [
+            {"id": 111, "url": "https://www.chiefdelphi.com/t/gone/111", "title": "Gone", "team": 9001, "year": 2024,
+             "why": "deleted thread"},
+            {"id": 222, "url": "https://www.chiefdelphi.com/t/robot-cad/222", "title": "9002 CAD Release", "team": 9002,
+             "year": 2025, "why": "test"}]}
+        topic = {"title": "9002 CAD Release", "post_stream": {"posts": [
+            {"post_number": 1, "username": "op", "cooked": "<p>Elevator with <a href=\"https://cad.onshape.com/documents/"
+             "0123456789abcdef01234567/w/89abcdef0123456789abcdef/e/fedcba9876543210fedcba98\">CAD</a></p>"},
+            {"post_number": 2, "username": "fan", "cooked": "<p>congrats!</p>"},
+            {"post_number": 3, "username": "op", "cooked": "<p>Swerve: MK4i, 6.75:1</p>"}]}}
+
+        def fake_fetch(url, **kw):
+            if "/t/111" in url:
+                raise kblib.NotFound("404 " + url)
+            return json.dumps(topic).encode()
+        orig = kb_ingest.fetch_url
+        kb_ingest.fetch_url = fake_fetch
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                lp = Path(tmp) / "threads.json"
+                lp.write_text(json.dumps(lst))
+                out = kb_ingest.ingest_chiefdelphi(self.conn, self.cfg, raw_dir=Path(tmp), list_path=lp, delay=0,
+                                                   captions=False)
+        finally:
+            kb_ingest.fetch_url = orig
+        self.assertEqual((out["threads"], out["skipped"]), (1, 1))
+        bodies = [r[0] for r in self.conn.execute("SELECT body FROM chunk WHERE ctype = 'post'").fetchall()]
+        self.assertEqual(len(bodies), 2)  # only the original poster's posts
+        self.assertFalse(any("congrats" in b for b in bodies))
+        links = self.conn.execute("SELECT cad_links FROM robot WHERE team = 9002").fetchone()[0]
+        self.assertEqual(links[0]["did"], "0123456789abcdef01234567")
+
+
 class SpectrumIngestTests(DbTestCase):
     def test_spectrum_ingest_twice_same_counts(self):
         import tempfile

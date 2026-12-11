@@ -160,6 +160,38 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.youtube_id("https://www.youtube.com/watch?v=GBdY-TMNkeI&t=5s"), "GBdY-TMNkeI")
         self.assertIsNone(kblib.youtube_id("https://example.com/x"))
 
+    def test_cd_post_extract(self):
+        cooked = ('<p>Our 2025 robot CAD: <a href="https://cad.onshape.com/documents/0123456789abcdef01234567/w/'
+                  '89abcdef0123456789abcdef/e/fedcba9876543210fedcba98">Onshape</a> and the '
+                  '<a href="/uploads/short-url/abc.pdf">tech binder</a> <img class="emoji" src="/images/emoji/smile.png"></p>'
+                  '<div class="lightbox-wrapper"><a class="lightbox" href="https://www.chiefdelphi.com/uploads/default/'
+                  'original/3X/a/b/full.jpeg"><img src="https://www.chiefdelphi.com/uploads/default/optimized/3X/a/b/'
+                  'small.jpeg"></a></div><ul><li>Kraken X60 elevator</li><li>MK4i swerve</li></ul>'
+                  '<img src="https://evil.example/tracker.png">')
+        out = kblib.cd_post_extract(cooked)
+        self.assertEqual(out["images"], ["https://www.chiefdelphi.com/uploads/default/original/3X/a/b/full.jpeg"])
+        self.assertIn("https://cad.onshape.com/documents/0123456789abcdef01234567/w/89abcdef0123456789abcdef/e/"
+                      "fedcba9876543210fedcba98", out["links"])
+        self.assertEqual(out["pdfs"], ["https://www.chiefdelphi.com/uploads/short-url/abc.pdf"])
+        self.assertIn("Kraken X60 elevator", out["text"])
+        self.assertIn("\n", out["text"])
+        self.assertNotIn("<", out["text"])
+
+    def test_validate_cd_list(self):
+        good = {"id": 504887, "url": "https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887",
+                "title": "3005 CAD", "team": 3005, "year": 2025, "why": "block CAD talk author"}
+        self.assertEqual(kblib.validate_cd_list({"threads": [good]}), [])
+        old = dict(good, id=1, url="https://www.chiefdelphi.com/t/x/1", year=2021)
+        self.assertTrue(kblib.validate_cd_list({"threads": [good, old]}))
+        self.assertTrue(kblib.validate_cd_list({"threads": [good, dict(good)]}))
+        self.assertTrue(kblib.validate_cd_list({"threads": [dict(good, url="https://example.com/t/x/504887")]}))
+
+    def test_cd_topic_id(self):
+        self.assertEqual(kblib.cd_topic_id("https://www.chiefdelphi.com/t/frc-2813-gear-heads-2026-cad-release/519883"),
+                         519883)
+        self.assertEqual(kblib.cd_topic_id("https://www.chiefdelphi.com/t/some-slug/519883/12"), 519883)
+        self.assertIsNone(kblib.cd_topic_id("https://example.com"))
+
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})
         self.assertEqual(cfg.embed_url, "https://mw1max.tailb804be.ts.net:9444/v1")
@@ -183,6 +215,28 @@ class SceneFrameTests(unittest.TestCase):
             frames = kblib.scene_frames(video, Path(tmp) / "frames")
             self.assertGreaterEqual(len(frames), 1)
             self.assertTrue((Path(tmp) / "frames" / frames[0]["file"]).exists())
+            self.assertAlmostEqual(frames[0]["t"], 1.0, delta=0.2)
+
+    def test_scene_frames_static_video_returns_empty(self):
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "still.mp4"
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                            "color=c=red:s=160x120:d=2:r=10", str(video)], check=True)
+            self.assertEqual(kblib.scene_frames(video, Path(tmp) / "frames"), [])
+
+    def test_scene_frames_crop_isolates_the_slide(self):
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            # left half changes red->blue at 1 s; right half is noise that dwarfs it in the full frame
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error",
+                            "-f", "lavfi", "-i", "color=c=red:s=80x120:d=1:r=10",
+                            "-f", "lavfi", "-i", "color=c=blue:s=80x120:d=1:r=10",
+                            "-f", "lavfi", "-i", "nullsrc=s=80x120:d=2:r=10,geq=random(1)*255:128:128",
+                            "-filter_complex", "[0][1]concat=n=2:v=1[l];[l][2]hstack", str(video)], check=True)
+            frames = kblib.scene_frames(video, Path(tmp) / "frames", threshold=0.3, crop="iw/2:ih:0:0")
+            self.assertEqual(len(frames), 1)
             self.assertAlmostEqual(frames[0]["t"], 1.0, delta=0.2)
 
     def test_scene_frames_raises_when_ffmpeg_fails(self):

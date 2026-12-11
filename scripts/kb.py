@@ -6,7 +6,8 @@
 
   uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
   uv run scripts/kb.py ingest spectrum|frcdesign [--refresh] [--no-captions]
-  uv run scripts/kb.py ingest youtube <url> [--no-captions]
+  uv run scripts/kb.py cd-candidates [--pages N]; ingest chiefdelphi  (curated list only)
+  uv run scripts/kb.py ingest youtube <url> [--no-captions] [--crop w:h:x:y --threshold 0.1]
 
 Start the database first: npm run kb:up. Output is JSON on stdout; progress goes to stderr.
 Embeddings and rerank run on mw1max (see kblib.DEFAULTS); nothing runs a model locally.
@@ -30,9 +31,10 @@ import kblib  # noqa: E402
 REBUILD_STEPS: list = [
     ("spectrum", lambda conn, cfg: kb_ingest.ingest_spectrum(conn, cfg)),
     ("frcdesign", lambda conn, cfg: kb_ingest.ingest_frcdesign(conn, cfg)),
-    ("youtube", lambda conn, cfg: {u: kb_ingest.ingest_youtube(conn, cfg, u) for u in
-                                   (json.loads(kb_ingest.VIDEOS_FILE.read_text())["videos"]
-                                    if kb_ingest.VIDEOS_FILE.exists() else [])}),
+    ("youtube", lambda conn, cfg: {v["url"]: kb_ingest.ingest_youtube(conn, cfg, v["url"], crop=v.get("crop"),
+                                                                     threshold=v.get("threshold", 0.3))
+                                   for v in kb_ingest.load_videos()}),
+    ("chiefdelphi", lambda conn, cfg: kb_ingest.ingest_chiefdelphi(conn, cfg) if kb_ingest.CD_LIST.exists() else {}),
 ]
 
 
@@ -81,9 +83,16 @@ def cmd_ingest(conn, cfg, args):
     elif args.source == "youtube":
         if not args.url:
             raise SystemExit("usage: kb.py ingest youtube <url>")
-        emit(kb_ingest.ingest_youtube(conn, cfg, args.url, slides=not args.no_captions))
+        emit(kb_ingest.ingest_youtube(conn, cfg, args.url, slides=not args.no_captions, crop=args.crop,
+                                      threshold=args.threshold))
+    elif args.source == "chiefdelphi":
+        emit(kb_ingest.ingest_chiefdelphi(conn, cfg, refresh=args.refresh, captions=not args.no_captions))
     elif args.source == "frcdesign":
         emit(kb_ingest.ingest_frcdesign(conn, cfg, refresh=args.refresh, captions=not args.no_captions))
+
+
+def cmd_cd_candidates(conn, cfg, args):
+    emit(kb_ingest.cd_candidates(conn, cfg, pages=args.pages))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -95,11 +104,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
     p.set_defaults(func=cmd_embed)
     p = sub.add_parser("ingest", help="ingest one source")
-    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube"])
+    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube", "chiefdelphi"])
     p.add_argument("url", nargs="?", help="for youtube: the talk's URL")
     p.add_argument("--refresh", action="store_true", help="re-fetch instead of using kb/raw")
     p.add_argument("--no-captions", action="store_true", help="store images without Qwen captions")
+    p.add_argument("--crop", help="youtube: ffmpeg crop w:h:x:y of the slide area (video-call recordings)")
+    p.add_argument("--threshold", type=float, default=0.3, help="youtube: scene-change threshold")
     p.set_defaults(func=cmd_ingest)
+    p = sub.add_parser("cd-candidates", help="list candidate Chief Delphi CAD-release threads (<= 5 tag pages)")
+    p.add_argument("--pages", type=int, default=5, choices=range(1, 6))
+    p.set_defaults(func=cmd_cd_candidates)
     sub.add_parser("dump", help="pg_dump into kb/backups/").set_defaults(func=cmd_dump)
     sub.add_parser("rebuild", help="drop everything and re-ingest from kb/raw and the committed files"
                    ).set_defaults(func=cmd_rebuild)

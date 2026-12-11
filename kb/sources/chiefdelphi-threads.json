@@ -1,0 +1,581 @@
+{
+ "note": "Curated Chief Delphi threads for the FRC CAD reference KB. Only these are fetched (10 s apart, generic User-Agent, private reference). Prune freely.",
+ "threads": [
+  {
+   "id": 526896,
+   "url": "https://www.chiefdelphi.com/t/team-1403-cougar-robotics-2026-cad-release/526896",
+   "title": "Team 1403 - Cougar Robotics 2026 CAD Release",
+   "team": 1403,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 526684,
+   "url": "https://www.chiefdelphi.com/t/frc-6989-kaiser-cad-release/526684",
+   "title": "FRC 6989 KAISER CAD Release",
+   "team": 6989,
+   "year": 2026,
+   "why": "2026 CAD plus tech binder"
+  },
+  {
+   "id": 526099,
+   "url": "https://www.chiefdelphi.com/t/orbit-1690-2026-offseason-practice-robot-blitzer/526099",
+   "title": "Orbit 1690 2026 OffSeason practice Robot: \"Blitzer\"",
+   "team": 1690,
+   "year": 2026,
+   "why": "Orbit offseason practice robot; elite team"
+  },
+  {
+   "id": 526042,
+   "url": "https://www.chiefdelphi.com/t/cad-post-4330-rebuilt/526042",
+   "title": "CAD POST 4330 Rebuilt!",
+   "team": 4330,
+   "year": 2026,
+   "why": "2026 CAD"
+  },
+  {
+   "id": 524841,
+   "url": "https://www.chiefdelphi.com/t/3175-knight-vision-2026-cad-release/524841",
+   "title": "3175 Knight Vision 2026 CAD Release",
+   "team": 3175,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 524657,
+   "url": "https://www.chiefdelphi.com/t/4915-2026-cad-code-release/524657",
+   "title": "4915 2026 CAD & Code Release",
+   "team": 4915,
+   "year": 2026,
+   "why": "2026 CAD and code"
+  },
+  {
+   "id": 524652,
+   "url": "https://www.chiefdelphi.com/t/5907-cc-shambots-2026-cad-code-release/524652",
+   "title": "5907 CC Shambots 2026 CAD & Code Release",
+   "team": 5907,
+   "year": 2026,
+   "why": "2026 CAD and code"
+  },
+  {
+   "id": 521825,
+   "url": "https://www.chiefdelphi.com/t/1778-2026-cad-code-release/521825",
+   "title": "1778 2026 CAD & Code Release",
+   "team": 1778,
+   "year": 2026,
+   "why": "2026 CAD and code; well received"
+  },
+  {
+   "id": 521822,
+   "url": "https://www.chiefdelphi.com/t/team-7415-jaguar-robotics-2026-cad-code-and-tech-binder-release/521822",
+   "title": "Team 7415 Jaguar Robotics - 2026 CAD, Code, and Tech Binder Release",
+   "team": 7415,
+   "year": 2026,
+   "why": "2026 CAD plus tech binder"
+  },
+  {
+   "id": 521651,
+   "url": "https://www.chiefdelphi.com/t/971-spartan-robotics-cad-and-code-release-2026/521651",
+   "title": "971 Spartan Robotics CAD and Code Release 2026",
+   "team": 971,
+   "year": 2026,
+   "why": "971 Spartan Robotics 2026 CAD; elite custom mechanisms"
+  },
+  {
+   "id": 521568,
+   "url": "https://www.chiefdelphi.com/t/4946-the-alpha-dogs-2026-cad-and-documentation-release/521568",
+   "title": "4946 The Alpha Dogs 2026 CAD and Documentation Release",
+   "team": 4946,
+   "year": 2026,
+   "why": "4946 Alpha Dogs 2026 CAD and documentation; Houston finalist, the user's reference robot"
+  },
+  {
+   "id": 521414,
+   "url": "https://www.chiefdelphi.com/t/team-1156-under-control-2026-cad-and-tech-binder-release-2026/521414",
+   "title": "Team 1156 | Under Control | 2026 CAD and Tech Binder Release 2026",
+   "team": 1156,
+   "year": 2026,
+   "why": "2026 CAD plus tech binder"
+  },
+  {
+   "id": 521258,
+   "url": "https://www.chiefdelphi.com/t/frc-48-team-e-l-i-t-e-xtremachen-29-2026-cad-release/521258",
+   "title": "FRC 48 Team E.L.I.T.E. - xtr\u0113mach\u0113n 29 2026 CAD Release",
+   "team": 48,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 521008,
+   "url": "https://www.chiefdelphi.com/t/frc-7769-cad-tech-slides-chunk/521008",
+   "title": "FRC 7769 - CAD & Tech Slides : CHUNK",
+   "team": 7769,
+   "year": 2026,
+   "why": "2026 CAD and tech slides"
+  },
+  {
+   "id": 520673,
+   "url": "https://www.chiefdelphi.com/t/frc-orbit-1690-2026-robot-cad-release/520673",
+   "title": "FRC Orbit 1690 2026 Robot CAD Release",
+   "team": 1690,
+   "year": 2026,
+   "why": "Orbit 1690 2026 robot CAD; most-viewed 2026 release"
+  },
+  {
+   "id": 520092,
+   "url": "https://www.chiefdelphi.com/t/team-6834-bionic-warriors-2026-cad-release/520092",
+   "title": "Team 6834 Bionic Warriors 2026 CAD Release",
+   "team": 6834,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 519883,
+   "url": "https://www.chiefdelphi.com/t/frc-2813-gear-heads-2026-cad-release/519883",
+   "title": "FRC 2813: Gear Heads, 2026 CAD Release",
+   "team": 2813,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 519050,
+   "url": "https://www.chiefdelphi.com/t/1967-the-janksters-2026-cad-and-code-release/519050",
+   "title": "1967 The Janksters 2026 CAD and Code Release",
+   "team": 1967,
+   "year": 2026,
+   "why": "2026 CAD and code"
+  },
+  {
+   "id": 515015,
+   "url": "https://www.chiefdelphi.com/t/overclocked-2485-reefscape-2025-cad-release/515015",
+   "title": "Overclocked 2485 - Reefscape 2025 CAD Release",
+   "team": 2485,
+   "year": 2025,
+   "why": "Reefscape CAD; 2485 publish Onshape design practices"
+  },
+  {
+   "id": 510686,
+   "url": "https://www.chiefdelphi.com/t/frc-1595-dragons-2025-robot-cad-release/510686",
+   "title": "FRC 1595 Dragons 2025 Robot CAD Release",
+   "team": 1595,
+   "year": 2025,
+   "why": "2025 robot CAD"
+  },
+  {
+   "id": 510296,
+   "url": "https://www.chiefdelphi.com/t/theniftybot-com-2026-updates-introducing-the-mk4-5n/510296",
+   "title": "TheNiftyBot.com 2026 Updates - Introducing the MK4.5n!",
+   "team": null,
+   "year": 2026,
+   "why": "MK4.5n swerve module geometry (COTS swerve reference)"
+  },
+  {
+   "id": 510216,
+   "url": "https://www.chiefdelphi.com/t/team-663-cad-2025-robot/510216",
+   "title": "Team 663 CAD, 2025 Robot",
+   "team": 663,
+   "year": 2025,
+   "why": "2025 robot CAD"
+  },
+  {
+   "id": 510186,
+   "url": "https://www.chiefdelphi.com/t/kwarqs-2423-cad-and-code-release-2025/510186",
+   "title": "KwarQs 2423 CAD and Code Release 2025",
+   "team": 2423,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 510177,
+   "url": "https://www.chiefdelphi.com/t/1706-2025-cad-code-release/510177",
+   "title": "1706 2025 Cad/Code Release",
+   "team": 1706,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 510121,
+   "url": "https://www.chiefdelphi.com/t/rebellion-10014-rebelswerveone-and-rebelbumpermounts/510121",
+   "title": "REBELLION 10014 RebelSwerveOne and RebelBumperMounts",
+   "team": 10014,
+   "year": 2026,
+   "why": "custom swerve and bumper mounts"
+  },
+  {
+   "id": 510093,
+   "url": "https://www.chiefdelphi.com/t/team-451-cat-attack-robotics-2026-cad-release/510093",
+   "title": "Team 451 Cat Attack Robotics - 2026 CAD Release",
+   "team": 451,
+   "year": 2026,
+   "why": "2026 CAD release"
+  },
+  {
+   "id": 510024,
+   "url": "https://www.chiefdelphi.com/t/team-4276-reefscape-cad-and-code-post/510024",
+   "title": "Team 4276 REEFSCAPE CAD (and Code) Post",
+   "team": 4276,
+   "year": 2025,
+   "why": "Reefscape CAD"
+  },
+  {
+   "id": 509999,
+   "url": "https://www.chiefdelphi.com/t/2025-955-cad-release/509999",
+   "title": "2025 955 CAD Release",
+   "team": 955,
+   "year": 2025,
+   "why": "2025 CAD release"
+  },
+  {
+   "id": 509986,
+   "url": "https://www.chiefdelphi.com/t/1714-more-robotics-2025-cad-release/509986",
+   "title": "1714 MORE Robotics 2025 CAD Release",
+   "team": 1714,
+   "year": 2025,
+   "why": "2025 CAD release"
+  },
+  {
+   "id": 509958,
+   "url": "https://www.chiefdelphi.com/t/1038-2025-cad-release/509958",
+   "title": "1038 2025 CAD Release",
+   "team": 1038,
+   "year": 2025,
+   "why": "2025 CAD release"
+  },
+  {
+   "id": 509545,
+   "url": "https://www.chiefdelphi.com/t/team-2813-offseason-robot-cad/509545",
+   "title": "Team 2813 Offseason Robot CAD",
+   "team": 2813,
+   "year": 2025,
+   "why": "offseason robot CAD"
+  },
+  {
+   "id": 509509,
+   "url": "https://www.chiefdelphi.com/t/team-8159-cad-code-and-strategy-release-2025/509509",
+   "title": "Team 8159 CAD, Code and Strategy Release - 2025",
+   "team": 8159,
+   "year": 2025,
+   "why": "2025 CAD, code and strategy"
+  },
+  {
+   "id": 509367,
+   "url": "https://www.chiefdelphi.com/t/team-4488-shockwave-2025-robot-cad-offseason-projects-and-code/509367",
+   "title": "Team 4488 Shockwave 2025 Robot Cad, Offseason projects, and Code",
+   "team": 4488,
+   "year": 2025,
+   "why": "2025 robot CAD and offseason projects"
+  },
+  {
+   "id": 508927,
+   "url": "https://www.chiefdelphi.com/t/orbit-1690-new-custom-swerve-reveal/508927",
+   "title": "Orbit 1690 new custom swerve reveal",
+   "team": 1690,
+   "year": 2025,
+   "why": "Orbit custom swerve reveal"
+  },
+  {
+   "id": 508432,
+   "url": "https://www.chiefdelphi.com/t/frc-6800-valor-2025-robot-deadlock-cad-release/508432",
+   "title": "FRC 6800 Valor 2025 Robot Deadlock CAD Release",
+   "team": 6800,
+   "year": 2025,
+   "why": "Valor 2025 robot CAD"
+  },
+  {
+   "id": 507898,
+   "url": "https://www.chiefdelphi.com/t/pastabots-9418-reefscape-2025-differential-wrist-robot-cad-and-code-release/507898",
+   "title": "Pastabots (9418) Reefscape 2025 - differential wrist robot, CAD and code release",
+   "team": 9418,
+   "year": 2025,
+   "why": "differential wrist robot CAD"
+  },
+  {
+   "id": 507360,
+   "url": "https://www.chiefdelphi.com/t/233-the-pink-team-2025-cad-release/507360",
+   "title": "233 The Pink Team 2025 CAD Release",
+   "team": 233,
+   "year": 2025,
+   "why": "233 Pink Team 2025 CAD"
+  },
+  {
+   "id": 506376,
+   "url": "https://www.chiefdelphi.com/t/1086-2025-cad-and-code-release/506376",
+   "title": "1086 2025 CAD and Code Release",
+   "team": 1086,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 505443,
+   "url": "https://www.chiefdelphi.com/t/team-bean-1833-cad-code-release-2025/505443",
+   "title": "Team BEAN 1833 CAD & Code Release 2025",
+   "team": 1833,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 504887,
+   "url": "https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887",
+   "title": "3005 RoboChargers CAD Release 2025",
+   "team": 3005,
+   "year": 2025,
+   "why": "3005 2025 CAD with electrical routing on block CAD; the block-CAD talk's team"
+  },
+  {
+   "id": 504817,
+   "url": "https://www.chiefdelphi.com/t/971-cad-release-2025/504817",
+   "title": "971 CAD Release 2025",
+   "team": 971,
+   "year": 2025,
+   "why": "971 2025 CAD release; elite custom mechanisms"
+  },
+  {
+   "id": 504031,
+   "url": "https://www.chiefdelphi.com/t/frc-6672-fusion-corps-2025-cad-and-code-release/504031",
+   "title": "FRC 6672: Fusion Corps 2025 CAD and Code Release",
+   "team": 6672,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 503259,
+   "url": "https://www.chiefdelphi.com/t/team-695-cad-code-2025-release/503259",
+   "title": "Team 695 CAD & Code 2025 Release",
+   "team": 695,
+   "year": 2025,
+   "why": "2025 CAD and code"
+  },
+  {
+   "id": 502713,
+   "url": "https://www.chiefdelphi.com/t/2630-thunderbolts-cad-and-tech-binder-release-2025/502713",
+   "title": "2630 Thunderbolts CAD and Tech Binder Release 2025",
+   "team": 2630,
+   "year": 2025,
+   "why": "2025 CAD plus tech binder"
+  },
+  {
+   "id": 501057,
+   "url": "https://www.chiefdelphi.com/t/frc-orbit-1690-2025-robot-cad-release/501057",
+   "title": "FRC Orbit 1690 2025 Robot CAD Release",
+   "team": 1690,
+   "year": 2025,
+   "why": "Orbit 1690 2025 robot CAD; most-viewed CAD release"
+  },
+  {
+   "id": 500664,
+   "url": "https://www.chiefdelphi.com/t/trigon-5990-cad-release-2025-tridog/500664",
+   "title": "TRIGON 5990 CAD Release 2025: \"TRIDOG\"",
+   "team": 5990,
+   "year": 2025,
+   "why": "TRIGON 2025 robot CAD"
+  },
+  {
+   "id": 498773,
+   "url": "https://www.chiefdelphi.com/t/3512-2025-cad-release/498773",
+   "title": "3512 2025 CAD Release",
+   "team": 3512,
+   "year": 2025,
+   "why": "2025 CAD release"
+  },
+  {
+   "id": 478277,
+   "url": "https://www.chiefdelphi.com/t/team-2614-mountaineer-area-robotics-2024-crescendo-cad-and-code-release/478277",
+   "title": "Team 2614 Mountaineer Area RoboticS 2024 Crescendo CAD and Code Release",
+   "team": 2614,
+   "year": 2024,
+   "why": "Crescendo CAD and code"
+  },
+  {
+   "id": 477879,
+   "url": "https://www.chiefdelphi.com/t/bison-robotics-team-695-cad-code-release-2024/477879",
+   "title": "Bison Robotics Team 695 CAD/Code Release 2024",
+   "team": 695,
+   "year": 2024,
+   "why": "2024 CAD and code"
+  },
+  {
+   "id": 477350,
+   "url": "https://www.chiefdelphi.com/t/code-orange-3476-cad-and-code-release-2024/477350",
+   "title": "Code Orange 3476 CAD and Code Release 2024",
+   "team": 3476,
+   "year": 2024,
+   "why": "Code Orange 2024 CAD and code"
+  },
+  {
+   "id": 477202,
+   "url": "https://www.chiefdelphi.com/t/233-the-pink-team-introducing-vector-a-rollable-boat-hook-climber/477202",
+   "title": "233 The Pink Team - Introducing \u201cVector\u201d A Rollable Boat Hook Climber",
+   "team": 233,
+   "year": 2024,
+   "why": "rollable boat-hook climber design"
+  },
+  {
+   "id": 477121,
+   "url": "https://www.chiefdelphi.com/t/233-the-pink-team-introducing-our-configurable-swerve-drive-base/477121",
+   "title": "233 The Pink Team - Introducing Our Configurable Swerve Drive Base",
+   "team": 233,
+   "year": 2024,
+   "why": "configurable swerve drive base"
+  },
+  {
+   "id": 475976,
+   "url": "https://www.chiefdelphi.com/t/10342-lost-in-translation-2024-cad-release/475976",
+   "title": "10342 Lost In Translation 2024 CAD Release",
+   "team": 10342,
+   "year": 2024,
+   "why": "2024 CAD release"
+  },
+  {
+   "id": 470209,
+   "url": "https://www.chiefdelphi.com/t/frc-9295-2024-robot-cad-release-heavy-metal/470209",
+   "title": "FRC 9295 2024 Robot CAD Release: Heavy Metal",
+   "team": 9295,
+   "year": 2024,
+   "why": "2024 robot CAD"
+  },
+  {
+   "id": 467670,
+   "url": "https://www.chiefdelphi.com/t/frc125-the-nutrons-2024-code-and-cad-release/467670",
+   "title": "FRC125 - The NUTRONs, 2024 Code and CAD Release",
+   "team": 125,
+   "year": 2024,
+   "why": "NUTRONs 2024 CAD and code"
+  },
+  {
+   "id": 465577,
+   "url": "https://www.chiefdelphi.com/t/electric-mayhem-4930-2024-cad-release/465577",
+   "title": "Electric Mayhem 4930 2024 CAD Release",
+   "team": 4930,
+   "year": 2024,
+   "why": "2024 CAD release"
+  },
+  {
+   "id": 464838,
+   "url": "https://www.chiefdelphi.com/t/frc-orbit-1690-2024-robot-cad-release/464838",
+   "title": "FRC Orbit 1690 2024 Robot CAD Release",
+   "team": 1690,
+   "year": 2024,
+   "why": "Orbit 1690 2024 robot CAD"
+  },
+  {
+   "id": 464425,
+   "url": "https://www.chiefdelphi.com/t/chaos-131-cad-release-2024-double-time/464425",
+   "title": "CHAOS 131 CAD Release - 2024 \"Double Time\"",
+   "team": 131,
+   "year": 2024,
+   "why": "CHAOS 2024 CAD"
+  },
+  {
+   "id": 461232,
+   "url": "https://www.chiefdelphi.com/t/frc-840-cad-release-2024-drift/461232",
+   "title": "FRC 840 CAD Release 2024: DRIFT",
+   "team": 840,
+   "year": 2024,
+   "why": "2024 CAD release"
+  },
+  {
+   "id": 462933,
+   "url": "https://www.chiefdelphi.com/t/3005-robochargers-public-cad-release-2024/462933",
+   "title": "3005 Robochargers public CAD release 2024",
+   "team": 3005,
+   "year": 2024,
+   "why": "3005 2024 robot plus its block CAD document; the talk's example robot"
+  },
+  {
+   "id": 470483,
+   "url": "https://www.chiefdelphi.com/t/3005-robochargers-high-fidelity-block-cad/470483",
+   "title": "3005 RoboChargers - High Fidelity Block CAD",
+   "team": 3005,
+   "year": 2024,
+   "why": "3005 High Fidelity Block CAD thread: slides, video and Q&A"
+  },
+  {
+   "id": 466792,
+   "url": "https://www.chiefdelphi.com/t/citrus-circuits-2024-code-cad-and-strategy-release/466792",
+   "title": "Citrus Circuits 2024 Code, CAD, and Strategy Release",
+   "team": 1678,
+   "year": 2024,
+   "why": "1678 Citrus Circuits 2024 CAD and strategy; elite team"
+  },
+  {
+   "id": 472576,
+   "url": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576",
+   "title": "Team 254 Presents: 2024 VORTEX - Technical Binder, Code, Q&A",
+   "team": 254,
+   "year": 2024,
+   "why": "254 2024 technical binder (no CAD published); elite design writeups"
+  },
+  {
+   "id": 442736,
+   "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2024-build-thread/442736",
+   "title": "FRC 6328 Mechanical Advantage 2024 Build Thread",
+   "team": 6328,
+   "year": 2024,
+   "why": "6328 Open Alliance build thread: design decisions as they were made"
+  },
+  {
+   "id": 447596,
+   "url": "https://www.chiefdelphi.com/t/swerve-drive-2024-team-4500/447596",
+   "title": "Swerve Drive 2024 team 4500",
+   "team": 4500,
+   "year": 2024,
+   "why": "swerve drive base"
+  },
+  {
+   "id": 436653,
+   "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653",
+   "title": "2910 CAD and Tech Binder Release 2023",
+   "team": 2910,
+   "year": 2023,
+   "why": "2910 2023 CAD plus tech binder"
+  },
+  {
+   "id": 443167,
+   "url": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167",
+   "title": "Team 254 Presents: 2023 BREAKDOWN - Technical Binder, Code, Q&A",
+   "team": 254,
+   "year": 2023,
+   "why": "254 2023 technical binder"
+  },
+  {
+   "id": 447560,
+   "url": "https://www.chiefdelphi.com/t/131-cad-release-2023/447560",
+   "title": "131 CAD Release - 2023",
+   "team": 131,
+   "year": 2023,
+   "why": "CHAOS 2023 CAD"
+  },
+  {
+   "id": 447415,
+   "url": "https://www.chiefdelphi.com/t/3739s-robot-cad-code-2023/447415",
+   "title": "3739's Robot CAD + Code - 2023",
+   "team": 3739,
+   "year": 2023,
+   "why": "2023 robot CAD and code"
+  },
+  {
+   "id": 446357,
+   "url": "https://www.chiefdelphi.com/t/bison-robotics-team-695-cad-code-release/446357",
+   "title": "Bison Robotics Team 695 CAD/Code Release",
+   "team": 695,
+   "year": 2023,
+   "why": "2023 CAD and code"
+  },
+  {
+   "id": 437048,
+   "url": "https://www.chiefdelphi.com/t/team-1714-more-robotics-cad-code-release-2023-a-thank-you/437048",
+   "title": "Team 1714 MORE Robotics CAD & Code Release 2023 & A Thank You",
+   "team": 1714,
+   "year": 2023,
+   "why": "2023 CAD and code"
+  },
+  {
+   "id": 447610,
+   "url": "https://www.chiefdelphi.com/t/team-4043-offseason-drivebase-cad-release/447610",
+   "title": "Team 4043 - Offseason Drivebase Cad Release",
+   "team": 4043,
+   "year": 2023,
+   "why": "offseason drivebase CAD"
+  }
+ ]
+}

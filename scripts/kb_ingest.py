@@ -297,15 +297,21 @@ VIDEOS_FILE = kblib.REPO / "kb" / "sources" / "videos.json"
 MAX_SLIDES = 150
 
 
-def _record_video(url: str) -> None:
-    data = json.loads(VIDEOS_FILE.read_text()) if VIDEOS_FILE.exists() else {"videos": []}
-    if url not in data["videos"]:
-        data["videos"].append(url)
-        VIDEOS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        VIDEOS_FILE.write_text(json.dumps(data, indent=1) + "\n")
+def load_videos() -> list:
+    """kb/sources/videos.json entries as dicts {"url", "crop"?, "threshold"?} (plain URL strings are accepted)."""
+    if not VIDEOS_FILE.exists():
+        return []
+    return [v if isinstance(v, dict) else {"url": v} for v in json.loads(VIDEOS_FILE.read_text())["videos"]]
 
 
-def _extract_slides(vid: str, folder: Path) -> list:
+def _record_video(entry: dict) -> None:
+    videos = [v for v in load_videos() if kblib.youtube_id(v["url"]) != kblib.youtube_id(entry["url"])]
+    videos.append({k: v for k, v in entry.items() if v is not None})
+    VIDEOS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    VIDEOS_FILE.write_text(json.dumps({"videos": videos}, indent=1) + "\n")
+
+
+def _extract_slides(vid: str, folder: Path, threshold: float, crop: Optional[str]) -> list:
     """Scene-change frames of the talk as [{"file", "t"}], cached in frames.json; the video is deleted after."""
     index = folder / "frames.json"
     if index.exists() and json.loads(index.read_text()):
@@ -315,7 +321,8 @@ def _extract_slides(vid: str, folder: Path) -> list:
                     "https://www.youtube.com/watch?v=" + vid], check=True, timeout=3600)
     if not video.exists():  # yt-dlp may pick another container
         video = next(folder.glob("%s.video.*" % vid))
-    frames = [{"file": "frames/" + f["file"], "t": f["t"]} for f in kblib.scene_frames(video, folder / "frames")]
+    frames = [{"file": "frames/" + f["file"], "t": f["t"]}
+              for f in kblib.scene_frames(video, folder / "frames", threshold=threshold, crop=crop)]
     if len(frames) > MAX_SLIDES:
         step = len(frames) / MAX_SLIDES
         frames = [frames[int(i * step)] for i in range(MAX_SLIDES)]
@@ -325,8 +332,11 @@ def _extract_slides(vid: str, folder: Path) -> list:
 
 
 def ingest_youtube(conn, cfg: kblib.Config, url: str, *, raw_dir: Optional[Path] = None, slides: bool = True,
-                   workers: int = 2) -> dict:
-    """A talk's English subtitles as chapter chunks, plus captioned slide frames (no local speech-to-text)."""
+                   workers: int = 2, threshold: float = 0.3, crop: Optional[str] = None) -> dict:
+    """A talk's English subtitles as chapter chunks, plus captioned slide frames (no local speech-to-text).
+
+    For a video-call recording pass crop (the slide area, ffmpeg "w:h:x:y") and a lower threshold (~0.1).
+    """
     vid = kblib.youtube_id(url)
     if not vid:
         raise ValueError("not a YouTube URL: %s" % url)
@@ -356,7 +366,7 @@ def ingest_youtube(conn, cfg: kblib.Config, url: str, *, raw_dir: Optional[Path]
     res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="transcript")
     out = {"windows": len(wins), "slides": 0, "captioned": 0, "embed_failed": res["embed_failed"]}
     if slides:
-        frames = _extract_slides(vid, folder)
+        frames = _extract_slides(vid, folder, threshold, crop)
 
         def context_for(t):
             w = max((w for w in wins if w["start"] <= t), key=lambda w: w["start"], default=wins[0])
@@ -370,5 +380,165 @@ def ingest_youtube(conn, cfg: kblib.Config, url: str, *, raw_dir: Optional[Path]
                            media_dir="youtube", view="slide", caption=cap if cap else False) is not None:
                 out["slides"] += 1
                 out["captioned"] += 1 if cap else 0
-    _record_video(watch)
+    _record_video({"url": watch, "crop": crop, "threshold": threshold if threshold != 0.3 else None})
+    return out
+
+
+# ---------------------------------------------------------------- Chief Delphi (curated threads only)
+
+CD_LIST = kblib.REPO / "kb" / "sources" / "chiefdelphi-threads.json"
+CD_DELAY = 10.0        # seconds between JSON fetches
+CD_FILE_DELAY = 2.0    # seconds between upload downloads
+CD_MAX_IMAGES = 15
+CD_MAX_PDFS = 5
+CD_MAX_PDF_BYTES = 30 * 1024 * 1024
+
+
+def _polite(delay: float) -> None:
+    if delay:
+        import time
+        time.sleep(delay)
+
+
+def cd_candidates(conn, cfg: kblib.Config, *, pages: int = 5, raw_dir: Optional[Path] = None,
+                  delay: float = CD_DELAY) -> dict:
+    """Candidate threads from at most `pages` /tag/cadrelease.json listings plus Spectrum's CD links (no /search)."""
+    raw_dir = raw_dir or RAW
+    seen = {}
+    for page in range(pages):
+        if page:
+            _polite(delay)
+        data = json.loads(fetch_url("%s/tag/cadrelease.json?page=%d" % (kblib.CD_BASE, page)))
+        topics = data.get("topic_list", {}).get("topics", [])
+        for t in topics:
+            seen[t["id"]] = {"id": t["id"], "url": "%s/t/%s/%d" % (kblib.CD_BASE, t.get("slug", "t"), t["id"]),
+                             "title": t.get("title"), "created_at": t.get("created_at"),
+                             "tags": [x["name"] if isinstance(x, dict) else x for x in t.get("tags", [])],
+                             "like_count": t.get("like_count"), "views": t.get("views"),
+                             "posts_count": t.get("posts_count"), "from": "tag:cadrelease"}
+        if not topics or not data.get("topic_list", {}).get("more_topics_url"):
+            break
+    for team, year, links in conn.execute("SELECT team, year, cad_links FROM robot").fetchall():
+        for l in links:
+            tid = kblib.cd_topic_id(l.get("url", ""))
+            if tid and tid not in seen:
+                seen[tid] = {"id": tid, "url": l["url"].split("?")[0], "team": team, "year": year, "from": "spectrum"}
+    path = raw_dir / "chiefdelphi" / "candidates.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(sorted(seen.values(), key=lambda c: c.get("created_at") or "", reverse=True), indent=1))
+    return {"candidates": len(seen), "path": str(path)}
+
+
+def _cd_robot(conn, team: Optional[int], year: int, title: str, links: list) -> Optional[int]:
+    if team is None:
+        return None
+    row = conn.execute("SELECT id, name FROM robot WHERE team = %s AND year = %s "
+                       "ORDER BY (name ILIKE 'comp%%') DESC, id LIMIT 1", (team, year)).fetchone()
+    name = row[1] if row else "CD: " + title
+    return kb_db.upsert_robot(conn, team=team, year=year, name=name, cad_links=links,
+                              game=kblib.GAMES.get(year))
+
+
+def _download(url: str, dest_dir: Path, delay: float, max_bytes: Optional[int] = None) -> Optional[Path]:
+    name = hashlib.sha256(url.encode()).hexdigest()[:16] + (Path(url.split("?")[0]).suffix.lower() or ".bin")
+    dest = dest_dir / name
+    if dest.exists():
+        return dest
+    _polite(delay)
+    try:
+        body = fetch_url(url)
+    except (kblib.NotFound, kblib.FetchError) as exc:
+        kb_db.log("skip %s: %s" % (url, exc))
+        return None
+    if max_bytes and len(body) > max_bytes:
+        kb_db.log("skip %s: %d bytes" % (url, len(body)))
+        return None
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
+    return dest
+
+
+def _pdf_pages(path: Path) -> list:
+    try:
+        from pypdf import PdfReader
+        return [(p.extract_text() or "").strip() for p in PdfReader(str(path)).pages]
+    except Exception as exc:  # broken or encrypted PDFs are skipped, not fatal
+        kb_db.log("pdf unreadable %s: %s" % (path.name, exc))
+        return []
+
+
+def ingest_chiefdelphi(conn, cfg: kblib.Config, *, refresh: bool = False, raw_dir: Optional[Path] = None,
+                       list_path: Optional[Path] = None, delay: float = CD_DELAY, file_delay: float = CD_FILE_DELAY,
+                       captions: bool = True, workers: int = 2) -> dict:
+    """Ingest only the threads on the committed curated list: original-poster posts, binders and images."""
+    raw_dir = raw_dir or RAW
+    lst = json.loads((list_path or CD_LIST).read_text())
+    problems = kblib.validate_cd_list(lst)
+    if problems:
+        raise ValueError("chiefdelphi-threads.json: " + "; ".join(problems))
+    out = {"threads": 0, "skipped": 0, "chunks": 0, "images": 0, "pdf_pages": 0, "embed_failed": 0}
+    fetched_any = False
+    for t in lst["threads"]:
+        folder = raw_dir / "chiefdelphi" / str(t["id"])
+        cache = folder / "topic.json"
+        if cache.exists() and not refresh:
+            topic = json.loads(cache.read_text())
+        else:
+            if fetched_any:
+                _polite(delay)
+            fetched_any = True
+            try:
+                body = fetch_url("%s/t/%d.json" % (kblib.CD_BASE, t["id"]))
+            except (kblib.NotFound, kblib.FetchError) as exc:
+                kb_db.log("chiefdelphi: skip thread %d: %s" % (t["id"], exc))
+                out["skipped"] += 1
+                continue
+            folder.mkdir(parents=True, exist_ok=True)
+            cache.write_bytes(body)
+            topic = json.loads(body)
+        posts = topic.get("post_stream", {}).get("posts", [])
+        if not posts:
+            out["skipped"] += 1
+            continue
+        op = posts[0].get("username")
+        title = topic.get("title") or t.get("title") or "thread %d" % t["id"]
+        era = kblib.era(t["year"])
+        src = kb_db.upsert_source(conn, kind="chiefdelphi", url=t["url"], title=title,
+                                  author=("FRC %d" % t["team"]) if t.get("team") else None, year=t["year"],
+                                  raw_path=str(cache), meta={"why": t["why"]})
+        extracted = [(p["post_number"], kblib.cd_post_extract(p.get("cooked", ""))) for p in posts
+                     if p.get("username") == op]
+        links = [dict(url=l, **kblib.parse_onshape_url(l)) for _, e in extracted for l in e["links"]
+                 if kblib.parse_onshape_url(l)]
+        robot_id = _cd_robot(conn, t.get("team"), t["year"], title, links)
+        chunks = [{"heading": "%s › post %d" % (title, n), "body": piece, "url": "%s/%d" % (t["url"], n)}
+                  for n, e in extracted for piece in kblib.chunk_text(e["text"])]
+        res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="post", robot_id=robot_id)
+        out["chunks"] += len(chunks)
+        out["embed_failed"] += res["embed_failed"]
+        pdfs = list(dict.fromkeys(u for _, e in extracted for u in e["pdfs"]))[:CD_MAX_PDFS]
+        for url in pdfs:
+            path = _download(url, folder / "files", file_delay, CD_MAX_PDF_BYTES)
+            pages = _pdf_pages(path) if path else []
+            pchunks = [{"heading": "%s › binder p.%d" % (title, i + 1), "body": piece, "url": url}
+                       for i, text in enumerate(pages) for piece in kblib.chunk_text(text)]
+            if pchunks:
+                res = kb_db.upsert_chunks(conn, src, pchunks, cfg, era=era, ctype="binder", robot_id=robot_id)
+                out["embed_failed"] += res["embed_failed"]
+                out["pdf_pages"] += len(pages)
+        images = list(dict.fromkeys(u for _, e in extracted for u in e["images"]))[:CD_MAX_IMAGES]
+        files = [(u, _download(u, folder / "img", file_delay)) for u in images]
+        files = [(u, p) for u, p in files if p]
+        context = "%s (FRC %s, %d). %s" % (title, t.get("team") or "?", t["year"],
+                                            " ".join(e["text"] for _, e in extracted)[:400])
+        caps = [None] * len(files)
+        if captions:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                caps = list(pool.map(lambda f: caption_image(f[1], context), files))
+        for (u, p), cap in zip(files, caps):
+            if store_image(conn, cfg, p, source_id=src, url=t["url"], heading=title, context=context, era=era,
+                           media_dir="chiefdelphi", robot_id=robot_id, caption=cap if cap else False) is not None:
+                out["images"] += 1
+        out["threads"] += 1
+        kb_db.log("chiefdelphi: %d/%d %s" % (out["threads"] + out["skipped"], len(lst["threads"]), title[:60]))
     return out

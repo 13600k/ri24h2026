@@ -531,19 +531,132 @@ def youtube_id(url: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
-def scene_frames(video: Path, frames_dir: Path, threshold: float = 0.3) -> List[dict]:
+def scene_frames(video: Path, frames_dir: Path, threshold: float = 0.3, crop: Optional[str] = None) -> List[dict]:
     """Save a JPEG at every scene change of `video` (ffmpeg, no model): [{"file", "t"}], file relative to frames_dir.
 
-    Raises RuntimeError when ffmpeg fails, so an empty result always means "no scene changes".
+    crop: an ffmpeg crop expression ("w:h:x:y") applied first, e.g. to watch only the slide area of a
+    video-call recording, where speaker tiles otherwise drown out slide changes. A video with no scene
+    change returns []; any other ffmpeg failure raises RuntimeError.
     """
     import subprocess  # local: only this helper shells out
     frames_dir = Path(frames_dir)
     frames_dir.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "info", "-y", "-i", str(video), "-vf",
-                        "select='gt(scene,%s)',showinfo" % threshold, "-fps_mode", "vfr",
-                        str(frames_dir / "frame_%04d.jpg")], capture_output=True, text=True)
+    vf = ("crop=%s," % crop if crop else "") + "select='gt(scene,%s)',showinfo" % threshold
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "info", "-y", "-i", str(video), "-vf", vf,
+                        "-fps_mode", "vfr", str(frames_dir / "frame_%04d.jpg")], capture_output=True, text=True)
     files = sorted(frames_dir.glob("frame_*.jpg"))
     if r.returncode != 0 and not files:
+        if "received no packets" in r.stderr and "Error opening input" not in r.stderr:
+            return []
         raise RuntimeError("ffmpeg failed on %s: %s" % (video, r.stderr.strip()[-400:]))
     times = parse_showinfo_times(r.stderr)
     return [{"file": f.name, "t": t} for f, t in zip(files, times)]
+
+
+# ---------------------------------------------------------------- Chief Delphi
+
+CD_BASE = "https://www.chiefdelphi.com"
+_CD_IMAGE_HOSTS = ("www.chiefdelphi.com/uploads/", "chiefdelphi.com/uploads/", "global.discourse-cdn.com/chiefdelphi/",
+                   "i.imgur.com/")
+_BLOCK_TAGS = {"p", "br", "li", "div", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "ul", "ol", "table",
+               "aside", "pre"}
+
+
+def _abs_cd(url: str) -> str:
+    if url.startswith("//"):
+        return "https:" + url
+    if url.startswith("/"):
+        return CD_BASE + url
+    return url
+
+
+class _CookedParser(__import__("html.parser").parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.text, self.links, self.images = [], [], []
+        self.lightbox_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = a.get("class") or ""
+        if tag in _BLOCK_TAGS:
+            self.text.append("\n")
+        if tag == "a":
+            href = _abs_cd(a.get("href") or "")
+            if "lightbox" in cls.split():
+                self.lightbox_depth += 1
+                self.images.append(href)
+            elif href and not href.startswith("#"):
+                self.links.append(href)
+        elif tag == "img" and not self.lightbox_depth:
+            if "emoji" in cls or "avatar" in cls:
+                return
+            self.images.append(_abs_cd(a.get("src") or ""))
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.lightbox_depth:
+            self.lightbox_depth -= 1
+        if tag in _BLOCK_TAGS:
+            self.text.append("\n")
+
+    def handle_data(self, data):
+        if not self.lightbox_depth:
+            self.text.append(data)
+
+
+def cd_post_extract(cooked: str) -> dict:
+    """{"text", "links", "images", "pdfs"} from a Discourse post's cooked HTML.
+
+    Images: the full-size lightbox href when present, else the img src; emoji, avatars and images off
+    Chief Delphi's uploads (or imgur) are dropped. pdfs: links ending in .pdf.
+    """
+    p = _CookedParser()
+    p.feed(cooked or "")
+    text = re.sub(r"[ \t]+", " ", "".join(p.text))
+    text = re.sub(r"\n\s*\n+", "\n", text).strip()
+    images = []
+    for u in p.images:
+        if any(h in u for h in _CD_IMAGE_HOSTS) and u not in images:
+            images.append(u)
+    links = list(dict.fromkeys(p.links))
+    pdfs = [l for l in links if l.lower().split("?")[0].endswith(".pdf")]
+    return {"text": text, "links": links, "images": images, "pdfs": pdfs}
+
+
+def cd_topic_id(url: str) -> Optional[int]:
+    m = re.search(r"chiefdelphi\.com/t/(?:[^/]+/)?(\d+)", url or "")
+    return int(m.group(1)) if m else None
+
+
+def validate_cd_list(obj) -> List[str]:
+    """Problems with kb/sources/chiefdelphi-threads.json (empty list = valid)."""
+    problems, seen = [], set()
+    threads = obj.get("threads") if isinstance(obj, dict) else None
+    if not isinstance(threads, list):
+        return ["top level must be {\"threads\": [...]}"]
+    for i, t in enumerate(threads):
+        where = "threads[%d]" % i
+        if not isinstance(t, dict):
+            problems.append(where + ": not an object")
+            continue
+        if not isinstance(t.get("id"), int):
+            problems.append(where + ": id must be an integer")
+        elif t["id"] in seen:
+            problems.append(where + ": duplicate id %d" % t["id"])
+        else:
+            seen.add(t["id"])
+        url = t.get("url") or ""
+        if not url.startswith(CD_BASE + "/t/") or cd_topic_id(url) != t.get("id"):
+            problems.append(where + ": url must be %s/t/<slug>/<id> matching id" % CD_BASE)
+        if not isinstance(t.get("year"), int) or t["year"] < 2023:
+            problems.append(where + ": year must be 2023 or later")
+        if t.get("team") is not None and not isinstance(t.get("team"), int):
+            problems.append(where + ": team must be an integer or null")
+        if not (t.get("why") or "").strip():
+            problems.append(where + ": why is required")
+    return problems
+
+
+def chunk_text(text: str, max_chars: int = 1600) -> List[str]:
+    """Plain text (lines as paragraphs) packed into pieces of at most max_chars."""
+    return _pack([l.strip() for l in text.split("\n") if l.strip()], max_chars)
