@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadDotEnv, isOnshapeSignInHost, CDP_URL } from "./lib/browser.mjs";
+import { loadDotEnv, isOnshapeSignInHost, CDP_URL, onshapeCredentials } from "./lib/browser.mjs";
 
 test("loadDotEnv parses KEY=value, strips CR and quotes, skips comments", () => {
   const dir = mkdtempSync(join(tmpdir(), "envtest-"));
@@ -28,4 +28,11 @@ test("isOnshapeSignInHost accepts only https Onshape hosts", () => {
 
 test("CDP_URL is the local debugging endpoint", () => {
   assert.equal(CDP_URL, "http://127.0.0.1:9222");
+});
+
+test("onshapeCredentials reads ONSHAPE_EMAIL or ONSHAPE_USER, plus ONSHAPE_PASSWORD", () => {
+  assert.deepEqual(onshapeCredentials({ ONSHAPE_EMAIL: "a@b.c", ONSHAPE_PASSWORD: "p" }), { email: "a@b.c", password: "p" });
+  assert.deepEqual(onshapeCredentials({ ONSHAPE_USER: "u@b.c", ONSHAPE_PASSWORD: "p" }), { email: "u@b.c", password: "p" });
+  assert.equal(onshapeCredentials({ ONSHAPE_USER: "u@b.c" }), null);
+  assert.equal(onshapeCredentials({}), null);
 });

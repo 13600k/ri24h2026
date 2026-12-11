@@ -40,6 +40,11 @@ FS_COSTS = {
     "list_feature_studios": 2,
     "whoami": 5,
     "get_api_usage": 5,
+    "search_featurescript_documentation": 1,
+    "read_featurescript_notes": 2,
+    "edit_featurescript_notes": 3,
+    "logout": 0,
+    "set_api_allocation": 0,
 }
 FS_DEFAULT = 10
 API_COSTS = {

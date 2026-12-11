@@ -32,6 +32,14 @@ class CostTests(unittest.TestCase):
         self.assertEqual(ob.estimate_cost(FS + "test_feature"), 13)
         self.assertEqual(ob.estimate_cost(FS + "get_featurescript"), 6)
 
+    def test_cost_fs_tool_names_from_server(self):
+        expected = {"search_featurescript_documentation": 1, "read_featurescript_notes": 2,
+                    "edit_featurescript_notes": 3, "logout": 0, "set_api_allocation": 0,
+                    "create_feature_studio": 5, "create_geometry": 12, "get_api_usage": 5,
+                    "list_feature_studios": 2, "test_featurescript": 4, "whoami": 5}
+        for name, cost in expected.items():
+            self.assertEqual(ob.estimate_cost(FS + name), cost, name)
+
     def test_cost_unknown_fs_tool(self):
         self.assertEqual(ob.estimate_cost(FS + "brand_new_tool"), 10)
 

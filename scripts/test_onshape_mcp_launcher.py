@@ -62,6 +62,15 @@ class LauncherTests(unittest.TestCase):
         self.assertFalse("qwen-secret" in r.stdout, "DERBY_API_KEY leaked to the server env")
         self.assertFalse("ONSHAPE_PUBLIC_API_KEY=" in r.stdout, "source key name leaked")
 
+    def test_env_is_parsed_not_executed(self):
+        marker = self.root / "pwned"
+        r = self.run_launcher("ONSHAPE_USER=a b c\nONSHAPE_PASSWORD=x$(touch %s);y\n"
+                              "ONSHAPE_PUBLIC_API_KEY=\"pub\"\nexport ONSHAPE_SECRET_API_KEY=sec\n" % marker)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(marker.exists(), ".env was executed as shell")
+        self.assertIn("ONSHAPE_MCP_AUTH__ACCESS_KEY=pub\n", r.stdout)
+        self.assertIn("ONSHAPE_MCP_AUTH__SECRET_KEY=sec\n", r.stdout)
+
     def test_missing_env_file_fails(self):
         r = self.run_launcher(None)
         self.assertNotEqual(r.returncode, 0)

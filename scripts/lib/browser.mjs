@@ -25,6 +25,12 @@ export function loadDotEnv(path = join(REPO_ROOT, ".env")) {
   return out;
 }
 
+/** {email, password} from ONSHAPE_EMAIL (or ONSHAPE_USER) and ONSHAPE_PASSWORD, else null. */
+export function onshapeCredentials(env) {
+  const email = env.ONSHAPE_EMAIL || env.ONSHAPE_USER;
+  return email && env.ONSHAPE_PASSWORD ? { email, password: env.ONSHAPE_PASSWORD } : null;
+}
+
 /** True only for https URLs on onshape.com or a subdomain of it. */
 export function isOnshapeSignInHost(url) {
   let u;
