@@ -216,3 +216,28 @@ Rulings I made (cost if wrong):
 - Onshape budget: the Developer page shows the same usage at the start and end of the session (0 calls), followed by `onshape_budget.py reconcile`.
 - `kb stats` reports 0 chunks with `embedding NULL` after ingest. `kb eval` reports `kb/eval/queries.json` hit@5 for full-text alone, hybrid, and hybrid plus rerank, and hybrid plus rerank should be at least as good as full-text alone.
 - Acceptance: `kb brief intake-ground` produces a usable brief with modern references and images, and Claude uses it to model one intake in Test Robot, writing `REFERENCES.md` and comparing the shots.
+
+## Spike results (2026-12-11)
+
+Developer page: 157 / 2,500 at the session start, the same as the ledger. The spike made 0 API calls.
+
+**Database**
+- `docker compose` is version 5.8.1.
+- The image is pinned to **`pgvector/pgvector:1.0.0-pg17`** (pgvector 1.0.0 on PostgreSQL 17.12). `pg17` currently resolves to the same digest.
+- `halfvec(2560)` works with an HNSW `halfvec_cosine_ops` index.
+- Under `uv run`, Python 3.13 connects with psycopg 3.3.10. pypdf is 7.3.1.
+
+**Onshape DOM**, on 4946's "MOTO MOTO", a view-only link share; every step below works:
+
+| Need | How |
+|---|---|
+| Element tabs | `tab-list-item.os-tab-bar-tab`: `data-id` is the eid, `data-icon-src` is `assembly`, `partstudio` and so on, and the name is in `.os-tab-name` |
+| Assembly instance tree | `.ns-assembly-instance-row .assemblyTreeName`. Top-level rows only, while the tree is collapsed. |
+| BOM | Click `div.tool[data-bs-original-title="Bill of Materials"]`. Select `select.bom-type-selector` → "Structured". Then `a.os-table-more-button-control` → "Expand all", and "Add column" (`.add-bom-column`) → "Name". |
+| BOM rows | Each of the two column groups `os-table.os-bom-table .os-tbody` has `.os-tr` rows with `.os-td` cells. Read `input.value`, falling back to `innerText`, and join the two groups by row index. The table is virtualized, so scroll `div.tables-container` by 0.8 × `clientHeight` and dedupe by Item. |
+| BOM content | The Item column carries `⌄`/`›` on assemblies, and its dotted depth (`1.1.24`) gives the hierarchy. The headers are `Item, Quantity, Part number, Description, Name`. 4946 has 519 structured rows, of which 81 have vendor part numbers (WCP-, 217-, REV-, TTB-, am-, McMaster). |
+| Per-subsystem shots | Right-click the instance row, then "Hide other instances", then take the shots. To restore, right-click empty canvas → **"Show all instances"**. Never use "Show all": it also turns on every mate connector and sketch. Reloading the page also resets the view. |
+| Views | Shift+7 iso, Shift+1 front, **Shift+4 right**, Shift+5 top, then `f` to fit. Shift+3 is Left. Clip the screenshot to the `canvas` bounding box minus 100 px at the bottom, to cut the toolbar. |
+| Linked sub-documents | "Open linked document" on 4946's instances redirects to the documents home, because the sub-documents aren't shared. A public robot is therefore studied through its top assembly: the structured BOM, the tree, and isolated shots of each top-level instance. |
+| Part Studio feature names | `.os-list-item-label`, the same as the push script, when a document has its own Part Studios. |
+| Variables table | Not spiked. v1 records variables only when the variable-table panel is visible, and skips them otherwise. |
