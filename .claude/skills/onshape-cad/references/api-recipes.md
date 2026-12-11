@@ -32,7 +32,7 @@ The status column means:
 
 - `features[]` gives `featureId`, `featureType` (the exported symbol), `name`, `namespace` (`d<did>::v<vid>::e<eid>::m<mv>` for a library feature) and `parameters[]` (`parameterId`, btType, value or expression).
 - `featureStates` gives the OK or ERROR status, but no message text; use recipe 2 for that.
-- This is how to get a premade feature's full parameter list.
+- It returns a premade feature's full parameter list. The free route is the Part Studio's Show code (`scripts/onshape_show_code.mjs`), which gives the same values already written as FeatureScript; see [premade features](premade-features.md).
 
 ## 2. Runtime error text: `evalFeatureScript`
 

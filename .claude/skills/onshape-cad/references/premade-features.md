@@ -1,62 +1,81 @@
 # Premade (public) custom features
 
-FRCDesignApp's library switcher → **FeatureScripts** lists the curated FRC features, built from `github.com/robot-education/robot-code` → `featurescripts/released/<name>/<name>.fs`:
+Reach for a premade feature before writing geometry by hand. Each premade feature is someone else's tested FeatureScript: box tube with hole patterns, pocketed plates, motor bolt patterns, gears, belts, chain, labels and wiring. Calling it from our code costs **0 API calls**.
 
-- Robot lighten, Quick rib
-- Robot frame, Robot spacer, Robot shaft, Robot nut strip, Robot bearing hat, Robot gear
-- Robot print adapter, Robot spline profile
-- Robot belt, Robot pulley, Robot belt tuner
-- Multi extrude, Multi revolve, Primitive
-- Assembly mirror
-- Robot dogbone fillet, Robot grid
+`onshape/catalog/features.json` holds every feature we've wired up. Each entry gives:
+- the import line and the namespace alias
+- the wrapper function name
+- every parameter's default, written as FeatureScript
+- the required selections, the FRC use and the gotchas
+- an example call that has been verified
 
-Each entry's "…" menu has "Get FeatureScript", "Open example", "View code" (GitHub) and "Report an issue". Look in `onshape/catalog/features.json` first, and catalog each new feature you use.
+`onshape/featurescript/premade_smoke.fs` calls each feature once with real selections, so it is the reference to copy from.
 
-## Route 1: import and call from our FeatureScript (verified with Primitive)
+## Which feature for which job
 
-1. **Get it into a Part Studio once.** FRCDesignApp → FeatureScripts → **Add** puts the feature in the toolbar. You can also use the Part Studio's custom-features toolbar icon and search Public.
-2. **Find its Feature Studio.** Add an instance, then right-click it in the feature list → "Open linked document". That gives `/documents/<did>/v/<vid>/e/<eid>`. Then delete the UI instance.
-3. **Import it** with our Feature Studio's Import dialog (see push-loop.md), which writes the line with the right microversion:
-   `Primitive::import(path : "<did>/<vid>/<eid>", version : "<microversion>");`
-4. **Get every parameter.** A direct call does **not** fill in annotation defaults, so the call must pass every parameter the precondition reads, hidden ones included. Two ways:
-   - **Free:** read the source. Use "View code", or the Feature Studio in the browser. Follow the predicates it calls, such as `extrudeEndPredicate` and `booleanStepTypePredicate`, into their modules. The `robot-code` repo has them under `featurescripts/core/`.
-   - **1 call (easier):** leave the UI-added instance in place and call `getPartStudioFeatures` ([api-recipes](api-recipes.md)). Each `parameters[]` entry gives `parameterId`, its type (`BTMParameterEnum-145` plus `enumName`, `BTMParameterQuantity-147` plus `expression`, `BTMParameterBoolean-144`, `BTMParameterQueryList-148`) and the current value. The feature's `namespace` encodes the import: `d<did>::v<vid>::e<eid>::m<microversion>`.
-5. **Call it:** `Ns::<symbol>(context, id + "name", definition);`
-   - Enums defined in the module need its namespace: `Primitive::PrimitiveShape.CYLINDER`, `Primitive::StartOffsetType.BLIND`. Std enums don't: `BoundingType.BLIND`, `NewBodyOperationType.NEW`.
-   - Query parameters take queries made in code, or `qNothing()`. To place something at a point, make a sketch point first and pass `qCreatedBy(id + "sk", EntityType.VERTEX)`. Delete the sketch afterwards with `opDeleteBodies`.
-   - A failure in the called feature shows up as *our* feature failing, with a stack trace into the module.
+| Job | Wrapper (catalog key) | Pass at least |
+|---|---|---|
+| Box-tube rail or frame member | `tubeConverter` (tube-converter) | `body`: a solid cuboid blank; usually `wall`; `is_custom_name` + `custom_name` |
+| Pocketed plate with ribs where you want them | `partLighten` (part-lighten) | `face`, `locations` (sketch lines), `endBound` = `PartLighten::LightenBoundingType.THROUGH` |
+| Uniform triangular lightening | `isogridPattern` (isogrid) | `regions` (faces), `bodies` |
+| Motor bolt pattern and boss hole in a plate | `motorMounting` (motor-mounting) | `origin` (sketch point or mate connector), `merge` (plates); `pattern`, `numHoles` |
+| Custom spur or helical gear | `spurGear` (spur-gear) | `center` (sketch point or mate connector), `numTeeth`; for 20 DP, `GearInputType` + `diametralPitch` |
+| Timing pulleys and belt, with a C-C check | `beltPulleyGen` (belt-pulley-gen) | `points`: two circles; `ptooth1`, `ptooth2` |
+| Belt or chain around several sprockets or idlers | `beltChainGen` (belt-chain-gen) | `guides`: `[{ "c" : circle, "i" : true, "t" : true }, ...]`, in clockwise order |
+| Team number or label on a face | `surfaceText` (surface-text) | `baseLine` (edge), `surface` (face), `textLiteral` |
+| Round every vertical edge of a part | `filletAllEdges` (fillet-all-edges) | `origin` (planar face), `radius` |
+| Separate parts from adjacent sketch regions | `extrudeIndividual` (extrude-individual) | `sketchRegions`, `depth` |
+| Printed-part mass (material and density) | `printed3d` (3d-printed) | `parts`, `material` |
+| Rough wire run | `wiring` (wiring) | `wireElements`: two or more `{ "entity", "matchNormal", "straightness", "flipNormal" }` |
+| Wire duct, or a cable with BOM data | `electricalChannel`, `electricalCable` (0xWire) | full array-item maps; see the smoke file |
+| Quick cylinder or box, hole or boss, without a sketch | `primitive` (primitive) | `shape`, a size, `location`; for a cut also `operationType` and `booleanScope` |
+| Origin cube plus FRC helper variables | `originCube` (origin-cube) | nothing; adds a part, so skip it in agent studios |
 
-Verified call (Primitive cylinder, 1 in diameter × 2 in, at a sketch point):
+Read the catalog entry's `gotchas` before using a feature for the first time. Some of them change the geometry:
+- Tube Converter names the part.
+- Part Lighten defaults to a blind cut about 1 in deep.
+- Surface Text replaces the body it adds to.
+- Motor Mounting cuts nothing unless you pass `merge`.
 
-```
-const sk = newSketchOnPlane(context, id + "primLoc", { "sketchPlane" : plane(vector(-3, 0, 0) * inch, vector(0, 0, 1)) });
-skPoint(sk, "p", { "position" : vector(0, 0) * inch });
-skSolve(sk);
-Primitive::primitive(context, id + "prim", {
-            "operationType" : NewBodyOperationType.NEW, "shape" : Primitive::PrimitiveShape.CYLINDER,
-            "diameter" : 1 * inch, "width" : 2 * inch, "height" : 1 * inch, "size" : 1 * inch,
-            "location" : qCreatedBy(id + "primLoc", EntityType.VERTEX), "index" : 4,
-            "endBound" : BoundingType.BLIND, "oppositeDirection" : false, "depth" : 2 * inch,
-            "endBoundEntityFace" : qNothing(), "endBoundEntityBody" : qNothing(), "endBoundEntityVertex" : qNothing(),
-            "hasOffset" : false, "offsetDistance" : 1 * inch, "offsetOppositeDirection" : false,
-            "startOffset" : false, "startOffsetBound" : Primitive::StartOffsetType.BLIND, "startOffsetDistance" : 1 * inch,
-            "startOffsetOppositeDirection" : false, "startOffsetEntity" : qNothing(),
-            "angle" : 0 * degree, "angleReference" : qNothing(), "symmetric" : false,
-            "hasSecondDirection" : false, "secondDirectionBound" : BoundingType.BLIND, "secondDirectionOppositeDirection" : true,
-            "secondDirectionDepth" : 1 * inch, "secondDirectionBoundEntityFace" : qNothing(),
-            "secondDirectionBoundEntityBody" : qNothing(), "secondDirectionBoundEntityVertex" : qNothing(),
-            "hasSecondDirectionOffset" : false, "secondDirectionOffsetDistance" : 1 * inch,
-            "secondDirectionOffsetOppositeDirection" : false, "defaultScope" : false, "booleanScope" : qNothing()
-        });
-opDeleteBodies(context, id + "deleteLoc", { "entities" : qCreatedBy(id + "primLoc", EntityType.BODY) });
-```
+## Using one in a subsystem file
 
-For `operationType` ADD or REMOVE, `"defaultScope" : true` means "merge with all": a REMOVE would also cut instanced COTS parts. Set `"defaultScope" : false` and pass the target bodies in `"booleanScope"`. For NEW, the scope is ignored.
+1. Copy the entry's `import` line into the file, under the std import.
+2. Run `node scripts/premade.mjs sync onshape/featurescript/<file>.fs`. It appends a marked wrapper block for every catalogued import in the file:
+   ```
+   // BEGIN premade tube-converter (generated by scripts/premade.mjs sync ...; do not edit)
+   function tubeConverter(context is Context, id is Id, overrides is map) { ...every default...; TubeConverter::myFeature(context, id, definition); }
+   // END premade tube-converter
+   ```
+3. Call the wrapper with only what you change:
+   ```
+   fCuboid(context, id + "blank", { "corner1" : lo, "corner2" : hi });
+   tubeConverter(context, id + "tube", { "body" : qCreatedBy(id + "blank", EntityType.BODY), "wall" : 0.0625 * inch });
+   ```
+   - An unknown key fails with `tubeConverter: unknown parameter <key>`, so typos can't pass silently.
+   - Module enums need the alias, for example `PartLighten::LightenBoundingType.THROUGH`. Std enums don't.
+   - Array parameters, such as Wiring's `wireElements`, Belt & Chain's `guides` and 0xWire's `channels` and `wires`, take full item maps. The entry's `arrayItems` lists the fields and their defaults.
+   - Selections are queries made in code. For a point, make a sketch point and pass `sketchEntityQuery(sketchId, EntityType.VERTEX, "p")`. For a circle, use the circle's sketch edge. For a face, use `qClosestTo(qOwnedByBody(body, EntityType.FACE), pointOnIt)`.
+4. Push as usual. `onshape_push.mjs` refuses a file whose wrapper blocks are stale; rerun `sync`.
 
-## Route 2: Custom Features dialog in the UI (0 calls)
+The wrappers sit at the end of the file, so line numbers in hand-written code don't move. Never edit a block by hand: change the catalog and rerun `sync`.
 
-Use this for one-off, hand-placed use in a Part Studio that is *not* agent-owned.
-1. Use FRCDesignApp → FeatureScripts → Add, or the custom-features toolbar icon → search → add.
-2. Then: Search tools → feature name → fill in the dialog → OK.
+## Adding a new premade feature (0 API calls)
 
-It can't be repeated from the repo, so prefer Route 1 for robot geometry.
+1. **Find it.** Look in the user's toolbar custom features, FRCDesignApp → FeatureScripts, or the Part Studio's "Add custom features" → Public.
+2. **Add one instance** to scratch Part Studio "Premade survey" (registry `scratch`) at its dialog defaults:
+   ```sh
+   node scripts/onshape_add_features.mjs --partstudio <survey url> --name "<toolbar name>"
+   ```
+   It prints the source document, version and element, and the description. If the dialog won't accept OK without a selection, the script cancels it and reports that; go to step 4b.
+3. **Get the import line.** Open the Feature Studio's Import dialog (Other documents → paste the document URL, or search its name) and pick the element: it writes `path` and `version` for you. Use the toolbar's version. Search results are full of "- Copy" documents, so match the exact name and version.
+4. **Get every default.**
+   - (a) **Exact, when step 2 worked:** run `node scripts/onshape_show_code.mjs --partstudio <survey url> --out onshape/catalog/raw/<name>.fs`. It saves the Part Studio's "Show code" text, which is every feature call with all of its parameter values. Then add the catalog entry (step 5) and run `node scripts/premade.mjs harvest onshape/catalog/raw/<name>.fs`. Values with `REMEMBER_PREVIOUS_VALUE` come out as the user's last choice.
+   - (b) **Parsed, when the dialog needs a selection:** read the Feature Studio's text from the browser's Ace editor (`ace.edit(el).getValue()`) into the gitignored `onshape/vendor/<key>.fs`, then run `node scripts/premade.mjs precondition <key> onshape/vendor/<key>.fs`. Defaults are worked out the dialog's way: annotation `"Default"`, else the first enum member, `false`, `""`, `qNothing()`, `[]` or the bound spec's default. It lists any statement it can't read (a std predicate, a helper call) under "check by hand". On the nine features that also have Show-code defaults, it found exactly the same parameter set.
+5. **Write the catalog entry:** the key, plus `name`, `source`, `description`, `alias`, `wrapper`, `symbol`, `did`, `vid`, `eid`, `microversion` and `import`. Fill `purpose`, `requiredSelections`, `frcUse` and `gotchas` from the source. Qwen can do the first pass (`python3 scripts/qwen.py`); check what it says against the source.
+6. **Prove it.** Add a case to `premade_smoke.fs`, run `sync`, and push it to `premade_smoke` with `--partstudio` set to the scratch "Premade smoke" Part Studio. Then set `verified`.
+
+The API route still works and is the fallback: `getPartStudioFeatures` on the survey Part Studio returns the same parameters and namespaces for every feature in it, for **1 call** ([api-recipes](api-recipes.md) #1).
+
+## Custom Features dialog in the UI (0 calls)
+
+For one-off, hand-placed use in a Part Studio that isn't agent-owned, use FRCDesignApp → FeatureScripts → Add, or the custom-features toolbar icon → search → add. Then use it from Search tools. It can't be repeated from the repo, so robot geometry goes through the wrappers.
