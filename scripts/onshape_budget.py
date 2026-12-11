@@ -52,6 +52,8 @@ API_COSTS = {
     "onshape_api_schema": 0,
     "onshape_error_lookup": 0,
     "onshape_mcp_get_started": 0,
+    "onshape_list_resources": 0,  # bundled docs, no REST call
+    "onshape_read_resource": 0,
 }
 API_DEFAULT = 1
 

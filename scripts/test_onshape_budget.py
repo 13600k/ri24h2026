@@ -36,7 +36,8 @@ class CostTests(unittest.TestCase):
         self.assertEqual(ob.estimate_cost(FS + "brand_new_tool"), 10)
 
     def test_cost_api_local_tools_free(self):
-        for t in ("onshape_api_search", "onshape_api_explain", "onshape_api_schema"):
+        for t in ("onshape_api_search", "onshape_api_explain", "onshape_api_schema",
+                  "onshape_list_resources", "onshape_read_resource"):
             self.assertEqual(ob.estimate_cost(API + t), 0, t)
 
     def test_cost_api_call_and_screenshot(self):
