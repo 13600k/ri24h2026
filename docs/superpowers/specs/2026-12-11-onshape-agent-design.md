@@ -118,3 +118,23 @@ Browser first, API last. State the estimated call cost before any Onshape MCP ca
    - isometric, front and top screenshots are saved
    - the ledger shows ≤ 30 estimated API calls, confirmed on the Developer page
 5. **Premade feature:** one catalogued public FeatureScript is called from repo code and regenerates cleanly.
+
+## Revision 1 (2026-12-11): Playwright instead of Claude in Chrome; Qwen helper; supervised use
+
+This revision replaces every mention of Claude in Chrome above.
+
+- **Browser:** one dedicated Chrome window, launched by `scripts/onshape-browser.sh` with its own profile (`~/.ri24h-onshape-chrome`) and remote debugging on `127.0.0.1:9222`. The user's personal Chrome profile is never used. (Chrome doesn't allow remote debugging on the default profile anyway.) Everything browser-side attaches to that window:
+  - **`scripts/onshape_push.mjs`** (Playwright, `playwright@1.66.0`) runs the repeatable push loop in one command: paste a `.fs` file into a Feature Studio, commit, read errors, and take screenshots. It prints a JSON result. It's built after the spike confirms the editor steps.
+  - **Playwright MCP** (`@playwright/mcp@0.0.87 --cdp-endpoint http://127.0.0.1:9222`) handles one-off exploration: finding library parts, the FRCDesignApp panel, and the Custom Features dialog. It works from the page's accessibility tree rather than screen coordinates.
+- **Login:** `scripts/onshape_login.mjs` signs the dedicated window into Onshape using `ONSHAPE_EMAIL` and `ONSHAPE_PASSWORD` from the gitignored `.env`. It only types them into a page whose host is `cad.onshape.com` (or Onshape's sign-in host) and never prints them. The session then persists in the profile. If the account uses SSO or 2FA, the user signs in once by hand in that window instead.
+- **Supervised use only (Onshape Terms of Use §4.2.9 forbids "automated means to access the Service"):**
+  - The only direct guidance is a 2020 forum reply from an Onshape moderator approving automation of your own model. We treat browser automation as a grey area and keep it light: a headed, visible window; low frequency; acting only on the user's own documents.
+  - No scraping of public documents beyond looking up the parts and features being used.
+  - No headless or unattended bulk runs.
+  - No REST calls from the browser session.
+- **Qwen helper:** `scripts/qwen.py` calls the user's OpenAI-compatible endpoint, which has no usage cost:
+  - Base URL `http://mw1max.tailb804be.ts.net:8787/v1`; model `Qwen 3.8` (or `Qwen 3.8-LP`); key `DERBY_API_KEY` from `.env`.
+  - At most **2 concurrent requests**, enforced with file locks.
+  - Use it for high-volume, low-judgment work: building catalog entries, extracting premade-feature parameters, and a first-pass check of screenshots.
+  - FeatureScript authoring stays with Claude.
+- **Spike changes:** spike checks 1–4 run with Playwright against the dedicated window instead of Claude in Chrome. The prerequisites no longer include installing a Chrome extension.

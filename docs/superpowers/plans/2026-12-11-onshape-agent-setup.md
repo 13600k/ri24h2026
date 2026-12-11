@@ -4,9 +4,9 @@
 
 **Goal:** Connect Claude Code to Onshape so an agent can CAD FRC robot geometry as repo FeatureScript, use premade FeatureScripts, and insert FRCDesignLib COTS parts, while keeping the 2,500 calls/yr API budget visible and capped.
 
-**Architecture:** Repo `.fs` files are the source of truth. They are pushed and verified through Claude in Chrome on cad.onshape.com, which isn't metered. Two MCP servers are reserved for precise jobs: Onshape's official FeatureScript MCP (HTTP, OAuth) and `onshape-mcp@0.5.3` (stdio, API keys from `.env` via a launcher). A PreToolUse hook estimates every Onshape MCP call against a per-session and per-year ledger, and asks the user once over a cap.
+**Architecture:** Repo `.fs` files are the source of truth. They are pushed and verified through Playwright, which drives a dedicated, visible Chrome window on cad.onshape.com. That isn't metered. There's a scripted push loop plus Playwright MCP for one-off exploration. A local Qwen endpoint handles high-volume, low-judgment work. Two MCP servers are reserved for precise jobs: Onshape's official FeatureScript MCP (HTTP, OAuth) and `onshape-mcp@0.5.3` (stdio, API keys from `.env` via a launcher). A PreToolUse hook estimates every Onshape MCP call against a per-session and per-year ledger, and asks the user once over a cap.
 
-**Tech Stack:** Claude Code (`.mcp.json`, hooks, skills), Python 3.9 stdlib, POSIX sh, npm `onshape-mcp@0.5.3`, Onshape FeatureScript, Claude in Chrome.
+**Tech Stack:** Claude Code (`.mcp.json`, hooks, skills), Python 3.9 stdlib, POSIX sh, npm `onshape-mcp@0.5.3`, Onshape FeatureScript, Google Chrome 159 over CDP, `playwright@1.66.0`, `@playwright/mcp@0.0.87`, Qwen 3.8 (OpenAI-compatible).
 
 **Spec:** `docs/superpowers/specs/2026-12-11-onshape-agent-design.md`
 
@@ -18,6 +18,10 @@
 - `.env` holds `ONSHAPE_PUBLIC_API_KEY` and `ONSHAPE_SECRET_API_KEY`. Never commit it, and never print values. Print variable names only.
 - Never call Onshape REST from the browser session (page `fetch` or session cookies) to avoid metering.
 - Only the agent edits agent-owned Feature Studios, so a full-replace push is allowed.
+- Browser: one dedicated, headed Chrome with profile `~/.ri24h-onshape-chrome` and CDP at `http://127.0.0.1:9222`. Never the user's default profile; no headless or unattended bulk runs (Onshape ToU §4.2.9, spec Revision 1).
+- Onshape credentials `ONSHAPE_EMAIL` and `ONSHAPE_PASSWORD` (optional) live in `.env`. They are typed only into an Onshape sign-in page and never printed.
+- Qwen: base URL `http://mw1max.tailb804be.ts.net:8787/v1`, model `Qwen 3.8`, key `DERBY_API_KEY`, **at most 2 concurrent requests**.
+- The user is away during execution. Do every user step possible without them; leave Onshape sign-in (if `.env` lacks credentials) and FS MCP OAuth (`/mcp`) for their return.
 - Work on branch `onshape-agent-setup`. Commit per task and don't push unless the user asks.
 
 ## Review Focus
@@ -140,62 +144,104 @@ test_missing_env_file_fails:    no .env -> exit != 0 and "missing" in stderr and
 - [ ] **Step 5: Create `.mcp.json`** exactly as in spec Step 2: `onshape-featurescript` uses `type: http` and the URL, and `onshape-api` uses `command: sh` with `args: ["scripts/onshape-mcp.sh"]`. Verify with `python3 -m json.tool .mcp.json`.
 - [ ] **Step 6: Pre-warm the package** so the first MCP start doesn't time out. Run `npx --yes onshape-mcp@0.5.3 --help`. Expected: help text, exit 0.
 - [ ] **Step 7: Commit**: `git add scripts/onshape-mcp.sh scripts/test_onshape_mcp_launcher.py .mcp.json && git commit -m "Connect Onshape MCP servers"`.
-- [ ] **Step 8: User connects.** Ask the user to restart `claude` in this repo, approve both project MCP servers, and run `/mcp`, then complete the Onshape OAuth sign-in for `onshape-featurescript`. Run `claude mcp list`. Expected: both servers listed as connected. If `onshape-api` fails to start because the working directory isn't the repo root, change the `args` entry to the absolute script path and re-commit.
-- [ ] **Step 9: Live check, about 1 call.** Call `mcp__onshape-api__onshape_auth_status`. Expected:
-  - it reports authenticated
-  - a `systemMessage` budget line appears
-  - `python3 scripts/onshape_budget.py status` shows `year 1/2000`
-- [ ] **Step 10: Record the real FS MCP tool names.** List the `onshape-featurescript` tool names from `/mcp`. If they differ from the cost-table keys, update the table and the matching tests (keeping the costs), then re-run the tests. Commit with `Match budget cost table to FS MCP tool names`.
+- [ ] **Step 8: Smoke-test `onshape-api` over stdio without restarting Claude Code.** Use a throwaway script in the scratchpad. It spawns `sh scripts/onshape-mcp.sh` from the repo root, sends `initialize`, `notifications/initialized` and `tools/list` (free), then sends `tools/call onshape_auth_status` (about 1 call), and charges that call with `python3 scripts/onshape_budget.py` (hook mode, with the same JSON stdin a hook gets). Expected: the tool list includes `onshape_api_call` and `onshape_screenshot`, auth status reports authenticated, and `status` shows `year 1/2000`.
+- [ ] **Step 9: Leave the restart and OAuth for the user.** Restarting `claude`, approving the project servers and the `/mcp` OAuth for `onshape-featurescript` all need the user. Add them to the hand-off list in the final report.
+- [ ] **Step 10 (after the user does OAuth): record the real FS MCP tool names.** If they differ from the cost-table keys, update the table and tests and commit with `Match budget cost table to FS MCP tool names`. Until then, unknown FS tools are charged the default of 10.
 
-### Task 3: Feasibility spike (spec Step 0) and user prerequisites
+### Task 3: Dedicated browser + Playwright (launch, login, MCP)
+
+**Files:**
+- Create: `package.json` (private, `"type": "module"`, devDependency `playwright` pinned to `1.66.0`, scripts `browser`, `login`)
+- Create: `scripts/onshape-browser.sh`
+- Create: `scripts/onshape_login.mjs`
+- Create: `scripts/lib/browser.mjs`
+- Create: `scripts/test_browser_lib.mjs`
+- Modify: `.mcp.json` (add `playwright`)
+- Modify: `.gitignore` (add `node_modules/`)
+
+**Interfaces:**
+- Produces:
+  - `scripts/onshape-browser.sh [url]`: idempotent. If `http://127.0.0.1:9222/json/version` answers, it exits 0 and prints `already running`. Otherwise it starts `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9222 --user-data-dir=$HOME/.ri24h-onshape-chrome --no-first-run --no-default-browser-check <url or https://cad.onshape.com>` detached, waits up to 15 s for the endpoint, and prints `started`.
+  - `scripts/lib/browser.mjs`:
+    - `CDP_URL = "http://127.0.0.1:9222"`
+    - `connect() -> Promise<{browser, context}>`, using `chromium.connectOverCDP(CDP_URL)` and the first context
+    - `loadDotEnv(path) -> Record<string,string>`, which parses `KEY=value`, ignores blanks and `#` lines, strips `\r` and surrounding quotes
+    - `isOnshapeSignInHost(url: string) -> boolean`, true only for `https:` and a host of `cad.onshape.com` or one ending in `.onshape.com`
+  - `scripts/onshape_login.mjs`: connects and opens `https://cad.onshape.com/signin`. If the page lands on the documents page, it prints `{"status":"already-signed-in"}`. If `.env` has no `ONSHAPE_EMAIL` or `ONSHAPE_PASSWORD`, it prints `{"status":"needs-credentials"}` (exit 3). Otherwise it fills and submits the form only when `isOnshapeSignInHost(page.url())`, waits for the documents page (60 s), and prints `{"status":"signed-in"}` or `{"status":"needs-human","reason":...}` (exit 4) on 2FA, SSO or captcha. It never logs credential values.
+  - `.mcp.json` `playwright`: `{"command": "npx", "args": ["--yes", "@playwright/mcp@0.0.87", "--cdp-endpoint", "http://127.0.0.1:9222"]}`.
+
+- [ ] **Step 1: Write failing tests** in `scripts/test_browser_lib.mjs`, using `node:test`:
+  - `loadDotEnv parses KEY=value, strips CR and quotes, skips comments`
+  - `isOnshapeSignInHost` is true for `https://cad.onshape.com/signin`, false for `http://cad.onshape.com/signin`, false for `https://evil.com/?cad.onshape.com`, and false for `https://cad.onshape.com.evil.com/`
+- [ ] **Step 2: Run** `node --test scripts/test_browser_lib.mjs`. Expected: FAIL (module not found).
+- [ ] **Step 3: Implement** `scripts/lib/browser.mjs`, `package.json`, and run `npm install`. Do not download Playwright browsers; the scripts use the installed Chrome over CDP.
+- [ ] **Step 4: Run** `node --test scripts/test_browser_lib.mjs`. Expected: all pass.
+- [ ] **Step 5: Implement** `scripts/onshape-browser.sh` and `scripts/onshape_login.mjs`. Run `sh scripts/onshape-browser.sh` twice. Expected: `started`, then `already running`. Then run `node scripts/onshape_login.mjs`. Expected: one of the three JSON statuses, with no credential values in the output.
+- [ ] **Step 6: Add** the `playwright` server to `.mcp.json`, and `node_modules/` to `.gitignore`. Verify with `python3 -m json.tool .mcp.json`. Pre-warm with `npx --yes @playwright/mcp@0.0.87 --help`.
+- [ ] **Step 7: Commit**: `git add package.json package-lock.json scripts/onshape-browser.sh scripts/onshape_login.mjs scripts/lib scripts/test_browser_lib.mjs .mcp.json .gitignore && git commit -m "Add dedicated Onshape browser and Playwright tooling"`.
+
+### Task 4: Qwen helper
+
+**Files:**
+- Create: `scripts/qwen.py`
+- Create: `scripts/test_qwen.py`
+
+**Interfaces:**
+- Produces:
+  - `python3 scripts/qwen.py [--model NAME] [--system TEXT] [--schema FILE] [--image PATH ...] [--max-tokens N] < prompt`, which prints the assistant message `content` only. With `--schema` it prints compact JSON. Defaults: model `Qwen 3.8`, max tokens 4096.
+  - `chat(prompt: str, model: str = "Qwen 3.8", system: Optional[str] = None, schema: Optional[dict] = None, images: Sequence[str] = (), max_tokens: int = 4096) -> str`.
+  - Env:
+    - `QWEN_BASE_URL` (default `http://mw1max.tailb804be.ts.net:8787/v1`)
+    - `DERBY_API_KEY`, falling back to the repo `.env`
+    - `QWEN_SLOT_DIR` (default `<repo>/.claude/qwen-slots`)
+- Behavior:
+  - POST `{base}/chat/completions` with `Authorization: Bearer <key>`.
+  - With a schema, send `response_format = {"type": "json_schema", "json_schema": {"name": "out", "schema": schema, "strict": true}}`.
+  - Send images as `image_url` data URLs.
+  - Concurrency: take one of 2 slot locks (`slot-0.lock`, `slot-1.lock`) with non-blocking `fcntl.flock`, polling every 0.2 s. Release it after the response.
+  - Timeout 300 s.
+  - On a non-2xx response, exit 1 and print the status and body on stderr, without the key.
+
+- [ ] **Step 1: Write failing tests** in `scripts/test_qwen.py`, against a stub `http.server` started in a thread on 127.0.0.1:
+  - `test_sends_auth_model_and_prompt`: the stub sees a Bearer key equal to the env var, the right `model`, and the user prompt
+  - `test_schema_sets_response_format`
+  - `test_image_is_data_url`
+  - `test_never_more_than_two_concurrent`: 4 parallel subprocesses against a stub that sleeps 1 s; the stub's max in-flight == 2
+  - `test_http_error_exits_1_without_key`: stub returns 500; exit 1, and the key isn't in stderr
+- [ ] **Step 2: Run** `python3 -m unittest discover -s scripts -p 'test_qwen.py' -v`. Expected: FAIL.
+- [ ] **Step 3: Implement** `scripts/qwen.py` (stdlib `urllib`).
+- [ ] **Step 4: Run** all Python tests. Expected: `OK`.
+- [ ] **Step 5: Live check**: `echo 'Reply with exactly: pong' | python3 scripts/qwen.py`. Expected: output contains `pong`.
+- [ ] **Step 6: Commit**: `git add scripts/qwen.py scripts/test_qwen.py && git commit -m "Add Qwen helper with 2-request limit"`.
+
+### Task 5: Feasibility spike (spec Step 0) via Playwright
 
 **Files:**
 - Modify: `docs/superpowers/specs/2026-12-11-onshape-agent-design.md` (append a `## Spike results` section)
-- Create: `spike/` (throwaway `.fs` files, deleted at the end of the task)
+- Create: `scripts/onshape_push.mjs` (from the procedure that works)
+- Create: `spike/` (throwaway; deleted at the end)
 
 **Interfaces:**
-- Produces, for Task 4, recorded in Spike results:
+- Consumes: `connect()` (Task 3), the budget CLI (Task 1), and `onshape-api` (Task 2).
+- Produces, recorded in Spike results:
   - the verbatim `FeatureScript NNNN;` header
-  - the verbatim import-line formats for a Part Studio and for a Feature Studio
-  - the push procedure that worked, with exact keys and buttons
-  - where compile errors appear on the page
-  - which fallbacks, if any, are now in force
+  - the verbatim import-line formats for a Part Studio and a Feature Studio
+  - editor selectors and keystrokes
+  - the selector for compile errors
+  - which fallbacks are in force
+- Produces `node scripts/onshape_push.mjs --file <fs> --url <featureStudioUrl> [--partstudio <url>] [--shots <dir>]`, which prints `{"ok": bool, "errors": [str], "screenshots": [path]}`. Exit 0 if `ok`, otherwise 2.
 
-- [ ] **Step 1: User prerequisites.** Ask the user to:
-  - enable Onshape Labs (My account → Preferences)
-  - subscribe to **FeatureScript MCP Server** and **FRCDesignApp** in the App Store
-  - install or enable Claude in Chrome, restart with `claude --chrome`, and allow `cad.onshape.com`
+- [ ] **Step 1: Sign in.** Run `sh scripts/onshape-browser.sh` and then `node scripts/onshape_login.mjs`. If the status is not `signed-in` or `already-signed-in`, stop the spike: record "blocked on sign-in" and continue with Task 6 for whatever doesn't need sign-in. Spike items run once the user signs in.
+- [ ] **Step 2: Reconcile the budget.** Read the annual usage from `https://cad.onshape.com/user/developer` with a small Playwright script, then run `python3 scripts/onshape_budget.py reconcile <n>`.
+- [ ] **Step 3: Enable prerequisites in the browser.** Enable Onshape Labs (Preferences), then subscribe to **FRCDesignApp** and **FeatureScript MCP Server** in the App Store. Both are free. If a step needs payment or legal acceptance beyond the standard subscribe button, leave it for the user.
+- [ ] **Step 4: Check 1, push.** Create the scratch document `ri24h-spike` with a Feature Studio and copy the generated header. Write `spike/hello.fs` with a feature `spikeCube` that calls `fCuboid` with a 1 in cube. Paste it with Playwright: grant clipboard permissions and write the clipboard, or use `page.keyboard.insertText`; whichever preserves the text exactly. Commit it, add `spikeCube` to Part Studio 1, and take a screenshot. **Pass:** the cube is visible. Then introduce a syntax error and push again. **Pass:** the error text is extracted by a selector. Encode the working procedure in `scripts/onshape_push.mjs`.
+- [ ] **Step 5: Check 2, COTS by code.** As in the original plan: import the FRCDesignLib **Kraken X60** Part Studio through the Feature Studio's import dialog, then `newInstantiator` / `addInstance` / `instantiate` at 3 in. **Pass:** the motor appears.
+- [ ] **Step 6: Check 3, premade feature by code.** The user is away, so pick a public FRC custom feature that is used widely (record the choice and why), import it, and call it. **Pass:** it regenerates cleanly.
+- [ ] **Step 7: Check 4, FRCDesignApp panel.** Use Playwright MCP-style frame handling in a script to search "Kraken" in the panel iframe and insert it into a scratch Assembly. **Pass:** the instance is listed.
+- [ ] **Step 8: Check 5, API cost.** Run the stdio `onshape_screenshot` once against Part Studio 1 and compare the Developer page usage before and after. **Pass:** the delta is ≤ 2.
+- [ ] **Step 9: Record results.** Append Spike results to the spec, delete `spike/`, and commit with `Record Onshape spike results; add push script`.
 
-  Then load the `claude-in-chrome` skill.
-- [ ] **Step 2: Reconcile the budget.** Open `https://cad.onshape.com/user/developer` in the browser, read the annual API usage, and run `python3 scripts/onshape_budget.py reconcile <n>`.
-- [ ] **Step 3: Check 1, push via browser.** Create the scratch document `ri24h-spike` with a Feature Studio `spike` (in the browser). Copy the generated `FeatureScript NNNN;` header. Write `spike/hello.fs`: a feature `spikeCube` that calls `fCuboid` with a 1 in cube. Then:
-  1. `pbcopy < spike/hello.fs`
-  2. click the editor, then Cmd+A, Cmd+V
-  3. commit
-  4. add `spikeCube` to Part Studio 1
-  5. screenshot
-
-  **Pass:** the cube is visible. Then introduce a deliberate syntax error and push again. **Pass:** the error text can be read from the page.
-- [ ] **Step 4: Check 2, COTS by code.** Use FRCDesignApp or public search (browser) to find the FRCDesignLib **Kraken X60** Part Studio. In the Feature Studio, use the Import button to generate its import line and record it verbatim. Add to `spikeCube`:
-```
-const inst = newInstantiator(id + "cots");
-addInstance(inst, Kraken::build, { "configuration" : { /* ids from the import's configuration */ }, "transform" : transform(vector(3, 0, 0) * inch) });
-instantiate(context, inst);
-```
-  **Pass:** the motor body appears 3 in from the origin.
-- [ ] **Step 5: Check 3, premade feature by code.** Ask the user which public FeatureScripts their team uses. If they name none, pick any public custom feature from the FRCDesignLib docs. Import its Feature Studio, then call its exported feature from `spikeCube` with `id + "premade"` and a definition map built from its source. **Pass:** it regenerates without errors.
-- [ ] **Step 6: Check 4, FRCDesignApp panel.** In a scratch Assembly, open the FRCDesignApp right panel, search "Kraken", and insert it. **Pass:** the instance appears in the instance list.
-- [ ] **Step 7: Check 5, API cost.** Read the Developer page usage (A). Make one `onshape_screenshot` of Part Studio 1, then read the usage again (B). **Pass:** B − A ≤ 2, and the ledger shows +1.
-- [ ] **Step 8: Record results.** Append `## Spike results` to the spec with:
-  - pass or fail per check
-  - the verbatim header and import formats
-  - the push keystrokes
-  - the error location
-  - the fallbacks now in force, using the spec's fallback list
-
-  Delete `spike/`. Commit with `Record Onshape spike results`.
-
-### Task 4: Agent knowledge (CLAUDE.md, skill, registry, catalogs)
+### Task 6: Agent knowledge (CLAUDE.md, skill, registry, catalogs)
 
 **Files:**
 - Create: `CLAUDE.md`
@@ -209,8 +255,8 @@ instantiate(context, inst);
 - Create: `onshape/catalog/features.json`
 
 **Interfaces:**
-- Consumes: Spike results (Task 3), the budget CLI (Task 1), and the server names (Task 2).
-- Produces the JSON shapes that Task 5 fills in:
+- Consumes: Spike results (Task 5), the budget CLI (Task 1), the server names (Task 2), the browser scripts (Task 3), and `qwen.py` (Task 4).
+- Produces the JSON shapes that Task 7 fills in:
   - `registry.json`: `{"robot": {"name": str, "did": str, "wid": str, "url": str}, "elements": {name: {"type": "featurestudio"|"partstudio"|"assembly", "eid": str, "source": str|null}}}`
   - `cots.json`: `{key: {"name": str, "did": str, "vid": str, "eid": str, "partId": str|null, "isAssembly": bool, "import": str, "configuration": {paramId: value}, "notes": str}}`
   - `features.json`: `{key: {"name": str, "did": str, "vid": str, "eid": str, "import": str, "symbol": str, "params": [{"name": str, "type": str, "units": str|null}], "source_url": str}}`
@@ -228,11 +274,11 @@ instantiate(context, inst);
   - `cots.md`: instantiator code; the FRCDesignApp route for assembly-only parts; the fasten-mate recipe, with a call cost
   - `premade-features.md`: the import-and-call route and the Custom Features dialog route
   - `api-recipes.md`: each recipe gives an `onshape_api_call` operation ID, a body skeleton and an estimated cost. Cover the feature list, `createInstance` with `documentId/versionId/elementId/configuration`, a mate connector, a `BTMMate-64` FASTENED mate, and configuration encoding. Confirm operation IDs with `onshape_api_search`, which is free.
-- [ ] **Step 4: Seed the JSON.** Add the spike's Kraken X60 entry to `cots.json`, the spike's premade feature to `features.json`, and set `registry.json` `robot` to empty strings for Task 5 to fill. Verify with `for f in onshape/registry.json onshape/catalog/*.json; do python3 -m json.tool "$f" >/dev/null || echo BAD $f; done`. Expected: no output.
+- [ ] **Step 4: Seed the JSON.** Add the spike's Kraken X60 entry to `cots.json`, the spike's premade feature to `features.json`, and set `registry.json` `robot` to empty strings for Task 7 to fill. Verify with `for f in onshape/registry.json onshape/catalog/*.json; do python3 -m json.tool "$f" >/dev/null || echo BAD $f; done`. Expected: no output.
 - [ ] **Step 5: Check discovery.** In a fresh `claude` session in the repo, ask "what skills are available?". Expected: `onshape-cad` is listed.
 - [ ] **Step 6: Commit**: `git add CLAUDE.md .claude/skills onshape && git commit -m "Add Onshape agent rules, skill and catalogs"`.
 
-### Task 5: End-to-end acceptance (drivetrain frame + premade feature)
+### Task 7: End-to-end acceptance (drivetrain frame + premade feature)
 
 **Files:**
 - Create: `onshape/featurescript/drivetrain.fs`
