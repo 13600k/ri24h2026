@@ -23,6 +23,9 @@ Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
 
 ## What the script does (so you can do it by hand with Playwright MCP)
 
+It never focuses the Chrome window. CDP keyboard and mouse input and screenshots work while the window is minimized or behind other apps.
+
+
 1. Opens the Feature Studio, waits for `.ace_editor`, and checks that the page's element ID matches `--url`.
 2. Requires exactly one visible Ace editor. It sets that editor's text with `ace.edit(editor).setValue(text, -1)`, not the clipboard, because auto-indent and auto-close would mangle the text.
 3. **Proves the commit.** The Commit tool (`.tool-label` "Commit") is always visible, but its `.tool` ancestor has class `disabled` unless there are uncommitted edits.

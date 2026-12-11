@@ -33,7 +33,6 @@ async function openElement(context, url, ready, { reload = false } = {}) {
     page = context.pages().find((p) => sameElement(p.url(), url)) ?? context.pages()[0] ?? (await context.newPage());
     await page.goto(url);
   }
-  await page.bringToFront();
   await ready(page);
   if (elementIdFromUrl(page.url()) !== elementIdFromUrl(url)) {
     throw new Error(`Onshape opened ${page.url()} instead of ${url}`);

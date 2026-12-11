@@ -12,8 +12,12 @@ if curl -fsS -m 2 "$CDP/json/version" >/dev/null 2>&1; then
 fi
 [ -x "$CHROME" ] || { echo "onshape-browser.sh: Google Chrome not found at $CHROME" >&2; exit 1; }
 mkdir -p "$PROFILE"
+# The window can stay minimized or behind other apps while scripts drive it (CDP input needs no OS focus).
+# These keep Chrome from throttling it when hidden; they are the flags Playwright passes when it launches Chromium.
 nohup "$CHROME" --remote-debugging-port=9222 --user-data-dir="$PROFILE" \
-  --no-first-run --no-default-browser-check "$URL" >/dev/null 2>&1 &
+  --no-first-run --no-default-browser-check \
+  --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows \
+  "$URL" >/dev/null 2>&1 &
 i=0
 while [ $i -lt 30 ]; do
   if curl -fsS -m 1 "$CDP/json/version" >/dev/null 2>&1; then echo "started"; exit 0; fi

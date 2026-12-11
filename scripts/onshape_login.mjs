@@ -32,7 +32,6 @@ async function main() {
   const { browser, context } = await connect();
   try {
     const page = context.pages().find((p) => p.url().includes("onshape.com")) ?? (await context.newPage());
-    await page.bringToFront();
     await page.goto(SIGNIN, { waitUntil: "domcontentloaded" });
     if (await signedIn(page, 8000)) return finish("already-signed-in", 0);
 

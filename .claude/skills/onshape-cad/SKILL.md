@@ -48,6 +48,7 @@ Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API 
 - Never send REST calls from the browser session to get around metering.
 - `onshape-api`'s `onshape_api_search`, `onshape_api_explain`, `onshape_api_schema`, `onshape_list_resources`, `onshape_read_resource` and `onshape_error_lookup` are local and free. Use them before guessing a body.
 - Supervised browser use only: one headed window, the user's own documents, no bulk crawling of public documents.
+- **Never focus the automation window.** Don't call `page.bringToFront()`, and avoid Playwright MCP tab-switching while the user works. Scripts drive the window over CDP while it sits minimized or behind other apps; verified 2026-12-11 with a full push, regeneration check and screenshots.
 - New documents go in "Owned by me". The create dialog defaults to the team space, "Robotics Team 469".
 - The team's API allocation (Robotics Team 469, 2,500/yr) is untouched. Spend it only if the user says so.
 
