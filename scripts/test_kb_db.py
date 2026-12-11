@@ -248,6 +248,7 @@ class StudyVariantTests(DbTestCase):
                 "bom": [], "features": {}, "variables": [], "errors": [], "shots": shots}))
             (sdir / "notes.md").write_text(
                 '<!-- kb: {"key": "9002-2026", "mechanisms": [{"kind": "shooter", "summary": "V2 flywheel"}], '
+                '"role": "team-reference", '
                 '"instances": {"SHT4000_V2": "as-built", "SHT0000": "superseded", "CLM1010": "excluded", '
                 '"CLM0000": "excluded"}} -->\n# 9002\n\n## How it fits\n\nx\n')
             kb_ingest.ingest_study(self.conn, self.cfg, "9002-2026", studies_dir=Path(tmp), captions=False,
@@ -260,6 +261,9 @@ class StudyVariantTests(DbTestCase):
         inst = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%top-level instances%%'").fetchone()[0]
         self.assertIn("SHT0000 <1> [superseded]", inst)
         self.assertNotIn("CLM", inst)  # excluded: never on the real robot, ignored entirely
+        self.assertEqual(self.conn.execute("SELECT exemplar, study_status FROM robot WHERE team = 9002").fetchone(),
+                         (False, "studied"))  # a team reference is studied but not held up as an exemplar
+        self.assertIn("[team reference]", by_subject["SHT4000_V2"])
         self.assertNotIn("CLM1010", by_subject)
         main_ctx = self.conn.execute("SELECT heading FROM image WHERE heading LIKE '%%main%%'").fetchone()[0]
         self.assertIn("[overlapping variants]", main_ctx)

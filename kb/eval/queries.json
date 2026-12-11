@@ -1,0 +1,102 @@
+{
+ "note": "Fixed retrieval checks: a query hits when a top-k hit's url or heading contains an expect substring. Run `uv run scripts/kb.py eval`.",
+ "queries": [
+  {
+   "q": "cascade elevator rigging",
+   "expect": [
+    "frcdesign.org/learning-course/stage2/2d/"
+   ]
+  },
+  {
+   "q": "swerve bellypan electronics mounting holes",
+   "expect": [
+    "2910_2023_dt"
+   ]
+  },
+  {
+   "q": "how fast should intake rollers spin compared to the robot",
+   "expect": [
+    "stage2/2c/intake-golden-rules"
+   ]
+  },
+  {
+   "q": "flywheel compression and wrap on the game piece",
+   "expect": [
+    "stage2/2a/compression-wrap"
+   ]
+  },
+  {
+   "q": "bumper ground clearance and gap to the frame",
+   "expect": [
+    "stage1/1e/exercise4"
+   ]
+  },
+  {
+   "q": "aluminum sheet thickness for gussets and bellypans",
+   "expect": [
+    "design-handbook/structure/materials"
+   ]
+  },
+  {
+   "q": "polycarbonate cracks with loctite",
+   "expect": [
+    "design-handbook/structure/materials"
+   ]
+  },
+  {
+   "q": "high fidelity block CAD layout sketch workflow",
+   "expect": [
+    "GBdY-TMNkeI"
+   ]
+  },
+  {
+   "q": "turret ring bearing driven by a roller pinion",
+   "expect": [
+    "705d953d40f0cc3373a8313b"
+   ]
+  },
+  {
+   "q": "spinning hopper floor that indexes balls into the shooter",
+   "expect": [
+    "705d953d40f0cc3373a8313b",
+    "4946"
+   ]
+  },
+  {
+   "q": "belt center to center distance featurescript",
+   "expect": [
+    "stage1/1b/belts"
+   ]
+  },
+  {
+   "q": "rounded hex shaft bearings",
+   "expect": [
+    "stage1/1b/shafts-bearings"
+   ]
+  },
+  {
+   "q": "slapdown intake pivot gear reduction",
+   "expect": [
+    "stage2/2c/pivot"
+   ]
+  },
+  {
+   "q": "COTS elevator bearing blocks",
+   "expect": [
+    "stage2/2d/elevator-blocks"
+   ]
+  },
+  {
+   "q": "MK4.5n swerve module",
+   "expect": [
+    "theniftybot"
+   ]
+  },
+  {
+   "q": "Orbit 1690 robot CAD release",
+   "expect": [
+    "frc-orbit-1690"
+   ]
+  }
+ ]
+}

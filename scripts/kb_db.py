@@ -210,8 +210,8 @@ def stats(conn) -> dict:
     }
 
 
-def mark_studied(conn, robot_id: int) -> None:
-    conn.execute("UPDATE robot SET exemplar = true, study_status = 'studied' WHERE id = %s", (robot_id,))
+def mark_studied(conn, robot_id: int, *, exemplar: bool = True) -> None:
+    conn.execute("UPDATE robot SET exemplar = %s, study_status = 'studied' WHERE id = %s", (exemplar, robot_id))
 
 
 def prune_chunks(conn, source_id: int, keep: Sequence[dict], ctype: Optional[str] = None) -> int:

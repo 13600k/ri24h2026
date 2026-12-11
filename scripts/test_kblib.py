@@ -218,6 +218,8 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.validate_study(base), [])
         self.assertTrue(kblib.validate_study(base.replace('"superseded"', '"maybe"')))
         self.assertEqual(kblib.validate_study(base.replace('"unknown"', '"excluded"')), [])
+        self.assertEqual(kblib.validate_study(base.replace('"key": "469-2026",', '"key": "469-2026", "role": "team-reference",')), [])
+        self.assertTrue(kblib.validate_study(base.replace('"key": "469-2026",', '"key": "469-2026", "role": "best",')))
 
     def test_bom_summary_labels_groups_and_drops_excluded(self):
         row = lambda item, depth, asm, qty=1, pn="", name="", desc="": {"item": item, "depth": depth, "isAssembly": asm,

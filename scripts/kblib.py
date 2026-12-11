@@ -692,6 +692,10 @@ def parse_kb_header(text: str) -> Optional[dict]:
 INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded")
 
 
+# "team-reference": studied for how a team works, not held up as best practice (not an exemplar).
+STUDY_ROLES = ("exemplar", "team-reference")
+
+
 def instance_base(name: str) -> str:
     """'SHT0000 <1>' -> 'SHT0000'."""
     return re.sub(r"\s*<\d+>\s*$", "", name or "").strip()
@@ -716,6 +720,8 @@ def validate_study(text: str) -> List[str]:
                 problems.append("header: mechanisms[%d].summary is required" % i)
             elif not isinstance(m.get("params", {}), dict):
                 problems.append("header: mechanisms[%d].params must be an object" % i)
+    if head.get("role", "exemplar") not in STUDY_ROLES:
+        problems.append("header: role must be one of " + ", ".join(STUDY_ROLES))
     inst = head.get("instances", {})
     if not isinstance(inst, dict) or any(v not in INSTANCE_STATUSES for v in inst.values()):
         problems.append("header: instances must map subassembly names to one of " + ", ".join(INSTANCE_STATUSES))

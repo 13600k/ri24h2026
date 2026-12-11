@@ -588,6 +588,10 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
         for piece in kblib.chunk_text("\n".join(lines)):
             chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
     statuses = header.get("instances") or {}
+    team_ref = header.get("role") == "team-reference"
+    role_tag = " [team reference]" if team_ref else ""
+    role_note = ("This robot is a team reference (how the team works), not a best-practice exemplar. "
+                 if team_ref else "")
     insts = [i if isinstance(i, dict) else {"name": i} for i in study.get("instances") or []]
 
     def inst_label(inst: dict) -> Optional[str]:
@@ -642,7 +646,8 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
             label, warn = None, ""
         context = "%s%s, %s view of %s. %s" % (warn, title, s.get("view", "iso"), "the whole robot" if subject == "main"
                                                 else "subsystem '%s'" % subject, overview)
-        heading = "%s › %s%s" % (title, subject, " [%s]" % label if label else "")
+        heading = "%s › %s%s%s" % (title, subject, " [%s]" % label if label else "", role_tag)
+        context = role_note + context
         jobs.append((path, dict(s, heading=heading), context))
     caps = [None] * len(jobs)
     if captions:
@@ -656,7 +661,7 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
                        view=s.get("view"), caption=cap if cap else False, media_root=media_root) is not None:
             out["images"] += 1
     if robot_id is not None:
-        kb_db.mark_studied(conn, robot_id)
+        kb_db.mark_studied(conn, robot_id, exemplar=not team_ref)
     return out
 
 

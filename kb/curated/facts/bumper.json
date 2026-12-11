@@ -1,0 +1,55 @@
+{
+ "facts": [
+  {
+   "id": "bumper-clearance-and-gap",
+   "topic": "bumper",
+   "mechanism_kind": "bumper",
+   "statement": "Lay bumpers out with about 3/4 in ground clearance and a 1/4 in gap to the frame (check the year's game manual, which changes the rules).",
+   "value": {
+    "typical": 0.75,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1e/exercise4/",
+     "where": "Exercise 4: Bumpers \u203a Instructions"
+    }
+   ]
+  },
+  {
+   "id": "bumper-own-part-studio",
+   "topic": "bumper",
+   "mechanism_kind": "bumper",
+   "statement": "Model bumpers in their own Part Studio and assembly, swept along the frame outline from the main layout sketch, so they show and hide as one unit.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1e/exercise4/",
+     "where": "Exercise 4: Bumpers \u203a Instructions"
+    }
+   ]
+  },
+  {
+   "id": "bumper-mount-stud-in-slot",
+   "topic": "bumper",
+   "mechanism_kind": "bumper",
+   "statement": "A common bumper mount is a 3/16 in aluminium bracket on the frame with a slot that a threaded stud on the bumper drops into.",
+   "value": {
+    "typical": 0.1875,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1e/exercise5/",
+     "where": "Exercise 5: Bumper Mounting \u203a Instructions"
+    }
+   ]
+  }
+ ]
+}

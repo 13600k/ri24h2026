@@ -1,0 +1,125 @@
+{
+ "facts": [
+  {
+   "id": "intake-surface-speed-2x",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Intake roller surface speed should be at least twice the robot's top speed.",
+   "value": {
+    "min": 2,
+    "unit": "x robot speed"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/intake-golden-rules/",
+     "where": "The Rules (254's intake golden rules)"
+    }
+   ]
+  },
+  {
+   "id": "intake-compliance-vs-game-piece",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Pair hard game pieces with compliant rollers and squishy game pieces with rigid rollers; add grip before adding compression.",
+   "value": null,
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/intake-golden-rules/",
+     "where": "The Rules"
+    },
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/rollers/",
+     "where": "Rollers"
+    }
+   ]
+  },
+  {
+   "id": "intake-full-width",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Ground intakes span as much of the frame width as possible and only centre or serialise the piece once it is inside the frame.",
+   "value": null,
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/robustness/",
+     "where": "Robustness \u203a Intake Width"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "Intake v3: 10 compliant wheels on 28.125 in shafts",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "intake-pivot-reduction",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Slapdown intake pivots use about 30:1 to 42:1 total reduction (e.g. 16:1 planetary plus a 12:48 sprocket stage).",
+   "value": {
+    "min": 30,
+    "max": 42,
+    "unit": ":1"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/pivot/",
+     "where": "Pivot \u203a Gear Ratio"
+    }
+   ]
+  },
+  {
+   "id": "intake-drive-both-arms",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Drive both intake arms from one cross shaft (belt or chain to each side) so the arms cannot twist relative to each other.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/pivot/",
+     "where": "Pivot \u203a Pivot Design"
+    }
+   ]
+  },
+  {
+   "id": "intake-dead-axle-rollers",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Dead-axle rollers (tube with bearing end caps) double as standoffs between the intake arms, which stiffens the intake.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/rollers/",
+     "where": "Rollers \u203a Dead Axle Rollers"
+    }
+   ]
+  },
+  {
+   "id": "intake-last-roller-in-frame",
+   "topic": "intake",
+   "mechanism_kind": "intake-ground",
+   "statement": "Putting the last roller on a fixed plate inside the frame keeps the pivot low and the stowed intake short.",
+   "value": null,
+   "era": "modern",
+   "confidence": "low",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/rollers/",
+     "where": "Rollers \u203a Roller Locations"
+    }
+   ]
+  }
+ ]
+}

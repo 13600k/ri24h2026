@@ -1,0 +1,61 @@
+{
+ "facts": [
+  {
+   "id": "shooter-flywheel-wheels",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "Flywheels use low-compression, grippy wheels (Stealth, solid roller or Colson) of about 3-4 in diameter.",
+   "value": {
+    "min": 3,
+    "max": 4,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2a/compression-wrap/",
+     "where": "Compression & Wrap \u203a Wrap; \u203a Reference Design (4 in)"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "turret BOM: 3 in Stealth wheels 50A on 2x Kraken X60",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "shooter-side-plates-rigid",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "Shooter side plates are 1/4 in polycarbonate or aluminium tied by standoffs and mounted to the drive rails; any wobble costs accuracy.",
+   "value": {
+    "typical": 0.25,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2a/structure-rigidity/",
+     "where": "Rigidity \u203a Reference Design"
+    }
+   ]
+  },
+  {
+   "id": "shooter-separate-feeder",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "A separate feeder wheel or belt set feeds the flywheel; sticky game pieces need both sides of the feeder powered.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2a/compression-wrap/",
+     "where": "Compression & Wrap \u203a Feeder"
+    }
+   ]
+  }
+ ]
+}

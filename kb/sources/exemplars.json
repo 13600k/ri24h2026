@@ -13,9 +13,41 @@
    "key": "469-2026",
    "team": 469,
    "year": 2026,
-   "url": null,
-   "why": "Robotics Team 469 (the user's team) 2026 CAD, in the team's Onshape space; find the documents in the browser",
-   "status": "awaiting-link"
+   "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",
+   "why": "Team 469 (the user's team) 2026 robot CORNELIUS XXVI, version 'V16 post troy' (read-only); top assembly 469_2026A_0000 with GEO layout and masterVariables",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-int-mk2",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/62c6c2bf830ecbdb71050f87/w/d73ad9331f3cff7dcbf85e4b/e/1a0a5d6da83eb0cbff2e7a73",
+   "why": "469 2026 intake MK2 (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-sht-mk2",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/939717633d345ec731477153/w/715053ecfcf13ad0f54ae867/e/18e050632a4ac340fe11e3ec",
+   "why": "469 2026 shooter MK2 (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-dtn",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/e9aae24fd03ac4d30c02feca/w/694eeb1c2198496cfebcafe8/e/e668a21558eb011bc29b8281",
+   "why": "469 2026 drivetrain (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-concepts",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/8c2d2eb7a36d63e4b5d3fb3f/w/885dcd469f8ec2c03a80d67b/e/c849a859055df79e6d204e97",
+   "why": "469 2026 concept sketches (team workspace: study a version, never the /w/)",
+   "status": "todo"
   },
   {
    "key": "3005-2024",
