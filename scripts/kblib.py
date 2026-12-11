@@ -1,0 +1,299 @@
+"""Pure helpers for the FRC CAD reference knowledge base (stdlib only, Python 3.9+).
+
+Parsers, the markdown chunker, era rules, RRF fusion, and HTTP clients for the mw1max model
+endpoints (embeddings on Ollama :9444, rerank on llama.cpp :9445). No model ever runs locally.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+REPO = Path(__file__).resolve().parents[1]
+
+MECHANISM_KINDS = ("swerve", "tank", "elevator", "arm-pivot", "wrist", "telescope", "intake-ground",
+                   "intake-funnel", "shooter", "hood", "turret", "indexer", "end-effector", "climber",
+                   "dumper", "bumper", "electronics")
+
+QUERY_PREFIX = ("Instruct: Given a question about FRC robot CAD, retrieve passages and image captions "
+                "that answer it\nQuery: ")
+
+GENERIC_FIT_CHECKLIST = [
+    "Clears the frame perimeter and bumper zone in every position it moves through.",
+    "Every bolt can be reached with a tool after assembly.",
+    "Every belt and chain has a way to tension it.",
+    "Every bearing is captured on both sides.",
+    "Every shaft is retained axially (collars, snap rings or shaft-end screws).",
+    "No interference: nothing passes through another part.",
+    "Each motor has a wire path to the bellypan.",
+    "Proportions match the reference images.",
+]
+
+EMBED_BATCH = 32
+RERANK_MAX_CHARS = 4000
+USER_AGENT = "frc-cad-reference/0.1 (personal research)"
+
+DEFAULTS = {
+    "KB_DATABASE_URL": "postgresql://kb:kb@127.0.0.1:5433/frc_kb",
+    "KB_EMBED_URL": "https://mw1max.tailb804be.ts.net:9444/v1",
+    "KB_EMBED_MODEL": "qwen3-embedding:4b",
+    "KB_EMBED_DIMS": "2560",
+    "KB_RERANK_URL": "https://mw1max.tailb804be.ts.net:9445/v1/rerank",
+    "KB_RERANK_MODEL": "Qwen3-Reranker-0.6B-Q8",
+}
+
+
+class ModelError(RuntimeError):
+    """An embedding or rerank request failed (unreachable, HTTP error, bad reply)."""
+
+
+class NotFound(RuntimeError):
+    """An HTTP GET returned 404 or 410."""
+
+
+class FetchError(RuntimeError):
+    """An HTTP GET failed for another reason."""
+
+
+@dataclass(frozen=True)
+class Config:
+    db_url: str
+    embed_url: str
+    embed_model: str
+    embed_key: Optional[str]
+    rerank_url: str
+    rerank_model: str
+    embed_dims: int = 2560
+
+
+def read_dotenv(path: Path = REPO / ".env") -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            name, sep, value = line.strip().partition("=")
+            if sep and name.strip() and not name.strip().startswith("#"):
+                out[name.strip()] = value.strip().strip("\"'")
+    return out
+
+
+def load_config(env: Optional[Dict[str, str]] = None) -> Config:
+    """Config from `env` exactly when given; otherwise os.environ overlaid on the repo .env."""
+    if env is None:
+        env = dict(read_dotenv())
+        env.update(os.environ)
+    get = lambda k: env.get(k) or DEFAULTS.get(k)  # noqa: E731
+    return Config(db_url=get("KB_DATABASE_URL"), embed_url=get("KB_EMBED_URL"),
+                  embed_model=get("KB_EMBED_MODEL"), embed_key=env.get("KB_EMBED_API_KEY") or None,
+                  rerank_url=get("KB_RERANK_URL"), rerank_model=get("KB_RERANK_MODEL"),
+                  embed_dims=int(get("KB_EMBED_DIMS")))
+
+
+def era(year: Optional[int]) -> str:
+    if not year:
+        return "unknown"
+    if year >= 2023:
+        return "modern"
+    if year == 2022:
+        return "transition"
+    return "legacy"
+
+
+_KIND_PATTERNS = {
+    "swerve": r"\bswerve|maxswerve|\bmk4i?\b|\bmk5n?\b|\bx2i\b|\bsds\b",
+    "tank": r"tank drive|west coast|\bwcd\b|differential drive",
+    "elevator": r"elevator|cascade|continuous rigging|carriage",
+    "arm-pivot": r"\barms?\b|\bpivot",
+    "wrist": r"\bwrist",
+    "telescope": r"telescop",
+    "intake-ground": r"\bintake|slap-?down|over[- ]the[- ]bumper|ground pick",
+    "intake-funnel": r"funnel|human player station|station intake|\bchute",
+    "shooter": r"shooter|flywheel|launcher",
+    "hood": r"\bhood\b",
+    "turret": r"turret",
+    "indexer": r"indexer|hopper|serializer|\bfeeder|conveyor",
+    "end-effector": r"end[- ]effector|\bclaw\b|gripper|manipulator",
+    "climber": r"\bclimb|\bhang(er|ing)?\b|\bwinch",
+    "dumper": r"dumper|\bdump\b",
+    "bumper": r"\bbumpers?\b",
+    "electronics": r"belly ?pan|electronics|\bpdh\b|\bpdp\b|roborio|wiring|\bradio\b",
+}
+
+
+def guess_kinds(text: str) -> List[str]:
+    low = text.lower()
+    return [k for k in MECHANISM_KINDS if re.search(_KIND_PATTERNS[k], low)]
+
+
+_ONSHAPE_RE = re.compile(r"cad\.onshape\.com/documents/([0-9a-f]{24})/([wvm])/([0-9a-f]{24})(?:/e/([0-9a-f]{24}))?")
+
+
+def parse_onshape_url(url: str) -> Optional[dict]:
+    m = _ONSHAPE_RE.search(url or "")
+    if not m:
+        return None
+    return {"did": m.group(1), "wvm": m.group(2), "wvmid": m.group(3), "eid": m.group(4)}
+
+
+def content_hash(text: str) -> str:
+    return hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
+
+
+_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+_IMPORT_RE = re.compile(r"^\s*(import\s.+\sfrom\s|import\s+['\"]|export\s)")
+_JSX_LINE_RE = re.compile(r"^\s*</?[A-Z][\w.]*(\s[^>]*)?/?>\s*$")
+
+
+def _split_long(paragraph: str, max_chars: int) -> List[str]:
+    out, cur = [], ""
+    for word in paragraph.split(" "):
+        while len(word) > max_chars:  # pathological unbroken token
+            if cur:
+                out.append(cur)
+                cur = ""
+            out.append(word[:max_chars])
+            word = word[max_chars:]
+        if not cur:
+            cur = word
+        elif len(cur) + 1 + len(word) <= max_chars:
+            cur += " " + word
+        else:
+            out.append(cur)
+            cur = word
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _pack(paragraphs: List[str], max_chars: int) -> List[str]:
+    chunks, cur = [], ""
+    for p in paragraphs:
+        pieces = _split_long(p, max_chars) if len(p) > max_chars else [p]
+        for piece in pieces:
+            if not cur:
+                cur = piece
+            elif len(cur) + 2 + len(piece) <= max_chars:
+                cur += "\n\n" + piece
+            else:
+                chunks.append(cur)
+                cur = piece
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def chunk_markdown(text: str, max_chars: int = 1600) -> List[dict]:
+    """Split markdown/MDX into [{"heading": "H1 › H2", "body"}], each body at most max_chars."""
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            text = text[end + 4:]
+    stack: List[Tuple[int, str]] = []
+    sections: List[Tuple[str, List[str]]] = []
+    lines: List[str] = []
+
+    def flush():
+        heading = " › ".join(t for _, t in stack)
+        paragraphs = [" ".join(p.split()) if not p.lstrip().startswith("```") else p.strip()
+                      for p in re.split(r"\n\s*\n", "\n".join(lines))]
+        paragraphs = [p for p in paragraphs if p.strip()]
+        if paragraphs:
+            sections.append((heading, paragraphs))
+        lines.clear()
+
+    in_fence = False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+        if not in_fence:
+            m = _HEADING_RE.match(line)
+            if m:
+                flush()
+                level = len(m.group(1))
+                while stack and stack[-1][0] >= level:
+                    stack.pop()
+                stack.append((level, m.group(2)))
+                continue
+            if _IMPORT_RE.match(line) or _JSX_LINE_RE.match(line):
+                continue
+        lines.append(line)
+    flush()
+    return [{"heading": h, "body": body} for h, paras in sections for body in _pack(paras, max_chars)]
+
+
+def rrf(rankings: Sequence[Sequence], k: int = 60) -> List[tuple]:
+    """Reciprocal rank fusion: [(id, score)] by descending score; ties keep first appearance."""
+    scores: Dict = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
+    return sorted(scores.items(), key=lambda kv: -kv[1])
+
+
+def _post_json(url: str, body: dict, key: Optional[str], timeout: int) -> dict:
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = "Bearer " + key
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as exc:
+        raise ModelError("HTTP %d from %s: %s" % (exc.code, url, exc.read()[:300].decode("utf-8", "replace")))
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise ModelError("cannot use %s: %s" % (url, exc))
+
+
+def embed(texts: Sequence[str], cfg: Config, *, query: bool = False) -> List[List[float]]:
+    """Embed texts on the configured endpoint, serially in batches of 32. Raises ModelError."""
+    url = cfg.embed_url.rstrip("/") + "/embeddings"
+    out: List[List[float]] = []
+    for start in range(0, len(texts), EMBED_BATCH):
+        batch = [(QUERY_PREFIX + t) if query else t for t in texts[start:start + EMBED_BATCH]]
+        reply = _post_json(url, {"model": cfg.embed_model, "input": batch}, cfg.embed_key, timeout=180)
+        try:
+            data = sorted(reply["data"], key=lambda d: d["index"])
+            vecs = [d["embedding"] for d in data]
+        except (KeyError, TypeError) as exc:
+            raise ModelError("bad embedding reply: %s" % exc)
+        if len(vecs) != len(batch):
+            raise ModelError("asked for %d embeddings, got %d" % (len(batch), len(vecs)))
+        out.extend(vecs)
+    return out
+
+
+def rerank(query: str, docs: Sequence[str], cfg: Config, top_n: int) -> List[Tuple[int, float]]:
+    """[(doc index, relevance score)] best first. Documents are cut to 4,000 characters. Raises ModelError."""
+    body = {"model": cfg.rerank_model, "query": query,
+            "documents": [d[:RERANK_MAX_CHARS] for d in docs], "top_n": top_n}
+    reply = _post_json(cfg.rerank_url, body, cfg.embed_key, timeout=120)
+    try:
+        results = [(int(r["index"]), float(r["relevance_score"])) for r in reply["results"]]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ModelError("bad rerank reply: %s" % exc)
+    return sorted(results, key=lambda r: -r[1])
+
+
+def http_get(url: str, *, ua: str = USER_AGENT, timeout: int = 30, retry_429_wait: float = 60.0) -> bytes:
+    """GET with a fixed User-Agent. 429: wait and retry once. 404/410: NotFound. Else FetchError."""
+    for attempt in range(2):
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code in (404, 410):
+                raise NotFound("%d %s" % (exc.code, url))
+            if exc.code == 429 and attempt == 0:
+                time.sleep(retry_429_wait)
+                continue
+            raise FetchError("HTTP %d %s" % (exc.code, url))
+        except (urllib.error.URLError, OSError) as exc:
+            raise FetchError("%s: %s" % (url, exc))
+    raise FetchError("HTTP 429 twice %s" % url)

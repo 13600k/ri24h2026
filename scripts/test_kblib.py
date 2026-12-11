@@ -1,0 +1,135 @@
+"""Tests for scripts/kblib.py (stdlib only; runs under system python3 3.9)."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import kblib  # noqa: E402
+from kb_teststub import ModelStub  # noqa: E402
+
+
+def stub_config(stub: ModelStub, **kw) -> "kblib.Config":
+    env = {"KB_EMBED_URL": stub.base + "/v1", "KB_RERANK_URL": stub.base + "/v1/rerank"}
+    env.update(kw)
+    return kblib.load_config(env)
+
+
+class PureTests(unittest.TestCase):
+    def test_era(self):
+        self.assertEqual(kblib.era(2023), "modern")
+        self.assertEqual(kblib.era(2026), "modern")
+        self.assertEqual(kblib.era(2022), "transition")
+        self.assertEqual(kblib.era(2019), "legacy")
+        self.assertEqual(kblib.era(None), "unknown")
+        self.assertEqual(kblib.era(0), "unknown")
+
+    def test_parse_onshape_url(self):
+        url = ("https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8"
+               "/e/eec4de188759a18321ec20c9?renderMode=0")
+        self.assertEqual(kblib.parse_onshape_url(url), {
+            "did": "705d953d40f0cc3373a8313b", "wvm": "w",
+            "wvmid": "deefd59a3b22618d064531b8", "eid": "eec4de188759a18321ec20c9"})
+        v = kblib.parse_onshape_url("https://cad.onshape.com/documents/aaaaaaaaaaaaaaaaaaaaaaaa/v/bbbbbbbbbbbbbbbbbbbbbbbb")
+        self.assertEqual((v["wvm"], v["eid"]), ("v", None))
+        self.assertIsNone(kblib.parse_onshape_url("https://grabcad.com/library/frc-2881-2022-competition-robot-1"))
+
+    def test_chunk_markdown_headings_and_limit(self):
+        long_para = " ".join(["word%d" % i for i in range(900)])  # ~6.6k chars, one paragraph
+        text = ("---\ntitle: X\n---\nimport Foo from \"./x.astro\";\n\n# Top\n\nintro text\n\n"
+                "## A\n\n### B\n\nshort body\n\n## C\n\n" + long_para + "\n")
+        chunks = kblib.chunk_markdown(text)
+        bodies = " ".join(c["body"] for c in chunks)
+        self.assertNotIn("title: X", bodies)
+        self.assertNotIn("import Foo", bodies)
+        self.assertTrue(any(c["heading"].endswith("A › B") and "short body" in c["body"] for c in chunks))
+        c_chunks = [c for c in chunks if c["heading"].endswith("C")]
+        self.assertGreaterEqual(len(c_chunks), 4)
+        self.assertTrue(all(len(c["body"]) <= 1600 for c in chunks))
+
+    def test_rrf(self):
+        fused = kblib.rrf([[1, 2, 3], [3, 1]])
+        self.assertEqual(fused[0][0], 1)
+        order = [i for i, _ in fused]
+        self.assertLess(order.index(3), order.index(2))
+
+    def test_guess_kinds(self):
+        self.assertEqual(kblib.guess_kinds("two-stage cascade elevator with MAXSwerve"), ["swerve", "elevator"])
+
+    def test_content_hash_ignores_whitespace(self):
+        self.assertEqual(kblib.content_hash("a  b\n c"), kblib.content_hash("a b c"))
+
+    def test_load_config_defaults(self):
+        cfg = kblib.load_config({})
+        self.assertEqual(cfg.embed_url, "https://mw1max.tailb804be.ts.net:9444/v1")
+        self.assertEqual(cfg.embed_model, "qwen3-embedding:4b")
+        self.assertEqual(cfg.rerank_url, "https://mw1max.tailb804be.ts.net:9445/v1/rerank")
+        self.assertEqual(cfg.rerank_model, "Qwen3-Reranker-0.6B-Q8")
+        self.assertEqual(cfg.db_url, "postgresql://kb:kb@127.0.0.1:5433/frc_kb")
+        self.assertEqual(cfg.embed_dims, 2560)
+        self.assertEqual(kblib.load_config({"KB_EMBED_MODEL": "x"}).embed_model, "x")
+
+
+class ClientTests(unittest.TestCase):
+    def setUp(self):
+        self.stub = None
+
+    def tearDown(self):
+        if self.stub:
+            self.stub.close()
+
+    def test_embed_batches_and_prefix(self):
+        self.stub = ModelStub(dims=4)
+        cfg = stub_config(self.stub)
+        texts = ["text %d" % i for i in range(70)]
+        vecs = kblib.embed(texts, cfg)
+        self.assertEqual(len(vecs), 70)
+        sizes = [len(r["body"]["input"]) for r in self.stub.posts("/embeddings")]
+        self.assertEqual(sizes, [32, 32, 6])
+        self.assertEqual(self.stub.posts("/embeddings")[0]["body"]["input"][0], "text 0")
+        self.assertEqual(self.stub.posts("/embeddings")[0]["body"]["model"], "qwen3-embedding:4b")
+        # the stub returns data in reverse order: embed must sort by index
+        from kb_teststub import fake_vector
+        self.assertEqual(vecs[0], fake_vector("text 0", 4))
+        kblib.embed(["q"], cfg, query=True)
+        self.assertEqual(self.stub.posts("/embeddings")[-1]["body"]["input"], [kblib.QUERY_PREFIX + "q"])
+
+    def test_embed_error_raises_model_error(self):
+        self.stub = ModelStub(embed_fail=-1)
+        with self.assertRaises(kblib.ModelError):
+            kblib.embed(["a"], stub_config(self.stub))
+
+    def test_embed_unreachable_raises_model_error(self):
+        cfg = kblib.load_config({"KB_EMBED_URL": "http://127.0.0.1:9/v1"})
+        with self.assertRaises(kblib.ModelError):
+            kblib.embed(["a"], cfg)
+
+    def test_rerank_truncates_and_orders(self):
+        self.stub = ModelStub()
+        docs = ["unrelated " * 1000, "belt tension elevator"]
+        out = kblib.rerank("elevator belt tension", docs, stub_config(self.stub), top_n=2)
+        self.assertEqual([i for i, _ in out], [1, 0])
+        sent = self.stub.posts("/rerank")[0]["body"]
+        self.assertEqual(len(sent["documents"][0]), 4000)
+        self.assertEqual(sent["model"], "Qwen3-Reranker-0.6B-Q8")
+        self.assertEqual(sent["top_n"], 2)
+
+    def test_http_get_retries_429_once(self):
+        self.stub = ModelStub(get_statuses=(429, 200), get_body=b"ok")
+        body = kblib.http_get(self.stub.base + "/t/1.json", ua="frc-cad-reference/0.1 (personal research)",
+                              retry_429_wait=0)
+        self.assertEqual(body, b"ok")
+        gets = [r for r in self.stub.requests if r["method"] == "GET"]
+        self.assertEqual(len(gets), 2)
+        self.assertEqual(gets[0]["ua"], "frc-cad-reference/0.1 (personal research)")
+
+    def test_http_get_404_raises_not_found(self):
+        self.stub = ModelStub(get_statuses=(404,))
+        with self.assertRaises(kblib.NotFound):
+            kblib.http_get(self.stub.base + "/t/2.json", ua="x", retry_429_wait=0)
+
+
+if __name__ == "__main__":
+    unittest.main()
