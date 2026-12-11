@@ -1,0 +1,111 @@
+{
+ "facts": [
+  {
+   "id": "structure-thin-sheet-is-for-gussets",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "Aluminium sheet of 1/16 in to 0.090 in is used almost only for gussets and bellypans, not for load-bearing structure.",
+   "value": {
+    "min": 0.0625,
+    "max": 0.09,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Aluminum \u203a Sheet Thickness"
+    }
+   ]
+  },
+  {
+   "id": "structure-quarter-inch-for-high-load",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "Quarter-inch aluminium plate is the default for high-load structural parts such as pivot plates; 1/8 in covers most other structural plates and gussets.",
+   "value": {
+    "typical": 0.25,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Aluminum \u203a Sheet Thickness"
+    }
+   ]
+  },
+  {
+   "id": "structure-6061-default-7075-cots",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "Custom aluminium parts are 6061-T6; 7075 appears mainly in COTS hex shafts and gears.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Aluminum \u203a Alloy"
+    }
+   ]
+  },
+  {
+   "id": "structure-polycarb-outside-frame",
+   "topic": "structure",
+   "mechanism_kind": "intake-ground",
+   "statement": "Structure that sits outside the frame perimeter (intakes) is 1/4 in polycarbonate or SRPP rather than aluminium, which bends or fails catastrophically when hit there.",
+   "value": {
+    "typical": 0.25,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Aluminum and \u203a Polycarbonate"
+    },
+    {
+     "url": "https://frcdesign.org/learning-course/stage2/2c/robustness/",
+     "where": "Robustness \u203a Main Structure (1/4 in polycarbonate plates)"
+    }
+   ]
+  },
+  {
+   "id": "structure-no-threadlocker-on-polycarb",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "Never use threadlocker on fasteners near polycarbonate (it cracks the plate); SRPP tolerates it.",
+   "value": null,
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Polycarbonate; \u203a SRPP"
+    }
+   ]
+  },
+  {
+   "id": "structure-polycarb-real-thickness",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "Quarter-inch polycarbonate is sometimes supplied as 6 mm (0.236 in); size slots and spacers from the actual stock thickness.",
+   "value": {
+    "typical": 6,
+    "unit": "mm"
+   },
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Polycarbonate \u203a Sheet Thickness"
+    }
+   ]
+  }
+ ]
+}

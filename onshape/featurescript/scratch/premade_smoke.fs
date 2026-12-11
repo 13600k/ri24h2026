@@ -17,8 +17,8 @@ SurfaceText::import(path : "cfec40e2b66bb4ddb2f3414b/445b3f746606cda805096d93/7a
 Primitive::import(path : "9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3", version : "d51b836621b88ea402bba068");
 
 // Smoke test for every premade feature in onshape/catalog/features.json, called through its generated wrapper.
-// Source of truth: onshape/featurescript/premade_smoke.fs. Pushed to the scratch document (registry "scratch"),
-// never to the robot. Each case builds its own fixture in its own cell of the XY plane, calls the wrapper with only
+// Source of truth: onshape/featurescript/scratch/premade_smoke.fs. Pushed to the Scratch document (registry "scratch"),
+// never to a robot. Each case builds its own fixture in its own cell of the XY plane, calls the wrapper with only
 // the selections and the parameters it changes, then checks that the call changed something.
 // The feature fails with one message that names every failing case, so one push shows them all.
 

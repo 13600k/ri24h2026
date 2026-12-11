@@ -3,9 +3,9 @@
 ## The command
 
 ```sh
-node scripts/onshape_push.mjs --file onshape/featurescript/<x>.fs \
+node scripts/onshape_push.mjs --file onshape/featurescript/<robot>/<x>.fs \
   --url <Feature Studio URL from registry.json> \
-  --partstudio <Part Studio URL> --shots screenshots/<x>
+  --partstudio <Part Studio URL> --shots screenshots/<robot>/<x>
 ```
 
 It prints `{"ok": bool, "errors": [str], "screenshots": [path]}` and exits 0 when ok, 2 on errors, 1 on bad arguments. `--url` must be a workspace URL (`/w/`). `--shots` needs `--partstudio`.
@@ -28,7 +28,7 @@ node scripts/onshape_add_features.mjs --partstudio <Part Studio URL> --name "<Fe
 
 The push script rejects a file whose premade wrapper blocks are stale ([premade features](premade-features.md)); run `node scripts/premade.mjs sync <file>` first.
 
-Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
+Screenshots go under `screenshots/<robot>/<subsystem>/`, which is gitignored.
 
 ## What the script does (so you can do it by hand with Playwright MCP)
 

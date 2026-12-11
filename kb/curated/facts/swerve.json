@@ -1,0 +1,114 @@
+{
+ "facts": [
+  {
+   "id": "swerve-frame-tube-eighth-wall",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "Drivetrain outer frame tubes have 1/8 in walls, not 1/16 in, because they take the collision loads.",
+   "value": {
+    "typical": 0.125,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/design-handbook/structure/materials/",
+     "where": "Materials \u203a Aluminum \u203a Sheet Thickness (outer frame tubes)"
+    },
+    {
+     "url": "https://frcdesign.org/mechanism-examples/drivebase/swerve/2910_2023_dt/",
+     "where": "Behind the Design \u203a Rigidity (1/8 in box tube)",
+     "robot": "2910-2023"
+    }
+   ]
+  },
+  {
+   "id": "swerve-bellypan-squares-frame",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "The bellypan is structural: it holds the frame rails parallel, and it carries pre-drilled mounting holes for every major electronic component.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/mechanism-examples/drivebase/swerve/2910_2023_dt/",
+     "where": "Behind the Design \u203a Rigidity; \u203a Electrical",
+     "robot": "2910-2023"
+    }
+   ]
+  },
+  {
+   "id": "swerve-pocketed-bellypan",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "Pocketing a bellypan saves about 3-4 lb and gives zip-tie points for wiring, at the cost of machining time.",
+   "value": {
+    "min": 3,
+    "max": 4,
+    "unit": "lb"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1e/exercise3/",
+     "where": "Exercise 3: Bellypan Pocketing"
+    },
+    {
+     "url": "https://frcdesign.org/mechanism-examples/drivebase/swerve/2910_2023_dt/",
+     "where": "Behind the Design \u203a Electrical (pocketed bellypan)",
+     "robot": "2910-2023"
+    }
+   ]
+  },
+  {
+   "id": "swerve-rail-wire-holes",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "Frame rails near the power distribution board get wire pass-through holes, lined with rubber grommets, so wiring stays low in the bellypan.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/mechanism-examples/drivebase/swerve/2910_2023_dt/",
+     "where": "Behind the Design \u203a Electrical",
+     "robot": "2910-2023"
+    }
+   ]
+  },
+  {
+   "id": "swerve-master-variables-chassis",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "A master-variables table (module-to-module width and length, bumper ground clearance) lets the whole robot re-size from one place; 469 2026, a team reference rather than a best-practice example, set 29 in x 25 in and 1.75 in clearance this way.",
+   "era": "modern",
+   "confidence": "low",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",
+     "where": "masterVariables: chassisWidth 29 in, chassisLength 25 in, bumperGroundClearance 1.75 in",
+     "robot": "469-2026"
+    }
+   ]
+  },
+  {
+   "id": "swerve-mk5n-low-gear-for-acceleration",
+   "topic": "drivebase",
+   "mechanism_kind": "swerve",
+   "statement": "4946 ran SDS MK5n in the lowest of its three gear settings: the middle setting lacked start-up acceleration and loaded the motors toward brownout.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/uploads/short-url/nWiDkvSQfQe6ZgjU9INeJJjfAMB.pdf",
+     "where": "binder p.4 Drivetrain",
+     "robot": "4946-2026"
+    }
+   ]
+  }
+ ]
+}

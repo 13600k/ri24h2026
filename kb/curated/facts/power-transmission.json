@@ -1,0 +1,115 @@
+{
+ "facts": [
+  {
+   "id": "pt-htd-5mm-belts",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "FRC timing belts are 5 mm pitch HTD, 9 mm wide for light loads and 15 mm for heavy ones; belt length is 5 mm times the tooth count.",
+   "value": {
+    "typical": 5,
+    "unit": "mm"
+   },
+   "era": "any",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1b/belts/",
+     "where": "Belt and Pulley Basics \u203a Types of Belt"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "BOM: HTD 5 mm pulleys, 9 mm wide (rollers) and 15 mm wide (rotor drive)",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "pt-centre-distance-from-belt",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "Set pulley centre distances from a stock belt size (BeltCTC_5mm in the layout sketch) instead of choosing a distance and rounding the belt.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1b/belts/",
+     "where": "Modeling Belt Transmissions, steps 5-7"
+    }
+   ]
+  },
+  {
+   "id": "pt-half-inch-hex",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "Driven shafts are 1/2 in (or 3/8 in) hex measured across flats; rounded hex (13.75 mm OD) runs in round-bore bearings for easier assembly.",
+   "value": {
+    "typical": 0.5,
+    "unit": "in"
+   },
+   "era": "any",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1b/shafts-bearings/",
+     "where": "Shafts; Bearings"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "BOM: WCP-0914 1/2 in rounded hex in a dozen lengths",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "pt-flanged-hex-bearing-size",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "The standard 1/2 in hex flanged bearing (FR8ZZ) is 1.125 in OD by 0.313 in wide; plate bores and spacer stacks are sized from it.",
+   "value": {
+    "typical": 1.125,
+    "unit": "in"
+   },
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "BOM: 45x FR8ZZ-HexHD in the intake alone",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "pt-20dp-gears",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "COTS spur gears are 20 DP aluminium on 1/2 in hex; motor pinions are 12 T on spline bores.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "BOM: 217-xxxx 20 DP gears 22-72 T; WCP 12 T SplineXS pinions",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "pt-bushings-for-slow-pivots",
+   "topic": "power-transmission",
+   "mechanism_kind": null,
+   "statement": "Slow pivots and linkage joints use bronze or acetal bushings on shoulder bolts or shafts instead of bearings, to save space.",
+   "value": null,
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1b/shafts-bearings/",
+     "where": "Bushings"
+    }
+   ]
+  }
+ ]
+}

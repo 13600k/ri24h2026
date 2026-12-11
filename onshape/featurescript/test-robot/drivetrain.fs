@@ -4,10 +4,10 @@ Kraken::import(path : "15710549e439233462c28b22/d30a4e26d86f871b72651e91/1dc57d7
 Primitive::import(path : "9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3", version : "d51b836621b88ea402bba068");
 TubeConverter::import(path : "95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/7f62400703032fab9a7a3320", version : "fd1a825a7ff078f0d72ff512");
 
-// Drivetrain frame for the ri24h2026 robot.
-// Source of truth: onshape/featurescript/drivetrain.fs in the repo. Push with scripts/onshape_push.mjs; do not edit in Onshape.
+// Drivetrain frame for the Test Robot document (registry robots.test-robot): a test design, not a real robot.
+// Source of truth: onshape/featurescript/test-robot/drivetrain.fs in the repo. Push with scripts/onshape_push.mjs; do not edit in Onshape.
 // Premade features (onshape/catalog/features.json) are called through the generated wrappers at the end of this file;
-// after changing an import, run node scripts/premade.mjs sync onshape/featurescript/drivetrain.fs.
+// after changing an import, run node scripts/premade.mjs sync onshape/featurescript/test-robot/drivetrain.fs.
 // Robot coordinates: origin at the frame centre on the frame's bottom plane, +Z up, front of the robot = -Y.
 
 const OUTER_SIZE_BOUNDS = { (meter) : [0.25, 0.6858, 1.5], (inch) : 27 } as LengthBoundSpec;

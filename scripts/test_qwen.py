@@ -109,6 +109,16 @@ class QwenTests(unittest.TestCase):
         self.assertEqual(urls, ["data:image/png;base64," +
                                 base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode()])
 
+    def test_chat_extra_fields_reach_the_request_body(self):
+        from unittest import mock
+        self.start()
+        sys.path.insert(0, str(QWEN.parent))
+        import qwen
+        with mock.patch.dict(os.environ, {k: self.env[k] for k in ("QWEN_BASE_URL", "DERBY_API_KEY", "QWEN_SLOT_DIR")}):
+            self.assertEqual(qwen.chat("hi", extra={"reasoning_effort": "none"}), "stub-reply")
+        self.assertEqual(self.stub.requests[-1]["body"]["reasoning_effort"], "none")
+        self.assertEqual(self.stub.requests[-1]["body"]["model"], qwen.DEFAULT_MODEL)
+
     def test_never_more_than_two_concurrent(self):
         self.start(delay=1.0)
         procs = [subprocess.Popen([sys.executable, str(QWEN)], stdin=subprocess.PIPE,

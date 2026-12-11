@@ -1,0 +1,9 @@
+{
+ "videos": [
+  {
+   "url": "https://www.youtube.com/watch?v=GBdY-TMNkeI",
+   "crop": "iw*0.73:ih*0.74:iw*0.005:ih*0.135",
+   "threshold": 0.1
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "note": "Robots chosen for browser-only studies (0 API calls, at most 5 per session). status: todo | studied | awaiting-link | inaccessible.",
+ "robots": [
+  {
+   "key": "4946-2026",
+   "team": 4946,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+   "why": "The Alpha Dogs, 2026 Houston finalist; the user's 'very complex yet functional' reference robot",
+   "status": "studied"
+  },
+  {
+   "key": "469-2026",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",
+   "why": "Team 469 (the user's team) 2026 robot CORNELIUS XXVI, version 'V16 post troy' (read-only); top assembly 469_2026A_0000 with GEO layout and masterVariables. Team reference, not best practice: much of it was designed by the user.",
+   "status": "studied"
+  },
+  {
+   "key": "469-2026-int-mk2",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/62c6c2bf830ecbdb71050f87/w/d73ad9331f3cff7dcbf85e4b/e/1a0a5d6da83eb0cbff2e7a73",
+   "why": "469 2026 intake MK2 (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-sht-mk2",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/939717633d345ec731477153/w/715053ecfcf13ad0f54ae867/e/18e050632a4ac340fe11e3ec",
+   "why": "469 2026 shooter MK2 (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-dtn",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/e9aae24fd03ac4d30c02feca/w/694eeb1c2198496cfebcafe8/e/e668a21558eb011bc29b8281",
+   "why": "469 2026 drivetrain (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026-concepts",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/8c2d2eb7a36d63e4b5d3fb3f/w/885dcd469f8ec2c03a80d67b/e/c849a859055df79e6d204e97",
+   "why": "469 2026 concept sketches (team workspace: study a version, never the /w/)",
+   "status": "todo"
+  },
+  {
+   "key": "3005-2024",
+   "team": 3005,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0",
+   "why": "RoboChargers 2024 robot: the High Fidelity Block CAD talk's example; block CAD is linked from their CD release",
+   "status": "studied"
+  },
+  {
+   "key": "1678-2024",
+   "team": 1678,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944",
+   "why": "Citrus Circuits 2024: elite team, vehicle-coordinate convention, round tube with tube nuts",
+   "status": "todo"
+  },
+  {
+   "key": "6328-2024",
+   "team": 6328,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/9835aac8853d62a08e3c07ca/w/f30aeffcca5908da5dfd5c99/e/f183765154c242ac19e7644d",
+   "why": "Mechanical Advantage 2024: Open Alliance build thread explains the design decisions",
+   "status": "todo"
+  },
+  {
+   "key": "1690-2025",
+   "team": 1690,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/76609fe05a6594c5f9c4062a/w/437a97728f1629348e9dd7cf/e/465d3a35c190dab8355f1e5c",
+   "why": "Orbit 2025: most-viewed CAD release on Chief Delphi",
+   "status": "todo"
+  },
+  {
+   "key": "2910-2023",
+   "team": 2910,
+   "year": 2023,
+   "url": "https://cad.onshape.com/documents/28a885d3b8ad7de567efebbd/w/33b7dd39d54ec1ab15f2e2aa/e/3a56292a14fcabb1906c6575",
+   "why": "Jack in the Bot 2023: CAD plus tech binder; MK4i swerve drivebase featured on frcdesign.org",
+   "status": "todo"
+  },
+  {
+   "key": "971-2026",
+   "team": 971,
+   "year": 2026,
+   "url": "https://frc971.onshape.com/documents/cabaa0c1c77517916df80783/w/48cb057db38a03cc202ff44e/e/96844befd4591dac162d657b",
+   "why": "Spartan Robotics 2026: highly custom mechanisms",
+   "status": "todo"
+  },
+  {
+   "key": "kyle-dumper",
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/3f2c86345b72bf6a5b9f9ccf/v/7ebbed769b350ad636e2837b/e/4c56f094b6ad44e217e54222",
+   "status": "studied",
+   "why": "Kyle's design: the user's pick for good high-fidelity block CAD usage and very good design practice overall. Study the July 19th version: later Onshape updates may have broken the document."
+  }
+ ]
+}

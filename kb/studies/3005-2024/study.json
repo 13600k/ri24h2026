@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "key": "3005-2024",
+ "url": "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0",
+ "takenAt": "2026-12-11T21:06:46.610Z",
+ "tabs": [
+  {
+   "name": "3005 2024: FULL ROBOT",
+   "eid": "b1639093afdfd702347929f0",
+   "type": "assembly"
+  },
+  {
+   "name": "3A35: Pivot Sprocket Drawing 1",
+   "eid": "db76caf15c0befc4c174366f",
+   "type": "other"
+  }
+ ],
+ "mainAssembly": "3005 2024: FULL ROBOT",
+ "instances": [
+  {
+   "name": "1: Drivetrain <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "3: Launcher <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "4: Pivot <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "5: Diverter <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "2: Intake <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "9: Bumpers <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": true
+  },
+  {
+   "name": "7: Telescoping Climber <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  }
+ ],
+ "bom": [],
+ "features": {},
+ "variables": [],
+ "shots": [
+  {
+   "file": "kb/media/studies/3005-2024/main-iso.png",
+   "view": "iso",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/main-front.png",
+   "view": "front",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/main-right.png",
+   "view": "right",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/main-top.png",
+   "view": "top",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/1-drivetrain-iso.png",
+   "view": "iso",
+   "subject": "1: Drivetrain"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/1-drivetrain-front.png",
+   "view": "front",
+   "subject": "1: Drivetrain"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/3-launcher-iso.png",
+   "view": "iso",
+   "subject": "3: Launcher"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/3-launcher-front.png",
+   "view": "front",
+   "subject": "3: Launcher"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/4-pivot-iso.png",
+   "view": "iso",
+   "subject": "4: Pivot"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/4-pivot-front.png",
+   "view": "front",
+   "subject": "4: Pivot"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/5-diverter-iso.png",
+   "view": "iso",
+   "subject": "5: Diverter"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/5-diverter-front.png",
+   "view": "front",
+   "subject": "5: Diverter"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/2-intake-iso.png",
+   "view": "iso",
+   "subject": "2: Intake"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/2-intake-front.png",
+   "view": "front",
+   "subject": "2: Intake"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/9-bumpers-iso.png",
+   "view": "iso",
+   "subject": "9: Bumpers"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/9-bumpers-front.png",
+   "view": "front",
+   "subject": "9: Bumpers"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/7-telescoping-climber-iso.png",
+   "view": "iso",
+   "subject": "7: Telescoping Climber"
+  },
+  {
+   "file": "kb/media/studies/3005-2024/7-telescoping-climber-front.png",
+   "view": "front",
+   "subject": "7: Telescoping Climber"
+  }
+ ],
+ "errors": [
+  "bom: locator.click: Timeout 30000ms exceeded."
+ ]
+}
