@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "onshape-featurescript": {
+      "type": "http",
+      "url": "https://fs-mcp.labs.onshape.app/mcp"
+    },
+    "onshape-api": {
+      "command": "sh",
+      "args": ["scripts/onshape-mcp.sh"]
+    }
+  }
+}
