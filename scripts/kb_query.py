@@ -53,19 +53,22 @@ def _reference_images(conn, cfg: kblib.Config, kind: str, n: int = 4) -> tuple:
     """Modern image chunks for a kind, studies first, then reranked against '<kind> reference CAD layout'."""
     rows = conn.execute(
         """SELECT i.path, COALESCE(i.caption, c.body), s.kind, r.team, r.year, i.view, c.heading,
-                  (s.kind = 'study' AND r.exemplar IS TRUE)
+                  (s.kind = 'study' AND r.exemplar IS TRUE), COALESCE(i.heading, '') LIKE '%%[overlapping variants]%%'
            FROM chunk c JOIN image i ON i.id = c.image_id JOIN source s ON s.id = c.source_id
            LEFT JOIN robot r ON r.id = COALESCE(i.robot_id, c.robot_id)
            LEFT JOIN mechanism m ON m.id = i.mechanism_id
            WHERE c.era IN ('modern', 'transition', 'any') AND (c.kinds && %s OR i.kinds && %s OR m.kind = %s)
              AND c.heading NOT LIKE '%%[superseded]%%'
-           ORDER BY (s.kind = 'study' AND r.exemplar IS TRUE) DESC, (s.kind = 'study') DESC, c.id LIMIT 30""",
+           ORDER BY (s.kind = 'study' AND r.exemplar IS TRUE) DESC,
+                    (COALESCE(i.heading, '') LIKE '%%[overlapping variants]%%') ASC, (s.kind = 'study') DESC, c.id
+           LIMIT 30""",
         ([kind], [kind], kind)).fetchall()
     note = None
     if len(rows) > n:
         try:
             ranked = kblib.rerank("%s reference CAD layout" % kind, [r[1] or "" for r in rows], cfg, top_n=len(rows))
-            tier = lambda i: 0 if rows[i][7] else (1 if rows[i][2] == "study" else 2)  # exemplar studies first
+            # exemplar studies first, whole-robot views of overlapping CAD variants last
+            tier = lambda i: 0 if rows[i][7] else (3 if rows[i][8] else (1 if rows[i][2] == "study" else 2))
             rows = [rows[i] for i, _ in sorted(ranked, key=lambda r: tier(r[0]))]
         except kblib.ModelError as exc:
             note = "rerank skipped: %s" % exc
@@ -94,7 +97,7 @@ def brief(conn, cfg: kblib.Config, kind: str, *, curated_dir: Optional[Path] = N
     out += ["", "## Reference images (open with Read)", ""]
     if note:
         out.append("> note: %s" % note)
-    for path, caption, skind, team, year, view, heading, _exemplar in images:
+    for path, caption, skind, team, year, view, heading, _exemplar, _overlap in images:
         who = "%s %s" % (team, year) if team else skind
         out.append("- %s  (%s, %s view)\n  %s" % (kb_db._abs_media(path), who, view or "?",
                                                  (caption or heading or "").replace("\n", " ")[:240]))

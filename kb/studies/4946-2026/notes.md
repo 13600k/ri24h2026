@@ -1,4 +1,7 @@
-<!-- kb: {"key": "4946-2026", "mechanisms": [
+<!-- kb: {"key": "4946-2026",
+ "subsystems": {"Intake v3": ["intake-ground"], "GAv3": ["indexer"], "!V5.0 Assembly Main": ["turret", "shooter"],
+                "Drivetrain": ["swerve", "indexer", "electronics"], "Upright Assembly": ["electronics"], "Bumpers": ["bumper"]},
+ "mechanisms": [
  {"kind": "swerve", "summary": "4x SDS MK5n, Kraken X60 drive + Kraken X44 steer per module, under a lightened bellypan",
   "params": {"modules": "SDS MK5n", "count": 4, "motors": [{"model": "Kraken X60", "n": 4, "role": "drive"}, {"model": "Kraken X44", "n": 4, "role": "steer"}]}},
  {"kind": "indexer", "summary": "spinning hopper floor (rotor/spindexer): large pocketed disc on a 10\" bearing, Kraken X60 through two 20 DP spur stages and a 30T-to-140T HTD 15 mm belt",

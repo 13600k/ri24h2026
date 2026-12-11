@@ -102,6 +102,7 @@ def upsert_image(conn, *, path: str, sha256: str, source_id: int, url=None, robo
                               caption_model, kinds)
            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
            ON CONFLICT (sha256) DO UPDATE SET
+             heading = COALESCE(EXCLUDED.heading, image.heading),
              robot_id = COALESCE(EXCLUDED.robot_id, image.robot_id),
              mechanism_id = COALESCE(EXCLUDED.mechanism_id, image.mechanism_id),
              view = COALESCE(EXCLUDED.view, image.view),

@@ -1,4 +1,7 @@
 <!-- kb: {"key": "469-2026", "role": "team-reference",
+ "subsystems": {"SHT0000": ["turret", "shooter"], "INT0000": ["intake-ground"],
+                "469_2026A_DTN_0000": ["swerve", "electronics", "bumper"], "DTN4481": ["electronics"],
+                "what": ["electronics"], "whit": ["electronics"]},
  "instances": {"SHT0000": "as-built", "INT0000": "as-built", "469_2026A_DTN_0000": "as-built", "DTN4481": "as-built",
                "what": "as-built", "whit": "as-built", "CLM0000": "excluded", "CLM1010": "excluded", "CLM5000": "excluded"},
  "mechanisms": [

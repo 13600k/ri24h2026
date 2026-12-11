@@ -248,7 +248,7 @@ class StudyVariantTests(DbTestCase):
                 "bom": [], "features": {}, "variables": [], "errors": [], "shots": shots}))
             (sdir / "notes.md").write_text(
                 '<!-- kb: {"key": "9002-2026", "mechanisms": [{"kind": "shooter", "summary": "V2 flywheel"}], '
-                '"role": "team-reference", '
+                '"role": "team-reference", "subsystems": {"SHT4000_V2": ["turret", "shooter"]}, '
                 '"instances": {"SHT4000_V2": "as-built", "SHT0000": "superseded", "CLM1010": "excluded", '
                 '"CLM0000": "excluded"}} -->\n# 9002\n\n## How it fits\n\nx\n')
             kb_ingest.ingest_study(self.conn, self.cfg, "9002-2026", studies_dir=Path(tmp), captions=False,
@@ -264,6 +264,11 @@ class StudyVariantTests(DbTestCase):
         self.assertEqual(self.conn.execute("SELECT exemplar, study_status FROM robot WHERE team = 9002").fetchone(),
                          (False, "studied"))  # a team reference is studied but not held up as an exemplar
         self.assertIn("[team reference]", by_subject["SHT4000_V2"])
+        kinds, mech = self.conn.execute(
+            "SELECT i.kinds, m.kind FROM image i LEFT JOIN mechanism m ON m.id = i.mechanism_id "
+            "WHERE i.heading LIKE '%%SHT4000_V2%%'").fetchone()
+        self.assertEqual(kinds[:2], ["turret", "shooter"])
+        self.assertEqual(mech, "shooter")  # the header's only mechanism is the shooter
         self.assertNotIn("CLM1010", by_subject)
         main_ctx = self.conn.execute("SELECT heading FROM image WHERE heading LIKE '%%main%%'").fetchone()[0]
         self.assertIn("[overlapping variants]", main_ctx)
@@ -290,7 +295,8 @@ class StudyReingestTests(DbTestCase):
             kb_ingest.caption_image = lambda path, context: cap
             try:
                 kb_ingest.ingest_study(self.conn, self.cfg, "9003-2025", studies_dir=Path(tmp), media_root=Path(tmp) / "m")
-                (sdir / "notes.md").write_text(notes % "Second draft replaces the first.")
+                (sdir / "notes.md").write_text((notes % "Second draft replaces the first.").replace(
+                    '"key": "9003-2025",', '"key": "9003-2025", "role": "team-reference",'))
                 kb_ingest.ingest_study(self.conn, self.cfg, "9003-2025", studies_dir=Path(tmp), media_root=Path(tmp) / "m")
             finally:
                 kb_ingest.caption_image = orig
@@ -298,6 +304,9 @@ class StudyReingestTests(DbTestCase):
         self.assertFalse(any("First draft" in b for b in bodies), bodies)
         self.assertTrue(any("Second draft" in b for b in bodies))
         self.assertEqual(kb_db.stats(self.conn)["chunks_by_type"].get("caption"), 1)
+        self.assertIn("[team reference]", self.conn.execute("SELECT heading FROM image").fetchone()[0])
+        self.assertIn("[team reference]",
+                      self.conn.execute("SELECT heading FROM chunk WHERE ctype = 'caption'").fetchone()[0])
 
 
 class CuratedTests(DbTestCase):

@@ -170,7 +170,7 @@ def _ordered_kinds(*groups) -> list:
 
 def store_image(conn, cfg: kblib.Config, src_path: Path, *, source_id: int, url: Optional[str], heading: str,
                 context: str, era: str, media_dir: str, robot_id=None, mechanism_id=None, view=None,
-                caption=None, media_root: Optional[Path] = None) -> Optional[int]:
+                caption=None, media_root: Optional[Path] = None, kinds: Optional[list] = None) -> Optional[int]:
     """Copy an image into kb/media, caption it, and index its caption chunk.
 
     caption: None = caption with Qwen now; a dict = use it; False = store the image without a caption.
@@ -192,7 +192,9 @@ def store_image(conn, cfg: kblib.Config, src_path: Path, *, source_id: int, url:
         caption = caption_image(dest, context)
     elif caption is False:  # caller decided: no caption for this image
         caption = None
-    kinds = _ordered_kinds(caption["kinds"] if caption else [], kblib.guess_kinds(context))
+    known = list(kinds or [])  # caller-supplied kinds (e.g. a study's subsystem map) lead, in their order
+    kinds = known + [k for k in _ordered_kinds(caption["kinds"] if caption else [], kblib.guess_kinds(context))
+                     if k not in known]
     image_id = kb_db.upsert_image(conn, path=rel, sha256=sha, source_id=source_id, url=url, robot_id=robot_id,
                                   mechanism_id=mechanism_id, view=view or (caption or {}).get("view"),
                                   heading=heading, caption=(caption or {}).get("caption"),
@@ -654,12 +656,19 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
         with ThreadPoolExecutor(max_workers=workers) as pool:
             caps = list(pool.map(lambda j: caption_image(j[0], j[2]), jobs))
     for (path, s, context), cap in zip(jobs, caps):
-        kinds = kblib.guess_kinds(s.get("subject") or "")
+        kinds = list((header.get("subsystems") or {}).get(kblib.instance_base(s.get("subject") or ""), [])) \
+            or kblib.guess_kinds(s.get("subject") or "")
         mech = next((mech_ids[k] for k in kinds if k in mech_ids), None)
         if store_image(conn, cfg, path, source_id=src, url=study["url"], heading=s["heading"],
                        context=context, era=era, media_dir="studies", robot_id=robot_id, mechanism_id=mech,
-                       view=s.get("view"), caption=cap if cap else False, media_root=media_root) is not None:
+                       view=s.get("view"), caption=cap if cap else False, media_root=media_root,
+                       kinds=kinds) is not None:
             out["images"] += 1
+    # captions are keyed on "<image heading> › image <sha8>": drop ones left behind by relabelled images
+    live = [h for (h,) in conn.execute(
+        "SELECT c.heading FROM chunk c JOIN image i ON i.id = c.image_id WHERE c.source_id = %s AND c.ctype = 'caption' "
+        "AND c.heading LIKE i.heading || ' › image %%'", (src,)).fetchall()]
+    conn.execute("DELETE FROM chunk WHERE source_id = %s AND ctype = 'caption' AND NOT (heading = ANY(%s))", (src, live))
     if robot_id is not None:
         kb_db.mark_studied(conn, robot_id, exemplar=not team_ref)
     return out

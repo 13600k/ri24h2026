@@ -722,6 +722,10 @@ def validate_study(text: str) -> List[str]:
                 problems.append("header: mechanisms[%d].params must be an object" % i)
     if head.get("role", "exemplar") not in STUDY_ROLES:
         problems.append("header: role must be one of " + ", ".join(STUDY_ROLES))
+    subs = head.get("subsystems", {})
+    if not isinstance(subs, dict) or any(not isinstance(v, list) or any(k not in MECHANISM_KINDS for k in v)
+                                         for v in subs.values()):
+        problems.append("header: subsystems must map subassembly names to lists of MECHANISM_KINDS")
     inst = head.get("instances", {})
     if not isinstance(inst, dict) or any(v not in INSTANCE_STATUSES for v in inst.values()):
         problems.append("header: instances must map subassembly names to one of " + ", ".join(INSTANCE_STATUSES))
