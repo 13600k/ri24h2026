@@ -15,3 +15,6 @@ screenshots/
 # Node
 node_modules/
 .playwright-mcp/
+
+# Third-party FeatureScript source read from public Onshape documents (reference only, not ours to redistribute)
+onshape/vendor/

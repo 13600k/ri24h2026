@@ -2,9 +2,12 @@ FeatureScript 3132;
 import(path : "onshape/std/common.fs", version : "3132.0");
 Kraken::import(path : "15710549e439233462c28b22/d30a4e26d86f871b72651e91/1dc57d78f0c1662b9387c89f", version : "93f98811d4bb92ae23b8a78a");
 Primitive::import(path : "9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3", version : "d51b836621b88ea402bba068");
+TubeConverter::import(path : "95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/7f62400703032fab9a7a3320", version : "fd1a825a7ff078f0d72ff512");
 
 // Drivetrain frame for the ri24h2026 robot.
 // Source of truth: onshape/featurescript/drivetrain.fs in the repo. Push with scripts/onshape_push.mjs; do not edit in Onshape.
+// Premade features (onshape/catalog/features.json) are called through the generated wrappers at the end of this file;
+// after changing an import, run node scripts/premade.mjs sync onshape/featurescript/drivetrain.fs.
 // Robot coordinates: origin at the frame centre on the frame's bottom plane, +Z up, front of the robot = -Y.
 
 const OUTER_SIZE_BOUNDS = { (meter) : [0.25, 0.6858, 1.5], (inch) : 27 } as LengthBoundSpec;
@@ -55,10 +58,10 @@ export const drivetrainFrame = defineFeature(function(context is Context, id is 
 
         // Front and back rails run the full width along X; the side rails fit between them along Y.
         const rails = [
-                { "name" : "Front rail", "lo" : vector(-half, -half), "hi" : vector(half, -half + w), "axis" : 0 },
-                { "name" : "Back rail", "lo" : vector(-half, half - w), "hi" : vector(half, half), "axis" : 0 },
-                { "name" : "Left rail", "lo" : vector(-half, -half + w), "hi" : vector(-half + w, half - w), "axis" : 1 },
-                { "name" : "Right rail", "lo" : vector(half - w, -half + w), "hi" : vector(half, half - w), "axis" : 1 }
+                { "name" : "Front rail", "lo" : vector(-half, -half), "hi" : vector(half, -half + w) },
+                { "name" : "Back rail", "lo" : vector(-half, half - w), "hi" : vector(half, half) },
+                { "name" : "Left rail", "lo" : vector(-half, -half + w), "hi" : vector(-half + w, half - w) },
+                { "name" : "Right rail", "lo" : vector(half - w, -half + w), "hi" : vector(half, half - w) }
             ];
         for (var i = 0; i < size(rails); i += 1)
         {
@@ -88,28 +91,22 @@ export const drivetrainFrame = defineFeature(function(context is Context, id is 
         instantiate(context, motors);
     });
 
-/** A hollow rectangular tube from rail.lo to rail.hi (in XY), from z = 0 to `height`, open at both ends of `rail.axis`. */
+/**
+ * A box-tube rail from rail.lo to rail.hi (in XY), from z = 0 to `height`: a solid blank that the premade Tube Converter
+ * shells to `wall` along its longest edges and drills with the standard hole pattern. The part keeps rail.name.
+ * qCreatedBy(id + "outer", EntityType.BODY) still finds the rail afterwards.
+ */
 function boxTube(context is Context, id is Id, rail is map, height is ValueWithUnits, wall is ValueWithUnits)
 {
-    const lo = vector(rail.lo[0], rail.lo[1], 0 * meter);
-    const hi = vector(rail.hi[0], rail.hi[1], height);
-    fCuboid(context, id + "outer", { "corner1" : lo, "corner2" : hi });
-
-    // Shrink across the tube; overshoot along it so both ends come out open.
-    var innerLo = lo + vector(wall, wall, wall);
-    var innerHi = hi - vector(wall, wall, wall);
-    innerLo[rail.axis] = lo[rail.axis] - wall;
-    innerHi[rail.axis] = hi[rail.axis] + wall;
-    fCuboid(context, id + "inner", { "corner1" : innerLo, "corner2" : innerHi });
-    opBoolean(context, id + "hollow", {
-                "tools" : qCreatedBy(id + "inner", EntityType.BODY),
-                "targets" : qCreatedBy(id + "outer", EntityType.BODY),
-                "operationType" : BooleanOperationType.SUBTRACTION
+    fCuboid(context, id + "outer", {
+                "corner1" : vector(rail.lo[0], rail.lo[1], 0 * meter),
+                "corner2" : vector(rail.hi[0], rail.hi[1], height)
             });
-    setProperty(context, {
-                "entities" : qCreatedBy(id + "outer", EntityType.BODY),
-                "propertyType" : PropertyType.NAME,
-                "value" : rail.name
+    tubeConverter(context, id + "tube", {
+                "body" : qCreatedBy(id + "outer", EntityType.BODY),
+                "wall" : wall,
+                "is_custom_name" : true,
+                "custom_name" : rail.name
             });
 }
 
@@ -122,24 +119,113 @@ function wireHole(context is Context, id is Id, top is Vector, height is ValueWi
     const sketch = newSketchOnPlane(context, id + "location", { "sketchPlane" : plane(top, vector(0, 0, 1)) });
     skPoint(sketch, "point", { "position" : vector(0, 0) * inch });
     skSolve(sketch);
-    Primitive::primitive(context, id + "cut", {
+    primitive(context, id + "cut", {
                 "operationType" : NewBodyOperationType.REMOVE,
                 "shape" : Primitive::PrimitiveShape.CYLINDER,
-                "diameter" : WIRE_HOLE_DIAMETER, "width" : 2 * inch, "height" : 1 * inch, "size" : 1 * inch,
+                "diameter" : WIRE_HOLE_DIAMETER,
                 "location" : qCreatedBy(id + "location", EntityType.VERTEX),
-                "index" : 4,
-                "endBound" : BoundingType.BLIND, "oppositeDirection" : false, "depth" : 4 * height,
-                "endBoundEntityFace" : qNothing(), "endBoundEntityBody" : qNothing(), "endBoundEntityVertex" : qNothing(),
-                "hasOffset" : false, "offsetDistance" : 1 * inch, "offsetOppositeDirection" : false,
-                "startOffset" : false, "startOffsetBound" : Primitive::StartOffsetType.BLIND, "startOffsetDistance" : 1 * inch,
-                "startOffsetOppositeDirection" : false, "startOffsetEntity" : qNothing(),
-                "angle" : 0 * degree, "angleReference" : qNothing(), "symmetric" : true,
-                "hasSecondDirection" : false, "secondDirectionBound" : BoundingType.BLIND, "secondDirectionOppositeDirection" : true,
-                "secondDirectionDepth" : 1 * inch, "secondDirectionBoundEntityFace" : qNothing(),
-                "secondDirectionBoundEntityBody" : qNothing(), "secondDirectionBoundEntityVertex" : qNothing(),
-                "hasSecondDirectionOffset" : false, "secondDirectionOffsetDistance" : 1 * inch,
-                "secondDirectionOffsetOppositeDirection" : false,
-                "defaultScope" : false, "booleanScope" : target
+                "depth" : 4 * height,
+                "symmetric" : true,
+                "booleanScope" : target
             });
     opDeleteBodies(context, id + "deleteLocation", { "entities" : qCreatedBy(id + "location", EntityType.BODY) });
 }
+
+// BEGIN premade tube-converter (generated by scripts/premade.mjs sync from onshape/catalog/features.json; do not edit)
+/**
+ * Tube Converter (Julia's Featurescripts / V182 / Tube Converter): Convert a solid prism-ish to an optionally hole-patterned tube.
+ * Calls TubeConverter::myFeature with every parameter at its default; `overrides` replaces any of them by name.
+ */
+function tubeConverter(context is Context, id is Id, overrides is map)
+{
+    var definition = {
+            "body" : qNothing(),
+            "wall" : 0.125 * inch,
+            "do_holes" : true,
+            "directionHint" : qNothing(),
+            "excRegions" : qNothing(),
+            "TwoInStyle" : TubeConverter::TwoInStyle.CITRUS,
+            "OneInStyle" : TubeConverter::OneInStyle.ONEROW,
+            "mike" : false,
+            "holeSpacing" : 0.5 * inch,
+            "rowDist" : 1 * inch,
+            "myHoleSize" : 0.196 * inch,
+            "holeMargin" : 0 * inch,
+            "patternBase" : TubeConverter::PatternBase.CENTERED,
+            "fixedFace" : qNothing(),
+            "patternOfs" : 0 * inch,
+            "marginOffset" : 0 * inch,
+            "maxStyle" : TubeConverter::MAXStyle.NORMAL,
+            "is_custom_name" : false,
+            "custom_name" : "",
+            "is_metric_name" : false
+        };
+    for (var entry in overrides)
+    {
+        if (definition[entry.key] == undefined)
+        {
+            throw regenError("tubeConverter: unknown parameter " ~ entry.key);
+        }
+        definition[entry.key] = entry.value;
+    }
+    TubeConverter::myFeature(context, id, definition);
+}
+// END premade tube-converter
+
+// BEGIN premade primitive (generated by scripts/premade.mjs sync from onshape/catalog/features.json; do not edit)
+/**
+ * Primitive (robot-code (FRCDesignApp FeatureScripts) / primitive.fs): Sketch-free cylinder, rectangle or square extrude at a point.
+ * Calls Primitive::primitive with every parameter at its default; `overrides` replaces any of them by name.
+ */
+function primitive(context is Context, id is Id, overrides is map)
+{
+    var definition = {
+            "operationType" : NewBodyOperationType.NEW,
+            "shape" : Primitive::PrimitiveShape.CYLINDER,
+            "diameter" : 1 * inch,
+            "width" : 2 * inch,
+            "height" : 1 * inch,
+            "size" : 1 * inch,
+            "location" : qNothing(),
+            "index" : 4,
+            "endBound" : BoundingType.BLIND,
+            "oppositeDirection" : false,
+            "depth" : 2 * inch,
+            "endBoundEntityFace" : qNothing(),
+            "endBoundEntityBody" : qNothing(),
+            "endBoundEntityVertex" : qNothing(),
+            "hasOffset" : false,
+            "offsetDistance" : 1 * inch,
+            "offsetOppositeDirection" : false,
+            "startOffset" : false,
+            "startOffsetBound" : Primitive::StartOffsetType.BLIND,
+            "startOffsetDistance" : 1 * inch,
+            "startOffsetOppositeDirection" : false,
+            "startOffsetEntity" : qNothing(),
+            "angle" : 0 * degree,
+            "angleReference" : qNothing(),
+            "symmetric" : false,
+            "hasSecondDirection" : false,
+            "secondDirectionBound" : BoundingType.BLIND,
+            "secondDirectionOppositeDirection" : true,
+            "secondDirectionDepth" : 1 * inch,
+            "secondDirectionBoundEntityFace" : qNothing(),
+            "secondDirectionBoundEntityBody" : qNothing(),
+            "secondDirectionBoundEntityVertex" : qNothing(),
+            "hasSecondDirectionOffset" : false,
+            "secondDirectionOffsetDistance" : 1 * inch,
+            "secondDirectionOffsetOppositeDirection" : false,
+            "defaultScope" : false,
+            "booleanScope" : qNothing()
+        };
+    for (var entry in overrides)
+    {
+        if (definition[entry.key] == undefined)
+        {
+            throw regenError("primitive: unknown parameter " ~ entry.key);
+        }
+        definition[entry.key] = entry.value;
+    }
+    Primitive::primitive(context, id, definition);
+}
+// END premade primitive

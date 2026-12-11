@@ -1,199 +1,851 @@
 {
+  "origin-cube": {
+    "name": "Origin Cube",
+    "toolbar": true,
+    "source": "Origin Cube / V16.4 / Origin Cube",
+    "description": "Places an Origin Cube in a part studio, plus optional FRC design functions and constants (C-C calculators, bolt hole sizes, common FRC dimensions) for the Part Studio's variables.",
+    "alias": "OriginCube",
+    "wrapper": "originCube",
+    "symbol": "myFeature",
+    "did": "321c197a842fc5f1a29e6621",
+    "vid": "2565d082d3d8c8e592d34548",
+    "eid": "c66db2b954da7f29d438195a",
+    "microversion": "47bccffc590fcc453c6e360f",
+    "import": "OriginCube::import(path : \"321c197a842fc5f1a29e6621/2565d082d3d8c8e592d34548/c66db2b954da7f29d438195a\", version : \"47bccffc590fcc453c6e360f\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "shape": "OriginCube::OriginType.Cube",
+      "gLoc": "OriginCube::GroundLocation.Top",
+      "MCEnabled": "true",
+      "AllFunctions": "true",
+      "BELT3": "false",
+      "BELT5": "false",
+      "BELTRT25": "false",
+      "CHAIN25": "false",
+      "CHAIN35": "false",
+      "GEAR20": "false",
+      "GEAR32": "false",
+      "AllVariables": "true",
+      "BoltVariables": "false",
+      "HeatsetInserts": "false",
+      "FRCRelated": "false",
+      "advOptions": "false",
+      "locationOverride": "false",
+      "shapeSize": "2 * inch"
+    },
+    "purpose": "Puts a 2 in origin cube (or sphere) part at the world origin with a mate connector, and defines FRC helper variables and functions (bolt and clearance hole sizes, chain and gear C-C calculators) in the Part Studio.",
+    "requiredSelections": [],
+    "frcUse": "First feature of a hand-built Part Studio. In agent-owned studios it adds a part that ends up in the BOM count, so only use it when its variables are wanted.",
+    "gotchas": [
+      "Meant to be the first feature: warns when other bodies already exist (unless locationOverride).",
+      "The cube is a real part (excluded from BOM, near-zero density)."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "originCube(context, id + \"origin\", {});"
+  },
+  "spur-gear": {
+    "name": "Spur gear",
+    "toolbar": true,
+    "source": "Spur Gear - Custom feature / 1.173 / Spur gear Feature Studio",
+    "description": "Creates a spur or helical gear with optional center hole and keyway.",
+    "alias": "SpurGear",
+    "wrapper": "spurGear",
+    "symbol": "SpurGear",
+    "did": "5742c8cde4b06c68b362d748",
+    "vid": "1db29081376c095cf10e2a3d",
+    "eid": "01a666571e625f8b819fd75b",
+    "microversion": "51a90a6a7be5af507d9e2ebf",
+    "import": "SpurGear::import(path : \"5742c8cde4b06c68b362d748/1db29081376c095cf10e2a3d/01a666571e625f8b819fd75b\", version : \"51a90a6a7be5af507d9e2ebf\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "center": "qNothing()",
+      "gearDepth": "5 * millimeter",
+      "flipGear": "false",
+      "symmetric": "false",
+      "numTeeth": "25",
+      "GearInputType": "SpurGear::GearInputType.MODULE",
+      "module": "1 * millimeter",
+      "diametralPitch": "25.400000000000002",
+      "circularPitch": "3.141592653589793 * millimeter",
+      "pitchCircleDiameter": "25 * millimeter",
+      "pressureAngle": "20 * degree",
+      "rootFillet": "SpurGear::RootFilletType.THIRD",
+      "backlash": "0 * millimeter",
+      "dedendumFactor": "SpurGear::DedendumFactor.D250",
+      "offsetClearance": "0 * millimeter",
+      "offsetDiameter": "0 * millimeter",
+      "offsetAngle": "0 * degree",
+      "helical": "false",
+      "helixAngle": "15 * degree",
+      "handedness": "SpurGear::HelixDirection.CW",
+      "double": "false",
+      "chamfer": "false",
+      "chamferType": "SpurGear::GearChamferType.OFFSET_ANGLE",
+      "width": "0.5 * millimeter",
+      "width1": "0.5 * millimeter",
+      "oppositeDirection": "false",
+      "width2": "0.5 * millimeter",
+      "angle": "60 * degree",
+      "centerHole": "false",
+      "centerHoleDia": "10 * millimeter",
+      "key": "false",
+      "keyWidth": "3 * millimeter",
+      "keyHeight": "3 * millimeter"
+    },
+    "purpose": "Creates a spur or helical gear part (module, diametral or circular pitch) on a sketch point or mate connector, with optional bore and keyway.",
+    "requiredSelections": [
+      {
+        "param": "center",
+        "entities": "one sketch VERTEX or mate connector",
+        "meaning": "gear centre; the gear lies in that sketch plane"
+      }
+    ],
+    "frcUse": "Custom gears for intakes, turrets and arms. For COTS (WCP/REV/VEX 20DP) gears prefer the FRCDesignLib part so it matches the real hub.",
+    "gotchas": [
+      "Module is the default input type (GearInputType.MODULE, 1 mm); FRC 20 DP gears need \"GearInputType\" : SpurGear::GearInputType.DIAMETRAL_PITCH and \"diametralPitch\" : 20.",
+      "gearDepth is the face width, extruded from the sketch plane (flipGear / symmetric change the side)."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "spurGear(context, id + \"gear\", { \"center\" : point, \"numTeeth\" : 20 });"
+  },
+  "isogrid": {
+    "name": "Isogrid Pattern",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / Isogrid",
+    "description": "Cut an Isogrid pattern.",
+    "alias": "Isogrid",
+    "wrapper": "isogridPattern",
+    "symbol": "myFeature",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "0d7c22c952c5c2ee2cfb1e43",
+    "microversion": "af876715f824ca3c49680165",
+    "import": "Isogrid::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/0d7c22c952c5c2ee2cfb1e43\", version : \"af876715f824ca3c49680165\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "regions": "qNothing()",
+      "bodies": "qNothing()",
+      "edgeDir": "qNothing()",
+      "depth": "25 * millimeter",
+      "doHoles": "true",
+      "holeDia": "0.196 * inch",
+      "dimLen": "25 * millimeter",
+      "offsetUp": "false",
+      "rib": "0.125 * inch",
+      "fillet": "0.125 * inch",
+      "angle": "30 * degree"
+    },
+    "purpose": "Cuts a triangular isogrid pocket pattern (optionally with holes at the nodes) into the bodies you pass, laid out on the faces you pass.",
+    "requiredSelections": [
+      {
+        "param": "regions",
+        "entities": "planar FACE(s)",
+        "meaning": "where the grid is laid out"
+      },
+      {
+        "param": "bodies",
+        "entities": "BODY",
+        "meaning": "what gets cut"
+      }
+    ],
+    "frcUse": "Lightening flat plates (bellypans, electronics boards, gussets) with a uniform triangular pattern; Part Lighten is better when you want ribs along chosen lines.",
+    "gotchas": [
+      "depth defaults to 25 mm: the cut goes from the face into the body, so it cuts through thin plates.",
+      "edgeDir (a straight edge) sets the pattern direction; otherwise the face's own x axis."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "isogridPattern(context, id + \"iso\", { \"regions\" : topFace, \"bodies\" : plate });"
+  },
+  "motor-mounting": {
+    "name": "Motor Mounting",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / Motor mounting",
+    "description": "Create a motor mounting hole pattern.",
+    "alias": "MotorMounting",
+    "wrapper": "motorMounting",
+    "symbol": "motorMounting",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "f7d2fd67eee8b713d4a91fb3",
+    "microversion": "868a58171558c9291f1d3ef8",
+    "import": "MotorMounting::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/f7d2fd67eee8b713d4a91fb3\", version : \"868a58171558c9291f1d3ef8\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "origin": "qNothing()",
+      "pattern": "MotorMounting::MountingPattern.CIMLIKE",
+      "overrideBoss": "false",
+      "bossDia": "1.125 * inch",
+      "bossAdder": "0 * inch",
+      "numHoles": "MotorMounting::NumHoles.TWO",
+      "ventHoles": "false",
+      "clock": "30 * degree",
+      "angleRef": "qNothing()",
+      "merge": "qNothing()",
+      "flipExtrude": "false"
+    },
+    "purpose": "Cuts a motor's bolt pattern and centre boss clearance (CIM-like/Falcon/Kraken 2 in, 550, 775, BAG, VersaPlanetary, Sport, UltraPlanetary, MAXPlanetary, bearing hat) into plates at each origin point.",
+    "requiredSelections": [
+      {
+        "param": "origin",
+        "entities": "sketch VERTEX(es) or mate connector(s)",
+        "meaning": "motor axis; one pattern per point"
+      },
+      {
+        "param": "merge",
+        "entities": "BODY",
+        "meaning": "plates the holes are cut into (nothing is cut if empty)"
+      }
+    ],
+    "frcUse": "Motor plates and gearbox plates; CIMLIKE (the default) is the 2 in bolt circle used by Kraken X60, Falcon 500, NEO and CIM.",
+    "gotchas": [
+      "The boss is always cut (bossDia = pattern default + bossAdder unless overrideBoss).",
+      "numHoles defaults to TWO; use MotorMounting::NumHoles.FOUR for all four bolts.",
+      "clock (default 30 deg) rotates the pattern; angleRef (a straight edge) sets zero."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "motorMounting(context, id + \"motor\", { \"origin\" : point, \"merge\" : plate, \"numHoles\" : MotorMounting::NumHoles.FOUR });"
+  },
+  "3d-printed": {
+    "name": "3D Printed",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / 3D Printed Mass",
+    "description": "Approximate 3D printed object mass properties.",
+    "alias": "Printed3D",
+    "wrapper": "printed3d",
+    "symbol": "myFeature",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "4490f033b69821f5722cc71d",
+    "microversion": "8397691e012d3d9397893482",
+    "import": "Printed3D::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/4490f033b69821f5722cc71d\", version : \"8397691e012d3d9397893482\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "parts": "qNothing()",
+      "material": "Printed3D::MATERIAL.PLA",
+      "infill": "67",
+      "wallThickness": "1.2 * millimeter",
+      "walls": "6"
+    },
+    "purpose": "Sets an approximate 3D-printed material (PLA, PETG, Nylon, Onyx, ...) on parts, with a density estimated from infill, wall thickness and wall count, so mass properties are realistic.",
+    "requiredSelections": [
+      {
+        "param": "parts",
+        "entities": "BODY",
+        "meaning": "printed parts"
+      }
+    ],
+    "frcUse": "Weight budget: mark printed parts so the robot mass estimate is not computed as solid plastic.",
+    "gotchas": [
+      "Sets only the MATERIAL property: no geometry changes, and getProperty cannot read MATERIAL back.",
+      "Show-code defaults are the user's last dialog values (infill 67 %, 6 walls)."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "printed3d(context, id + \"printed\", { \"parts\" : bracket, \"material\" : Printed3D::MATERIAL.PETG });"
+  },
+  "fillet-all-edges": {
+    "name": "Fillet All Edges",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / FilletXpert",
+    "description": "Fillet all edges on a face.",
+    "alias": "FilletAllEdges",
+    "wrapper": "filletAllEdges",
+    "symbol": "myFeature",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "be51a7d601bee5eb80c431ad",
+    "microversion": "5a5e2e69209d5792e6d77f2c",
+    "import": "FilletAllEdges::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/be51a7d601bee5eb80c431ad\", version : \"5a5e2e69209d5792e6d77f2c\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "origin": "qNothing()",
+      "radius": "3 * millimeter",
+      "exclusions": "qNothing()"
+    },
+    "purpose": "Fillets every straight edge of a body that is parallel to the chosen face's normal (the 'vertical' edges of a plate or block), minus exclusions.",
+    "requiredSelections": [
+      {
+        "param": "origin",
+        "entities": "one planar FACE",
+        "meaning": "its normal picks which edges are filleted"
+      }
+    ],
+    "frcUse": "Rounding the corners of plates, spacers and printed blocks in one call instead of picking edges.",
+    "gotchas": [
+      "Only edges exactly parallel to the face normal are filleted; edges that fail are skipped with a warning, not an error.",
+      "radius is bounded 0.001-1 in."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "filletAllEdges(context, id + \"round\", { \"origin\" : topFace, \"radius\" : 0.125 * inch });"
+  },
+  "tube-converter": {
+    "name": "Tube Converter",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / Tube Converter",
+    "description": "Convert a solid prism-ish to an optionally hole-patterned tube.",
+    "alias": "TubeConverter",
+    "wrapper": "tubeConverter",
+    "symbol": "myFeature",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "7f62400703032fab9a7a3320",
+    "microversion": "fd1a825a7ff078f0d72ff512",
+    "import": "TubeConverter::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/7f62400703032fab9a7a3320\", version : \"fd1a825a7ff078f0d72ff512\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "body": "qNothing()",
+      "wall": "0.125 * inch",
+      "do_holes": "true",
+      "directionHint": "qNothing()",
+      "excRegions": "qNothing()",
+      "TwoInStyle": "TubeConverter::TwoInStyle.CITRUS",
+      "OneInStyle": "TubeConverter::OneInStyle.ONEROW",
+      "mike": "false",
+      "holeSpacing": "0.5 * inch",
+      "rowDist": "1 * inch",
+      "myHoleSize": "0.196 * inch",
+      "holeMargin": "0 * inch",
+      "patternBase": "TubeConverter::PatternBase.CENTERED",
+      "fixedFace": "qNothing()",
+      "patternOfs": "0 * inch",
+      "marginOffset": "0 * inch",
+      "maxStyle": "TubeConverter::MAXStyle.NORMAL",
+      "is_custom_name": "false",
+      "custom_name": "\"\"",
+      "is_metric_name": "false"
+    },
+    "purpose": "Turns a solid rectangular prism into box tube: shells it to the wall thickness along its longest edges and drills the standard hole pattern (styles CITRUS, HIGHTIDE, VERSA, REVMAX ...), and names the part, e.g. 'Tube 2\"x1\"x12\"'.",
+    "requiredSelections": [
+      {
+        "param": "body",
+        "entities": "solid BODY(ies) shaped like a tube blank",
+        "meaning": "converted in place"
+      }
+    ],
+    "frcUse": "Every box-tube frame member: model the rail as a plain cuboid, then convert. Replaces hand-written hollow-tube code.",
+    "gotchas": [
+      "The tube axis is the longest edge unless directionHint (an edge) says otherwise.",
+      "TwoInStyle sets the 2 in face pattern: CITRUS puts the rows 0.5 in off centre, HIGHTIDE 0.75 in, BOB 0.25 in, CUSTOM uses rowDist; VERSA and REVMAX are fixed patterns (REVMAX also forces a 0.04 in wall). The default is the user's last choice, CITRUS.",
+      "Names the part from its size unless is_custom_name with custom_name.",
+      "Works in place: queries for the blank (qCreatedBy of the cuboid) still find the tube."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "tubeConverter(context, id + \"tube\", { \"body\" : blank, \"wall\" : 0.0625 * inch });"
+  },
+  "extrude-individual": {
+    "name": "Extrude Individual",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / Extrude Individual",
+    "description": "Extrude adjacent regions without combining them into a single body.",
+    "alias": "ExtrudeIndividual",
+    "wrapper": "extrudeIndividual",
+    "symbol": "extrudeIndividual",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "f59ee8c28530122eb7fa9f5c",
+    "microversion": "5acc029a93c1a4d17f95a726",
+    "import": "ExtrudeIndividual::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/f59ee8c28530122eb7fa9f5c\", version : \"5acc029a93c1a4d17f95a726\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "sketchRegions": "qNothing()",
+      "endType": "ExtrudeIndividual::EndType.BLIND",
+      "depth": "25 * millimeter",
+      "endQuery": "qNothing()",
+      "flip": "false"
+    },
+    "purpose": "Extrudes each selected sketch region into its own part (adjacent regions stay separate bodies instead of merging).",
+    "requiredSelections": [
+      {
+        "param": "sketchRegions",
+        "entities": "sketch FACE region(s)",
+        "meaning": "each becomes one part"
+      }
+    ],
+    "frcUse": "Spacers, standoffs or blocks laid out in one sketch that must stay separate parts.",
+    "gotchas": [
+      "endType BLIND/SYMMETRIC uses depth; UP_TO needs endQuery.",
+      "Direction is the region's sketch normal (flip reverses it)."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "extrudeIndividual(context, id + \"blocks\", { \"sketchRegions\" : qCreatedBy(id + \"sk\", EntityType.FACE), \"depth\" : 0.5 * inch });"
+  },
+  "wiring": {
+    "name": "Wiring",
+    "toolbar": true,
+    "source": "Julia's Featurescripts / V182 / Wiring",
+    "description": "Add a customizable swept profile between points.",
+    "alias": "Wiring",
+    "wrapper": "wiring",
+    "symbol": "wiring",
+    "did": "95c00401c440b44ad8799ef5",
+    "vid": "8c57684b10a0dd810f1a0877",
+    "eid": "24b4d8baa29638b125f769e4",
+    "microversion": "9bbb9f40e3ccab1a928ad2ec",
+    "import": "Wiring::import(path : \"95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/24b4d8baa29638b125f769e4\", version : \"9bbb9f40e3ccab1a928ad2ec\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "wireElements": "[]",
+      "wireCount": "Wiring::wireCountOptions.WIRES1",
+      "customProfile": "qNothing()",
+      "customGauge": "true",
+      "diameter": "0.125 * inch",
+      "wireGauge": "12",
+      "clockingAngle": "ANGLE_360_ZERO_DEFAULT_BOUNDS[degree][1] * degree"
+    },
+    "purpose": "Sweeps a round wire (gauge or diameter) or a custom profile along a spline through two or more points (sketch vertices, sketch circles/arcs or mate connectors).",
+    "requiredSelections": [
+      {
+        "param": "wireElements[].entity",
+        "entities": "sketch VERTEX, sketch circle/arc EDGE or mate connector",
+        "meaning": "path points, in order (at least two)"
+      }
+    ],
+    "frcUse": "Rough wire runs for packaging and clearance checks; for a wiring BOM with lengths use Electrical Cable instead.",
+    "gotchas": [
+      "wireElements is an array of maps: { \"entity\", \"matchNormal\", \"straightness\", \"flipNormal\" } (see arrayItems).",
+      "matchNormal makes the wire leave along the element's normal; straightness is a length that stiffens the spline there.",
+      "wireCount CUSTOM needs customProfile (a planar face)."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "arrayItems": {
+      "wireElements": {
+        "entity": "qNothing()",
+        "matchNormal": "true",
+        "straightness": "NONNEGATIVE_LENGTH_BOUNDS[meter][1] * meter",
+        "flipNormal": "false"
+      }
+    },
+    "example": "wiring(context, id + \"wire\", { \"wireElements\" : [{ \"entity\" : a, \"matchNormal\" : true, \"straightness\" : 1 * inch, \"flipNormal\" : false }, { \"entity\" : b, \"matchNormal\" : true, \"straightness\" : 1 * inch, \"flipNormal\" : false }] });"
+  },
+  "electrical-channel": {
+    "name": "ElectricalChannel",
+    "toolbar": true,
+    "source": "0xWire / V47 / 0xWire",
+    "description": "Create a channel for electrical cables from a sketch line and plane the channel runs along. Works in tandem with the ElectricalCable feature script.",
+    "alias": "OxWire",
+    "wrapper": "electricalChannel",
+    "symbol": "makeChannel",
+    "did": "25f309aba22b9028cf698573",
+    "vid": "1eceb96c7aa4f156a66be90e",
+    "eid": "87b5715289c87f41d43222be",
+    "microversion": "53557624bb7076be7ff541af",
+    "import": "OxWire::import(path : \"25f309aba22b9028cf698573/1eceb96c7aa4f156a66be90e/87b5715289c87f41d43222be\", version : \"53557624bb7076be7ff541af\");",
+    "defaultsFrom": "show-code",
+    "defaults": {
+      "channels": "[]"
+    },
+    "purpose": "0xWire: builds a wire channel (cable duct) part along a sketch line on a plane, with optional zip-tie holes and a label; Electrical Cable routes wires through it.",
+    "requiredSelections": [
+      {
+        "param": "channels[].channelLine",
+        "entities": "one straight EDGE (sketch line)",
+        "meaning": "channel centreline"
+      },
+      {
+        "param": "channels[].channelPlane",
+        "entities": "one planar face or plane",
+        "meaning": "plane the channel sits on"
+      }
+    ],
+    "frcUse": "Wire management on the bellypan or superstructure, paired with Electrical Cable for cut lengths.",
+    "gotchas": [
+      "channels is an array of full maps: index, name, channelLine, channelPlane, height, width, holes, numberHoles, startOffset, endOffset, holeSize, textOffset, textScale (all required; see premade_smoke.fs).",
+      "Several hidden fields are normally set by the dialog's editing logic; in code pass them explicitly."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "electricalChannel(context, id + \"duct\", { \"channels\" : [channelMap] });",
+    "arrayItems": {
+      "channels": {
+        "index": "POSITIVE_COUNT_BOUNDS[unitless][1]",
+        "name": "\"\"",
+        "channelLine": "qNothing()",
+        "channelPlane": "qNothing()",
+        "height": "0.25 * inch",
+        "width": "1 * inch",
+        "holes": "false",
+        "numberHoles": "2",
+        "startOffset": "1 * inch",
+        "endOffset": "1 * inch",
+        "holeSize": "0.1 * inch",
+        "textOffset": "0 * inch",
+        "textScale": "0 * inch"
+      }
+    }
+  },
+  "electrical-cable": {
+    "name": "Electrical Cable",
+    "toolbar": true,
+    "source": "0xWire / V47 / 0xWire",
+    "description": "Create a cable made from one or more wires. Works in tandem with the ElectricalChannel feature script.",
+    "alias": "OxWire",
+    "wrapper": "electricalCable",
+    "symbol": "ElectricalWire",
+    "did": "25f309aba22b9028cf698573",
+    "vid": "1eceb96c7aa4f156a66be90e",
+    "eid": "87b5715289c87f41d43222be",
+    "microversion": "53557624bb7076be7ff541af",
+    "import": "OxWire::import(path : \"25f309aba22b9028cf698573/1eceb96c7aa4f156a66be90e/87b5715289c87f41d43222be\", version : \"53557624bb7076be7ff541af\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "name": "\"\"",
+      "wireType": "OxWire::WireType.POWER",
+      "gauge": "OxWire::WireGauge.AWG1",
+      "wireDiameter": "NONNEGATIVE_LENGTH_BOUNDS[meter][1] * meter",
+      "device1": "OxWire::ConnectedDevice.MC",
+      "device1name": "\"\"",
+      "device1Num": "0",
+      "pdhPort1": "OxWire::PDHPorts.BATTERY_IN",
+      "connector1": "OxWire::Connector.ANDERSON",
+      "connector1Name": "\"Custom Connector\"",
+      "connector1WeightOverride": "false",
+      "connector1Weight": "0",
+      "wireLength1": "0 * inch",
+      "device2": "OxWire::ConnectedDevice.MC",
+      "device2name": "\"\"",
+      "device2Num": "0",
+      "pdhPort2": "OxWire::PDHPorts.BATTERY_IN",
+      "connector2": "OxWire::Connector.ANDERSON",
+      "connector2Name": "\"Custom Connector\"",
+      "connector2WeightOverride": "false",
+      "connector2Weight": "0",
+      "wireLength2": "0 * inch",
+      "fullWire": "true",
+      "manufactured": "false",
+      "adapter": "false",
+      "overrideDensity": "false",
+      "wireDensity": "5",
+      "overrideLength": "false",
+      "forcedWireLength": "0 * inch",
+      "wires": "[]",
+      "arr": "[]",
+      "copyPart": "qNothing()"
+    },
+    "purpose": "0xWire: models a cable of one or more wires between two devices (start and end faces or mate connectors), routed through channels, with gauge, connector and device metadata for a wiring BOM and cut lengths.",
+    "requiredSelections": [
+      {
+        "param": "wires[].start / wires[].end",
+        "entities": "FACE or mate connector",
+        "meaning": "wire ends; the connector's +Z is the direction the wire leaves the device"
+      }
+    ],
+    "frcUse": "Wiring harness documentation: CAN, power and sensor cables with cut lengths and connector types.",
+    "gotchas": [
+      "Defaults come from the precondition (its dialog cannot be accepted empty): the first enum members (POWER, AWG1, MC, ANDERSON) are placeholders, so set gauge, devices and connectors.",
+      "wires and arr (channels) are arrays of full maps; see arrayItems and premade_smoke.fs."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "arrayItems": {
+      "wires": {
+        "index": "POSITIVE_COUNT_BOUNDS[unitless][1]",
+        "color": "OxWire::WireColor.RED",
+        "start": "qNothing()",
+        "end": "qNothing()",
+        "flipStartEnd": "false",
+        "startCPBias": "1 * inch",
+        "startEndCPBias": "1 * inch",
+        "wireEndCPBias": "1 * inch"
+      },
+      "arr": {
+        "indexChan": "POSITIVE_COUNT_BOUNDS[unitless][1]",
+        "channelBody": "qNothing()",
+        "isFlipped": "false",
+        "endCP": "1 * inch",
+        "connectCP": "1 * inch",
+        "channelX": "0.001 * inch",
+        "channelY": "0 * inch",
+        "channelZ": "0 * inch",
+        "channelEndZ": "0 * inch",
+        "toggle1": "false",
+        "toggle2": "false"
+      }
+    },
+    "example": "electricalCable(context, id + \"can\", { \"name\" : \"CAN 1\", \"wires\" : [wireMap] });"
+  },
+  "part-lighten": {
+    "name": "Part Lighten",
+    "toolbar": true,
+    "source": "2471 FeatureScripts / V54 / Lightening Gen",
+    "description": "Lightens part given selections of lines to create ribs along, automatically checks most cases to solve and adjust for a machineable part.",
+    "alias": "PartLighten",
+    "wrapper": "partLighten",
+    "symbol": "lighteningGen",
+    "did": "028ca8fb10baf53e1f6fce96",
+    "vid": "821c8b51ed0953526b51926e",
+    "eid": "a8b9e45297aac9f5688c871d",
+    "microversion": "e7d7225eb0f1ed415f858f26",
+    "import": "PartLighten::import(path : \"028ca8fb10baf53e1f6fce96/821c8b51ed0953526b51926e/a8b9e45297aac9f5688c871d\", version : \"e7d7225eb0f1ed415f858f26\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "lighten": "PartLighten::lightenType.MANUAL",
+      "face": "qNothing()",
+      "exclude": "false",
+      "excludeRegions": "qNothing()",
+      "locations": "qNothing()",
+      "thickness": "0.25 * inch",
+      "ribThickness": "0.25 * inch",
+      "overide": "false",
+      "radius": "0.15 * inch",
+      "diameter": "0.125 * inch",
+      "multiple": "false",
+      "entities": "qNothing()",
+      "endBound": "PartLighten::LightenBoundingType.BLIND",
+      "depth": "NONNEGATIVE_LENGTH_BOUNDS[meter][1] * meter",
+      "endBoundEntityFace": "qNothing()",
+      "endBoundEntityVertex": "qNothing()"
+    },
+    "purpose": "Pockets a plate from a planar face, leaving walls at the outline and ribs along the sketch lines you give, with corner radii sized for the cutter (2471's Lightening Gen).",
+    "requiredSelections": [
+      {
+        "param": "face",
+        "entities": "one planar FACE (not a sketch)",
+        "meaning": "face the pockets start from; its body is cut"
+      },
+      {
+        "param": "locations",
+        "entities": "sketch EDGEs",
+        "meaning": "rib centrelines (MANUAL is the only mode)"
+      }
+    ],
+    "frcUse": "Lightening machined plates and gussets with ribs where loads go; pass endBound THROUGH for through-pockets.",
+    "gotchas": [
+      "Defaults come from the precondition: endBound BLIND with depth 0.025 m (about 1 in). Pass \"endBound\" : PartLighten::LightenBoundingType.THROUGH for plates.",
+      "Wall and rib thickness default to 0.25 in; tool diameter 0.125 in sets the corner radius.",
+      "multiple + entities cuts several bodies; otherwise only the face's owner."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "partLighten(context, id + \"lighten\", { \"face\" : topFace, \"locations\" : qCreatedBy(id + \"ribs\", EntityType.EDGE), \"endBound\" : PartLighten::LightenBoundingType.THROUGH });"
+  },
+  "belt-pulley-gen": {
+    "name": "Belt & Pulley Gen",
+    "toolbar": true,
+    "source": "2471 FeatureScripts / V54 / Belt & Pulley Gen",
+    "description": "Generates pulleys and/or belts, checks center distance and notifies the user of a corrected distance if needed.",
+    "alias": "BeltPulley",
+    "wrapper": "beltPulleyGen",
+    "symbol": "beltPulleyGen",
+    "did": "028ca8fb10baf53e1f6fce96",
+    "vid": "821c8b51ed0953526b51926e",
+    "eid": "2a05bf271725b7afd76cabe0",
+    "microversion": "b50ff3455a441cd3a10d647a",
+    "import": "BeltPulley::import(path : \"028ca8fb10baf53e1f6fce96/821c8b51ed0953526b51926e/2a05bf271725b7afd76cabe0\", version : \"b50ff3455a441cd3a10d647a\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "gen": "BeltPulley::GenType.BELT_PULLEY",
+      "pitch": "BeltPulley::Pitch.HTD5",
+      "width": "9",
+      "ptooth1": "12",
+      "ptooth2": "12",
+      "ptooth": "12",
+      "bore": "BeltPulley::Bore.CIRCULAR",
+      "boreDiam": "0.38 * inch",
+      "flanged": "false",
+      "flangeWidth": "0.0625 * inch",
+      "flangeHeight": "0.04 * inch",
+      "bore2": "BeltPulley::Bore.CIRCULAR",
+      "boreDiam2": "0.38 * inch",
+      "flanged2": "false",
+      "flangeWidth2": "0.0625 * inch",
+      "flangeHeight2": "0.04 * inch",
+      "expansion": "0.005 * inch",
+      "points": "qNothing()",
+      "direction": "false",
+      "offset": "0 * inch",
+      "noRound": "true"
+    },
+    "purpose": "Generates HTD5 or GT3 timing pulleys and/or the belt between two circles (2471's generator), and reports the corrected centre distance for a whole-tooth belt.",
+    "requiredSelections": [
+      {
+        "param": "points",
+        "entities": "two circular EDGEs (one for a single pulley)",
+        "meaning": "pulley centres and plane, in order"
+      }
+    ],
+    "frcUse": "Belt reductions: custom pulleys plus belt, and checking that the C-C distance gives a real belt length.",
+    "gotchas": [
+      "Defaults come from the precondition: BELT_PULLEY, HTD5, 9 mm wide, 12 teeth each, round bore.",
+      "width is unitless millimetres; noRound (default true) rounds the belt to a multiple of 5 teeth.",
+      "The corrected distance is reported as feature info; the geometry keeps your distance."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "beltPulleyGen(context, id + \"belt\", { \"points\" : qUnion([circleA, circleB]), \"ptooth1\" : 18, \"ptooth2\" : 36 });"
+  },
+  "belt-chain-gen": {
+    "name": "Belt & Chain Gen",
+    "toolbar": true,
+    "source": "Belt & Chain Gen / V26 / BeltChainGen",
+    "description": "Creates a belt or chain. Developed by Jonathan Mi & Andrew Card and derived from Joshua Wang's Configurable Parts Featurescripts (https://www.frcdesign.org/resources/featurescripts/).",
+    "alias": "BeltChain",
+    "wrapper": "beltChainGen",
+    "symbol": "BeltChainGen",
+    "did": "53c0b14cad92676c14e04e97",
+    "vid": "d57e760b97ca87ae9c9ce864",
+    "eid": "59c07f39dcb84652c3dbbf0f",
+    "microversion": "e2bb9074be8398af15f2f083",
+    "import": "BeltChain::import(path : \"53c0b14cad92676c14e04e97/d57e760b97ca87ae9c9ce864/59c07f39dcb84652c3dbbf0f\", version : \"e2bb9074be8398af15f2f083\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "gen": "BeltChain::genType.BELT",
+      "pitch": "BeltChain::beltType.HTD5",
+      "d": "false",
+      "width": "9 * millimeter",
+      "chainPitch": "BeltChain::chainType.A25",
+      "teeth": "false",
+      "startingOffset": "false",
+      "offsetBound": "BeltChain::OffsetType.ENTITY",
+      "refPlane": "qNothing()",
+      "offsetDistance": "0 * inch",
+      "flipOffset": "false",
+      "guides": "[]",
+      "m": "false",
+      "disableBeltValidation": "false"
+    },
+    "purpose": "Generates a belt (HTD5, GT2 3 mm, RT25) or chain (#25, #35) wrapped around sketch circles in clockwise order, optionally with teeth or links and mate connectors.",
+    "requiredSelections": [
+      {
+        "param": "guides[].c",
+        "entities": "sketch circle EDGE",
+        "meaning": "pitch circles in clockwise order, at least two"
+      }
+    ],
+    "frcUse": "Chain runs and belt paths with idlers, around circles drawn at pitch diameter; pairs with FRCDesignLib sprockets and pulleys.",
+    "gotchas": [
+      "guides is an array of maps { \"c\", \"i\" (inside), \"t\" (toothed) }.",
+      "The circles are the pitch circles; draw them at the sprocket or pulley pitch diameter.",
+      "teeth (default false) generates the real teeth or links, which is slow on long runs."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "arrayItems": {
+      "guides": {
+        "c": "qNothing()",
+        "i": "true",
+        "t": "true"
+      }
+    },
+    "example": "beltChainGen(context, id + \"chain\", { \"gen\" : BeltChain::genType.CHAIN, \"guides\" : [{ \"c\" : a, \"i\" : true, \"t\" : true }, { \"c\" : b, \"i\" : true, \"t\" : true }] });"
+  },
+  "surface-text": {
+    "name": "Surface Text",
+    "toolbar": true,
+    "source": "PP-SurfaceText-Beta / V2.2.0 / text.fs",
+    "description": "Create raised or embossed text on any surface. Complete control of text spacing and alignment.",
+    "alias": "SurfaceText",
+    "wrapper": "surfaceText",
+    "symbol": "surfaceText",
+    "did": "cfec40e2b66bb4ddb2f3414b",
+    "vid": "445b3f746606cda805096d93",
+    "eid": "7a70ac021729253c4df9d213",
+    "microversion": "15aad4166e8e6cc482b6f61c",
+    "import": "SurfaceText::import(path : \"cfec40e2b66bb4ddb2f3414b/445b3f746606cda805096d93/7a70ac021729253c4df9d213\", version : \"15aad4166e8e6cc482b6f61c\");",
+    "defaultsFrom": "precondition",
+    "defaults": {
+      "baseLine": "qNothing()",
+      "surface": "qNothing()",
+      "alignment": "SurfaceText::Alignment.JUSTIFY",
+      "height": "0.125 * inch",
+      "useExpression": "false",
+      "textExpression": "\"#TextVariable\"",
+      "textLiteral": "\"Change Me\"",
+      "invertTextDirection": "false",
+      "font": "SurfaceText::FontFace.OpenSans",
+      "thickness": "0.125 * inch",
+      "invertExtrudeDirection": "false",
+      "spacing": "0.0",
+      "kerning": "\"\"",
+      "vertialAlignment": "SurfaceText::VAlignment.BOTTOM_EXTENT",
+      "baselineOffset": "0.0 * inch",
+      "letterType": "SurfaceText::LetterType.RAISED_ADD",
+      "filletLetters": "false",
+      "filletLength": "0.0325 * inch",
+      "text": "\"\""
+    },
+    "purpose": "Raised or cut text on a face along a baseline edge, with font, spacing, alignment and depth control.",
+    "requiredSelections": [
+      {
+        "param": "baseLine",
+        "entities": "one EDGE",
+        "meaning": "text baseline"
+      },
+      {
+        "param": "surface",
+        "entities": "one FACE",
+        "meaning": "face the text sits on"
+      }
+    ],
+    "frcUse": "Team numbers and part labels on plates and printed parts.",
+    "gotchas": [
+      "Defaults come from the precondition: JUSTIFY alignment fits the text to the baseline length (height only applies to other alignments).",
+      "letterType RAISED_ADD merges the text into the body, so the result is a new body: re-find it by position, not by the old query.",
+      "thickness defaults to 0.125 in."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "example": "surfaceText(context, id + \"label\", { \"baseLine\" : edge, \"surface\" : face, \"textLiteral\" : \"469\", \"thickness\" : 0.05 * inch });"
+  },
   "primitive": {
-    "name": "Primitive (robot-code, FRCDesignApp FeatureScripts)",
+    "name": "Primitive",
+    "toolbar": false,
+    "source": "robot-code (FRCDesignApp FeatureScripts) / primitive.fs",
+    "description": "Sketch-free cylinder, rectangle or square extrude at a point.",
+    "alias": "Primitive",
+    "wrapper": "primitive",
+    "symbol": "primitive",
     "did": "9cffa92db8b62219498f89af",
     "vid": "9e8d47e3cbc6491d8e85582c",
     "eid": "0b6d82737663bae0da0618d3",
+    "microversion": "d51b836621b88ea402bba068",
     "import": "Primitive::import(path : \"9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3\", version : \"d51b836621b88ea402bba068\");",
-    "symbol": "primitive",
-    "params": [
+    "defaultsFrom": "verified-call",
+    "defaults": {
+      "operationType": "NewBodyOperationType.NEW",
+      "shape": "Primitive::PrimitiveShape.CYLINDER",
+      "diameter": "1 * inch",
+      "width": "2 * inch",
+      "height": "1 * inch",
+      "size": "1 * inch",
+      "location": "qNothing()",
+      "index": "4",
+      "endBound": "BoundingType.BLIND",
+      "oppositeDirection": "false",
+      "depth": "2 * inch",
+      "endBoundEntityFace": "qNothing()",
+      "endBoundEntityBody": "qNothing()",
+      "endBoundEntityVertex": "qNothing()",
+      "hasOffset": "false",
+      "offsetDistance": "1 * inch",
+      "offsetOppositeDirection": "false",
+      "startOffset": "false",
+      "startOffsetBound": "Primitive::StartOffsetType.BLIND",
+      "startOffsetDistance": "1 * inch",
+      "startOffsetOppositeDirection": "false",
+      "startOffsetEntity": "qNothing()",
+      "angle": "0 * degree",
+      "angleReference": "qNothing()",
+      "symmetric": "false",
+      "hasSecondDirection": "false",
+      "secondDirectionBound": "BoundingType.BLIND",
+      "secondDirectionOppositeDirection": "true",
+      "secondDirectionDepth": "1 * inch",
+      "secondDirectionBoundEntityFace": "qNothing()",
+      "secondDirectionBoundEntityBody": "qNothing()",
+      "secondDirectionBoundEntityVertex": "qNothing()",
+      "hasSecondDirectionOffset": "false",
+      "secondDirectionOffsetDistance": "1 * inch",
+      "secondDirectionOffsetOppositeDirection": "false",
+      "defaultScope": "false",
+      "booleanScope": "qNothing()"
+    },
+    "purpose": "Sketch-free cylinder, rectangle or square extrude at a point, as a new part or added to or cut from bodies.",
+    "requiredSelections": [
       {
-        "name": "operationType",
-        "type": "enum NewBodyOperationType",
-        "units": null
-      },
-      {
-        "name": "shape",
-        "type": "enum Primitive::PrimitiveShape",
-        "units": null
-      },
-      {
-        "name": "diameter",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "width",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "height",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "size",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "location",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "index",
-        "type": "number",
-        "units": null
-      },
-      {
-        "name": "endBound",
-        "type": "enum BoundingType",
-        "units": null
-      },
-      {
-        "name": "oppositeDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "depth",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "endBoundEntityFace",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "endBoundEntityBody",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "endBoundEntityVertex",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "hasOffset",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "offsetDistance",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "offsetOppositeDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "startOffset",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "startOffsetBound",
-        "type": "enum Primitive::StartOffsetType",
-        "units": null
-      },
-      {
-        "name": "startOffsetDistance",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "startOffsetOppositeDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "startOffsetEntity",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "angle",
-        "type": "ValueWithUnits",
-        "units": "angle"
-      },
-      {
-        "name": "angleReference",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "symmetric",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "hasSecondDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "secondDirectionBound",
-        "type": "enum BoundingType",
-        "units": null
-      },
-      {
-        "name": "secondDirectionOppositeDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "secondDirectionDepth",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "secondDirectionBoundEntityFace",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "secondDirectionBoundEntityBody",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "secondDirectionBoundEntityVertex",
-        "type": "Query",
-        "units": null
-      },
-      {
-        "name": "hasSecondDirectionOffset",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "secondDirectionOffsetDistance",
-        "type": "ValueWithUnits",
-        "units": "length"
-      },
-      {
-        "name": "secondDirectionOffsetOppositeDirection",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "defaultScope",
-        "type": "boolean",
-        "units": null
-      },
-      {
-        "name": "booleanScope",
-        "type": "Query",
-        "units": null
+        "param": "location",
+        "entities": "sketch VERTEX",
+        "meaning": "where the shape is placed (index picks the nine-point anchor; 4 = centred)"
       }
     ],
-    "source_url": "https://github.com/robot-education/robot-code/blob/main/featurescripts/released/primitive/primitive.fs",
-    "notes": "Sketch-free cylinder/rectangle/square extrude at a point. Pass every param (no defaults on a direct call); 'index' 4 = centred (nine-point grid). Verified call in .claude/skills/onshape-cad/references/premade-features.md."
+    "frcUse": "Quick holes, bosses and spacers in code without writing a sketch.",
+    "gotchas": [
+      "For ADD or REMOVE pass defaultScope false and the targets in booleanScope, or it merges with or cuts every body, COTS included."
+    ],
+    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "sourceUrl": "https://github.com/robot-education/robot-code/blob/main/featurescripts/released/primitive/primitive.fs",
+    "example": "primitive(context, id + \"hole\", { \"operationType\" : NewBodyOperationType.REMOVE, \"shape\" : Primitive::PrimitiveShape.CYLINDER, \"diameter\" : 1 * inch, \"location\" : point, \"symmetric\" : true, \"booleanScope\" : rail });"
   }
 }

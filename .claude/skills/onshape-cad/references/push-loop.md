@@ -17,7 +17,16 @@ The loop:
 4. Look at the screenshots: Read the PNGs, or ask Qwen for a first pass with `echo "<question>" | python3 scripts/qwen.py --image <png>`, where the prompt is read from stdin.
 5. Commit the `.fs` once it regenerates cleanly.
 
-The first time a feature is used, add it to the Part Studio once in the browser: "Search tools…" → type the feature name → click the result inside `#command-search` → wait for the dialog to finish "Preparing…" → `.feature-dialog .button-ok`. A same-named toolbar label also matches the text, so scope the click to `#command-search`. Later pushes regenerate the feature in place with its saved parameters.
+The first time a feature is used, add one instance of it to the Part Studio:
+
+```sh
+node scripts/onshape_add_features.mjs --partstudio <Part Studio URL> --name "<Feature Type Name>"
+```
+
+- The script tries Search tools first. If that doesn't list a feature just committed to a Feature Studio in the same document, it falls back to the toolbar's "Custom features in this workspace" menu.
+- Onshape won't accept a new feature whose dialog fails to regenerate: the dialog stays open, and the script cancels it after 60 s. So push a stub with the same `Feature Type Name` and exported symbol and an empty body, add the instance, then push the real code. Later pushes regenerate the instance in place with its saved parameters.
+
+The push script rejects a file whose premade wrapper blocks are stale ([premade features](premade-features.md)); run `node scripts/premade.mjs sync <file>` first.
 
 Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
 
@@ -26,7 +35,7 @@ Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
 It never focuses the Chrome window. CDP keyboard and mouse input and screenshots work while the window is minimized or behind other apps.
 
 
-1. Opens the Feature Studio, waits for `.ace_editor`, and checks that the page's element ID matches `--url`.
+1. Opens the Feature Studio, always loading it fresh, waits for `.ace_editor`, and checks that the page's element ID matches `--url`. A tab left open for hours shows "Your Onshape session has timed out" and takes no clicks.
 2. Requires exactly one visible Ace editor. It sets that editor's text with `ace.edit(editor).setValue(text, -1)`, not the clipboard, because auto-indent and auto-close would mangle the text.
 3. **Proves the commit.** The Commit tool (`.tool-label` "Commit") is always visible, but its `.tool` ancestor has class `disabled` unless there are uncommitted edits.
    - If Commit is enabled, the script clicks it and waits up to 30 s for it to turn disabled again.
