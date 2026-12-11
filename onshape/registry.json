@@ -28,6 +28,16 @@
           "type": "assembly",
           "eid": "ea9f51e5c53b6fa7757006aa",
           "source": null
+        },
+        "intake": {
+          "type": "featurestudio",
+          "eid": "8342360119806d7fab1f19b6",
+          "source": "onshape/featurescript/test-robot/intake.fs"
+        },
+        "Intake": {
+          "type": "partstudio",
+          "eid": "0e6ac35ce2fc943dd680579a",
+          "source": null
         }
       }
     }
