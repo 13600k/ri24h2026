@@ -8,9 +8,10 @@
 import { readFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { connect } from "./lib/browser.mjs";
-import { parsePushArgs, pushResult } from "./lib/push.mjs";
+import { parsePushArgs, pushResult, elementIdFromUrl } from "./lib/push.mjs";
 
-const COMMIT_SETTLE_MS = 6000;
+// After a proven commit, time for the compile notices to refresh.
+const NOTICES_SETTLE_MS = 4000;
 // Onshape view shortcuts: Shift+7 isometric, Shift+1 front, Shift+5 top; "f" zooms to fit.
 const VIEWS = [["iso", "Shift+7"], ["front", "Shift+1"], ["top", "Shift+5"]];
 
@@ -25,15 +26,56 @@ const source = readFileSync(opts.file, "utf8");
 
 const sameElement = (a, b) => a.split(/[?#]/)[0].replace(/\/$/, "") === b.split(/[?#]/)[0].replace(/\/$/, "");
 
-async function openElement(context, url, ready) {
-  let page = context.pages().find((p) => sameElement(p.url(), url));
+/** Open (or reuse, unless `reload`) the tab for `url`, and check Onshape really shows that element. */
+async function openElement(context, url, ready, { reload = false } = {}) {
+  let page = reload ? null : context.pages().find((p) => sameElement(p.url(), url));
   if (!page) {
-    page = context.pages()[0] ?? (await context.newPage());
+    page = context.pages().find((p) => sameElement(p.url(), url)) ?? context.pages()[0] ?? (await context.newPage());
     await page.goto(url);
   }
   await page.bringToFront();
   await ready(page);
+  if (elementIdFromUrl(page.url()) !== elementIdFromUrl(url)) {
+    throw new Error(`Onshape opened ${page.url()} instead of ${url}`);
+  }
   return page;
+}
+
+/** The one visible Ace editor's text (the open Feature Studio's). */
+const getText = (page) => page.evaluate(() =>
+  ace.edit([...document.querySelectorAll(".ace_editor")].find((e) => e.offsetWidth)).getValue());
+const setText = (page, text) => page.evaluate((t) =>
+  ace.edit([...document.querySelectorAll(".ace_editor")].find((e) => e.offsetWidth)).setValue(t, -1), text);
+
+/** The Feature Studio's Commit tool: "enabled" while there are uncommitted edits, else "disabled"; or "missing". */
+const commitState = (page) => page.evaluate(() => {
+  const label = [...document.querySelectorAll(".tool-label")].find((e) => e.offsetWidth && e.textContent.trim() === "Commit");
+  if (!label) return "missing";
+  return label.closest(".disabled") ? "disabled" : "enabled";
+});
+
+/** Put `source` into the open Feature Studio and commit it. Returns null once the commit is proven, else why not. */
+async function commitSource(page, source) {
+  const editors = await page.evaluate(() => [...document.querySelectorAll(".ace_editor")].filter((e) => e.offsetWidth).length);
+  if (editors !== 1) return `expected one visible Feature Studio editor, found ${editors}`;
+  const before = await getText(page);
+  await setText(page, source);
+  await page.waitForTimeout(500);
+  let state = await commitState(page);
+  if (state === "missing") return "no Commit button on the page";
+  if (state === "enabled") {
+    await page.locator(".tool-label").filter({ hasText: /^Commit$/, visible: true }).first().click();
+    for (let i = 0; i < 60 && state !== "disabled"; i++) {
+      await page.waitForTimeout(500);
+      state = await commitState(page);
+    }
+    if (state !== "disabled") return "Commit stayed enabled for 30 s";
+  } else if (before !== source) {
+    return "the text changed but Commit stayed disabled";
+  }
+  // Commit disabled with the text unchanged means the workspace already holds exactly this text.
+  if ((await getText(page)) !== source) return "the editor text differs from --file after committing";
+  return null;
 }
 
 /** Notices pane rows as {element, severity, message, location, stale}. */
@@ -59,20 +101,29 @@ async function readNotices(page) {
   });
 }
 
-/** Feature-list tooltips, once they stop changing (regeneration done) or after ~30 s. */
-async function readFeatureTitles(page) {
-  const read = () => page.evaluate(() =>
-    [...document.querySelectorAll(".os-list-item-label[data-bs-original-title]")]
-      .filter((e) => e.offsetWidth)
-      .map((e) => e.getAttribute("data-bs-original-title")));
+/**
+ * The feature list as [{title, error}] once regeneration is done: no spinner and the same list on 3 reads in a row.
+ * Gives up after ~60 s with settled: false.
+ */
+async function readFeatures(page) {
+  const snapshot = () => page.evaluate(() => ({
+    busy: [...document.querySelectorAll(".os-spinner-spinning, .loading-progress")].some((e) => e.offsetWidth),
+    features: [...document.querySelectorAll(".os-list-item-label[data-bs-original-title]")].map((e) => ({
+      title: e.getAttribute("data-bs-original-title"),
+      error: !!e.closest(".os-list-item")?.classList.contains("ns-list-item-error"),
+    })),
+  }));
   let last = null;
-  for (let i = 0; i < 30; i++) {
+  let stable = 0;
+  for (let i = 0; i < 60; i++) {
     await page.waitForTimeout(1000);
-    const now = JSON.stringify(await read());
-    if (now === last && now !== "[]") break;
-    last = now;
+    const now = await snapshot();
+    const key = JSON.stringify(now.features);
+    stable = !now.busy && now.features.length > 0 && key === last ? stable + 1 : 0;
+    last = key;
+    if (stable >= 2) return { features: now.features, settled: true };
   }
-  return JSON.parse(last ?? "[]");
+  return { features: JSON.parse(last ?? "[]"), settled: false };
 }
 
 async function takeShots(page, dir) {
@@ -109,21 +160,22 @@ let result;
 try {
   const studio = await openElement(context, opts.url, (p) => p.waitForSelector(".ace_editor", { timeout: 60000 }));
   await studio.waitForTimeout(1500);
-  await studio.evaluate((text) => ace.edit(document.querySelector(".ace_editor")).setValue(text, -1), source);
-  const commit = studio.getByText("Commit", { exact: true }).first();
-  if (await commit.isVisible().catch(() => false)) await commit.click();
-  await studio.waitForTimeout(COMMIT_SETTLE_MS);
+  const commitError = await commitSource(studio, source);
+  await studio.waitForTimeout(NOTICES_SETTLE_MS);
   const notices = await readNotices(studio);
 
-  let featureTitles = [];
+  let features = [];
+  let regenSettled = true;
   let screenshots = [];
-  if (opts.partstudio) {
+  if (opts.partstudio && !commitError) {
+    // Reload so the Part Studio regenerates against the code just committed.
     const ps = await openElement(context, opts.partstudio, (p) =>
-      p.getByText("Search tools").first().waitFor({ timeout: 60000 }));
-    featureTitles = await readFeatureTitles(ps);
+      p.getByText("Search tools").first().waitFor({ timeout: 60000 }), { reload: true });
+    ({ features, settled: regenSettled } = await readFeatures(ps));
     if (opts.shots) screenshots = await takeShots(ps, opts.shots);
   }
-  result = pushResult({ notices, featureTitles, screenshots, partStudioChecked: !!opts.partstudio });
+  result = pushResult({ notices, features, screenshots, commitError,
+    partStudioChecked: !!opts.partstudio && !commitError, regenSettled });
 } catch (e) {
   result = { ok: false, errors: [`push failed: ${e.message.split("\n")[0]}`], screenshots: [] };
 } finally {

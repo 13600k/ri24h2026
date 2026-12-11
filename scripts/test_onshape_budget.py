@@ -147,8 +147,31 @@ class HookProcessTests(unittest.TestCase):
     def test_malformed_stdin_fails_open(self):
         r = self.run_hook("not json")
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(r.stdout, "")
         self.assertIn("onshape-budget: warning", r.stderr)
+        out = json.loads(r.stdout)  # visible to the user: stderr of an exit-0 hook is not shown
+        self.assertIn("NOT counted", out["systemMessage"])
+        self.assertNotIn("hookSpecificOutput", out)
+
+    def test_wrong_shape_ledger_is_moved_aside_and_counting_continues(self):
+        for bad in ({"year": 2026, "year_est": None, "sessions": {}},
+                    {"year": 2026, "year_est": 3, "sessions": ["x"]},
+                    {"year": 2026, "year_est": 3, "sessions": {"s1": "7"}}):
+            for f in glob.glob(str(self.ledger) + ".corrupt-*"):
+                os.remove(f)
+            bad["year"] = datetime.date.today().year
+            self.ledger.write_text(json.dumps(bad))
+            r = self.run_hook(self.hook_input())
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(len(glob.glob(str(self.ledger) + ".corrupt-*")), 1, bad)
+            self.assertEqual(self.read_ledger()["year_est"], 1, bad)
+            self.assertIn("reconcile", json.loads(r.stdout)["systemMessage"])
+
+    def test_corrupt_ledger_warning_is_visible(self):
+        self.ledger.write_text("{")
+        r = self.run_hook(self.hook_input())
+        msg = json.loads(r.stdout)["systemMessage"]
+        self.assertIn("Onshape API budget", msg)
+        self.assertIn("corrupt ledger", msg)
 
     def test_corrupt_ledger_is_moved_aside(self):
         self.ledger.write_text("{")
@@ -163,8 +186,14 @@ class HookProcessTests(unittest.TestCase):
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                   text=True, env=self.env)
                  for _ in range(10)]
+        # Feed every hook before waiting on any: communicate() one at a time would serialize them.
         for p in procs:
-            p.communicate(self.hook_input(session="par"), timeout=30)
+            p.stdin.write(self.hook_input(session="par"))
+            p.stdin.close()
+        for p in procs:
+            p.wait(timeout=30)
+            p.stdout.close()
+            p.stderr.close()
         self.assertEqual(self.read_ledger()["year_est"], 10)
 
     def test_status_and_reconcile_cli(self):

@@ -13,6 +13,14 @@ export function isOnshapeElementUrl(url) {
   return ELEMENT_PATH.test(new URL(url).pathname);
 }
 
+/** The element id (eid) of an Onshape element URL, or null. Query strings and fragments are ignored. */
+export function elementIdFromUrl(url) {
+  let u;
+  try { u = new URL(url); } catch { return null; }
+  const m = ELEMENT_PATH.exec(u.pathname);
+  return m ? u.pathname.replace(/\/$/, "").split("/").at(-1) : null;
+}
+
 /** Parse CLI flags into {file, url, partstudio?, shots?}. Throws Error with a usage hint on bad input. */
 export function parsePushArgs(argv) {
   const opts = {};
@@ -44,15 +52,26 @@ export const FEATURE_ERROR = /did not regenerate properly/;
 /**
  * Combine what the browser saw into the script's output.
  * notices: [{element, severity: "error"|"warning"|"info", message, location, stale?}] from the notices pane.
- * featureTitles: the Part Studio feature-list tooltips; partStudioChecked: whether the Part Studio was opened.
+ * features: [{title, error}] from the Part Studio feature list (error = Onshape's error class on the row).
+ * partStudioChecked: the Part Studio was opened; regenSettled: it finished regenerating before the timeout.
+ * commitError: why the text could not be shown to have been committed, or null.
  */
-export function pushResult({ notices = [], featureTitles = [], screenshots = [], partStudioChecked = false }) {
-  const errors = notices
+export function pushResult({ notices = [], features = [], screenshots = [], partStudioChecked = false,
+  regenSettled = true, commitError = null }) {
+  const errors = [];
+  if (commitError) errors.push(`Feature Studio text was not committed: ${commitError}`);
+  errors.push(...notices
     .filter((n) => n.severity === "error" && !n.stale)
-    .map((n) => `${n.element}${n.location ? " " + n.location : ""}: ${n.message}`);
-  if (partStudioChecked && featureTitles.length === 0) {
+    .map((n) => `${n.element}${n.location ? " " + n.location : ""}: ${n.message}`));
+  if (partStudioChecked && features.length === 0) {
     errors.push("could not read the Part Studio feature list");
   }
-  errors.push(...featureTitles.filter((t) => FEATURE_ERROR.test(t)));
+  if (partStudioChecked && !regenSettled) {
+    errors.push("Part Studio did not finish regenerating before the timeout; its state is unknown");
+  }
+  for (const f of features) {
+    if (FEATURE_ERROR.test(f.title)) errors.push(f.title);
+    else if (f.error) errors.push(`${f.title}: marked as an error in the feature list`);
+  }
   return { ok: errors.length === 0, errors, screenshots };
 }

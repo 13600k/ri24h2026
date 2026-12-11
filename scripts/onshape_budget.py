@@ -125,8 +125,31 @@ def default_ledger_path() -> Path:
     return root / ".claude" / "onshape-budget.local.json"
 
 
+_WARNINGS: list = []  # shown to the user in the hook's systemMessage (stderr of an exit-0 hook is not)
+
+
 def _warn(msg: str) -> None:
+    _WARNINGS.append(msg)
     print("onshape-budget: warning: %s" % msg, file=sys.stderr)
+
+
+def _is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _shape_problem(ledger) -> str | None:
+    """Why a parsed ledger can't be used, or None if it can."""
+    if not isinstance(ledger, dict):
+        return "ledger is not a JSON object"
+    for key in ("year", "year_est"):
+        if key in ledger and not _is_int(ledger[key]):
+            return "%s is not an integer" % key
+    if ledger.get("reconciled_actual") is not None and not _is_int(ledger["reconciled_actual"]):
+        return "reconciled_actual is not an integer"
+    sessions = ledger.get("sessions") or {}
+    if not isinstance(sessions, dict) or not all(_is_int(v) for v in sessions.values()):
+        return "sessions is not a map of session id to integer"
+    return None
 
 
 @contextmanager
@@ -139,12 +162,14 @@ def _locked_ledger(path: Path, today: datetime.date):
         if path.exists():
             try:
                 ledger = json.loads(path.read_text())
-                if not isinstance(ledger, dict):
-                    raise ValueError("ledger is not a JSON object")
+                problem = _shape_problem(ledger)
+                if problem:
+                    raise ValueError(problem)
             except ValueError as exc:
                 aside = Path("%s.corrupt-%d" % (path, int(time.time())))
                 os.replace(path, aside)
-                _warn("corrupt ledger moved to %s (%s)" % (aside.name, exc))
+                _warn("corrupt ledger moved to %s (%s); the estimate restarts from 0, so reconcile "
+                      "from %s" % (aside.name, exc, USAGE_URL))
                 ledger = _empty(today.year)
         box = [ledger]
         yield box
@@ -155,6 +180,7 @@ def _locked_ledger(path: Path, today: datetime.date):
 
 
 def _hook(stdin_text: str) -> int:
+    del _WARNINGS[:]
     try:
         event = json.loads(stdin_text)
         tool_name = event["tool_name"]
@@ -162,9 +188,13 @@ def _hook(stdin_text: str) -> int:
         today = datetime.date.today()
         with _locked_ledger(default_ledger_path(), today) as box:
             decision, box[0], line = decide(box[0], tool_name, session_id, today)
-    except Exception as exc:  # fail open: never break the user's tool call
+    except Exception as exc:  # fail open: never break the user's tool call, but say so
         _warn("%s: %s" % (type(exc).__name__, exc))
+        print(json.dumps({"systemMessage": "onshape-budget: NOT counted (%s); the tool call goes "
+                                           "ahead unmetered" % "; ".join(_WARNINGS)}))
         return 0
+    if _WARNINGS:
+        line += " | warning: " + "; ".join(_WARNINGS)
     out = {"systemMessage": line}
     if decision == "ask":
         out["hookSpecificOutput"] = {

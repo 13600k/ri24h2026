@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parsePushArgs, pushResult, isOnshapeElementUrl } from "./lib/push.mjs";
+import { parsePushArgs, pushResult, isOnshapeElementUrl, elementIdFromUrl } from "./lib/push.mjs";
 
 const FS = "https://cad.onshape.com/documents/196400c771818e55d175f702/w/1c4f33a9147957d3b1c743fa/e/efab01736aa0822529c18d39";
 const PS = "https://cad.onshape.com/documents/196400c771818e55d175f702/w/1c4f33a9147957d3b1c743fa/e/5acef9f0a4d73647cccb081b";
@@ -41,7 +41,7 @@ test("pushResult is ok with only info and warning notices", () => {
   const r = pushResult({
     notices: [{ element: "Feature Studio 1", severity: "info", message: "x", location: "1:1" },
       { element: "Feature Studio 1", severity: "warning", message: "y", location: "2:1" }],
-    featureTitles: ["Origin", "Spike Cube 1"],
+    features: [{ title: "Origin", error: false }, { title: "Spike Cube 1", error: false }],
     screenshots: ["s.png"],
   });
   assert.deepEqual(r, { ok: true, errors: [], screenshots: ["s.png"] });
@@ -60,13 +60,38 @@ test("pushResult ignores stale notices", () => {
 
 test("pushResult reports features that did not regenerate", () => {
   const bad = "Spike Cube 1 did not regenerate properly: Error regenerating.";
-  const r = pushResult({ featureTitles: ["Origin", bad] });
+  const r = pushResult({ features: [{ title: "Origin", error: false }, { title: bad, error: false }] });
   assert.equal(r.ok, false);
   assert.deepEqual(r.errors, [bad]);
 });
 
+test("pushResult reports a row Onshape marks as an error even without the usual tooltip", () => {
+  const r = pushResult({ features: [{ title: "Drivetrain frame 1", error: true }] });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.errors, ["Drivetrain frame 1: marked as an error in the feature list"]);
+});
+
 test("pushResult fails when the Part Studio feature list could not be read", () => {
-  const r = pushResult({ featureTitles: [], partStudioChecked: true });
+  const r = pushResult({ features: [], partStudioChecked: true });
   assert.equal(r.ok, false);
   assert.match(r.errors[0], /feature list/);
+});
+
+test("pushResult fails when the Part Studio never finished regenerating", () => {
+  const r = pushResult({ features: [{ title: "Origin", error: false }], partStudioChecked: true, regenSettled: false });
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join("\n"), /did not finish regenerating/);
+});
+
+test("pushResult fails when the text was not committed", () => {
+  const r = pushResult({ commitError: "Commit stayed enabled" });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.errors, ["Feature Studio text was not committed: Commit stayed enabled"]);
+});
+
+test("elementIdFromUrl returns the element id or null", () => {
+  assert.equal(elementIdFromUrl(FS), "efab01736aa0822529c18d39");
+  assert.equal(elementIdFromUrl(FS + "?renderMode=0"), "efab01736aa0822529c18d39");
+  assert.equal(elementIdFromUrl("https://cad.onshape.com/documents"), null);
+  assert.equal(elementIdFromUrl("not a url"), null);
 });

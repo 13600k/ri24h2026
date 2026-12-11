@@ -23,19 +23,23 @@ Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
 
 ## What the script does (so you can do it by hand with Playwright MCP)
 
-1. Opens the Feature Studio and waits for `.ace_editor`.
-2. Replaces the text with `ace.edit(document.querySelector(".ace_editor")).setValue(text, -1)`. It doesn't paste from the clipboard, because auto-indent and auto-close would mangle the text.
-3. Clicks the text `Commit` and waits about 6 s.
+1. Opens the Feature Studio, waits for `.ace_editor`, and checks that the page's element ID matches `--url`.
+2. Requires exactly one visible Ace editor. It sets that editor's text with `ace.edit(editor).setValue(text, -1)`, not the clipboard, because auto-indent and auto-close would mangle the text.
+3. **Proves the commit.** The Commit tool (`.tool-label` "Commit") is always visible, but its `.tool` ancestor has class `disabled` unless there are uncommitted edits.
+   - If Commit is enabled, the script clicks it and waits up to 30 s for it to turn disabled again.
+   - If Commit is disabled and the text was already identical, the workspace already holds this code.
+   - Afterwards, the editor text must equal `--file` exactly.
+   - Anything else is reported as "Feature Studio text was not committed: …", and the Part Studio isn't checked.
 4. **Compile errors** come from the notices pane:
    - It opens the pane with `.notice-pane-toggle-button`.
    - Each notice is a `table.feature-script-notice-table`.
    - Severity is the icon-cell class: `fs-notice-error`, `fs-notice-warning` or `fs-notice-info`.
    - Row 1 is the message. Row 2 is `line:col element`, and the line is 1-based.
    - It ignores notices under `.notices-out-of-date`, which are stale.
-5. **Runtime errors** come from the Part Studio feature list. A failing feature's tooltip (`.os-list-item-label[data-bs-original-title]`) reads `<name> did not regenerate properly: <message>`.
+5. **Runtime errors.** The script reloads the Part Studio, then waits until it has regenerated: no `.os-spinner-spinning` or `.loading-progress` visible, and the same feature list on 3 reads in a row. It gives up after about 60 s and reports "did not finish regenerating".
+   - A failing feature's row is `.os-list-item.ns-list-item-error`, and its tooltip (`.os-list-item-label[data-bs-original-title]`) reads `<name> did not regenerate properly: <message>`.
    - **Runtime errors don't appear in the Feature Studio gutter.**
    - The notices pane's "Result: Regeneration complete" line appears even when a feature failed, so never take it as a pass.
-   - The notices pane does show runtime stack traces (`line:col` per frame) for a monitored Part Studio.
 6. **Screenshots:**
    - The views are Shift+7 (iso), Shift+1 (front) and Shift+5 (top). `f` fits the view; the script then zooms out two wheel notches anchored left of centre, and moves the pointer off the canvas.
    - Onshape's fit can clip geometry far from the origin in front and top views. If the framing matters, use `onshape_screenshot`, which costs 1 call per view.
