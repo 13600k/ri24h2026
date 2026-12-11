@@ -11,7 +11,7 @@ The status column means:
 | # | Recipe | operationId | Cost | Status |
 |---|---|---|---|---|
 | 1 | Feature list, params and namespaces | `getPartStudioFeatures` | 1 | verified |
-| 2 | Runtime error text for a feature | `evalFeatureScript` | 1 | guide |
+| 2 | Runtime error text, or any measurement/count, in a Part Studio | `evalFeatureScript` | 1 | verified |
 | 3 | Assembly instances and their IDs | `getAssemblyDefinition` | 1 | guide |
 | 4 | Insert a Part Studio, part or assembly | `createInstance` | 1 | guide |
 | 5 | Assembly mate connector | `addFeature` (`BTMMateConnector-66`) | 1 | guide |
@@ -44,6 +44,7 @@ The status column means:
 
 - The call returns `result` with `statusType`, `statusEnum`, `statusMsg` and `faultyParameters`, plus a `notices[]` array that includes **compile errors of imported Feature Studios**.
 - Normally `onshape_push.mjs` shows all of this for free. Use this recipe only when the browser can't.
+- Verified 2026-12-11 for counting and measuring, e.g. `size(evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.MATE_CONNECTOR)))`, or each connector's origin via `evMateConnector(context, {"mateConnector" : mc}).origin`. Lengths come back as numbers in meters unless divided by a unit (`/ inch`). Mate connectors that a custom feature creates **don't get feature-list rows**, so count them this way.
 - The same endpoint can return deterministic IDs. For example, `transientQueriesToStrings(evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.MATE_CONNECTOR)))` gives the Part Studio's mate connectors.
 
 ## 3. `getAssemblyDefinition`

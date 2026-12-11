@@ -17,7 +17,9 @@ The loop:
 4. Look at the screenshots: Read the PNGs, or ask Qwen for a first pass with `echo "<question>" | python3 scripts/qwen.py --image <png>`, where the prompt is read from stdin.
 5. Commit the `.fs` once it regenerates cleanly.
 
-The first time a feature is used, add it to the Part Studio once in the browser: "Search tools…" → type the feature name → click the result → `.feature-dialog .button-ok`. Later pushes regenerate it in place.
+The first time a feature is used, add it to the Part Studio once in the browser: "Search tools…" → type the feature name → click the result inside `#command-search` → wait for the dialog to finish "Preparing…" → `.feature-dialog .button-ok`. A same-named toolbar label also matches the text, so scope the click to `#command-search`. Later pushes regenerate the feature in place with its saved parameters.
+
+Screenshots go under `screenshots/<subsystem>/`, which is gitignored.
 
 ## What the script does (so you can do it by hand with Playwright MCP)
 
