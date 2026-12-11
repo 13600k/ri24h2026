@@ -6,7 +6,18 @@
     },
     "onshape-api": {
       "command": "sh",
-      "args": ["scripts/onshape-mcp.sh"]
+      "args": [
+        "scripts/onshape-mcp.sh"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@playwright/mcp@0.0.87",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9222"
+      ]
     }
   }
 }
