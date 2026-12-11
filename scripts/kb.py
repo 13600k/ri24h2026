@@ -5,6 +5,7 @@
 """FRC CAD reference knowledge base CLI.
 
   uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
+  uv run scripts/kb.py ingest spectrum [--refresh]
 
 Start the database first: npm run kb:up. Output is JSON on stdout; progress goes to stderr.
 Embeddings and rerank run on mw1max (see kblib.DEFAULTS); nothing runs a model locally.
@@ -21,10 +22,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import kb_db  # noqa: E402
+import kb_ingest  # noqa: E402
 import kblib  # noqa: E402
 
 # Offline re-ingest steps for `rebuild`, in order: (name, function(conn, cfg) -> dict). Later tasks add to it.
-REBUILD_STEPS: list = []
+REBUILD_STEPS: list = [
+    ("spectrum", lambda conn, cfg: kb_ingest.ingest_spectrum(conn, cfg)),
+]
 
 
 def emit(obj) -> None:
@@ -64,6 +68,13 @@ def cmd_rebuild(conn, cfg, args):
     emit({"ok": True, "steps": results, "stats": kb_db.stats(conn)})
 
 
+def cmd_ingest(conn, cfg, args):
+    if args.source == "spectrum":
+        out = kb_ingest.ingest_spectrum(conn, cfg, refresh=args.refresh)
+        out["cd_links"] = len(out["cd_links"])
+        emit(out)
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="kb.py", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -72,6 +83,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("embed", help="embed chunks that have no vector")
     p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
     p.set_defaults(func=cmd_embed)
+    p = sub.add_parser("ingest", help="ingest one source")
+    p.add_argument("source", choices=["spectrum"])
+    p.add_argument("--refresh", action="store_true", help="re-fetch instead of using kb/raw")
+    p.set_defaults(func=cmd_ingest)
     sub.add_parser("dump", help="pg_dump into kb/backups/").set_defaults(func=cmd_dump)
     sub.add_parser("rebuild", help="drop everything and re-ingest from kb/raw and the committed files"
                    ).set_defaults(func=cmd_rebuild)

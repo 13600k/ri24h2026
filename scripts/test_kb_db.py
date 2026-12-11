@@ -116,5 +116,39 @@ class SchemaTests(DbTestCase):
         self.assertEqual(none_year, kb_db.upsert_robot(self.conn, team=1, year=None, name="X"))
 
 
+class RobotLinkTests(DbTestCase):
+    def test_robot_links_merge_by_url(self):
+        rid = kb_db.upsert_robot(self.conn, team=2, year=2024, name="R", cad_links=[{"url": "u1"}, {"url": "u2"}])
+        kb_db.upsert_robot(self.conn, team=2, year=2024, name="R", cad_links=[{"url": "u1", "did": "d"}])
+        links = self.conn.execute("SELECT cad_links FROM robot WHERE id = %s", (rid,)).fetchone()[0]
+        self.assertEqual(sorted(l["url"] for l in links), ["u1", "u2"])
+        self.assertIn({"url": "u1", "did": "d"}, links)
+
+
+class SpectrumIngestTests(DbTestCase):
+    def test_spectrum_ingest_twice_same_counts(self):
+        import tempfile
+        import kb_ingest
+        html = (Path(__file__).resolve().parent / "fixtures" / "kb" / "spectrum_page.html").read_bytes()
+        calls = []
+        orig = kb_ingest.fetch_url
+        kb_ingest.fetch_url = lambda url, **kw: calls.append(url) or html
+        try:
+            with tempfile.TemporaryDirectory() as raw:
+                first = kb_ingest.ingest_spectrum(self.conn, self.cfg, raw_dir=Path(raw))
+                second = kb_ingest.ingest_spectrum(self.conn, self.cfg, raw_dir=Path(raw))
+        finally:
+            kb_ingest.fetch_url = orig
+        self.assertEqual(len(calls), 1)  # the second run reads the cached page
+        self.assertEqual((first["robots"], first["modern_onshape"]), (3, 1))
+        self.assertEqual(first["cd_links"], ["https://www.chiefdelphi.com/t/test-cad-release/123456"])
+        self.assertEqual(second["robots"], 3)
+        st = kb_db.stats(self.conn)
+        self.assertEqual((st["robots"], st["chunks"]), (3, 3))
+        era = self.conn.execute("SELECT c.era FROM chunk c JOIN robot r ON r.id = c.robot_id WHERE r.team = 9002"
+                                ).fetchone()[0]
+        self.assertEqual(era, "legacy")
+
+
 if __name__ == "__main__":
     unittest.main()

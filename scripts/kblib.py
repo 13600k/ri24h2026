@@ -131,14 +131,16 @@ def guess_kinds(text: str) -> List[str]:
     return [k for k in MECHANISM_KINDS if re.search(_KIND_PATTERNS[k], low)]
 
 
-_ONSHAPE_RE = re.compile(r"cad\.onshape\.com/documents/([0-9a-f]{24})/([wvm])/([0-9a-f]{24})(?:/e/([0-9a-f]{24}))?")
+_ONSHAPE_RE = re.compile(r"([\w-]+\.onshape\.com)/documents/([0-9a-f]{24})"
+                         r"(?:/([wvm])/([0-9a-f]{24})(?:/e/([0-9a-f]{24}))?)?")
 
 
 def parse_onshape_url(url: str) -> Optional[dict]:
+    """{"host", "did", "wvm", "wvmid", "eid"} for cad.onshape.com and enterprise (*.onshape.com) links."""
     m = _ONSHAPE_RE.search(url or "")
     if not m:
         return None
-    return {"did": m.group(1), "wvm": m.group(2), "wvmid": m.group(3), "eid": m.group(4)}
+    return {"did": m.group(2), "wvm": m.group(3), "host": m.group(1), "wvmid": m.group(4), "eid": m.group(5)}
 
 
 def content_hash(text: str) -> str:
@@ -297,3 +299,35 @@ def http_get(url: str, *, ua: str = USER_AGENT, timeout: int = 30, retry_429_wai
         except (urllib.error.URLError, OSError) as exc:
             raise FetchError("%s: %s" % (url, exc))
     raise FetchError("HTTP 429 twice %s" % url)
+
+
+GAMES = {2014: "Aerial Assist", 2015: "Recycle Rush", 2016: "Stronghold", 2017: "Steamworks", 2018: "Power Up",
+         2019: "Destination: Deep Space", 2020: "Infinite Recharge", 2021: "Infinite Recharge",
+         2022: "Rapid React", 2023: "Charged Up", 2024: "Crescendo", 2025: "Reefscape", 2026: "Rebuilt"}
+
+_SPECTRUM_RE = re.compile(r'<script type="application/json" id="cad-entries-snapshot">(.*?)</script>', re.S)
+
+
+def _int_or_none(value) -> Optional[int]:
+    try:
+        n = int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    return n or None
+
+
+def parse_spectrum(html: str) -> List[dict]:
+    """Robots from Spectrum 3847's CAD collection page (its embedded cad-entries-snapshot JSON)."""
+    m = _SPECTRUM_RE.search(html)
+    if not m:
+        raise ValueError("no cad-entries-snapshot JSON in the Spectrum page")
+    out = []
+    for e in json.loads(m.group(1)):
+        team = _int_or_none(e.get("team"))
+        if team is None:
+            continue
+        links = [l for l in (e.get("links") or []) if isinstance(l, str) and l.strip()]
+        out.append({"team": team, "year": _int_or_none(e.get("year")), "team_name": e.get("teamName") or None,
+                    "description": (e.get("description") or "Robot").strip(), "format": e.get("format") or None,
+                    "links": links, "onshape": [p for p in map(parse_onshape_url, links) if p]})
+    return out

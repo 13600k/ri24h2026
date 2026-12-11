@@ -23,3 +23,6 @@ onshape/vendor/
 kb/raw/
 kb/media/
 kb/backups/
+
+# Python bytecode
+__pycache__/

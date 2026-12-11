@@ -30,11 +30,17 @@ class PureTests(unittest.TestCase):
         url = ("https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8"
                "/e/eec4de188759a18321ec20c9?renderMode=0")
         self.assertEqual(kblib.parse_onshape_url(url), {
-            "did": "705d953d40f0cc3373a8313b", "wvm": "w",
+            "did": "705d953d40f0cc3373a8313b", "wvm": "w", "host": "cad.onshape.com",
             "wvmid": "deefd59a3b22618d064531b8", "eid": "eec4de188759a18321ec20c9"})
         v = kblib.parse_onshape_url("https://cad.onshape.com/documents/aaaaaaaaaaaaaaaaaaaaaaaa/v/bbbbbbbbbbbbbbbbbbbbbbbb")
         self.assertEqual((v["wvm"], v["eid"]), ("v", None))
         self.assertIsNone(kblib.parse_onshape_url("https://grabcad.com/library/frc-2881-2022-competition-robot-1"))
+        ent = kblib.parse_onshape_url("https://1678.onshape.com/documents/acdaaf42764a293a9452326d/w/"
+                                      "f887ef4c6a254c09c73344c3/e/a9684fa7665096e977b19c44?aa=true")
+        self.assertEqual((ent["did"], ent["host"]), ("acdaaf42764a293a9452326d", "1678.onshape.com"))
+        bare = kblib.parse_onshape_url("https://cad.onshape.com/documents/1c3afd30e1392f01064950dc")
+        self.assertEqual((bare["did"], bare["wvm"], bare["wvmid"], bare["eid"]),
+                         ("1c3afd30e1392f01064950dc", None, None, None))
 
     def test_chunk_markdown_headings_and_limit(self):
         long_para = " ".join(["word%d" % i for i in range(900)])  # ~6.6k chars, one paragraph
@@ -60,6 +66,17 @@ class PureTests(unittest.TestCase):
 
     def test_content_hash_ignores_whitespace(self):
         self.assertEqual(kblib.content_hash("a  b\n c"), kblib.content_hash("a b c"))
+
+    def test_parse_spectrum(self):
+        html = (Path(__file__).resolve().parent / "fixtures" / "kb" / "spectrum_page.html").read_text()
+        entries = kblib.parse_spectrum(html)
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(entries[0]["team"], 9001)
+        self.assertEqual(entries[0]["year"], 2024)
+        self.assertEqual(entries[0]["onshape"][0]["did"], "0123456789abcdef01234567")
+        self.assertEqual(entries[1]["onshape"], [])
+        self.assertIsNone(entries[2]["year"])
+        self.assertEqual(len(entries[2]["links"]), 2)
 
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})

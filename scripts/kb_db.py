@@ -65,7 +65,7 @@ def upsert_source(conn, *, kind: str, url: str, title=None, author=None, year=No
 
 def upsert_robot(conn, *, team: int, year: Optional[int], name: str, team_name=None, description=None,
                  cad_links: Iterable[dict] = (), game=None, achievements=None) -> int:
-    """Insert or update a robot keyed on (team, year, name); new CAD links are merged in."""
+    """Insert or update a robot keyed on (team, year, name); CAD links merge by URL, newest wins."""
     year = year or None
     links = list(cad_links)
     row = conn.execute(
@@ -76,8 +76,10 @@ def upsert_robot(conn, *, team: int, year: Optional[int], name: str, team_name=N
              description = COALESCE(EXCLUDED.description, robot.description),
              game = COALESCE(EXCLUDED.game, robot.game),
              achievements = COALESCE(EXCLUDED.achievements, robot.achievements),
-             cad_links = (SELECT COALESCE(jsonb_agg(DISTINCT l), '[]'::jsonb)
-                          FROM jsonb_array_elements(robot.cad_links || EXCLUDED.cad_links) l)
+             cad_links = EXCLUDED.cad_links || COALESCE(
+                 (SELECT jsonb_agg(o) FROM jsonb_array_elements(robot.cad_links) o
+                  WHERE NOT EXISTS (SELECT 1 FROM jsonb_array_elements(EXCLUDED.cad_links) n
+                                    WHERE n->>'url' = o->>'url')), '[]'::jsonb)
            RETURNING id""",
         (team, year, name, team_name, description, json.dumps(links), game, achievements)).fetchone()
     return row[0]
@@ -126,14 +128,18 @@ def upsert_chunks(conn, source_id: int, chunks: Sequence[dict], cfg: kblib.Confi
                   kinds: Optional[Sequence[str]] = None) -> dict:
     """Insert chunks (idempotent on (source_id, content_hash)) and embed any without a vector.
 
-    Each chunk is {"heading", "body", "url"?}. An embedding failure never raises: the rows keep
-    embedding NULL for `kb.py embed` to backfill, and the count is returned as embed_failed.
+    Each chunk is {"heading", "body", "url"?, "robot_id"?, "kinds"?}; per-chunk robot_id/kinds override the
+    keyword arguments, so one call can carry many robots and embed them in batches. An embedding failure
+    never raises: the rows keep embedding NULL for `kb.py embed`, and the count is returned as embed_failed.
     """
     out = {"inserted": 0, "existing": 0, "embedded": 0, "embed_failed": 0}
     pending: List[tuple] = []
     for c in chunks:
         heading, body = c.get("heading") or "", c["body"]
-        ks = list(kinds) if kinds is not None else kblib.guess_kinds(heading + " " + body)
+        ks = c.get("kinds")
+        if ks is None:
+            ks = list(kinds) if kinds is not None else kblib.guess_kinds(heading + " " + body)
+        chunk_robot = c.get("robot_id", robot_id)
         row = conn.execute(
             """INSERT INTO chunk (source_id, robot_id, mechanism_id, image_id, fact_id, ctype, heading, body, url,
                                   era, kinds, content_hash)
@@ -145,7 +151,7 @@ def upsert_chunks(conn, source_id: int, chunks: Sequence[dict], cfg: kblib.Confi
                  fact_id = COALESCE(EXCLUDED.fact_id, chunk.fact_id),
                  ctype = EXCLUDED.ctype, url = EXCLUDED.url, era = EXCLUDED.era, kinds = EXCLUDED.kinds
                RETURNING id, (xmax = 0) AS inserted, embedding IS NULL AS unembedded""",
-            (source_id, robot_id, mechanism_id, image_id, fact_id, ctype, heading, body, c.get("url"), era, ks,
+            (source_id, chunk_robot, mechanism_id, image_id, fact_id, ctype, heading, body, c.get("url"), era, ks,
              kblib.content_hash(heading + "\n" + body))).fetchone()
         out["inserted" if row[1] else "existing"] += 1
         if row[2]:
