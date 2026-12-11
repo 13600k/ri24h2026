@@ -5,7 +5,9 @@
   "scripts": {
     "browser": "sh scripts/onshape-browser.sh",
     "login": "node scripts/onshape_login.mjs",
-    "test": "node --test 'scripts/test_*.mjs' && python3 -m unittest discover -s scripts -p 'test_*.py'"
+    "test": "node --test 'scripts/test_*.mjs' && python3 -m unittest discover -s scripts -p 'test_*.py'",
+    "kb:up": "docker compose -f kb/compose.yml up -d",
+    "test:kb": "uv run --no-project --with 'psycopg[binary]==3.3.10' --with 'pypdf==7.3.1' python -m unittest scripts/test_kb_db.py -v"
   },
   "devDependencies": {
     "playwright": "1.66.0"

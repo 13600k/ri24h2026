@@ -18,3 +18,8 @@ node_modules/
 
 # Third-party FeatureScript source read from public Onshape documents (reference only, not ours to redistribute)
 onshape/vendor/
+
+# FRC CAD reference KB: third-party raw content, media and database dumps (never committed)
+kb/raw/
+kb/media/
+kb/backups/

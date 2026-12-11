@@ -1,0 +1,92 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["psycopg[binary]==3.3.10", "pypdf==7.3.1"]
+# ///
+"""FRC CAD reference knowledge base CLI.
+
+  uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
+
+Start the database first: npm run kb:up. Output is JSON on stdout; progress goes to stderr.
+Embeddings and rerank run on mw1max (see kblib.DEFAULTS); nothing runs a model locally.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import kb_db  # noqa: E402
+import kblib  # noqa: E402
+
+# Offline re-ingest steps for `rebuild`, in order: (name, function(conn, cfg) -> dict). Later tasks add to it.
+REBUILD_STEPS: list = []
+
+
+def emit(obj) -> None:
+    print(json.dumps(obj, indent=1, default=str))
+
+
+def cmd_init(conn, cfg, args):
+    kb_db.init_schema(conn, cfg)
+    emit({"ok": True, "db": cfg.db_url.rsplit("@", 1)[-1], "embed_dims": cfg.embed_dims})
+
+
+def cmd_stats(conn, cfg, args):
+    emit(kb_db.stats(conn))
+
+
+def cmd_embed(conn, cfg, args):
+    emit(kb_db.embed_missing(conn, cfg, rebuild=args.rebuild))
+
+
+def cmd_dump(conn, cfg, args):
+    out_dir = kblib.REPO / "kb" / "backups"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / ("frc_kb-%s.dump" % datetime.datetime.now().strftime("%Y%m%d-%H%M"))
+    with open(path, "wb") as fh:
+        subprocess.run(["docker", "compose", "-f", str(kblib.REPO / "kb" / "compose.yml"), "exec", "-T", "db",
+                        "pg_dump", "-U", "kb", "-Fc", "frc_kb"], stdout=fh, check=True)
+    emit({"ok": True, "path": str(path), "bytes": path.stat().st_size})
+
+
+def cmd_rebuild(conn, cfg, args):
+    kb_db.drop_all(conn)
+    kb_db.init_schema(conn, cfg)
+    results = {}
+    for name, step in REBUILD_STEPS:
+        kb_db.log("rebuild: " + name)
+        results[name] = step(conn, cfg)
+    emit({"ok": True, "steps": results, "stats": kb_db.stats(conn)})
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(prog="kb.py", description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init", help="create the schema (idempotent)").set_defaults(func=cmd_init)
+    sub.add_parser("stats", help="counts by table").set_defaults(func=cmd_stats)
+    p = sub.add_parser("embed", help="embed chunks that have no vector")
+    p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
+    p.set_defaults(func=cmd_embed)
+    sub.add_parser("dump", help="pg_dump into kb/backups/").set_defaults(func=cmd_dump)
+    sub.add_parser("rebuild", help="drop everything and re-ingest from kb/raw and the committed files"
+                   ).set_defaults(func=cmd_rebuild)
+    return ap
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    cfg = kblib.load_config()
+    with kb_db.connect(cfg) as conn:
+        if args.cmd != "rebuild":
+            kb_db.init_schema(conn, cfg)
+        args.func(conn, cfg, args)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

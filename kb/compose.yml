@@ -1,0 +1,17 @@
+# FRC CAD reference knowledge base: Postgres 17 + pgvector, bound to localhost only.
+# Start: npm run kb:up   (colima must be running)
+name: frc-kb
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: kb
+      POSTGRES_PASSWORD: kb
+      POSTGRES_DB: frc_kb
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - kb_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+volumes:
+  kb_pgdata: {}
