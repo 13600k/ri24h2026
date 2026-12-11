@@ -3,9 +3,9 @@ name: onshape-cad
 description: Use for any Onshape work in this repo - FRC robot CAD, FeatureScript (writing, pushing, debugging), Part Studios and Assemblies, COTS parts (FRCDesignLib, FRCDesignApp, MKCAD), premade/custom features, Onshape screenshots, or the Onshape API budget.
 ---
 
-# Onshape CAD for the FRC robot
+# Onshape CAD for FRC robots
 
-The robot is FeatureScript in `onshape/featurescript/`, pushed to Onshape through the dedicated browser. The browser costs no API calls. The MCP servers spend a yearly allocation of 2,500 calls, so treat every call like money.
+This repo is a workspace for many robot designs. Each one is its own Onshape document in the "Claude FRC Robots" folder, and its FeatureScript lives in `onshape/featurescript/<robot>/`, pushed to Onshape through the dedicated browser. The browser costs no API calls. The MCP servers spend a yearly allocation of 2,500 calls, so treat every call like money.
 
 ## Session start
 
@@ -14,7 +14,7 @@ The robot is FeatureScript in `onshape/featurescript/`, pushed to Onshape throug
    - On `needs-credentials`, ask the user to add `ONSHAPE_USER` and `ONSHAPE_PASSWORD` to `.env`.
    - On `needs-human`, ask the user to sign in once in that window.
 3. Open https://cad.onshape.com/user/developer in the browser. Read the first usage cell, `N / 2,500`, then run `python3 scripts/onshape_budget.py reconcile N`.
-4. Read `onshape/registry.json` (document and element IDs) and `onshape/catalog/*.json` (COTS and premade features).
+4. Read `onshape/registry.json` and `onshape/catalog/*.json`. The registry holds the folder, every robot under `robots.<key>` with its `status`, and the `scratch` document, each with document and element IDs. The catalogs hold COTS parts and premade features. "Test Robot" (`status: test`) is a sandbox, not a real design.
 
 ## Session end
 
@@ -24,7 +24,8 @@ Repeat step 3, so the ledger matches Onshape. Commit any changed `.fs` files and
 
 | Task | Route | API calls |
 |---|---|---|
-| Model or modify robot geometry | Edit `onshape/featurescript/<subsystem>.fs`, then [push loop](references/push-loop.md) | 0 |
+| Start a new robot design | Browser: open the "Claude FRC Robots" folder (URL in the registry), then Create → Document there. The dialog otherwise defaults to the team space, so check it says "Claude FRC Robots". Add a Feature Studio and a Part Studio per subsystem, then add `robots.<key>` (`status: active`) to the registry and create `onshape/featurescript/<key>/`. `npm test` checks that the registry and the directories agree. | 0 |
+| Model or modify robot geometry | Edit `onshape/featurescript/<robot>/<subsystem>.fs`, then [push loop](references/push-loop.md) | 0 |
 | Standard FRC geometry: box tube, pocketed plate, motor bolt pattern, gear, pulleys and belt, chain, label, wire run | Catalogued premade feature: its import line, `node scripts/premade.mjs sync <file>`, then a one-line wrapper call ([premade features](references/premade-features.md)) | 0 |
 | Check compile and runtime errors | `onshape_push.mjs` output: notices pane plus Part Studio feature list | 0 |
 | Look at the model | `onshape_push.mjs --shots <dir>` (iso, front, top) | 0 |
@@ -60,7 +61,7 @@ Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API 
   | `browser_navigate`, `browser_tabs` close, node scripts without `bringToFront` | No change |
 
   So, in MCP, stay on the current tab and move between elements with `browser_navigate`. In node scripts, use any `context.pages()` entry directly, because pages need no selecting.
-- New documents go in "Owned by me". The create dialog defaults to the team space, "Robotics Team 469".
+- New documents go in the "Claude FRC Robots" folder under "Owned by me", never loose in "Owned by me" and never in the team space "Robotics Team 469", which is where the create dialog defaults.
 - The team's API allocation (Robotics Team 469, 2,500/yr) is untouched. Spend it only if the user says so.
 
 ## References

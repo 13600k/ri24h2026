@@ -40,7 +40,7 @@
       "Meant to be the first feature: warns when other bodies already exist (unless locationOverride).",
       "The cube is a real part (excluded from BOM, near-zero density)."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "originCube(context, id + \"origin\", {});"
   },
   "spur-gear": {
@@ -105,7 +105,7 @@
       "Module is the default input type (GearInputType.MODULE, 1 mm); FRC 20 DP gears need \"GearInputType\" : SpurGear::GearInputType.DIAMETRAL_PITCH and \"diametralPitch\" : 20.",
       "gearDepth is the face width, extruded from the sketch plane (flipGear / symmetric change the side)."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "spurGear(context, id + \"gear\", { \"center\" : point, \"numTeeth\" : 20 });"
   },
   "isogrid": {
@@ -153,7 +153,7 @@
       "depth defaults to 25 mm: the cut goes from the face into the body, so it cuts through thin plates.",
       "edgeDir (a straight edge) sets the pattern direction; otherwise the face's own x axis."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "isogridPattern(context, id + \"iso\", { \"regions\" : topFace, \"bodies\" : plate });"
   },
   "motor-mounting": {
@@ -202,7 +202,7 @@
       "numHoles defaults to TWO; use MotorMounting::NumHoles.FOUR for all four bolts.",
       "clock (default 30 deg) rotates the pattern; angleRef (a straight edge) sets zero."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "motorMounting(context, id + \"motor\", { \"origin\" : point, \"merge\" : plate, \"numHoles\" : MotorMounting::NumHoles.FOUR });"
   },
   "3d-printed": {
@@ -239,7 +239,7 @@
       "Sets only the MATERIAL property: no geometry changes, and getProperty cannot read MATERIAL back.",
       "Show-code defaults are the user's last dialog values (infill 67 %, 6 walls)."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "printed3d(context, id + \"printed\", { \"parts\" : bracket, \"material\" : Printed3D::MATERIAL.PETG });"
   },
   "fillet-all-edges": {
@@ -274,7 +274,7 @@
       "Only edges exactly parallel to the face normal are filleted; edges that fail are skipped with a warning, not an error.",
       "radius is bounded 0.001-1 in."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "filletAllEdges(context, id + \"round\", { \"origin\" : topFace, \"radius\" : 0.125 * inch });"
   },
   "tube-converter": {
@@ -328,7 +328,7 @@
       "Names the part from its size unless is_custom_name with custom_name.",
       "Works in place: queries for the blank (qCreatedBy of the cuboid) still find the tube."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "tubeConverter(context, id + \"tube\", { \"body\" : blank, \"wall\" : 0.0625 * inch });"
   },
   "extrude-individual": {
@@ -365,7 +365,7 @@
       "endType BLIND/SYMMETRIC uses depth; UP_TO needs endQuery.",
       "Direction is the region's sketch normal (flip reverses it)."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "extrudeIndividual(context, id + \"blocks\", { \"sketchRegions\" : qCreatedBy(id + \"sk\", EntityType.FACE), \"depth\" : 0.5 * inch });"
   },
   "wiring": {
@@ -405,7 +405,7 @@
       "matchNormal makes the wire leave along the element's normal; straightness is a length that stiffens the spline there.",
       "wireCount CUSTOM needs customProfile (a planar face)."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "arrayItems": {
       "wireElements": {
         "entity": "qNothing()",
@@ -451,7 +451,7 @@
       "channels is an array of full maps: index, name, channelLine, channelPlane, height, width, holes, numberHoles, startOffset, endOffset, holeSize, textOffset, textScale (all required; see premade_smoke.fs).",
       "Several hidden fields are normally set by the dialog's editing logic; in code pass them explicitly."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "electricalChannel(context, id + \"duct\", { \"channels\" : [channelMap] });",
     "arrayItems": {
       "channels": {
@@ -532,7 +532,7 @@
       "Defaults come from the precondition (its dialog cannot be accepted empty): the first enum members (POWER, AWG1, MC, ANDERSON) are placeholders, so set gauge, devices and connectors.",
       "wires and arr (channels) are arrays of full maps; see arrayItems and premade_smoke.fs."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "arrayItems": {
       "wires": {
         "index": "POSITIVE_COUNT_BOUNDS[unitless][1]",
@@ -611,7 +611,7 @@
       "Wall and rib thickness default to 0.25 in; tool diameter 0.125 in sets the corner radius.",
       "multiple + entities cuts several bodies; otherwise only the face's owner."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "partLighten(context, id + \"lighten\", { \"face\" : topFace, \"locations\" : qCreatedBy(id + \"ribs\", EntityType.EDGE), \"endBound\" : PartLighten::LightenBoundingType.THROUGH });"
   },
   "belt-pulley-gen": {
@@ -665,7 +665,7 @@
       "width is unitless millimetres; noRound (default true) rounds the belt to a multiple of 5 teeth.",
       "The corrected distance is reported as feature info; the geometry keeps your distance."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "beltPulleyGen(context, id + \"belt\", { \"points\" : qUnion([circleA, circleB]), \"ptooth1\" : 18, \"ptooth2\" : 36 });"
   },
   "belt-chain-gen": {
@@ -712,7 +712,7 @@
       "The circles are the pitch circles; draw them at the sprocket or pulley pitch diameter.",
       "teeth (default false) generates the real teeth or links, which is slow on long runs."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "arrayItems": {
       "guides": {
         "c": "qNothing()",
@@ -776,7 +776,7 @@
       "letterType RAISED_ADD merges the text into the body, so the result is a new body: re-find it by position, not by the old query.",
       "thickness defaults to 0.125 in."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "example": "surfaceText(context, id + \"label\", { \"baseLine\" : edge, \"surface\" : face, \"textLiteral\" : \"469\", \"thickness\" : 0.05 * inch });"
   },
   "primitive": {
@@ -844,7 +844,7 @@
     "gotchas": [
       "For ADD or REMOVE pass defaultScope false and the targets in booleanScope, or it merges with or cuts every body, COTS included."
     ],
-    "verified": "2026-12-11: onshape/featurescript/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
+    "verified": "2026-12-11: onshape/featurescript/scratch/premade_smoke.fs regenerated in scratch Part Studio 'Premade smoke'",
     "sourceUrl": "https://github.com/robot-education/robot-code/blob/main/featurescripts/released/primitive/primitive.fs",
     "example": "primitive(context, id + \"hole\", { \"operationType\" : NewBodyOperationType.REMOVE, \"shape\" : Primitive::PrimitiveShape.CYLINDER, \"diameter\" : 1 * inch, \"location\" : point, \"symmetric\" : true, \"booleanScope\" : rail });"
   }
