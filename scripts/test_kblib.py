@@ -123,6 +123,43 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.caption_input_plan("x.png", 800), ("as-is", None))
         self.assertEqual(kblib.caption_input_plan("x.JPG", None), ("convert", None))
 
+    def test_parse_vtt_dedupes_rolling(self):
+        vtt = ("WEBVTT\nKind: captions\n\n"
+               "00:00:00.000 --> 00:00:02.000 align:start position:0%\n \nA<00:00:01.000><c> big</c>\n\n"
+               "00:00:02.000 --> 00:00:02.010 align:start position:0%\nA big\n \n\n"
+               "00:00:02.010 --> 00:00:04.000 align:start position:0%\nA big\nbelt<00:00:03.000><c> drive</c>\n\n"
+               "00:00:04.000 --> 00:00:06.000\nbelt drive\ntensioner\n")
+        cues = kblib.parse_vtt(vtt)
+        self.assertEqual(" ".join(t for _, _, t in cues), "A big belt drive tensioner")
+        self.assertEqual(cues[0][0], 0.0)
+        self.assertEqual(cues[1][0], 2.01)
+
+    def test_transcript_windows(self):
+        cues = [(float(t), float(t) + 10, "w%d" % t) for t in range(0, 130, 10)]
+        wins = kblib.transcript_windows(cues, seconds=60)
+        self.assertEqual(len(wins), 3)
+        self.assertEqual(wins[0]["heading"], "[00:00–01:00]")
+        self.assertEqual(wins[0]["start"], 0.0)
+        self.assertTrue(wins[0]["body"].startswith("w0 w10"))
+
+    def test_transcript_windows_by_chapter(self):
+        cues = [(float(t), float(t) + 10, "w%d" % t) for t in range(0, 130, 10)]
+        wins = kblib.transcript_windows(cues, chapters=[{"start_time": 0, "title": "Intro"},
+                                                        {"start_time": 90, "title": "Layout sketch"}])
+        self.assertEqual([w["heading"] for w in wins], ["Intro [00:00–01:30]", "Layout sketch [01:30–02:10]"])
+        self.assertEqual(wins[1]["start"], 90.0)
+        self.assertEqual(wins[1]["body"], "w90 w100 w110 w120")
+
+    def test_parse_showinfo_times(self):
+        err = ("[Parsed_showinfo_1 @ 0x1] n:   0 pts:  12500 pts_time:12.5    duration: 1\n"
+               "[Parsed_showinfo_1 @ 0x1] n:   1 pts:  40000 pts_time:40      duration: 1\n")
+        self.assertEqual(kblib.parse_showinfo_times(err), [12.5, 40.0])
+
+    def test_youtube_id(self):
+        self.assertEqual(kblib.youtube_id("https://youtu.be/GBdY-TMNkeI"), "GBdY-TMNkeI")
+        self.assertEqual(kblib.youtube_id("https://www.youtube.com/watch?v=GBdY-TMNkeI&t=5s"), "GBdY-TMNkeI")
+        self.assertIsNone(kblib.youtube_id("https://example.com/x"))
+
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})
         self.assertEqual(cfg.embed_url, "https://mw1max.tailb804be.ts.net:9444/v1")

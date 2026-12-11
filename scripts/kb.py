@@ -6,6 +6,7 @@
 
   uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
   uv run scripts/kb.py ingest spectrum|frcdesign [--refresh] [--no-captions]
+  uv run scripts/kb.py ingest youtube <url> [--no-captions]
 
 Start the database first: npm run kb:up. Output is JSON on stdout; progress goes to stderr.
 Embeddings and rerank run on mw1max (see kblib.DEFAULTS); nothing runs a model locally.
@@ -29,6 +30,9 @@ import kblib  # noqa: E402
 REBUILD_STEPS: list = [
     ("spectrum", lambda conn, cfg: kb_ingest.ingest_spectrum(conn, cfg)),
     ("frcdesign", lambda conn, cfg: kb_ingest.ingest_frcdesign(conn, cfg)),
+    ("youtube", lambda conn, cfg: {u: kb_ingest.ingest_youtube(conn, cfg, u) for u in
+                                   (json.loads(kb_ingest.VIDEOS_FILE.read_text())["videos"]
+                                    if kb_ingest.VIDEOS_FILE.exists() else [])}),
 ]
 
 
@@ -74,6 +78,10 @@ def cmd_ingest(conn, cfg, args):
         out = kb_ingest.ingest_spectrum(conn, cfg, refresh=args.refresh)
         out["cd_links"] = len(out["cd_links"])
         emit(out)
+    elif args.source == "youtube":
+        if not args.url:
+            raise SystemExit("usage: kb.py ingest youtube <url>")
+        emit(kb_ingest.ingest_youtube(conn, cfg, args.url, slides=not args.no_captions))
     elif args.source == "frcdesign":
         emit(kb_ingest.ingest_frcdesign(conn, cfg, refresh=args.refresh, captions=not args.no_captions))
 
@@ -87,7 +95,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
     p.set_defaults(func=cmd_embed)
     p = sub.add_parser("ingest", help="ingest one source")
-    p.add_argument("source", choices=["spectrum", "frcdesign"])
+    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube"])
+    p.add_argument("url", nargs="?", help="for youtube: the talk's URL")
     p.add_argument("--refresh", action="store_true", help="re-fetch instead of using kb/raw")
     p.add_argument("--no-captions", action="store_true", help="store images without Qwen captions")
     p.set_defaults(func=cmd_ingest)

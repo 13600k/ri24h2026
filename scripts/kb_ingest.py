@@ -289,3 +289,93 @@ def ingest_frcdesign(conn, cfg: kblib.Config, *, refresh: bool = False, raw_dir:
                                          for t, h, sec in kblib.featurescript_cards(fs_page)
                                          if _norm_feature(t) not in have]
     return out
+
+
+# ---------------------------------------------------------------- YouTube talks
+
+VIDEOS_FILE = kblib.REPO / "kb" / "sources" / "videos.json"
+MAX_SLIDES = 150
+
+
+def _record_video(url: str) -> None:
+    data = json.loads(VIDEOS_FILE.read_text()) if VIDEOS_FILE.exists() else {"videos": []}
+    if url not in data["videos"]:
+        data["videos"].append(url)
+        VIDEOS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        VIDEOS_FILE.write_text(json.dumps(data, indent=1) + "\n")
+
+
+def _extract_slides(vid: str, folder: Path) -> list:
+    """Scene-change frames of the talk as [{"file", "t"}], cached in frames.json; the video is deleted after."""
+    index = folder / "frames.json"
+    if index.exists():
+        return json.loads(index.read_text())
+    video = folder / ("%s.video.mp4" % vid)
+    subprocess.run(["yt-dlp", "-q", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]", "-o", str(video),
+                    "https://www.youtube.com/watch?v=" + vid], check=True, timeout=3600)
+    if not video.exists():  # yt-dlp may pick another container
+        video = next(folder.glob("%s.video.*" % vid))
+    frames_dir = folder / "frames"
+    frames_dir.mkdir(exist_ok=True)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "info", "-i", str(video), "-vf",
+                        "select='gt(scene,0.3)',showinfo", "-vsync", "vfr", str(frames_dir / "frame_%04d.jpg")],
+                       capture_output=True, text=True, timeout=3600)
+    times = kblib.parse_showinfo_times(r.stderr)
+    files = sorted(frames_dir.glob("frame_*.jpg"))
+    frames = [{"file": str(f.relative_to(folder)), "t": t} for f, t in zip(files, times)]
+    if len(frames) > MAX_SLIDES:
+        step = len(frames) / MAX_SLIDES
+        frames = [frames[int(i * step)] for i in range(MAX_SLIDES)]
+    index.write_text(json.dumps(frames, indent=1))
+    video.unlink(missing_ok=True)
+    return frames
+
+
+def ingest_youtube(conn, cfg: kblib.Config, url: str, *, raw_dir: Optional[Path] = None, slides: bool = True,
+                   workers: int = 2) -> dict:
+    """A talk's English subtitles as chapter chunks, plus captioned slide frames (no local speech-to-text)."""
+    vid = kblib.youtube_id(url)
+    if not vid:
+        raise ValueError("not a YouTube URL: %s" % url)
+    folder = (raw_dir or RAW) / "youtube" / vid
+    folder.mkdir(parents=True, exist_ok=True)
+    watch = "https://www.youtube.com/watch?v=" + vid
+    if not list(folder.glob("%s.en*.vtt" % vid)):
+        subprocess.run(["yt-dlp", "-q", "--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en.*",
+                        "--sub-format", "vtt", "--write-info-json", "-o", str(folder / "%(id)s.%(ext)s"), watch],
+                       check=True, timeout=600)
+    vtts = sorted(folder.glob("%s.en*.vtt" % vid), key=lambda p: ("orig" in p.name, p.name))
+    if not vtts:
+        raise RuntimeError("no English subtitles for %s — ask the user for a transcript" % watch)
+    info_path = folder / ("%s.info.json" % vid)
+    info = json.loads(info_path.read_text()) if info_path.exists() else {}
+    year = int(info["upload_date"][:4]) if info.get("upload_date") else None
+    src = kb_db.upsert_source(conn, kind="youtube", url=watch, title=info.get("title"), author=info.get("channel"),
+                              year=year, raw_path=str(folder.relative_to(kblib.REPO)) if folder.is_relative_to(kblib.REPO) else str(folder),
+                              meta={"duration": info.get("duration")})
+    era = kblib.era(year) if year else "modern"
+    wins = kblib.transcript_windows(kblib.parse_vtt(vtts[0].read_text()), chapters=info.get("chapters"))
+    chunks = [{"heading": "%s › %s" % (info.get("title") or vid, w["heading"]), "body": w["body"],
+               "url": "%s&t=%ds" % (watch, int(w["start"]))} for w in wins]
+    if info.get("description"):
+        chunks.append({"heading": "%s › description" % (info.get("title") or vid), "body": info["description"][:1600],
+                       "url": watch})
+    res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="transcript")
+    out = {"windows": len(wins), "slides": 0, "captioned": 0, "embed_failed": res["embed_failed"]}
+    if slides:
+        frames = _extract_slides(vid, folder)
+
+        def context_for(t):
+            w = max((w for w in wins if w["start"] <= t), key=lambda w: w["start"], default=wins[0])
+            return w, "%s, talk slide at %s. Speaker: %s" % (w["heading"], kblib._mmss(t), w["body"][:400])
+        jobs = [(folder / f["file"], f["t"]) + context_for(f["t"]) for f in frames]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            caps = list(pool.map(lambda j: caption_image(j[0], j[3]), jobs))
+        for (path, t, w, context), cap in zip(jobs, caps):
+            if store_image(conn, cfg, path, source_id=src, url="%s&t=%ds" % (watch, int(t)),
+                           heading="%s › %s" % (info.get("title") or vid, w["heading"]), context=context, era=era,
+                           media_dir="youtube", view="slide", caption=cap if cap else False) is not None:
+                out["slides"] += 1
+                out["captioned"] += 1 if cap else 0
+    _record_video(watch)
+    return out

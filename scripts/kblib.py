@@ -446,3 +446,86 @@ def caption_input_plan(path: str, width: Optional[int]) -> Tuple[str, Optional[s
     if ext not in RASTER_OK or width is None or width > 1024:
         return ("convert", None)
     return ("as-is", None)
+
+
+_VTT_TIME_RE = re.compile(r"^(\d+):(\d\d):(\d\d)\.(\d{3})\s+-->\s+(\d+):(\d\d):(\d\d)\.(\d{3})")
+_VTT_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _vtt_seconds(h, m, s, ms) -> float:
+    return int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000.0
+
+
+def parse_vtt(text: str) -> List[Tuple[float, float, str]]:
+    """[(start, end, new text)] from WebVTT, dropping the rolling repeats of YouTube auto-captions.
+
+    Each cue's words are appended after removing the longest prefix that repeats the end of what has
+    already been emitted, so "A", "A B", "B C" yields "A", "B", "C".
+    """
+    cues: List[Tuple[float, float, List[str]]] = []
+    for line in text.replace("\r\n", "\n").split("\n"):
+        m = _VTT_TIME_RE.match(line.strip())
+        if m:
+            cues.append((_vtt_seconds(*m.groups()[:4]), _vtt_seconds(*m.groups()[4:]), []))
+        elif cues and line.strip():
+            cues[-1][2].append(line)
+    out: List[Tuple[float, float, str]] = []
+    emitted: List[str] = []
+    for start, end, lines in cues:
+        words = " ".join(_VTT_TAG_RE.sub("", l) for l in lines).split()
+        if not words:
+            continue
+        overlap = 0
+        for k in range(min(len(words), len(emitted), 40), 0, -1):
+            if emitted[-k:] == words[:k]:
+                overlap = k
+                break
+        new = words[overlap:]
+        if new:
+            emitted.extend(new)
+            out.append((start, end, " ".join(new)))
+    return out
+
+
+def _mmss(seconds: float) -> str:
+    s = int(round(seconds))
+    return "%02d:%02d" % (s // 60, s % 60)
+
+
+def transcript_windows(cues: Sequence[Tuple[float, float, str]], seconds: int = 60,
+                       chapters: Optional[Sequence[dict]] = None, max_chars: int = 1600) -> List[dict]:
+    """Group cues into chunks {"heading", "body", "start"}: by chapter when given, else fixed windows.
+
+    Headings are "[mm:ss–mm:ss]" or "<chapter> [mm:ss–mm:ss]"; long groups split into max_chars pieces.
+    """
+    if not cues:
+        return []
+    end_all = max(c[1] for c in cues)
+    if chapters:
+        bounds = [(float(c["start_time"]), c.get("title") or "") for c in chapters]
+    else:
+        bounds = [(float(t), "") for t in range(0, int(end_all) + 1, seconds)]
+    out = []
+    for i, (start, title) in enumerate(bounds):
+        stop = bounds[i + 1][0] if i + 1 < len(bounds) else float("inf")
+        text = " ".join(t for s, _, t in cues if start <= s < stop)
+        if not text:
+            continue
+        shown_stop = min(stop, end_all) if chapters else start + seconds
+        heading = ("%s [%s–%s]" % (title, _mmss(start), _mmss(shown_stop))).strip()
+        for body in _split_long(text, max_chars):
+            out.append({"heading": heading, "body": body, "start": start})
+    return out
+
+
+def parse_showinfo_times(stderr: str) -> List[float]:
+    """Frame timestamps from ffmpeg's showinfo filter output."""
+    return [float(t) for t in re.findall(r"pts_time:\s*([0-9.]+)", stderr)]
+
+
+_YT_RE = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/))([A-Za-z0-9_-]{11})")
+
+
+def youtube_id(url: str) -> Optional[str]:
+    m = _YT_RE.search(url or "")
+    return m.group(1) if m else None
