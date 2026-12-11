@@ -38,6 +38,7 @@ GENERIC_FIT_CHECKLIST = [
 
 EMBED_BATCH = 32
 RERANK_MAX_CHARS = 1000  # mw1max llama.cpp reranker: batch 512 tokens for query + document
+RERANK_MIN_CHARS = 250   # floor for the halving retry on "too large"
 USER_AGENT = "frc-cad-reference/0.1 (personal research)"
 
 DEFAULTS = {
@@ -311,9 +312,16 @@ def embed(texts: Sequence[str], cfg: Config, *, query: bool = False) -> List[Lis
 
 def rerank(query: str, docs: Sequence[str], cfg: Config, top_n: int) -> List[Tuple[int, float]]:
     """[(doc index, relevance score)] best first. Documents are cut to RERANK_MAX_CHARS. Raises ModelError."""
-    body = {"model": cfg.rerank_model, "query": query,
-            "documents": [d[:RERANK_MAX_CHARS] for d in docs], "top_n": top_n}
-    reply = _post_json(cfg.rerank_url, body, cfg.embed_key, timeout=120)
+    limit = RERANK_MAX_CHARS
+    while True:  # dense text can exceed the server's token batch even at the default cut: halve and retry
+        body = {"model": cfg.rerank_model, "query": query, "documents": [d[:limit] for d in docs], "top_n": top_n}
+        try:
+            reply = _post_json(cfg.rerank_url, body, cfg.embed_key, timeout=120)
+            break
+        except ModelError as exc:
+            if "too large" not in str(exc) or limit // 2 < RERANK_MIN_CHARS:
+                raise
+            limit //= 2
     try:
         results = [(int(r["index"]), float(r["relevance_score"])) for r in reply["results"]]
     except (KeyError, TypeError, ValueError) as exc:
@@ -806,3 +814,30 @@ def validate_pattern(text: str) -> List[str]:
     if "Fit checklist" in sections and not any(re.match(r"^\s*[-*] \S", l) for l in sections["Fit checklist"]):
         problems.append("'## Fit checklist' must be a bullet list")
     return problems
+
+
+def bom_summary(bom: Sequence[dict], instances: Optional[Sequence] = None,
+                statuses: Optional[Dict[str, str]] = None) -> List[Tuple[str, List[str]]]:
+    """COTS lines ('qty × name (part number)') grouped by top-level subassembly.
+
+    A top-level row with no name (version views cannot add the Name column) takes the name of the matching
+    non-suppressed instance, in tree order. Groups whose instance is labelled "excluded" are dropped."""
+    statuses = statuses or {}
+    live = [instance_base(i["name"] if isinstance(i, dict) else i) for i in instances or []
+            if not (isinstance(i, dict) and i.get("suppressed"))]
+    groups: List[Tuple[str, List[str]]] = []
+    top_index = -1
+    current: Optional[List[str]] = None
+    for row in bom:
+        if row.get("depth") == 0:
+            top_index += 1
+            label = row.get("name") or (live[top_index] if top_index < len(live) else "") \
+                or row.get("description") or "item %s" % row.get("item")
+            current = None if statuses.get(instance_base(label)) == "excluded" else []
+            if current is not None:
+                groups.append((instance_base(label), current))
+            continue
+        if current is not None and row.get("partNumber"):
+            current.append("%d × %s (%s)" % (row.get("qty") or 0, row.get("name") or row.get("description"),
+                                             row["partNumber"]))
+    return [(g, lines) for g, lines in groups if lines]

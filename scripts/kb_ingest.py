@@ -550,20 +550,6 @@ STUDIES = kblib.REPO / "kb" / "studies"
 EXEMPLARS = kblib.REPO / "kb" / "sources" / "exemplars.json"
 
 
-def _bom_summary(bom: list) -> list:
-    """COTS lines grouped by top-level subassembly: 'qty × name (part number)'."""
-    groups: dict = {}
-    top = "(top level)"
-    for row in bom:
-        if row.get("depth") == 0 and row.get("isAssembly"):
-            top = row.get("name") or top
-            continue
-        if row.get("partNumber"):
-            line = "%d × %s (%s)" % (row.get("qty") or 0, row.get("name") or row.get("description"), row["partNumber"])
-            groups.setdefault(top, []).append(line)
-    return [(g, lines) for g, lines in groups.items()]
-
-
 def _study_robot(conn, key: str, url: str) -> Optional[int]:
     m = re.match(r"^(\d+)-(\d{4})", key)
     if not m:
@@ -598,7 +584,7 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     title = "Study %s" % key
     chunks = [{"heading": title + (" › " + c["heading"] if c["heading"] else ""), "body": c["body"]}
               for c in kblib.chunk_markdown(notes)] if notes else []
-    for group, lines in _bom_summary(study.get("bom", [])):
+    for group, lines in kblib.bom_summary(study.get("bom", []), study.get("instances"), header.get("instances")):
         for piece in kblib.chunk_text("\n".join(lines)):
             chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
     statuses = header.get("instances") or {}

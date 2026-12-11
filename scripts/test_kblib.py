@@ -219,6 +219,18 @@ class PureTests(unittest.TestCase):
         self.assertTrue(kblib.validate_study(base.replace('"superseded"', '"maybe"')))
         self.assertEqual(kblib.validate_study(base.replace('"unknown"', '"excluded"')), [])
 
+    def test_bom_summary_labels_groups_and_drops_excluded(self):
+        row = lambda item, depth, asm, qty=1, pn="", name="", desc="": {"item": item, "depth": depth, "isAssembly": asm,
+                                                                       "qty": qty, "partNumber": pn, "name": name,
+                                                                       "description": desc}
+        bom = [row("1", 0, True), row("1.1", 1, False, 2, "WCP-0941", desc="Kraken X44"),
+               row("2", 0, True), row("2.1", 1, False, 4, "REV-29-2912", desc="#10-32 SHCS"),
+               row("3", 0, True, name="Bumpers"), row("3.1", 1, False, 1, "X-1", name="Noodle")]
+        instances = [{"name": "SHT0000 <1>"}, {"name": "CLM0000 <1>", "suppressed": True}, {"name": "CLM5000 <1>"},
+                     {"name": "Bumpers <1>"}]
+        out = kblib.bom_summary(bom, instances, {"CLM5000": "excluded", "CLM0000": "excluded"})
+        self.assertEqual(out, [("SHT0000", ["2 × Kraken X44 (WCP-0941)"]), ("Bumpers", ["1 × Noodle (X-1)"])])
+
     def test_validate_exemplars(self):
         ok = {"robots": [{"key": "4946-2026", "team": 4946, "year": 2026, "url": "https://cad.onshape.com/documents/"
                           "705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
@@ -345,6 +357,19 @@ class ClientTests(unittest.TestCase):
         cfg = kblib.load_config({"KB_EMBED_URL": "http://127.0.0.1:9/v1"})
         with self.assertRaises(kblib.ModelError):
             kblib.embed(["a"], cfg)
+
+    def test_rerank_shrinks_documents_when_the_server_says_too_large(self):
+        self.stub = ModelStub(rerank_max_chars=300)
+        docs = ["unrelated " * 1000, "belt tension elevator"]
+        out = kblib.rerank("elevator belt tension", docs, stub_config(self.stub), top_n=2)
+        self.assertEqual([i for i, _ in out], [1, 0])
+        sizes = [len(p["body"]["documents"][0]) for p in self.stub.posts("/rerank")]
+        self.assertEqual(sizes, [1000, 500, 250])
+
+    def test_rerank_gives_up_below_the_floor(self):
+        self.stub = ModelStub(rerank_max_chars=100)
+        with self.assertRaises(kblib.ModelError):
+            kblib.rerank("q", ["x" * 1000], stub_config(self.stub), top_n=1)
 
     def test_rerank_truncates_and_orders(self):
         self.stub = ModelStub()

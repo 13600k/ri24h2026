@@ -24,10 +24,13 @@ class ModelStub:
 
     embed_fail: number of embedding requests to answer with HTTP 500 before succeeding (-1 = always).
     get_statuses: statuses for successive GETs (the last one repeats); a 200 returns get_body.
+    rerank_max_chars: like llama.cpp's batch limit, a rerank request with any longer document gets HTTP 500
+    "input (...) is too large to process".
     """
 
-    def __init__(self, dims: int = 4, embed_fail: int = 0, get_statuses=(200,), get_body: bytes = b"ok"):
-        self.dims, self.embed_fail = dims, embed_fail
+    def __init__(self, dims: int = 4, embed_fail: int = 0, get_statuses=(200,), get_body: bytes = b"ok",
+                 rerank_max_chars: int = 0):
+        self.dims, self.embed_fail, self.rerank_max_chars = dims, embed_fail, rerank_max_chars
         self.get_statuses, self.get_body = list(get_statuses), get_body
         self.requests = []
         self.lock = threading.Lock()
@@ -69,6 +72,9 @@ class ModelStub:
                             for i, t in enumerate(body["input"])]
                     return self._send(200, json.dumps({"data": data[::-1]}).encode())
                 if self.path.endswith("/rerank"):
+                    if stub.rerank_max_chars and any(len(d) > stub.rerank_max_chars for d in body["documents"]):
+                        return self._send(500, b'{"error":{"code":500,"message":"input (626 tokens) is too large to '
+                                               b'process. increase the physical batch size"}}')
                     q = set(re.findall(r"[a-z0-9]+", body["query"].lower()))
                     scores = []
                     for i, doc in enumerate(body["documents"]):

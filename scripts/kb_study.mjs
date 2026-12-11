@@ -119,9 +119,10 @@ async function trimShot(png) {
 async function shoot(subject, views) {
   const out = [];
   await page.keyboard.press("Escape");
-  // Notice bubbles cover the canvas. visibility (not display) keeps their size, so needsReconnect still sees them.
-  await page.addStyleTag({ content: "osx-message-bubble, .os-message-bubble, [class*='message-bubble'] { visibility: hidden !important; }" })
-    .catch(() => {});
+  // Notice bubbles and panel toggles float over the canvas. visibility (not display) keeps their size, so
+  // needsReconnect still sees the bubbles; the style comes off after the shots so the BOM toggle stays clickable.
+  const overlayStyle = await page.addStyleTag({ content: "osx-message-bubble, .os-message-bubble, [class*='message-bubble'], " +
+    ".split-toggle-container, [data-automation^='content-pane-toggle'] { visibility: hidden !important; }" }).catch(() => null);
   const box = await page.locator("canvas").first().boundingBox();
   if (!box) throw new Error("no graphics canvas");
   const corner = [box.x + 4, box.y + 4];  // empty canvas: hovering geometry (or the tree) highlights parts in shots
@@ -138,6 +139,7 @@ async function shoot(subject, views) {
     writeFileSync(file, await trimShot(png));
     out.push({ file: relative(REPO_ROOT, file), view, subject });
   }
+  await overlayStyle?.evaluate((el) => el.remove()).catch(() => {});
   return out;
 }
 
