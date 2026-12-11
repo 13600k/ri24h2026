@@ -1,4 +1,4 @@
-<!-- kb: {"kind": "workflow", "references": [{"robot": "3005-2024", "note": "talk author's team; CAD and block CAD linked from their Chief Delphi release"}, {"robot": "3005-2023"}]} -->
+<!-- kb: {"kind": "workflow", "references": [{"robot": "3005-2024", "note": "talk author's team; CAD and block CAD linked from their Chief Delphi release"}, {"robot": "3005-2023"}, {"robot": "kyle-dumper", "note": "the user's pick for good block CAD practice"}]} -->
 # High Fidelity Block CAD (FRC 3005 RoboChargers)
 
 Source: Orion DeYoe (FRC 3005 mentor design lead, REV Robotics), "High Fidelity Block CAD", 2024 FIRST Mentor Conference, https://www.youtube.com/watch?v=GBdY-TMNkeI. Written by Claude from the talk's transcript and slides. The auto-captions say "2005" where the speaker says 3005.
@@ -97,6 +97,11 @@ Modelling rules from the talk ([24:50](https://www.youtube.com/watch?v=GBdY-TMNk
 ## Reference robots
 
 - 3005 RoboChargers 2024 (Crescendo) and 2023 (Charged Up). The CAD and a separate block-CAD document are linked from their Chief Delphi CAD release posts ([39:41](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=2381s)).
+- **kyle-dumper (469 Dumper Design Challenge, 2026).** The user's pick for good block CAD, studied at its July 19 version.
+  - One "big dumpy block cad" Part Studio has about 357 features in one folder per subsystem, with a "limits" folder first for the rule envelope, and builds 20 named blocks.
+  - The blocks are one per real part or moving group (for example, roller floor stationary and pivoting, hood moving and stationary) and are coloured by subsystem.
+  - The detailed subassemblies DTN1000–SHT5000 follow the blocks closely.
+  - Shots: `tab-big-dumpy-block-cad-iso` and `-front`, against `main-iso` and `main-right`.
 
 ## How this maps onto this repo
 

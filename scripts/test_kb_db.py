@@ -226,6 +226,59 @@ class StudyTests(DbTestCase):
         self.assertIn("chassisWidth = 29 in (module to module chassis width)", var)
 
 
+class StudyNamedKeyTests(DbTestCase):
+    def test_named_study_key_takes_team_and_year_from_the_header(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "alice-dumper"
+            sdir.mkdir()
+            shot = Path(tmp) / "main-iso.png"
+            shot.write_bytes(b"\x89PNG\r\n\x1a\nnamed-shot")
+            (sdir / "study.json").write_text(json.dumps({
+                "key": "alice-dumper", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "instances": [], "bom": [],
+                "features": {}, "variables": [], "errors": [],
+                "shots": [{"file": str(shot), "view": "iso", "subject": "main"}]}))
+            (sdir / "notes.md").write_text(
+                '<!-- kb: {"key": "alice-dumper", "team": 9005, "year": 2021, "mechanisms": [{"kind": "dumper", '
+                '"summary": "tilting hopper", "params": {}}]} -->\n# Alice\n\n## How it fits\n\nx\n')
+            comp = kb_db.upsert_robot(self.conn, team=9005, year=2021, name="Comp Robot", cad_links=[])
+            kb_db.mark_studied(self.conn, comp, exemplar=False)  # the team's own robot, studied as a team reference
+            out = kb_ingest.ingest_study(self.conn, self.cfg, "alice-dumper", studies_dir=Path(tmp), captions=False,
+                                         media_root=Path(tmp) / "media")
+        self.assertEqual(out["mechanisms"], 1)
+        rows = self.conn.execute("SELECT name, exemplar, study_status, era FROM robot WHERE team = 9005 ORDER BY id").fetchall()
+        self.assertEqual(rows, [("Comp Robot", False, "studied", "legacy"),
+                                ("Study alice-dumper", True, "studied", "legacy")])  # its own row, not the comp robot's
+        self.assertEqual(self.conn.execute("SELECT DISTINCT era FROM chunk WHERE robot_id IS NOT NULL").fetchall(),
+                         [("legacy",)])
+
+    def test_reingest_drops_mechanisms_no_longer_in_the_header(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9006-2025"
+            sdir.mkdir()
+            (sdir / "study.json").write_text(json.dumps({"key": "9006-2025", "url": "https://example.org/9006",
+                                                         "tabs": [], "instances": [], "bom": [], "features": {},
+                                                         "variables": [], "errors": [], "shots": []}))
+            notes = ('<!-- kb: {"key": "9006-2025", "mechanisms": [{"kind": "shooter", "summary": "%s", "params": {}}]} '
+                     '-->\n# 9006\n\n## How it fits\n\nx\n')
+            (sdir / "notes.md").write_text(notes % "first draft")
+            kb_ingest.ingest_study(self.conn, self.cfg, "9006-2025", studies_dir=Path(tmp), captions=False)
+            (sdir / "notes.md").write_text(notes % "second draft")
+            kb_ingest.ingest_study(self.conn, self.cfg, "9006-2025", studies_dir=Path(tmp), captions=False)
+        self.assertEqual(self.conn.execute("SELECT summary FROM mechanism").fetchall(), [("second draft",)])
+
+    def test_validate_study_checks_header_team_and_year(self):
+        base = ('<!-- kb: {"key": "alice-dumper", %s "mechanisms": [{"kind": "dumper", "summary": "s", "params": {}}]} '
+                '-->\n# A\n\n## How it fits\n\nx\n')
+        self.assertEqual(kblib.validate_study(base % '"team": 469, "year": 2026,'), [])
+        self.assertTrue(kblib.validate_study(base % '"team": "469", "year": 2026,'))
+        self.assertTrue(kblib.validate_study(base % '"team": 469, "year": 26,'))
+
+
 class StudyVariantTests(DbTestCase):
     def test_study_labels_variants_that_never_coexisted(self):
         import json, tempfile

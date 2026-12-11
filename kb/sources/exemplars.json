@@ -99,11 +99,11 @@
   },
   {
    "key": "kyle-dumper",
-   "team": null,
-   "year": null,
-   "url": null,
-   "status": "awaiting-link",
-   "why": "Kyle's dumper design: a showcase of the high-fidelity block CAD workflow (link pending from the user)"
+   "team": 469,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/3f2c86345b72bf6a5b9f9ccf/v/7ebbed769b350ad636e2837b/e/4c56f094b6ad44e217e54222",
+   "status": "studied",
+   "why": "Kyle's design: the user's pick for good high-fidelity block CAD usage and very good design practice overall. Study the July 19th version: later Onshape updates may have broken the document."
   }
  ]
 }

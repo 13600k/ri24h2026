@@ -722,6 +722,10 @@ def validate_study(text: str) -> List[str]:
                 problems.append("header: mechanisms[%d].params must be an object" % i)
     if head.get("role", "exemplar") not in STUDY_ROLES:
         problems.append("header: role must be one of " + ", ".join(STUDY_ROLES))
+    if "team" in head and not (isinstance(head["team"], int) and head["team"] > 0):
+        problems.append("header: team must be a positive integer")
+    if "year" in head and not (isinstance(head["year"], int) and 1992 <= head["year"] <= 2100):
+        problems.append("header: year must be a four-digit integer")
     subs = head.get("subsystems", {})
     if not isinstance(subs, dict) or any(not isinstance(v, list) or any(k not in MECHANISM_KINDS for k in v)
                                          for v in subs.values()):

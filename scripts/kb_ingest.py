@@ -552,12 +552,23 @@ STUDIES = kblib.REPO / "kb" / "studies"
 EXEMPLARS = kblib.REPO / "kb" / "sources" / "exemplars.json"
 
 
-def _study_robot(conn, key: str, url: str) -> Optional[int]:
+def _study_team_year(key: str, header: dict) -> tuple:
+    """(team, year) from a '<team>-<year>' key, or from the notes header for named keys like 'kyle-dumper'."""
     m = re.match(r"^(\d+)-(\d{4})", key)
-    if not m:
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    return header.get("team"), header.get("year")
+
+
+def _study_robot(conn, key: str, url: str, header: Optional[dict] = None) -> Optional[int]:
+    team, year = _study_team_year(key, header or {})
+    if not team:
         return None
-    team, year = int(m.group(1)), int(m.group(2))
     link = dict(url=url, **(kblib.parse_onshape_url(url) or {}))
+    if not re.match(r"^\d+-\d{4}", key):
+        # a named design (an offseason or challenge robot) is its own robot, never the team's competition robot
+        return kb_db.upsert_robot(conn, team=team, year=year, name="Study %s" % key, cad_links=[link],
+                                  game=kblib.GAMES.get(year))
     return _cd_robot(conn, team, year, "Study %s" % key, [link])
 
 
@@ -573,16 +584,23 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
         if problems:
             raise ValueError("%s: %s" % (notes_path, "; ".join(problems)))
     header = kblib.parse_kb_header(notes) or {"mechanisms": []}
-    year_m = re.match(r"^\d+-(\d{4})", key)
-    era = kblib.era(int(year_m.group(1))) if year_m else "modern"
+    study_year = _study_team_year(key, header)[1]
+    era = kblib.era(study_year) if study_year else "modern"
     src = kb_db.upsert_source(conn, kind="study", url=study["url"], title="Browser study %s" % key,
-                              year=int(year_m.group(1)) if year_m else None, raw_path=str(folder),
+                              year=study_year, raw_path=str(folder),
                               meta={"takenAt": study.get("takenAt"), "errors": study.get("errors", [])})
-    robot_id = _study_robot(conn, key, study["url"])
-    mech_ids = {}
+    robot_id = _study_robot(conn, key, study["url"], header)
+    before = [i for (i,) in conn.execute("SELECT id FROM mechanism WHERE source_id = %s", (src,)).fetchall()]
+    mech_ids, keep = {}, set()
     for m in header.get("mechanisms", []):
-        mech_ids.setdefault(m["kind"], kb_db.add_mechanism(conn, robot_id=robot_id, kind=m["kind"], summary=m["summary"],
-                                                           params=m.get("params", {}), source_id=src))
+        mid = kb_db.add_mechanism(conn, robot_id=robot_id, kind=m["kind"], summary=m["summary"],
+                                  params=m.get("params", {}), source_id=src)
+        keep.add(mid)
+        mech_ids.setdefault(m["kind"], mid)
+    # mechanisms this study made earlier but no longer declares (edited summaries, or a robot it no longer maps to)
+    stale = [i for i in before if i not in keep]
+    if stale:
+        conn.execute("DELETE FROM mechanism WHERE id = ANY(%s)", (stale,))
     title = "Study %s" % key
     chunks = [{"heading": title + (" › " + c["heading"] if c["heading"] else ""), "body": c["body"]}
               for c in kblib.chunk_markdown(notes)] if notes else []

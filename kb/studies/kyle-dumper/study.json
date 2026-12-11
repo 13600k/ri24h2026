@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "key": "kyle-dumper",
+ "url": "https://cad.onshape.com/documents/3f2c86345b72bf6a5b9f9ccf/v/7ebbed769b350ad636e2837b/e/4c56f094b6ad44e217e54222",
+ "takenAt": "2026-12-11T21:25:43.765Z",
+ "tabs": [
+  {
+   "name": "big dumpy",
+   "eid": "4c56f094b6ad44e217e54222",
+   "type": "assembly"
+  },
+  {
+   "name": "big dumpy block cad",
+   "eid": "f89b007762ab394ba7956826",
+   "type": "partstudio"
+  },
+  {
+   "name": "big dumpy docs",
+   "eid": "8264299f2ef13bf819208dd7",
+   "type": "other"
+  },
+  {
+   "name": "DTN",
+   "eid": "d0KgkAyWiBYO969H",
+   "type": "other"
+  },
+  {
+   "name": "INT",
+   "eid": "7plnR7TDI1vMKzho",
+   "type": "other"
+  },
+  {
+   "name": "IDX",
+   "eid": "0M+RUTUHxxx1ZfyX",
+   "type": "other"
+  },
+  {
+   "name": "HPR",
+   "eid": "x76HT1VxN+S7e19G",
+   "type": "other"
+  },
+  {
+   "name": "SHT",
+   "eid": "sbnmbbINjnnDNU0S",
+   "type": "other"
+  },
+  {
+   "name": "Origin Cat",
+   "eid": "6936ccf751ec49b2119d2403",
+   "type": "partstudio"
+  }
+ ],
+ "mainAssembly": "big dumpy",
+ "instances": [
+  {
+   "name": "DTN1000 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "INT2000 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "IDX3000 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  },
+  {
+   "name": "HPR4000 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": true
+  },
+  {
+   "name": "SHT5000 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false
+  }
+ ],
+ "bom": [],
+ "features": {
+  "big dumpy block cad": [
+   "Default geometry",
+   "Origin",
+   "Top",
+   "Front",
+   "Right",
+   "limits (3)",
+   "drivetrain (20)",
+   "intake, moving hopper (95)",
+   "roller floor (48)",
+   "electronics (63)",
+   "bumper attachments (19)",
+   "feeder/shooter (109)",
+   "Parts (20)",
+   "bumpers",
+   "swerve, chassis structure",
+   "battery",
+   "intake deploy",
+   "intake rack",
+   "kicker bar",
+   "moving hopper",
+   "roller floor stationary",
+   "roller floor pivoting",
+   "pigeon",
+   "pdp 2.0",
+   "bumper hopper",
+   "bumper hopper mirror",
+   "bumper shooter shield",
+   "feeder back",
+   "drum",
+   "feeder front",
+   "hood moving",
+   "hood stationary",
+   "feeder/shooter plates",
+   "Curves (4)"
+  ],
+  "Origin Cat": [
+   "Default geometry",
+   "Origin",
+   "Top",
+   "Front",
+   "Right",
+   "?",
+   "Parts (1)",
+   "Origin Cat"
+  ]
+ },
+ "variables": [],
+ "shots": [
+  {
+   "file": "kb/media/studies/kyle-dumper/main-iso.png",
+   "view": "iso",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/main-front.png",
+   "view": "front",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/main-right.png",
+   "view": "right",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/main-top.png",
+   "view": "top",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/dtn1000-iso.png",
+   "view": "iso",
+   "subject": "DTN1000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/dtn1000-front.png",
+   "view": "front",
+   "subject": "DTN1000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/int2000-iso.png",
+   "view": "iso",
+   "subject": "INT2000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/int2000-front.png",
+   "view": "front",
+   "subject": "INT2000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/idx3000-iso.png",
+   "view": "iso",
+   "subject": "IDX3000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/idx3000-front.png",
+   "view": "front",
+   "subject": "IDX3000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/hpr4000-iso.png",
+   "view": "iso",
+   "subject": "HPR4000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/hpr4000-front.png",
+   "view": "front",
+   "subject": "HPR4000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/sht5000-iso.png",
+   "view": "iso",
+   "subject": "SHT5000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/sht5000-front.png",
+   "view": "front",
+   "subject": "SHT5000"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/tab-big-dumpy-block-cad-iso.png",
+   "view": "iso",
+   "subject": "tab big dumpy block cad"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/tab-big-dumpy-block-cad-front.png",
+   "view": "front",
+   "subject": "tab big dumpy block cad"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/tab-origin-cat-iso.png",
+   "view": "iso",
+   "subject": "tab Origin Cat"
+  },
+  {
+   "file": "kb/media/studies/kyle-dumper/tab-origin-cat-front.png",
+   "view": "front",
+   "subject": "tab Origin Cat"
+  }
+ ],
+ "errors": [
+  "bom: no BOM in this view (public documents offer none)"
+ ]
+}
