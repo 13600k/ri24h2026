@@ -1,0 +1,12 @@
+# Secrets: Onshape API keys live here, loaded by scripts/onshape-mcp.sh
+.env
+.env.*
+
+# Local Onshape API budget ledger (per machine)
+.claude/onshape-budget.local.json
+
+# Agent screenshots
+screenshots/
+
+# macOS
+.DS_Store
