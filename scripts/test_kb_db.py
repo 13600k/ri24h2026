@@ -186,6 +186,42 @@ class ChiefDelphiTests(DbTestCase):
         self.assertEqual(links[0]["did"], "0123456789abcdef01234567")
 
 
+class StudyTests(DbTestCase):
+    def test_study_ingest(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9001-2024"
+            sdir.mkdir()
+            shot = Path(tmp) / "main-iso.png"
+            shot.write_bytes(b"\x89PNG\r\n\x1a\nstudy-shot")
+            (sdir / "study.json").write_text(json.dumps({
+                "version": 1, "key": "9001-2024", "takenAt": "2026-12-11T00:00:00Z",
+                "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/w/89abcdef0123456789abcdef/e/"
+                       "fedcba9876543210fedcba98",
+                "tabs": [{"name": "Robot", "type": "assembly", "eid": "e"}], "mainAssembly": "Robot",
+                "instances": ["Elevator <1>", "Drivetrain <1>"],
+                "bom": [{"item": "1", "depth": 0, "isAssembly": True, "qty": 1, "partNumber": "", "description": "",
+                         "name": "Elevator", "vendor": ""},
+                        {"item": "1.1", "depth": 1, "isAssembly": False, "qty": 2, "partNumber": "WCP-0941",
+                         "description": "Kraken X44", "name": "Kraken X44 Brushless Motor", "vendor": ""}],
+                "features": {}, "variables": [], "errors": [],
+                "shots": [{"file": str(shot), "view": "iso", "subject": "main"}]}))
+            (sdir / "notes.md").write_text(
+                '<!-- kb: {"key": "9001-2024", "mechanisms": [{"kind": "elevator", "summary": "two-stage cascade", '
+                '"params": {"motors": [{"model": "Kraken X44", "n": 2}]}}]} -->\n# 9001 2024\n\n## Overview\n\n'
+                'Cascade elevator.\n\n## How it fits\n\nBearing blocks ride the 2x1 stage tubes.\n')
+            out = kb_ingest.ingest_study(self.conn, self.cfg, "9001-2024", studies_dir=Path(tmp), captions=False,
+                                         media_root=Path(tmp) / "media")
+        self.assertEqual((out["mechanisms"], out["images"]), (1, 1))
+        row = self.conn.execute("SELECT exemplar, study_status FROM robot WHERE team = 9001 AND year = 2024").fetchone()
+        self.assertEqual(row, (True, "studied"))
+        types = kb_db.stats(self.conn)["chunks_by_type"]
+        self.assertGreaterEqual(types.get("study", 0), 3)  # notes + BOM summary + instance list
+        bom = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%BOM%%'").fetchone()[0]
+        self.assertIn("2 × Kraken X44 Brushless Motor (WCP-0941)", bom)
+
+
 class SpectrumIngestTests(DbTestCase):
     def test_spectrum_ingest_twice_same_counts(self):
         import tempfile

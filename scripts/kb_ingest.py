@@ -542,3 +542,94 @@ def ingest_chiefdelphi(conn, cfg: kblib.Config, *, refresh: bool = False, raw_di
         out["threads"] += 1
         kb_db.log("chiefdelphi: %d/%d %s" % (out["threads"] + out["skipped"], len(lst["threads"]), title[:60]))
     return out
+
+
+# ---------------------------------------------------------------- browser robot studies
+
+STUDIES = kblib.REPO / "kb" / "studies"
+EXEMPLARS = kblib.REPO / "kb" / "sources" / "exemplars.json"
+
+
+def _bom_summary(bom: list) -> list:
+    """COTS lines grouped by top-level subassembly: 'qty × name (part number)'."""
+    groups: dict = {}
+    top = "(top level)"
+    for row in bom:
+        if row.get("depth") == 0 and row.get("isAssembly"):
+            top = row.get("name") or top
+            continue
+        if row.get("partNumber"):
+            line = "%d × %s (%s)" % (row.get("qty") or 0, row.get("name") or row.get("description"), row["partNumber"])
+            groups.setdefault(top, []).append(line)
+    return [(g, lines) for g, lines in groups.items()]
+
+
+def _study_robot(conn, key: str, url: str) -> Optional[int]:
+    m = re.match(r"^(\d+)-(\d{4})", key)
+    if not m:
+        return None
+    team, year = int(m.group(1)), int(m.group(2))
+    link = dict(url=url, **(kblib.parse_onshape_url(url) or {}))
+    return _cd_robot(conn, team, year, "Study %s" % key, [link])
+
+
+def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Path] = None, captions: bool = True,
+                 media_root: Optional[Path] = None, workers: int = 2) -> dict:
+    """Load kb/studies/<key>/ (study.json + notes.md + screenshots) as a studied exemplar robot."""
+    folder = (studies_dir or STUDIES) / key
+    study = json.loads((folder / "study.json").read_text())
+    notes_path = folder / "notes.md"
+    notes = notes_path.read_text() if notes_path.exists() else ""
+    if notes:
+        problems = kblib.validate_study(notes)
+        if problems:
+            raise ValueError("%s: %s" % (notes_path, "; ".join(problems)))
+    header = kblib.parse_kb_header(notes) or {"mechanisms": []}
+    year_m = re.match(r"^\d+-(\d{4})", key)
+    era = kblib.era(int(year_m.group(1))) if year_m else "modern"
+    src = kb_db.upsert_source(conn, kind="study", url=study["url"], title="Browser study %s" % key,
+                              year=int(year_m.group(1)) if year_m else None, raw_path=str(folder),
+                              meta={"takenAt": study.get("takenAt"), "errors": study.get("errors", [])})
+    robot_id = _study_robot(conn, key, study["url"])
+    mech_ids = {}
+    for m in header.get("mechanisms", []):
+        mech_ids.setdefault(m["kind"], kb_db.add_mechanism(conn, robot_id=robot_id, kind=m["kind"], summary=m["summary"],
+                                                           params=m.get("params", {}), source_id=src))
+    title = "Study %s" % key
+    chunks = [{"heading": title + (" › " + c["heading"] if c["heading"] else ""), "body": c["body"]}
+              for c in kblib.chunk_markdown(notes)] if notes else []
+    for group, lines in _bom_summary(study.get("bom", [])):
+        for piece in kblib.chunk_text("\n".join(lines)):
+            chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
+    if study.get("instances"):
+        chunks.append({"heading": "%s › top-level instances" % title,
+                       "body": "Top-level instances of %s: %s" % (study.get("mainAssembly") or "the robot assembly",
+                                                                  "; ".join(study["instances"]))})
+    for studio, names in (study.get("features") or {}).items():
+        for piece in kblib.chunk_text("; ".join(names)):
+            chunks.append({"heading": "%s › features › %s" % (title, studio), "body": piece})
+    res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="study", robot_id=robot_id)
+    out = {"chunks": len(chunks), "mechanisms": len(mech_ids), "images": 0, "embed_failed": res["embed_failed"]}
+    overview = " ".join(c["body"] for c in chunks[:2])[:400]
+    shots = [s for s in study.get("shots", []) if Path(s["file"]).exists() or (kblib.REPO / s["file"]).exists()]
+    jobs = []
+    for s in shots:
+        path = Path(s["file"]) if Path(s["file"]).exists() else kblib.REPO / s["file"]
+        subject = s.get("subject") or "main"
+        context = "%s, %s view of %s. %s" % (title, s.get("view", "iso"), "the whole robot" if subject == "main"
+                                              else "subsystem '%s'" % subject, overview)
+        jobs.append((path, s, context))
+    caps = [None] * len(jobs)
+    if captions:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            caps = list(pool.map(lambda j: caption_image(j[0], j[2]), jobs))
+    for (path, s, context), cap in zip(jobs, caps):
+        kinds = kblib.guess_kinds(s.get("subject") or "")
+        mech = next((mech_ids[k] for k in kinds if k in mech_ids), None)
+        if store_image(conn, cfg, path, source_id=src, url=study["url"], heading="%s › %s" % (title, s.get("subject")),
+                       context=context, era=era, media_dir="studies", robot_id=robot_id, mechanism_id=mech,
+                       view=s.get("view"), caption=cap if cap else False, media_root=media_root) is not None:
+            out["images"] += 1
+    if robot_id is not None:
+        kb_db.mark_studied(conn, robot_id)
+    return out

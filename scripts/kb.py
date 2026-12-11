@@ -7,6 +7,7 @@
   uv run scripts/kb.py init | stats | embed [--rebuild] | dump | rebuild
   uv run scripts/kb.py ingest spectrum|frcdesign [--refresh] [--no-captions]
   uv run scripts/kb.py cd-candidates [--pages N]; ingest chiefdelphi  (curated list only)
+  uv run scripts/kb.py ingest study <key> | --all   (after node scripts/kb_study.mjs and notes.md)
   uv run scripts/kb.py ingest youtube <url> [--no-captions] [--crop w:h:x:y --threshold 0.1]
 
 Start the database first: npm run kb:up. Output is JSON on stdout; progress goes to stderr.
@@ -35,7 +36,12 @@ REBUILD_STEPS: list = [
                                                                      threshold=v.get("threshold", 0.3))
                                    for v in kb_ingest.load_videos()}),
     ("chiefdelphi", lambda conn, cfg: kb_ingest.ingest_chiefdelphi(conn, cfg) if kb_ingest.CD_LIST.exists() else {}),
+    ("studies", lambda conn, cfg: {k: kb_ingest.ingest_study(conn, cfg, k) for k in study_keys()}),
 ]
+
+
+def study_keys() -> list:
+    return sorted(p.parent.name for p in kb_ingest.STUDIES.glob("*/study.json"))
 
 
 def emit(obj) -> None:
@@ -81,10 +87,15 @@ def cmd_ingest(conn, cfg, args):
         out["cd_links"] = len(out["cd_links"])
         emit(out)
     elif args.source == "youtube":
-        if not args.url:
+        if not args.target:
             raise SystemExit("usage: kb.py ingest youtube <url>")
-        emit(kb_ingest.ingest_youtube(conn, cfg, args.url, slides=not args.no_captions, crop=args.crop,
+        emit(kb_ingest.ingest_youtube(conn, cfg, args.target, slides=not args.no_captions, crop=args.crop,
                                       threshold=args.threshold))
+    elif args.source == "study":
+        keys = study_keys() if args.all else [args.target]
+        if not keys or keys == [None]:
+            raise SystemExit("usage: kb.py ingest study <key> | --all")
+        emit({k: kb_ingest.ingest_study(conn, cfg, k, captions=not args.no_captions) for k in keys})
     elif args.source == "chiefdelphi":
         emit(kb_ingest.ingest_chiefdelphi(conn, cfg, refresh=args.refresh, captions=not args.no_captions))
     elif args.source == "frcdesign":
@@ -104,8 +115,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rebuild", action="store_true", help="re-embed everything (after a model change)")
     p.set_defaults(func=cmd_embed)
     p = sub.add_parser("ingest", help="ingest one source")
-    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube", "chiefdelphi"])
-    p.add_argument("url", nargs="?", help="for youtube: the talk's URL")
+    p.add_argument("source", choices=["spectrum", "frcdesign", "youtube", "chiefdelphi", "study"])
+    p.add_argument("--all", action="store_true", help="study: every kb/studies/<key>/ with a study.json")
+    p.add_argument("target", nargs="?", help="youtube: the talk's URL; study: a study key or --all")
     p.add_argument("--refresh", action="store_true", help="re-fetch instead of using kb/raw")
     p.add_argument("--no-captions", action="store_true", help="store images without Qwen captions")
     p.add_argument("--crop", help="youtube: ffmpeg crop w:h:x:y of the slide area (video-call recordings)")

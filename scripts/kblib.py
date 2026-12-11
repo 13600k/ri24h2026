@@ -660,3 +660,70 @@ def validate_cd_list(obj) -> List[str]:
 def chunk_text(text: str, max_chars: int = 1600) -> List[str]:
     """Plain text (lines as paragraphs) packed into pieces of at most max_chars."""
     return _pack([l.strip() for l in text.split("\n") if l.strip()], max_chars)
+
+
+# ---------------------------------------------------------------- curated files: headers and validators
+
+_KB_HEADER_RE = re.compile(r"^\s*<!--\s*kb:\s*(\{.*?\})\s*-->", re.S)
+
+
+def parse_kb_header(text: str) -> Optional[dict]:
+    """The JSON object in a leading `<!-- kb: {...} -->` comment, or None."""
+    m = _KB_HEADER_RE.match(text.lstrip("﻿"))
+    if not m:
+        return None
+    try:
+        obj = json.loads(m.group(1))
+    except ValueError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def validate_study(text: str) -> List[str]:
+    """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section."""
+    problems = []
+    head = parse_kb_header(text)
+    if head is None:
+        return ["notes.md must start with <!-- kb: {\"key\": ..., \"mechanisms\": [...]} -->"]
+    if not head.get("key"):
+        problems.append("header: key is required")
+    mechs = head.get("mechanisms")
+    if not isinstance(mechs, list) or not mechs:
+        problems.append("header: mechanisms must be a non-empty list")
+    else:
+        for i, m in enumerate(mechs):
+            if not isinstance(m, dict) or m.get("kind") not in MECHANISM_KINDS:
+                problems.append("header: mechanisms[%d].kind must be one of MECHANISM_KINDS" % i)
+            elif not (m.get("summary") or "").strip():
+                problems.append("header: mechanisms[%d].summary is required" % i)
+            elif not isinstance(m.get("params", {}), dict):
+                problems.append("header: mechanisms[%d].params must be an object" % i)
+    if not re.search(r"^## How it fits\b", text, re.M):
+        problems.append("a '## How it fits' section is required")
+    return problems
+
+
+EXEMPLAR_STATUSES = ("todo", "studied", "awaiting-link", "inaccessible")
+
+
+def validate_exemplars(obj) -> List[str]:
+    """Problems with kb/sources/exemplars.json (empty list = valid)."""
+    robots = obj.get("robots") if isinstance(obj, dict) else None
+    if not isinstance(robots, list):
+        return ["top level must be {\"robots\": [...]}"]
+    problems, seen = [], set()
+    for i, r in enumerate(robots):
+        where = "robots[%d]" % i
+        if not isinstance(r, dict) or not r.get("key"):
+            problems.append(where + ": key is required")
+            continue
+        if r["key"] in seen:
+            problems.append(where + ": duplicate key " + r["key"])
+        seen.add(r["key"])
+        if r.get("status") not in EXEMPLAR_STATUSES:
+            problems.append(where + ": status must be one of " + ", ".join(EXEMPLAR_STATUSES))
+        elif r["status"] in ("todo", "studied") and not parse_onshape_url(r.get("url") or ""):
+            problems.append(where + ": %s needs an Onshape url" % r["status"])
+        if not (r.get("why") or "").strip():
+            problems.append(where + ": why is required")
+    return problems

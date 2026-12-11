@@ -1,0 +1,77 @@
+{
+ "note": "Robots chosen for browser-only studies (0 API calls, at most 5 per session). status: todo | studied | awaiting-link | inaccessible.",
+ "robots": [
+  {
+   "key": "4946-2026",
+   "team": 4946,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+   "why": "The Alpha Dogs, 2026 Houston finalist; the user's 'very complex yet functional' reference robot",
+   "status": "todo"
+  },
+  {
+   "key": "469-2026",
+   "team": 469,
+   "year": 2026,
+   "url": null,
+   "why": "Robotics Team 469 (the user's team) 2026 CAD, in the team's Onshape space; find the documents in the browser",
+   "status": "awaiting-link"
+  },
+  {
+   "key": "3005-2024",
+   "team": 3005,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0",
+   "why": "RoboChargers 2024 robot: the High Fidelity Block CAD talk's example; block CAD is linked from their CD release",
+   "status": "todo"
+  },
+  {
+   "key": "1678-2024",
+   "team": 1678,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944",
+   "why": "Citrus Circuits 2024: elite team, vehicle-coordinate convention, round tube with tube nuts",
+   "status": "todo"
+  },
+  {
+   "key": "6328-2024",
+   "team": 6328,
+   "year": 2024,
+   "url": "https://cad.onshape.com/documents/9835aac8853d62a08e3c07ca/w/f30aeffcca5908da5dfd5c99/e/f183765154c242ac19e7644d",
+   "why": "Mechanical Advantage 2024: Open Alliance build thread explains the design decisions",
+   "status": "todo"
+  },
+  {
+   "key": "1690-2025",
+   "team": 1690,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/76609fe05a6594c5f9c4062a/w/437a97728f1629348e9dd7cf/e/465d3a35c190dab8355f1e5c",
+   "why": "Orbit 2025: most-viewed CAD release on Chief Delphi",
+   "status": "todo"
+  },
+  {
+   "key": "2910-2023",
+   "team": 2910,
+   "year": 2023,
+   "url": "https://cad.onshape.com/documents/28a885d3b8ad7de567efebbd/w/33b7dd39d54ec1ab15f2e2aa/e/3a56292a14fcabb1906c6575",
+   "why": "Jack in the Bot 2023: CAD plus tech binder; MK4i swerve drivebase featured on frcdesign.org",
+   "status": "todo"
+  },
+  {
+   "key": "971-2026",
+   "team": 971,
+   "year": 2026,
+   "url": "https://frc971.onshape.com/documents/cabaa0c1c77517916df80783/w/48cb057db38a03cc202ff44e/e/96844befd4591dac162d657b",
+   "why": "Spartan Robotics 2026: highly custom mechanisms",
+   "status": "todo"
+  },
+  {
+   "key": "kyle-dumper",
+   "team": null,
+   "year": null,
+   "url": null,
+   "status": "awaiting-link",
+   "why": "Kyle's dumper design: a showcase of the high-fidelity block CAD workflow (link pending from the user)"
+  }
+ ]
+}

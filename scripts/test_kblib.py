@@ -192,6 +192,28 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.cd_topic_id("https://www.chiefdelphi.com/t/some-slug/519883/12"), 519883)
         self.assertIsNone(kblib.cd_topic_id("https://example.com"))
 
+    def test_parse_kb_header(self):
+        self.assertEqual(kblib.parse_kb_header('<!-- kb: {"kind": "elevator"} -->\n# T'), {"kind": "elevator"})
+        self.assertIsNone(kblib.parse_kb_header("# no header"))
+
+    def test_validate_study(self):
+        good = ('<!-- kb: {"key": "4946-2026", "mechanisms": [{"kind": "swerve", "summary": "MK5n corners", '
+                '"params": {"modules": "SDS MK5n"}}]} -->\n# 4946\n\n## Overview\n\nx\n\n## How it fits\n\ny\n')
+        self.assertEqual(kblib.validate_study(good), [])
+        self.assertTrue(kblib.validate_study(good.replace('"swerve"', '"hovercraft"')))
+        self.assertTrue(kblib.validate_study(good.replace("## How it fits", "## Notes")))
+        self.assertTrue(kblib.validate_study("# no header\n## How it fits\n"))
+
+    def test_validate_exemplars(self):
+        ok = {"robots": [{"key": "4946-2026", "team": 4946, "year": 2026, "url": "https://cad.onshape.com/documents/"
+                          "705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+                          "why": "Houston finalist", "status": "todo"},
+                         {"key": "kyle-dumper", "team": None, "year": None, "url": None, "why": "block CAD showcase",
+                          "status": "awaiting-link"}]}
+        self.assertEqual(kblib.validate_exemplars(ok), [])
+        bad = {"robots": [dict(ok["robots"][0], status="done"), dict(ok["robots"][1], status="todo")]}
+        self.assertEqual(len(kblib.validate_exemplars(bad)), 2)  # bad status; todo without a url
+
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})
         self.assertEqual(cfg.embed_url, "https://mw1max.tailb804be.ts.net:9444/v1")

@@ -207,3 +207,7 @@ def stats(conn) -> dict:
         "images_captioned": one("SELECT count(*) FROM image WHERE caption IS NOT NULL"),
         "facts": one("SELECT count(*) FROM fact"),
     }
+
+
+def mark_studied(conn, robot_id: int) -> None:
+    conn.execute("UPDATE robot SET exemplar = true, study_status = 'studied' WHERE id = %s", (robot_id,))
