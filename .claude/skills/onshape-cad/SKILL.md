@@ -1,0 +1,69 @@
+---
+name: onshape-cad
+description: Use for any Onshape work in this repo - FRC robot CAD, FeatureScript (writing, pushing, debugging), Part Studios and Assemblies, COTS parts (FRCDesignLib, FRCDesignApp, MKCAD), premade/custom features, Onshape screenshots, or the Onshape API budget.
+---
+
+# Onshape CAD for the FRC robot
+
+The robot is FeatureScript in `onshape/featurescript/`, pushed to Onshape through the dedicated browser. The browser costs no API calls. The MCP servers spend a yearly allocation of 2,500 calls, so treat every call like money.
+
+## Session start
+
+1. `sh scripts/onshape-browser.sh` starts the dedicated Chrome, or prints `already running`.
+2. `node scripts/onshape_login.mjs` should print `signed-in` or `already-signed-in`.
+   - On `needs-credentials`, ask the user to add `ONSHAPE_USER` and `ONSHAPE_PASSWORD` to `.env`.
+   - On `needs-human`, ask the user to sign in once in that window.
+3. Open https://cad.onshape.com/user/developer in the browser. Read the first usage cell, `N / 2,500`, then run `python3 scripts/onshape_budget.py reconcile N`.
+4. Read `onshape/registry.json` (document and element IDs) and `onshape/catalog/*.json` (COTS and premade features).
+
+## Session end
+
+Repeat step 3, so the ledger matches Onshape. Commit any changed `.fs` files and catalogs, and tell the user how many calls the session used.
+
+## Task → route → cost
+
+| Task | Route | API calls |
+|---|---|---|
+| Model or modify robot geometry | Edit `onshape/featurescript/<subsystem>.fs`, then [push loop](references/push-loop.md) | 0 |
+| Check compile and runtime errors | `onshape_push.mjs` output: notices pane plus Part Studio feature list | 0 |
+| Look at the model | `onshape_push.mjs --shots <dir>` (iso, front, top) | 0 |
+| Exact auto-fit render | `onshape_screenshot` | 1 per view |
+| COTS part that has a Part Studio (most of FRCDesignLib) | `import` + `addInstance` in code ([cots](references/cots.md)) | 0 |
+| COTS assembly-only, or a quick insert by hand | FRCDesignApp panel in the browser ([cots](references/cots.md)) | 0 |
+| Premade FRC feature (Robot frame, Primitive, gear, …) | `import` and call it in code ([premade features](references/premade-features.md)) | 0, or 1 to read its full parameter list |
+| Premade feature, one-off in the UI | FRCDesignApp → FeatureScripts → Add | 0 |
+| Find did, vid, eid or microversion | Browser: "Open linked document"; Feature Studio Import dialog | 0 |
+| Create a document, element or tab | Browser | 0 |
+| Put a Part Studio into an assembly | Browser Insert dialog, or `createInstance` ([api recipes](references/api-recipes.md)) | 0 or 1 |
+| Fasten or mate in an assembly | Prefer master-skeleton positioning (no mate). Otherwise the recipe | about 3–5 |
+| Text of a runtime error the browser didn't show | `evalFeatureScript` + `getFeatureStatus` | 1 |
+| Push when the browser route is broken | FS MCP `put_featurescript` (~3) + `test_featurescript` (~4) | ~7 |
+| FeatureScript docs | https://cad.onshape.com/FsDoc/ pages (free); FS MCP `search_featurescript_documentation` | 0 / ~1 |
+
+Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API budget (est): +c -> session s/60, year y/2000`. Over a cap, it asks the user.
+
+## Rules that bite
+
+- Only the agent edits agent-owned Feature Studios. A push replaces the whole text.
+- Never send REST calls from the browser session to get around metering.
+- `onshape-api`'s `onshape_api_search`, `onshape_api_explain`, `onshape_api_schema`, `onshape_list_resources`, `onshape_read_resource` and `onshape_error_lookup` are local and free. Use them before guessing a body.
+- Supervised browser use only: one headed window, the user's own documents, no bulk crawling of public documents.
+- **Never focus the automation window.** Scripts drive it over CDP while it is minimized or behind other apps; this was verified 2026-12-11 with a full push, regeneration check and screenshots. Don't call `page.bringToFront()`. Playwright MCP was measured on 2026-12-11 with cmux frontmost:
+
+  | Playwright MCP action | Effect on the user's focus |
+  |---|---|
+  | `browser_tabs` select (window open behind other apps) | **Steals focus:** Chrome becomes the frontmost app |
+  | `browser_tabs` select (window minimized) | **Steals focus** and un-minimizes the window |
+  | `browser_tabs` new | **Steals focus** |
+  | `browser_navigate`, `browser_tabs` close, node scripts without `bringToFront` | No change |
+
+  So, in MCP, stay on the current tab and move between elements with `browser_navigate`. In node scripts, use any `context.pages()` entry directly, because pages need no selecting.
+- New documents go in "Owned by me". The create dialog defaults to the team space, "Robotics Team 469".
+- The team's API allocation (Robotics Team 469, 2,500/yr) is untouched. Spend it only if the user says so.
+
+## References
+
+- [references/push-loop.md](references/push-loop.md): push, error reading, screenshots, FeatureScript header and imports
+- [references/cots.md](references/cots.md): COTS parts in code, the FRCDesignApp panel, fasten recipe
+- [references/premade-features.md](references/premade-features.md): calling public custom features from code or the UI
+- [references/api-recipes.md](references/api-recipes.md): budgeted `onshape_api_call` recipes with costs

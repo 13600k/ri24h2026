@@ -1,0 +1,13 @@
+{
+  "kraken-x60": {
+    "name": "Kraken X60 Brushless Motor (FRCDesignLib)",
+    "did": "15710549e439233462c28b22",
+    "vid": "d30a4e26d86f871b72651e91",
+    "eid": "1dc57d78f0c1662b9387c89f",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Kraken::import(path : \"15710549e439233462c28b22/d30a4e26d86f871b72651e91/1dc57d78f0c1662b9387c89f\", version : \"93f98811d4bb92ae23b8a78a\");",
+    "configuration": {},
+    "notes": "Part Studio 'Kraken X60 Part Studio' in public doc 'Motor & Servos Parts' (V90); default configuration verified in the spike. Orientation (verified 2026-12-11 with evMateConnector): shaft axis = Z through the origin, mounting face on z = 0, shaft points +Z, body extends -Z. Carries one mate connector of its own on the shaft axis at z = +1.471 in, Z along the shaft (so an instance adds a mate connector to the Part Studio). To mount on top of a plate with the shaft down: transform = toWorld(coordSystem(vector(x, y, plateTop), vector(1, 0, 0), vector(0, 0, -1))). FRCDesignApp inserts the Assembly wrapper instead: doc 'Motors & Servos' did 1e490f667f2060acc06d66b0, vid 10c0d00e492c5231f90f1b24, eid f000b0eb12c83199847430dc, config params List_XdfqJYPEo77Non (Back Cap Type), Simplified_Model, List_UJv4xof9ltWjt1 (Vendor)."
+  }
+}

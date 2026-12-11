@@ -1,0 +1,199 @@
+{
+  "primitive": {
+    "name": "Primitive (robot-code, FRCDesignApp FeatureScripts)",
+    "did": "9cffa92db8b62219498f89af",
+    "vid": "9e8d47e3cbc6491d8e85582c",
+    "eid": "0b6d82737663bae0da0618d3",
+    "import": "Primitive::import(path : \"9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3\", version : \"d51b836621b88ea402bba068\");",
+    "symbol": "primitive",
+    "params": [
+      {
+        "name": "operationType",
+        "type": "enum NewBodyOperationType",
+        "units": null
+      },
+      {
+        "name": "shape",
+        "type": "enum Primitive::PrimitiveShape",
+        "units": null
+      },
+      {
+        "name": "diameter",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "width",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "height",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "size",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "location",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "units": null
+      },
+      {
+        "name": "endBound",
+        "type": "enum BoundingType",
+        "units": null
+      },
+      {
+        "name": "oppositeDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "depth",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "endBoundEntityFace",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "endBoundEntityBody",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "endBoundEntityVertex",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "hasOffset",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "offsetDistance",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "offsetOppositeDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "startOffset",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "startOffsetBound",
+        "type": "enum Primitive::StartOffsetType",
+        "units": null
+      },
+      {
+        "name": "startOffsetDistance",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "startOffsetOppositeDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "startOffsetEntity",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "angle",
+        "type": "ValueWithUnits",
+        "units": "angle"
+      },
+      {
+        "name": "angleReference",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "symmetric",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "hasSecondDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "secondDirectionBound",
+        "type": "enum BoundingType",
+        "units": null
+      },
+      {
+        "name": "secondDirectionOppositeDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "secondDirectionDepth",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "secondDirectionBoundEntityFace",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "secondDirectionBoundEntityBody",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "secondDirectionBoundEntityVertex",
+        "type": "Query",
+        "units": null
+      },
+      {
+        "name": "hasSecondDirectionOffset",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "secondDirectionOffsetDistance",
+        "type": "ValueWithUnits",
+        "units": "length"
+      },
+      {
+        "name": "secondDirectionOffsetOppositeDirection",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "defaultScope",
+        "type": "boolean",
+        "units": null
+      },
+      {
+        "name": "booleanScope",
+        "type": "Query",
+        "units": null
+      }
+    ],
+    "source_url": "https://github.com/robot-education/robot-code/blob/main/featurescripts/released/primitive/primitive.fs",
+    "notes": "Sketch-free cylinder/rectangle/square extrude at a point. Pass every param (no defaults on a direct call); 'index' 4 = centred (nine-point grid). Verified call in .claude/skills/onshape-cad/references/premade-features.md."
+  }
+}

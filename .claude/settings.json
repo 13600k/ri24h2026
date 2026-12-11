@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__onshape-featurescript__.*|mcp__onshape-api__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/onshape_budget.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__onshape-api__onshape_api_search",
+      "mcp__onshape-api__onshape_api_explain",
+      "mcp__onshape-api__onshape_api_schema",
+      "mcp__onshape-api__onshape_list_resources",
+      "mcp__onshape-api__onshape_read_resource",
+      "mcp__onshape-api__onshape_mcp_get_started",
+      "mcp__onshape-api__onshape_error_lookup"
+    ]
+  }
+}

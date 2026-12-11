@@ -1,0 +1,13 @@
+{
+  "name": "ri24h2026-onshape-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser": "sh scripts/onshape-browser.sh",
+    "login": "node scripts/onshape_login.mjs",
+    "test": "node --test 'scripts/test_*.mjs' && python3 -m unittest discover -s scripts -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

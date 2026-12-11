@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "onshape-featurescript": {
+      "type": "http",
+      "url": "https://fs-mcp.labs.onshape.app/mcp"
+    },
+    "onshape-api": {
+      "command": "sh",
+      "args": [
+        "scripts/onshape-mcp.sh"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@playwright/mcp@0.0.87",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9222"
+      ]
+    }
+  }
+}
