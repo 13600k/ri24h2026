@@ -45,4 +45,4 @@ A full-width set of rollers that reaches over the bumper to the floor and pulls 
 
 - **4946-2026 (Houston finalist).** Full-width compliant-wheel rollers on 28.125" shafts with wolf-logo side plates and a drop bar; Kraken X44s through 20 DP gears and HTD belts. Study shots: `intake-v3-iso`, `intake-v3-front`. Run `kb.py robot 4946 2026`.
 - **frcdesign Stage 2C slapdown intake** (https://frcdesign.org/learning-course/stage2/2c/introduction/). Reference design: three dead-axle rollers, 1/4" polycarbonate main plates on 2x1 tube with nut strips, and a 42:1 pivot.
-- **3005-2024.** High Fidelity Block CAD talk slides: the intake block lives between the side plates with an angled hopper (youtube slides in `kb.py search "3005 intake block CAD"`).
+- **3005-2024 ("SURGE").** A full-width under-bumper intake feeding a polycarbonate tunnel through the bellypan; the electronics plate is raised over the tunnel. Study shots: `2-intake-*`, `1-drivetrain-iso`. The High Fidelity Block CAD talk slides show the same robot as blocks (`kb.py search "3005 intake block CAD"`).

@@ -444,6 +444,28 @@ class QueryTests(DbTestCase):
         self.assertIn(kblib.GENERIC_FIT_CHECKLIST[0], md)
         self.assertIn("No curated pattern", kb_query.brief(self.conn, self.cfg, "climber", curated_dir=Path("/nonexistent")))
 
+    def test_brief_ranks_team_reference_shots_after_other_sources(self):
+        import tempfile
+        import kb_ingest, kb_query
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(__import__("shutil").rmtree, root, True)
+        ref = kb_db.upsert_robot(self.conn, team=9004, year=2026, name="Comp Robot", cad_links=[])
+        kb_db.mark_studied(self.conn, ref, exemplar=False)
+        study = kb_db.upsert_source(self.conn, kind="study", url="https://example.org/s9004", title="study")
+        doc = kb_db.upsert_source(self.conn, kind="frcdesign", url="https://example.org/doc", title="doc")
+        for name, src, rid in (("team-ref", study, ref), ("course", doc, None)):
+            shot = root / ("%s.png" % name)
+            shot.write_bytes(b"\x89PNG\r\n\x1a\n" + name.encode())
+            kb_ingest.store_image(self.conn, self.cfg, shot, source_id=src, url="https://example.org/" + name,
+                                  heading=name, context="intake", era="modern", media_dir="t", robot_id=rid,
+                                  view="iso", media_root=root / "media",
+                                  caption={"caption": "ground intake rollers " + name, "kinds": ["intake-ground"],
+                                           "view": "iso", "model": "test"})
+        heads = [r[6].split(" › ")[0] for r in kb_query._reference_images(self.conn, self.cfg, "intake-ground")[0]]
+        self.assertEqual(heads, ["course", "team-ref"])  # no rerank: SQL order
+        rows, _ = kb_query._reference_images(self.conn, self.cfg, "intake-ground", n=1)  # reranked
+        self.assertEqual(rows[0][6].split(" › ")[0], "course")
+
     def test_evaluate_reports_hit_at_k_per_mode(self):
         import kb_query
         src = kb_db.upsert_source(self.conn, kind="manual", url="https://example.org/elevator", title="e")

@@ -50,7 +50,8 @@ def _pattern_sections(text: str) -> dict:
 
 
 def _reference_images(conn, cfg: kblib.Config, kind: str, n: int = 4) -> tuple:
-    """Modern image chunks for a kind, studies first, then reranked against '<kind> reference CAD layout'."""
+    """Modern image chunks for a kind, reranked against '<kind> reference CAD layout' within tiers: exemplar
+    studies, other sources, team-reference studies, whole-robot views of overlapping CAD variants."""
     rows = conn.execute(
         """SELECT i.path, COALESCE(i.caption, c.body), s.kind, r.team, r.year, i.view, c.heading,
                   (s.kind = 'study' AND r.exemplar IS TRUE), COALESCE(i.heading, '') LIKE '%%[overlapping variants]%%'
@@ -59,16 +60,17 @@ def _reference_images(conn, cfg: kblib.Config, kind: str, n: int = 4) -> tuple:
            LEFT JOIN mechanism m ON m.id = i.mechanism_id
            WHERE c.era IN ('modern', 'transition', 'any') AND (c.kinds && %s OR i.kinds && %s OR m.kind = %s)
              AND c.heading NOT LIKE '%%[superseded]%%'
-           ORDER BY (s.kind = 'study' AND r.exemplar IS TRUE) DESC,
-                    (COALESCE(i.heading, '') LIKE '%%[overlapping variants]%%') ASC, (s.kind = 'study') DESC, c.id
+           ORDER BY CASE WHEN s.kind = 'study' AND r.exemplar IS TRUE THEN 0
+                         WHEN COALESCE(i.heading, '') LIKE '%%[overlapping variants]%%' THEN 3
+                         WHEN s.kind = 'study' THEN 2 ELSE 1 END, c.id
            LIMIT 30""",
         ([kind], [kind], kind)).fetchall()
     note = None
     if len(rows) > n:
         try:
             ranked = kblib.rerank("%s reference CAD layout" % kind, [r[1] or "" for r in rows], cfg, top_n=len(rows))
-            # exemplar studies first, whole-robot views of overlapping CAD variants last
-            tier = lambda i: 0 if rows[i][7] else (3 if rows[i][8] else (1 if rows[i][2] == "study" else 2))
+            # exemplar studies, then other sources, then team-reference studies, then overlapping-variant views
+            tier = lambda i: 0 if rows[i][7] else (3 if rows[i][8] else (2 if rows[i][2] == "study" else 1))
             rows = [rows[i] for i, _ in sorted(ranked, key=lambda r: tier(r[0]))]
         except kblib.ModelError as exc:
             note = "rerank skipped: %s" % exc

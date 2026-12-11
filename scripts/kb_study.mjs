@@ -153,6 +153,7 @@ const readInstances = () => page.evaluate(() =>
 async function readBom() {
   const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"], ' +
     '[data-automation="content-pane-toggle-bom-table-button"]').first();
+  if (!(await tool.count())) throw new Error("no BOM in this view (public documents offer none)");
   await tool.click();
   await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
   await page.waitForTimeout(3000);

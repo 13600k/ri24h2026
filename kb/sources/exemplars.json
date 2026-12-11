@@ -7,15 +7,15 @@
    "year": 2026,
    "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
    "why": "The Alpha Dogs, 2026 Houston finalist; the user's 'very complex yet functional' reference robot",
-   "status": "todo"
+   "status": "studied"
   },
   {
    "key": "469-2026",
    "team": 469,
    "year": 2026,
    "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",
-   "why": "Team 469 (the user's team) 2026 robot CORNELIUS XXVI, version 'V16 post troy' (read-only); top assembly 469_2026A_0000 with GEO layout and masterVariables",
-   "status": "todo"
+   "why": "Team 469 (the user's team) 2026 robot CORNELIUS XXVI, version 'V16 post troy' (read-only); top assembly 469_2026A_0000 with GEO layout and masterVariables. Team reference, not best practice: much of it was designed by the user.",
+   "status": "studied"
   },
   {
    "key": "469-2026-int-mk2",
@@ -55,7 +55,7 @@
    "year": 2024,
    "url": "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0",
    "why": "RoboChargers 2024 robot: the High Fidelity Block CAD talk's example; block CAD is linked from their CD release",
-   "status": "todo"
+   "status": "studied"
   },
   {
    "key": "1678-2024",

@@ -13,7 +13,7 @@ Pool noodles on a plywood backing, in team-colour fabric, wrapped around the fra
 
 ## Dimensions seen
 
-- Layout: about 3/4" ground clearance and a 1/4" gap to the frame (frcdesign 1E); 469-2026 parametrised ground clearance as a master variable (1.75" in V16).
+- Layout: about 3/4" ground clearance and a 1/4" gap to the frame (frcdesign 1E); 469-2026 (team reference) parametrised ground clearance as a master variable (1.75" in V16).
 - 4946-2026 followed its half-circle frame with a D-shaped bumper and extended the hopper 1.125" past the bellypan with plexiglass sheets on the bumpers.
 
 ## Fit checklist
@@ -27,4 +27,4 @@ Pool noodles on a plywood backing, in team-colour fabric, wrapped around the fra
 
 - **frcdesign Stage 1E bumpers and bumper mounting** (https://frcdesign.org/learning-course/stage1/1e/exercise4/).
 - **4946-2026:** D-shaped bumper on a half-circle frame (`bumpers-*`, `main-top` shots).
-- **469-2026:** bumper parameters in masterVariables.
+- **469-2026 (team reference, not best practice):** bumper parameters in masterVariables.

@@ -15,7 +15,7 @@ Four COTS swerve modules (SDS MK4i/MK4n/MK5n, WCP X2, REV MAXSwerve, Thrifty, Th
 
 ## Dimensions seen
 
-- Module-to-module chassis 29" × 25" (469-2026 masterVariables).
+- Module-to-module chassis 29" × 25" (469-2026 masterVariables; team reference, not best practice).
 - Half-circle frame of 16.375" radius tapering to a 30" straight edge, on MK5n in the low gear setting (4946-2026 binder).
 - Frame tube wall: 1/8" (2910-2023).
 
@@ -31,4 +31,4 @@ Four COTS swerve modules (SDS MK4i/MK4n/MK5n, WCP X2, REV MAXSwerve, Thrifty, Th
 
 - **2910-2023** (frcdesign writeup, https://frcdesign.org/mechanism-examples/drivebase/swerve/2910_2023_dt/): MK4i, a pocketed bellypan, 1/8" box tube, and a brass rail for weight distribution.
 - **4946-2026:** half-circle MK5n base carrying a 10" rotor bearing and slip ring (`drivetrain-*` shots).
-- **469-2026:** chassis set from masterVariables (chassisWidth, chassisLength, bumperGroundClearance), studied from version "V16 post troy".
+- **469-2026 (team reference, not best practice):** chassis set from masterVariables (chassisWidth, chassisLength, bumperGroundClearance), studied from version "V16 post troy".

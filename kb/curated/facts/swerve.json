@@ -83,13 +83,9 @@
    "id": "swerve-master-variables-chassis",
    "topic": "drivebase",
    "mechanism_kind": "swerve",
-   "statement": "Top teams drive the chassis from named master variables (module-to-module width and length, bumper ground clearance) so the whole robot re-sizes from one table; 469 2026 used 29 in x 25 in.",
-   "value": {
-    "typical": 29,
-    "unit": "in"
-   },
+   "statement": "A master-variables table (module-to-module width and length, bumper ground clearance) lets the whole robot re-size from one place; 469 2026, a team reference rather than a best-practice example, set 29 in x 25 in and 1.75 in clearance this way.",
    "era": "modern",
-   "confidence": "medium",
+   "confidence": "low",
    "evidence": [
     {
      "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",

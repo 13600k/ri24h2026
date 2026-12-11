@@ -1,4 +1,4 @@
-<!-- kb: {"kind": "shooter", "references": [{"robot": "4946-2026"}, {"robot": "frcdesign-2a-shooter"}]} -->
+<!-- kb: {"kind": "shooter", "references": [{"robot": "4946-2026"}, {"robot": "frcdesign-2a-shooter"}, {"robot": "3005-2024"}]} -->
 # Flywheel shooter
 
 ## What it is
@@ -29,4 +29,5 @@ One or more flywheels that grip a game piece against a hood or second wheel and 
 ## Reference robots
 
 - **4946-2026.** The flywheel sits inside the turret tower (`v5-0-assembly-main-*` shots): 3" Stealth wheels on two Kraken X60s, fed from the hopper by the GAv3 feeder.
+- **3005-2024 ("SURGE").** A pivoting box launcher: two large side plates tied by holed-tube cross-members, two flywheel stacks side by side on split shafts, each with its own outboard motor and belt. The pivot is low at the rear, chain-driven to large plate sprockets on both sides. Study shots: `3-launcher-*`, `4-pivot-*`, `main-right`.
 - **frcdesign Stage 2A basic shooter** (https://frcdesign.org/learning-course/stage2/2a/introduction/): 4" roller wheels, 1/4" polycarbonate plates and a single compliant feeder wheel.
