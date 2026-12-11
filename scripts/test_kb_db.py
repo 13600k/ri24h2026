@@ -125,6 +125,30 @@ class RobotLinkTests(DbTestCase):
         self.assertIn({"url": "u1", "did": "d"}, links)
 
 
+class ImageTests(DbTestCase):
+    def test_store_image_dedupes_and_writes_caption_chunk(self):
+        import tempfile
+        import kb_ingest
+        src = kb_db.upsert_source(self.conn, kind="manual", url="https://example.test/img")
+        with tempfile.TemporaryDirectory() as tmp:
+            img = Path(tmp) / "a.png"
+            img.write_bytes(b"\x89PNG\r\n\x1a\nfake-image")
+            media = Path(tmp) / "media"
+            kw = dict(source_id=src, url="https://example.test/img", heading="Page › Elevator",
+                      context="cascade elevator", era="modern", media_dir="manual",
+                      caption={"caption": "A two-stage cascade elevator with bearing blocks.", "kinds": ["elevator"],
+                               "view": "iso", "model": "stub"}, media_root=media)
+            first = kb_ingest.store_image(self.conn, self.cfg, img, **kw)
+            second = kb_ingest.store_image(self.conn, self.cfg, img, **kw)
+            self.assertEqual(first, second)
+            path = self.conn.execute("SELECT path FROM image WHERE id = %s", (first,)).fetchone()[0]
+            self.assertTrue(path.endswith(".png"))
+        st = kb_db.stats(self.conn)
+        self.assertEqual((st["images"], st["images_captioned"], st["chunks_by_type"].get("caption")), (1, 1, 1))
+        kinds = self.conn.execute("SELECT kinds FROM chunk WHERE image_id = %s", (first,)).fetchone()[0]
+        self.assertEqual(kinds, ["elevator"])
+
+
 class SpectrumIngestTests(DbTestCase):
     def test_spectrum_ingest_twice_same_counts(self):
         import tempfile

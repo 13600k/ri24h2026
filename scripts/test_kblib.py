@@ -78,6 +78,51 @@ class PureTests(unittest.TestCase):
         self.assertIsNone(entries[2]["year"])
         self.assertEqual(len(entries[2]["links"]), 2)
 
+    def test_frcdesign_url(self):
+        self.assertEqual(kblib.frcdesign_url("src/content/docs/best-practices/master-sketch-setup.md"),
+                         "https://frcdesign.org/best-practices/master-sketch-setup/")
+        self.assertEqual(kblib.frcdesign_url("src/content/docs/learning-course/index.mdx"),
+                         "https://frcdesign.org/learning-course/")
+        self.assertEqual(kblib.frcdesign_url("src/content/docs/index.mdx"), "https://frcdesign.org/")
+
+    def test_extract_md_images(self):
+        text = ("# Page\n\n## Rigidity\n\n<ContentFigure src=\"./img/top.webp\" alt=\"Top view\" />\n\n"
+                "## Electrical\n\n![wire grommets](./img/grommets.webp)\n<img src=\"https://x.test/a.png\">\n")
+        self.assertEqual(kblib.extract_md_images(text), [
+            ("Top view", "./img/top.webp", "Page › Rigidity"),
+            ("wire grommets", "./img/grommets.webp", "Page › Electrical"),
+            ("", "https://x.test/a.png", "Page › Electrical")])
+
+    def test_chunk_markdown_strips_tags_keeps_text(self):
+        text = ('<a href="https://cad.onshape.com/x"><ContentFigure src="./a.webp" alt="Drive">'
+                'Swerve drivetrain with MK4i modules</ContentFigure></a>\n\n'
+                '<CustomCard title="Tube Converter" href="https://x">\n\nConverts tubes\n\n</CustomCard>\n')
+        body = " ".join(c["body"] for c in kblib.chunk_markdown(text))
+        self.assertIn("Swerve drivetrain with MK4i modules", body)
+        self.assertIn("[image: Drive]", body)
+        self.assertIn("Tube Converter", body)
+        self.assertNotIn("ContentFigure", body)
+        self.assertNotIn("href", body)
+
+    def test_frontmatter_title(self):
+        self.assertEqual(kblib.frontmatter_title("---\ntitle: 2910 Charged Up Drivebase\nx: y\n---\nbody"),
+                         "2910 Charged Up Drivebase")
+        self.assertIsNone(kblib.frontmatter_title("no frontmatter"))
+
+    def test_featurescript_cards(self):
+        text = ('## Recommended\n<CustomCard title="Origin Cube Featurescript" subTitle="" href="https://a">\n'
+                '## Other\n<CustomCard title="Gusset Generator" href="https://b">')
+        self.assertEqual(kblib.featurescript_cards(text), [
+            ("Origin Cube Featurescript", "https://a", "Recommended"), ("Gusset Generator", "https://b", "Other")])
+
+    def test_caption_input_plan(self):
+        self.assertEqual(kblib.caption_input_plan("x.svg", None)[0], "skip")
+        self.assertEqual(kblib.caption_input_plan("x.webp", 800), ("convert", None))
+        self.assertEqual(kblib.caption_input_plan("x.gif", 300), ("convert", None))
+        self.assertEqual(kblib.caption_input_plan("x.png", 3000), ("convert", None))
+        self.assertEqual(kblib.caption_input_plan("x.png", 800), ("as-is", None))
+        self.assertEqual(kblib.caption_input_plan("x.JPG", None), ("convert", None))
+
     def test_load_config_defaults(self):
         cfg = kblib.load_config({})
         self.assertEqual(cfg.embed_url, "https://mw1max.tailb804be.ts.net:9444/v1")

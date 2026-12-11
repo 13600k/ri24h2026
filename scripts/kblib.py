@@ -149,7 +149,48 @@ def content_hash(text: str) -> str:
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _IMPORT_RE = re.compile(r"^\s*(import\s.+\sfrom\s|import\s+['\"]|export\s)")
-_JSX_LINE_RE = re.compile(r"^\s*</?[A-Z][\w.]*(\s[^>]*)?/?>\s*$")
+_MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+_MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\([^)\s]+\)")
+_TAG_RE = re.compile(r"</?[A-Za-z][\w.-]*(?:\s[^<>]*?)?/?>")
+_SRC_TAG_RE = re.compile(r"<(?:img|[A-Z][\w.]*)\b[^>]*?\bsrc=\"([^\"]+)\"[^>]*>")
+
+
+def _attr(tag: str, name: str) -> Optional[str]:
+    m = re.search(r'\b%s="([^"]*)"' % name, tag)
+    return m.group(1) if m else None
+
+
+def _clean_inline(line: str) -> str:
+    """Markdown/MDX line to plain text: images become [image: alt], tags keep only a title or alt."""
+    line = _MD_IMG_RE.sub(lambda m: " [image: %s] " % m.group(1) if m.group(1) else " ", line)
+    line = _MD_LINK_RE.sub(lambda m: m.group(1), line)
+
+    def tag(m):
+        title, alt = _attr(m.group(0), "title"), _attr(m.group(0), "alt")
+        if title:
+            return " %s " % title
+        if alt:
+            return " [image: %s] " % alt
+        return " "
+    return _TAG_RE.sub(tag, line)
+
+
+def _strip_frontmatter(text: str) -> str:
+    text = text.lstrip("\ufeff")
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            return text[end + 4:]
+    return text
+
+
+def frontmatter_title(text: str) -> Optional[str]:
+    text = text.lstrip("\ufeff")
+    if not text.startswith("---"):
+        return None
+    end = text.find("\n---", 3)
+    m = re.search(r"^title:\s*(.+?)\s*$", text[:end if end != -1 else None], re.M)
+    return m.group(1).strip("\"'") if m else None
 
 
 def _split_long(paragraph: str, max_chars: int) -> List[str]:
@@ -192,10 +233,7 @@ def _pack(paragraphs: List[str], max_chars: int) -> List[str]:
 
 def chunk_markdown(text: str, max_chars: int = 1600) -> List[dict]:
     """Split markdown/MDX into [{"heading": "H1 › H2", "body"}], each body at most max_chars."""
-    if text.startswith("---"):
-        end = text.find("\n---", 3)
-        if end != -1:
-            text = text[end + 4:]
+    text = _strip_frontmatter(text)
     stack: List[Tuple[int, str]] = []
     sections: List[Tuple[str, List[str]]] = []
     lines: List[str] = []
@@ -222,8 +260,9 @@ def chunk_markdown(text: str, max_chars: int = 1600) -> List[dict]:
                     stack.pop()
                 stack.append((level, m.group(2)))
                 continue
-            if _IMPORT_RE.match(line) or _JSX_LINE_RE.match(line):
+            if _IMPORT_RE.match(line):
                 continue
+            line = _clean_inline(line)
         lines.append(line)
     flush()
     return [{"heading": h, "body": body} for h, paras in sections for body in _pack(paras, max_chars)]
@@ -331,3 +370,79 @@ def parse_spectrum(html: str) -> List[dict]:
                     "description": (e.get("description") or "Robot").strip(), "format": e.get("format") or None,
                     "links": links, "onshape": [p for p in map(parse_onshape_url, links) if p]})
     return out
+
+
+FRCDESIGN_BASE = "https://frcdesign.org/"
+
+
+def frcdesign_url(rel_path: str) -> str:
+    """Site URL for a docs file: src/content/docs/<path>.md(x) -> https://frcdesign.org/<path>/."""
+    p = rel_path.replace("\\", "/")
+    if p.startswith("src/content/docs/"):
+        p = p[len("src/content/docs/"):]
+    p = re.sub(r"\.mdx?$", "", p)
+    if p == "index":
+        return FRCDESIGN_BASE
+    if p.endswith("/index"):
+        p = p[: -len("/index")]
+    return FRCDESIGN_BASE + p + "/"
+
+
+def extract_md_images(text: str) -> List[Tuple[str, str, str]]:
+    """[(alt, ref, heading)] for every markdown image and src= tag, in order, outside code fences."""
+    text = _strip_frontmatter(text)
+    stack: List[Tuple[int, str]] = []
+    out: List[Tuple[str, str, str]] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = _HEADING_RE.match(line)
+        if m:
+            level = len(m.group(1))
+            while stack and stack[-1][0] >= level:
+                stack.pop()
+            stack.append((level, m.group(2)))
+            continue
+        heading = " › ".join(t for _, t in stack)
+        found = [(mm.start(), mm.group(1), mm.group(2)) for mm in _MD_IMG_RE.finditer(line)]
+        found += [(mm.start(), _attr(mm.group(0), "alt") or "", mm.group(1)) for mm in _SRC_TAG_RE.finditer(line)]
+        out += [(alt, ref, heading) for _, alt, ref in sorted(found)]
+    return out
+
+
+_CARD_RE = re.compile(r"<CustomCard\b[^>]*>")
+
+
+def featurescript_cards(text: str) -> List[Tuple[str, str, str]]:
+    """[(title, href, nearest heading)] for each <CustomCard> on frcdesign's FeatureScripts page."""
+    out, heading = [], ""
+    for line in text.splitlines():
+        m = _HEADING_RE.match(line)
+        if m:
+            heading = m.group(2)
+        for card in _CARD_RE.finditer(line):
+            title = _attr(card.group(0), "title")
+            if title:
+                out.append((title, _attr(card.group(0), "href") or "", heading))
+    return out
+
+
+RASTER_OK = (".png", ".jpg", ".jpeg")
+
+
+def caption_input_plan(path: str, width: Optional[int]) -> Tuple[str, Optional[str]]:
+    """How to feed an image to the vision model: ("skip", why) | ("convert", None) | ("as-is", None).
+
+    SVG is skipped. Anything that is not PNG/JPEG, wider than 1024 px, or of unknown width is converted
+    to a JPEG of at most 1024 px (with macOS `sips`, not a model).
+    """
+    ext = os.path.splitext(path)[1].lower()
+    if ext == ".svg":
+        return ("skip", "svg is not a raster image")
+    if ext not in RASTER_OK or width is None or width > 1024:
+        return ("convert", None)
+    return ("as-is", None)

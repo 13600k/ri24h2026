@@ -80,14 +80,19 @@ def _image_part(path: str) -> dict:
 
 def chat(prompt: str, model: str = DEFAULT_MODEL, system: Optional[str] = None,
          schema: Optional[dict] = None, images: Sequence[str] = (),
-         max_tokens: int = 4096) -> str:
-    """Send one chat request and return the assistant message content."""
+         max_tokens: int = 4096, extra: Optional[dict] = None) -> str:
+    """Send one chat request and return the assistant message content.
+
+    extra: more request-body fields, e.g. {"reasoning_effort": "none"} to skip thinking (much faster).
+    """
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
     content = [{"type": "text", "text": prompt}] + [_image_part(p) for p in images]
     messages.append({"role": "user", "content": content})
     body = {"model": model, "messages": messages, "max_tokens": max_tokens}
+    if extra:
+        body.update(extra)
     if schema is not None:
         body["response_format"] = {"type": "json_schema",
                                    "json_schema": {"name": "out", "schema": schema, "strict": True}}
