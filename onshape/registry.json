@@ -42,6 +42,23 @@
         "type": "assembly",
         "eid": "5c947def3cbd59cb21ae0958",
         "source": null
+      },
+      "Premade survey": {
+        "type": "partstudio",
+        "eid": "424e460edeefa054730fe794",
+        "source": null,
+        "notes": "One UI instance of nine toolbar custom features at dialog defaults; its Show code is onshape/catalog/raw/premade-survey-showcode-2026-12-11.fs."
+      },
+      "premade_smoke": {
+        "type": "featurestudio",
+        "eid": "19bb75f4d07ef687e116914c",
+        "source": "onshape/featurescript/premade_smoke.fs"
+      },
+      "Premade smoke": {
+        "type": "partstudio",
+        "eid": "28af772391011046c147d33a",
+        "source": null,
+        "notes": "Holds one 'Premade smoke' feature; push premade_smoke.fs with --partstudio here."
       }
     },
     "notes": "Throwaway spike document in the personal space; safe to experiment in or delete."
