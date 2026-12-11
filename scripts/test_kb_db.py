@@ -254,6 +254,26 @@ class StudyNamedKeyTests(DbTestCase):
         self.assertEqual(self.conn.execute("SELECT DISTINCT era FROM chunk WHERE robot_id IS NOT NULL").fetchall(),
                          [("legacy",)])
 
+    def test_unknown_instance_alone_does_not_mark_overlapping_variants(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9007-2024"
+            sdir.mkdir()
+            shot = Path(tmp) / "main-iso.png"
+            shot.write_bytes(b"\x89PNG\r\n\x1a\nunknown-only")
+            (sdir / "study.json").write_text(json.dumps({
+                "key": "9007-2024", "url": "https://example.org/9007", "tabs": [], "bom": [], "features": {},
+                "variables": [], "errors": [], "instances": [{"name": "Drivetrain <1>"}, {"name": "Climber <1>"}],
+                "shots": [{"file": str(shot), "view": "iso", "subject": "main"}]}))
+            (sdir / "notes.md").write_text(
+                '<!-- kb: {"key": "9007-2024", "instances": {"Drivetrain": "as-built", "Climber": "unknown"}, '
+                '"mechanisms": [{"kind": "swerve", "summary": "s", "params": {}}]} -->\n# 9007\n\n## How it fits\n\nx\n')
+            kb_ingest.ingest_study(self.conn, self.cfg, "9007-2024", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "media")
+        heading = self.conn.execute("SELECT heading FROM image").fetchone()[0]
+        self.assertNotIn("overlapping variants", heading)
+
     def test_reingest_drops_mechanisms_no_longer_in_the_header(self):
         import json, tempfile
         import kb_ingest
@@ -493,6 +513,7 @@ class QueryTests(DbTestCase):
         self.assertIn("Roller-to-bumper gap is about 1 in.", md)
         self.assertIn("media/studies", md)
         self.assertIn("9001 2024", md)
+        self.assertIn("Study 9001-2024 › intake", md)  # which study and subassembly, not just team and year
         self.assertIn("roller clears the bumper by 1 in", md)
         self.assertIn(kblib.GENERIC_FIT_CHECKLIST[0], md)
         self.assertIn("No curated pattern", kb_query.brief(self.conn, self.cfg, "climber", curated_dir=Path("/nonexistent")))

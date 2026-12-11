@@ -621,7 +621,7 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
 
     live = [i for i in insts if not i.get("suppressed")]
     variants = sorted({kblib.instance_base(i["name"]) for i in live
-                       if inst_label(i) in ("superseded", "alternative", "unknown", "excluded")})
+                       if inst_label(i) in ("superseded", "alternative", "excluded")})  # "unknown" is not a variant
     insts = [i for i in insts if statuses.get(kblib.instance_base(i["name"])) != "excluded"]
     if insts:
         chunks.append({"heading": "%s › top-level instances" % title,

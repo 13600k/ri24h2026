@@ -101,6 +101,8 @@ def brief(conn, cfg: kblib.Config, kind: str, *, curated_dir: Optional[Path] = N
         out.append("> note: %s" % note)
     for path, caption, skind, team, year, view, heading, _exemplar, _overlap in images:
         who = "%s %s" % (team, year) if team else skind
+        if skind == "study" and heading:
+            who += ", " + heading.split(" › image ")[0]  # e.g. "Study kyle-dumper › SHT5000 [as-built]"
         out.append("- %s  (%s, %s view)\n  %s" % (kb_db._abs_media(path), who, view or "?",
                                                  (caption or heading or "").replace("\n", " ")[:240]))
     if not images:
