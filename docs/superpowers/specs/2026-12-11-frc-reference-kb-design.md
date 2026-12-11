@@ -241,3 +241,21 @@ Developer page: 157 / 2,500 at the session start, the same as the ledger. The sp
 | Linked sub-documents | "Open linked document" on 4946's instances redirects to the documents home, because the sub-documents aren't shared. A public robot is therefore studied through its top assembly: the structured BOM, the tree, and isolated shots of each top-level instance. |
 | Part Studio feature names | `.os-list-item-label`, the same as the push script, when a document has its own Part Studios. |
 | Variables table | Not spiked. v1 records variables only when the variable-table panel is visible, and skips them otherwise. |
+
+## Results (2026-12-11)
+
+`uv run scripts/kb.py eval` over the 16 queries in `kb/eval/queries.json`, run while the Chief Delphi ingest was at about 43 of 72 threads:
+
+| Mode | hit@5 | Misses |
+|---|---|---|
+| Full-text only | 0.812 | intake roller speed, block CAD workflow, spinning hopper floor |
+| Hybrid (full-text plus vectors, RRF) | 0.938 | block CAD workflow |
+| Hybrid plus rerank | 1.0 | none |
+
+An earlier run, before rerank retried with shorter documents, scored full-text 0.75, hybrid 0.938 and rerank 1.0, with two queries falling back from rerank.
+
+Spot check of `kb search "turret ring bearing driven by a roller pinion" --images`:
+- The top image is 1678's 2022 hood rack and pinion: related but not a turret ring.
+- The third is a needle bearing on a WCP flywheel shaft: relevant to bearing choice.
+
+Both captions match their images.
