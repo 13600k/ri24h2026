@@ -168,7 +168,8 @@ async function takeShots(page, dir) {
 const { browser, context } = await connect();
 let result;
 try {
-  const studio = await openElement(context, opts.url, (p) => p.waitForSelector(".ace_editor", { timeout: 60000 }));
+  // Always load it fresh: a tab left open for hours shows "session has timed out" and takes no clicks.
+  const studio = await openElement(context, opts.url, (p) => p.waitForSelector(".ace_editor", { timeout: 60000 }), { reload: true });
   await studio.waitForTimeout(1500);
   const commitError = await commitSource(studio, source);
   await studio.waitForTimeout(NOTICES_SETTLE_MS);
