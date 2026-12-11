@@ -1,0 +1,21 @@
+{
+  "robot": {
+    "name": "",
+    "did": "",
+    "wid": "",
+    "url": ""
+  },
+  "elements": {},
+  "scratch": {
+    "name": "ri24h-spike",
+    "did": "196400c771818e55d175f702",
+    "wid": "1c4f33a9147957d3b1c743fa",
+    "url": "https://cad.onshape.com/documents/196400c771818e55d175f702/w/1c4f33a9147957d3b1c743fa",
+    "elements": {
+      "Feature Studio 1": { "type": "featurestudio", "eid": "efab01736aa0822529c18d39", "source": null },
+      "Part Studio 1": { "type": "partstudio", "eid": "5acef9f0a4d73647cccb081b", "source": null },
+      "Assembly 1": { "type": "assembly", "eid": "5c947def3cbd59cb21ae0958", "source": null }
+    },
+    "notes": "Throwaway spike document in the personal space; safe to experiment in or delete."
+  }
+}
