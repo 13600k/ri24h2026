@@ -580,7 +580,7 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     notes_path = folder / "notes.md"
     notes = notes_path.read_text() if notes_path.exists() else ""
     if notes:
-        problems = kblib.validate_study(notes)
+        problems = kblib.validate_study(notes, study.get("version", 1))
         if problems:
             raise ValueError("%s: %s" % (notes_path, "; ".join(problems)))
     header = kblib.parse_kb_header(notes) or {"mechanisms": []}
@@ -607,6 +607,8 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     for group, lines in kblib.bom_summary(study.get("bom", []), study.get("instances"), header.get("instances")):
         for piece in kblib.chunk_text("\n".join(lines)):
             chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
+    for piece in kblib.chunk_text("\n".join(kblib.made_vs_bought_lines(study.get("bom", []), study.get("sourcing")))):
+        chunks.append({"heading": "%s › made vs bought (BOM)" % title, "body": piece})
     statuses = header.get("instances") or {}
     team_ref = header.get("role") == "team-reference"
     role_tag = " [team reference]" if team_ref else ""
@@ -627,7 +629,8 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
         chunks.append({"heading": "%s › top-level instances" % title,
                        "body": "Top-level instances of %s: %s" % (
                            study.get("mainAssembly") or "the robot assembly",
-                           "; ".join(i["name"] + (" [%s]" % inst_label(i) if inst_label(i) else "") for i in insts))
+                           "; ".join(i["name"] + (" [%s]" % inst_label(i) if inst_label(i) else "")
+                                     + (" (from another document)" if i.get("linked") else "") for i in insts))
                        + ("\nNot all of these existed at once on the real robot; not as-built: %s."
                           % ", ".join(v for v in variants if statuses.get(v) != "excluded") if any(
                               statuses.get(v) != "excluded" for v in variants) else "")})

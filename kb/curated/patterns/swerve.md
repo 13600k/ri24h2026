@@ -7,9 +7,9 @@ Four COTS swerve modules (SDS MK4i/MK4n/MK5n, WCP X2, REV MAXSwerve, Thrifty, Th
 
 ## Typical parts
 
-- **Frame:** 2x1 or 1x1 box tube with 1/8" walls on the outer rails, plus cross members where loads come in.
+- **Frame:** 2x1 or 1x1 box tube with 1/8" walls on the outer rails, plus cross members where loads come in. 2x1 rails stand on edge, 2" tall with the 1" face up and the hole pattern on the tall faces (kyle-dumper `dtn1000-iso`, 3005-2024 `1-drivetrain-front`).
 - **Bellypan:** 1/16"–0.090" aluminium, pocketed (saving 3–4 lb) with pre-drilled holes for every electronic part.
-- **Modules:** COTS swerve, each with a drive motor (Kraken X60) and a steer motor (Kraken X44/X60).
+- **Modules:** COTS swerve, each with a drive motor (Kraken X60) and a steer motor (Kraken X44/X60). Insert the modules, motors and electronics from FRCDesignLib; never model them.
 - **Electronics on the bellypan:** PDH/PDP, roboRIO, CANivore, Pigeon 2, breakers; the battery sits low and central.
 - **Bumper mounts:** brackets with slots that take studs on the bumper.
 
@@ -26,6 +26,8 @@ Four COTS swerve modules (SDS MK4i/MK4n/MK5n, WCP X2, REV MAXSwerve, Thrifty, Th
 - The battery is low and central, with a strap path and a clear lift-out direction.
 - Bumper mounts line up with the bumper's backing, and the bumper ground clearance matches the year's manual.
 - Cross members leave room for the mechanisms' motor and wire drops.
+- The 2x1 rails stand on edge (2" tall, 1" face up), not flat.
+- Modules, motors, electronics and the battery are FRCDesignLib inserts; tubes, bellypan and brackets carry a material (6061-T6 aluminium).
 
 ## Reference robots
 

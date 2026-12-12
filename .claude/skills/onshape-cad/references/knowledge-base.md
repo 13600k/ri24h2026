@@ -38,6 +38,17 @@ Hits include absolute image paths; open them with Read.
   - **Limits:** at most 5 robots per session, one run each, never in a loop. Pick exemplars from `kb/sources/exemplars.json`, or a robot a current design needs.
   - **Never study a live editable workspace** (yours or a team's). The study hides instances and changes BOM columns, and in a `/w/` those changes could persist for its owners. The script refuses; open Versions and history, click a version, and pass its `/v/` URL. View-only link shares are fine.
   - **What a study captures:** the tab list, top-level instances (suppressed, hidden, rigid), the structured BOM, Variable Studio values, Part Studio feature names, and iso and front shots of the whole robot, of each subassembly on its own and of each Part Studio. View-only and public documents offer no BOM table, so those studies have no COTS list. Elements inside tab folders are not opened.
+  - **Made vs bought, and materials** (study.json version 2, from 2026-12-11; the user asked for it after reviewing Test Robot):
+    - The BOM read adds the **Material** column when the view lacks it, and tags every row `source`: `cots`, `team` or `unknown` (`classifyBom` in `scripts/lib/study.mjs`).
+    - The tag is a heuristic. Vendor part numbers (WCP-, REV/217-, am-, TTB-, CTRE, McMaster) and COTS words (bearing, pulley, Kraken, BHCS…) count as COTS, and so does anything inside a COTS assembly. Other named rows count as team-made, and blank rows as unknown.
+    - `sourcing` in study.json totals parts by source and materials by source, and counts team parts with no material.
+    - Each visited top-level instance gets `linked: true` when its context menu offers "Open linked document". Linked means it comes from another document: a COTS insert, or the team's own subsystem document.
+    - Version views may refuse new BOM columns, as they refused Name for 469-2026. Then `sourcing.materialColumn` is false and blank rows stay unknown.
+    - The Material read is **unverified until the first version 2 study**: check `errors` and `materialColumn` after that run.
+  - **`## Made vs bought` section (required for version 2 studies; `npm test` checks it).** Record, for each subassembly:
+    - which parts and assemblies the team made and which are imported. Confirm the heuristic tags against the shots: vendor-detailed geometry (motor fins, bearing seals, pulley teeth) and vendor names look imported, while plain pocketed plates and team-numbered parts are made.
+    - which materials the team assigns to its own parts (for example 6061-T6 plates, polycarbonate guards, printed PLA or Nylon), and which team parts carry none.
+    - If the view has no BOM or no Material column, write "materials not readable in this view" and estimate from the appearance (translucent polycarbonate, anodised colours, printed-part colours), marking each one *estimate*.
   - **Notes header** (`<!-- kb: {...} -->` at the top of `notes.md`, checked by `npm test`):
     - `mechanisms`: kind (from `MECHANISM_KINDS`), summary and params.
     - `subsystems`: maps a subassembly name to mechanism kinds, for example `{"SHT0000": ["turret", "shooter"]}`, so its shots link to the right mechanism.

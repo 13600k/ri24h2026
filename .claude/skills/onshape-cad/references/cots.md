@@ -1,8 +1,22 @@
 # COTS parts
 
-**Prefer code.** Most FRCDesignLib parts are configurable Part Studios. Import one and instance it inside a subsystem's FeatureScript. That costs 0 calls, is version-pinned, and is placed exactly. Use the FRCDesignApp panel only for parts that exist only as Assemblies, or for a quick by-hand insert.
+**Import COTS, never model it** (user review of Test Robot, 2026-12-11). Wheels, hex shafts, bearings, pulleys, sprockets, gears, planetary gearboxes, motors, spacers, collars, electronics and fasteners all exist in FRCDesignLib. Human CAD inserts them; Test Robot modelled them as cylinders, and that was the review's first complaint.
 
-Look in `onshape/catalog/cots.json` first. Add every new part you resolve, with `import`, `configuration` and orientation notes.
+FRCDesignLib is the library formerly called **MKCAD**; the user may still call it that. The "MKCad (Deprecated)" entry in the panel's switcher is the legacy copy. Search FRCDesignLib first.
+
+Pick the first route that works for the part:
+
+1. **The part has a Part Studio** (most FRCDesignLib parts are configurable Part Studios): import it in the subsystem's FeatureScript and place it with `addInstance` (route 1). This costs 0 calls, is version-pinned and is placed exactly.
+2. **The part exists only as an Assembly** (some gearboxes, modules and multi-part COTS): insert it with the FRCDesignApp panel (route 2) into the **subsystem's Assembly**, next to the subsystem's Part Studio.
+   - Fasten it to an `opMateConnector` that the subsystem's FeatureScript emits at that spot (route 3).
+   - Repeated parts, such as wheels along a shaft, can use one fasten plus Assembly Replicate onto mate connectors. Replicate is not yet verified here.
+   - **Shafts:** frcdesign's Stage 1 course makes them with the `Robot Shaft` FeatureScript, not by hand and not as a fixed-length insert. It isn't catalogued yet; wire it up as a premade feature ([premade features](premade-features.md)) the first time a design needs a shaft.
+3. **No COTS model exists:** only then model a stand-in.
+   - Name it "… (placeholder)".
+   - List it in the robot's `REFERENCES.md` under "COTS still to import".
+   - Give it a material.
+
+**Don't index the library.** A robot uses too many COTS parts for that; you'd end up copying all of FRCDesignLib. Search the panel per design, for the parts that design needs. `onshape/catalog/cots.json` only caches parts already resolved for code import (route 1), with their `import`, `configuration` and orientation notes. Check it first, and add a part when you resolve one for code.
 
 ## Route 1: Part Studio in code (0 calls; verified with the Kraken X60)
 
@@ -37,7 +51,7 @@ instantiate(context, inst);
 1. Open an Assembly or a Part Studio. The right-hand panel holds the FRCDesignApp icon; open it if it's closed. Its content is an iframe from `app.frcdesign.org`.
 2. The header button `FRCDesignLib` is a library switcher. Its entries are:
    - FRCDesignLib
-   - **MKCad (Deprecated)**: the old MKCAD library, still insertable
+   - **MKCad (Deprecated)**: the legacy copy from before the library was renamed FRCDesignLib, still insertable
    - ConfigLib (FTC)
    - FeatureScripts
    - Version Manager
@@ -55,6 +69,7 @@ Playwright notes:
 Prefer **no mate at all**:
 - Subsystems are Part Studios positioned in robot coordinates. Insert each whole Part Studio into the robot Assembly at the identity transform, and fix the first instance (right-click → Fix in the browser, free).
 - COTS that move with a subsystem are instanced inside its Part Studio (route 1), so they need no mate.
+- Assembly-only COTS (route 2) are the exception. Each needs a fasten in the subsystem's Assembly, so emit the mate connector for it in the subsystem's FeatureScript.
 
 When a fasten is unavoidable:
 - In the browser it costs 0 calls, but picking a mate connector in the 3D viewport is fragile.

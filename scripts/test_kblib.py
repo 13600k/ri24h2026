@@ -211,6 +211,33 @@ class PureTests(unittest.TestCase):
         self.assertTrue(kblib.validate_study(good.replace("## How it fits", "## Notes")))
         self.assertTrue(kblib.validate_study("# no header\n## How it fits\n"))
 
+    def test_validate_study_v2_needs_made_vs_bought(self):
+        good = ('<!-- kb: {"key": "4946-2026", "mechanisms": [{"kind": "swerve", "summary": "MK5n corners"}]} -->\n'
+                "## How it fits\n\ny\n")
+        self.assertEqual(kblib.validate_study(good), [])  # version 1 studies predate the section
+        self.assertEqual(kblib.validate_study(good, study_version=2), ["a '## Made vs bought' section is required"])
+        self.assertEqual(kblib.validate_study(good + "\n## Made vs bought\n\nz\n", study_version=2), [])
+
+    def test_made_vs_bought_lines(self):
+        row = lambda item, asm, src, qty=1, name="", material="": {
+            "item": item, "depth": item.count("."), "isAssembly": asm, "qty": qty, "partNumber": "", "name": name,
+            "description": "", "material": material, "source": src}
+        bom = [row("1", True, "team", name="Intake"), row("1.1", False, "team", 2, "Arm plate", "Polycarbonate"),
+               row("1.2", False, "team", 1, "Pivot plate"), row("1.3", False, "cots", 12, "FR8ZZ bearing", "Steel")]
+        sourcing = {"materialColumn": True, "assemblies": {"cots": 0, "team": 1, "unknown": 0},
+                    "parts": {"cots": {"rows": 1, "qty": 12}, "team": {"rows": 2, "qty": 3}, "unknown": {"rows": 0, "qty": 0}},
+                    "materials": {"cots": {"Steel": 12}, "team": {"Polycarbonate": 2, "(none)": 1}, "unknown": {}},
+                    "teamPartsWithoutMaterial": 1}
+        text = "\n".join(kblib.made_vs_bought_lines(bom, sourcing))
+        self.assertIn("Parts: 1 COTS rows (12 pieces), 2 team-made rows (3 pieces), 0 unknown rows (0 pieces).", text)
+        self.assertIn("Team-made materials: Polycarbonate × 2, (none) × 1.", text)
+        self.assertIn("Team-made parts with no material: 1 rows.", text)
+        self.assertIn("Arm plate [Polycarbonate]", text)
+        self.assertIn("Pivot plate [no material]", text)
+        no_col = dict(sourcing, materialColumn=False)
+        self.assertIn("Materials: not readable in this view", "\n".join(kblib.made_vs_bought_lines(bom, no_col)))
+        self.assertEqual(kblib.made_vs_bought_lines([], None), [])
+
     def test_validate_study_instance_statuses(self):
         base = ('<!-- kb: {"key": "469-2026", "mechanisms": [{"kind": "shooter", "summary": "s"}], '
                 '"instances": {"SHT4000_V2": "as-built", "SHT0000": "superseded", "INT0000": "unknown"}} -->\n'
@@ -235,6 +262,8 @@ class PureTests(unittest.TestCase):
                      {"name": "Bumpers <1>"}]
         out = kblib.bom_summary(bom, instances, {"CLM5000": "excluded", "CLM0000": "excluded"})
         self.assertEqual(out, [("SHT0000", ["2 × Kraken X44 (WCP-0941)"]), ("Bumpers", ["1 × Noodle (X-1)"])])
+        bom[1]["material"] = "Steel"
+        self.assertEqual(kblib.bom_summary(bom, instances)[0], ("SHT0000", ["2 × Kraken X44 (WCP-0941) [Steel]"]))
 
     def test_validate_exemplars(self):
         ok = {"robots": [{"key": "4946-2026", "team": 4946, "year": 2026, "url": "https://cad.onshape.com/documents/"

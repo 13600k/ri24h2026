@@ -17,7 +17,8 @@ Load the `onshape-cad` skill before any Onshape work (documents, FeatureScript, 
 - Read `onshape/registry.json` and `onshape/catalog/*.json` before searching for documents, parts or features, and add what you find.
 - Reference before modelling: `uv run scripts/kb.py brief <kind>` (FRC CAD reference KB; setup and rules in the onshape-cad skill's `references/knowledge-base.md`).
 - Prefer premade features to hand-written geometry: if `onshape/catalog/features.json` has a feature for the job (box tube, pocketed plate, motor bolt pattern, gears, belts and chain, labels, wiring), import it and call its wrapper (`node scripts/premade.mjs sync <file>`).
-- Build each subsystem as a Part Studio positioned in robot coordinates (master skeleton), so the top-level assembly needs only whole-Part-Studio inserts and a fasten. Mates are only for moving mechanisms.
+- Build each subsystem as a Part Studio positioned in robot coordinates (master skeleton), so the top-level assembly needs only whole-Part-Studio inserts and a fasten. Mates are only for moving mechanisms, and for COTS that only insert into Assemblies: those go into the subsystem's Assembly, fastened to mate connectors that its FeatureScript emits.
+- Import COTS parts from FRCDesignLib (formerly MKCAD) instead of modelling them, and give every part you model a material. Search the library per design; don't index it.
 - Browser automation is supervised only: one headed window, light use, the user's own documents (Onshape Terms §4.2.9).
 - Secrets stay in the gitignored `.env`. Never print or commit them.
 - Hand bulk, low-judgment work (catalog entries, parameter extraction, a first pass over screenshots) to Qwen: `python3 scripts/qwen.py`, at most 2 at once. Write FeatureScript yourself.

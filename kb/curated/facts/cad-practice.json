@@ -1,0 +1,84 @@
+{
+ "facts": [
+  {
+   "id": "cad-cots-inserted-not-modelled",
+   "topic": "cad-practice",
+   "mechanism_kind": null,
+   "statement": "Human FRC CAD inserts COTS parts instead of modelling them: wheels, hex shafts, bearings, pulleys, sprockets, gears, planetary gearboxes, motors, spacers and fasteners come from FRCDesignLib (formerly MKCAD) or vendor models, with their part numbers. A part that only inserts into an Assembly goes into the subsystem's Assembly rather than being modelled.",
+   "value": null,
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+     "where": "Structured BOM: 371 of 490 part rows are vendor parts (WCP, REV, AndyMark, CTRE, McMaster part numbers); the team modelled plates, shrouds, races and custom gears",
+     "robot": "4946-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/v/cfd77afa80082f2b7b4e2499/e/d17fd334947ea0fe6ee0e20d",
+     "where": "Structured BOM: 187 rows with vendor part numbers (WCP-0914 hex shaft, TTB joint blocks, bearings, gears, Kraken X44)",
+     "robot": "469-2026"
+    },
+    {
+     "url": "https://frcdesign.org/best-practices/assembly-setup/",
+     "where": "Assembly Best Practices › Other Small Things: import COTS parts from FRCDesignLib; use the replicate tool for hardware"
+    },
+    {
+     "url": "https://frcdesign.org/learning-course/stage1/1b/shafts-bearings/",
+     "where": "Shafts and Bearings › Modeling: bearings are inserted from FRCDesignLib; shafts come from the Robot Shaft FeatureScript"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/497cc439f630af5eb7bcc353",
+     "where": "User design review of Test Robot, 2026-12-11: the compliant wheels, axles, planetary, bearings and pulleys should have been imported, not modelled"
+    }
+   ]
+  },
+  {
+   "id": "cad-modelled-parts-have-material",
+   "topic": "cad-practice",
+   "mechanism_kind": null,
+   "statement": "Every part the team models gets a material (6061-T6 aluminium, polycarbonate, steel, a printed plastic), so the BOM says what to cut it from and mass properties are realistic; COTS models arrive with their own.",
+   "value": null,
+   "era": "any",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/497cc439f630af5eb7bcc353",
+     "where": "User design review of Test Robot, 2026-12-11: remember to define materials for the parts you create"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=GBdY-TMNkeI&t=529s",
+     "where": "High Fidelity Block CAD (FRC 3005): even block parts carry densities, for sim and a first PID tune"
+    }
+   ]
+  },
+  {
+   "id": "cad-drive-rail-on-edge",
+   "topic": "structure",
+   "mechanism_kind": "swerve",
+   "statement": "2x1 drivetrain frame rails stand on edge: 2 in tall with the 1 in face up, so the hole pattern runs along the tall outside faces. Lying flat (2 in face up) is wrong.",
+   "value": {
+    "typical": 2,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/3f2c86345b72bf6a5b9f9ccf/v/7ebbed769b350ad636e2837b/e/4c56f094b6ad44e217e54222",
+     "where": "DTN1000 iso shot (kb/media/studies/kyle-dumper/dtn1000-iso.png): perimeter rails on edge, two hole rows on the tall face",
+     "robot": "kyle-dumper"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0",
+     "where": "Drivetrain front shot (kb/media/studies/3005-2024/1-drivetrain-front.png): front rail on edge, hole rows on the tall face",
+     "robot": "3005-2024"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/497cc439f630af5eb7bcc353",
+     "where": "User design review of Test Robot, 2026-12-11: the drivetrain box tubes lie flat; they should be upright with the 1 in profile facing up"
+    }
+   ]
+  }
+ ]
+}

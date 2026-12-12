@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
-  parseInstanceTitle } from "./lib/study.mjs";
+  parseInstanceTitle, classifyBom, classifySource, sourcingSummary } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
@@ -32,16 +32,63 @@ test("normalizeBomRows maps headers case-insensitively and reads structure from 
     ["1.1.3", "12", "FR8ZZ-HexHD", "FR8ZZ-HexHD", "1/2\" Hex Bore Bearing"],
     ["› 4.2", "2", "", "", "SDS MK5n"]];
   assert.deepEqual(normalizeBomRows(rows, header), [
-    { item: "1", depth: 0, isAssembly: true, qty: 1, partNumber: "", description: "", name: "Intake v3", vendor: "" },
+    { item: "1", depth: 0, isAssembly: true, qty: 1, partNumber: "", description: "", name: "Intake v3", vendor: "", material: "" },
     { item: "1.1.3", depth: 2, isAssembly: false, qty: 12, partNumber: "FR8ZZ-HexHD", description: "FR8ZZ-HexHD",
-      name: "1/2\" Hex Bore Bearing", vendor: "" },
-    { item: "4.2", depth: 1, isAssembly: true, qty: 2, partNumber: "", description: "", name: "SDS MK5n", vendor: "" }]);
+      name: "1/2\" Hex Bore Bearing", vendor: "", material: "" },
+    { item: "4.2", depth: 1, isAssembly: true, qty: 2, partNumber: "", description: "", name: "SDS MK5n", vendor: "", material: "" }]);
 });
 
-test("studyRecord stamps version and time; slug makes safe file names", () => {
-  const r = studyRecord({ url: URL, key: "4946-2026", tabs: [], instances: [], bom: [], features: {}, variables: [],
-    shots: [], errors: [] });
-  assert.equal(r.version, 1);
+test("normalizeBomRows reads a Material column when the view has one", () => {
+  const rows = normalizeBomRows([["1", "2", "", "Arm plate", "Polycarbonate"]], ["Item", "Quantity", "Part number", "Name", "Material"]);
+  assert.equal(rows[0].material, "Polycarbonate");
+});
+
+const bomRow = (item, fields = {}) => ({ item, depth: (item.match(/\./g) || []).length, isAssembly: false, qty: 1,
+  partNumber: "", description: "", name: "", vendor: "", material: "", ...fields });
+
+test("classifySource: vendor SKUs and COTS words are cots, other named rows team, blank rows unknown", () => {
+  for (const r of [{ partNumber: "WCP-0914", description: "Hex Shaft (WCP)" }, { partNumber: "217-5462" },
+    { partNumber: "am-3949_green" }, { partNumber: "TTB-0263" }, { partNumber: "REV-21-2805" }, { partNumber: "91251A355" },
+    { partNumber: "21-737785", description: "Pigeon 2.0 IMU" }, { partNumber: "N/A", description: "SDS MK5n" },
+    { partNumber: "N/A", description: "Limelight 4 Camera" }, { name: "55T HTD Belt" }, { name: "1.61 Inch Standoff" },
+    { description: "Socket button head cap screw #10-32 x 3 Stainless Steel" }, { name: "Kraken X44 Brushless Motor" }]) {
+    assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
+  }
+  for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" },
+    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" }]) {
+    assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
+  }
+  assert.equal(classifySource(bomRow("1.1")), "unknown");
+  assert.equal(classifySource(bomRow("1.1", { partNumber: "N/A" })), "unknown");
+});
+
+test("classifyBom: rows inside a COTS assembly are cots too; rows after it are classified on their own", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "Intake v3" }),
+    bomRow("1.1", { isAssembly: true, name: "Kraken X44 Brushless Motor" }), bomRow("1.1.1", { name: "Simplified MPM" }),
+    bomRow("1.1.2"), bomRow("1.2", { name: "Intake inner plates" })];
+  assert.deepEqual(classifyBom(bom).map((r) => r.source), ["team", "cots", "cots", "cots", "team"]);
+  assert.equal(bom[1].source, undefined, "classifyBom returns new rows");
+});
+
+test("sourcingSummary counts parts by source, materials by source, and team parts with no material", () => {
+  const bom = classifyBom([bomRow("1", { isAssembly: true, name: "Intake" }),
+    bomRow("1.1", { qty: 2, name: "Arm plate", material: "Polycarbonate" }), bomRow("1.2", { qty: 1, name: "Pivot plate" }),
+    bomRow("1.3", { qty: 12, partNumber: "FR8ZZ-HexHD", material: "Steel" }), bomRow("1.4")]);
+  assert.deepEqual(sourcingSummary(bom, { materialColumn: true }), {
+    materialColumn: true,
+    assemblies: { cots: 0, team: 1, unknown: 0 },
+    parts: { cots: { rows: 1, qty: 12 }, team: { rows: 2, qty: 3 }, unknown: { rows: 1, qty: 1 } },
+    materials: { cots: { Steel: 12 }, team: { Polycarbonate: 2, "(none)": 1 }, unknown: { "(none)": 1 } },
+    teamPartsWithoutMaterial: 1 });
+  assert.equal(sourcingSummary([], { materialColumn: false }).teamPartsWithoutMaterial, 0);
+});
+
+test("studyRecord stamps version 2 and time, keeps sourcing; slug makes safe file names", () => {
+  const r = studyRecord({ url: URL, key: "4946-2026", tabs: [], instances: [], bom: [], bomHeader: ["Item"], sourcing: { x: 1 },
+    features: {}, variables: [], shots: [], errors: [] });
+  assert.equal(r.version, 2);
+  assert.deepEqual(r.sourcing, { x: 1 });
+  assert.deepEqual(r.bomHeader, ["Item"]);
   assert.match(r.takenAt, /^\d{4}-\d\d-\d\dT/);
   assert.equal(slug("!V5.0 Assembly Main <1>"), "v5-0-assembly-main-1");
 });

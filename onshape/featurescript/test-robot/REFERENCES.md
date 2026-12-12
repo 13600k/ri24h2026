@@ -64,3 +64,17 @@ Brief: `uv run scripts/kb.py brief intake-ground` (2026-12-11).
 - Add hard stops and a polycarbonate ramp from the pivot roller to the indexer.
 - Move the pivot plates outboard of the arms to widen the rollers.
 - Add a swing check at intermediate angles.
+
+## Design review 2026-12-11 (user)
+
+The user reviewed both Part Studios. These are known deviations; they were **not applied** to Test Robot. They now live in the KB as facts in `kb/curated/facts/cad-practice.json`, the brief's generic checklist, and the skill's COTS and materials rules.
+
+| Finding | Where | What a new design does instead |
+|---|---|---|
+| More parts modelled than imported | `intake.fs`: compliant wheels, bearings, the planetary (a cylinder), the pivot tube roller; HTD pulleys came from Belt & Pulley Gen | Insert them from FRCDesignLib (the 2.25" compliant wheel, hex shaft, FR8ZZ bearing, pulleys and planetary all exist there), in code or into the subsystem's Assembly |
+| Drive rails lie flat (2" face up) | `drivetrain.fs`: the Tube Converter blank is 2" wide by 1" tall | 2x1 rails stand on edge, 2" tall with the 1" face up. This model predates the robot studies |
+| No materials on modelled parts | both files set only names and appearances | `setProperty(... PropertyType.MATERIAL ...)` on every modelled part: 6061-T6 plates and tube, polycarbonate arm plates |
+
+### COTS still to import
+
+- 2.25" compliant wheels (18), 1/2" rounded-hex shafts, FR8ZZ flanged bearings, the pivot planetary, and the Kraken X44 for the rollers.

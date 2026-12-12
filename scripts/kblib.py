@@ -34,6 +34,11 @@ GENERIC_FIT_CHECKLIST = [
     "No interference: nothing passes through another part.",
     "Each motor has a wire path to the bellypan.",
     "Proportions match the reference images.",
+    # user design review of Test Robot, 2026-12-11 (kb/curated/facts/cad-practice.json)
+    "Every COTS part (wheels, shafts, bearings, pulleys, sprockets, gears, gearboxes, motors, spacers) is inserted "
+    "from FRCDesignLib, not modelled; anything modelled in its place is named '(placeholder)' and listed in REFERENCES.md.",
+    "Every part you model has a material (6061-T6, polycarbonate, steel, or printed3d for printed parts).",
+    "Box tube is oriented as in the references: 2x1 drive rails stand 2\" tall with the 1\" face up.",
 ]
 
 EMBED_BATCH = 32
@@ -701,8 +706,9 @@ def instance_base(name: str) -> str:
     return re.sub(r"\s*<\d+>\s*$", "", name or "").strip()
 
 
-def validate_study(text: str) -> List[str]:
-    """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section."""
+def validate_study(text: str, study_version: int = 1) -> List[str]:
+    """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section.
+    From study.json version 2 (BOM material and source captured) a '## Made vs bought' section is required too."""
     problems = []
     head = parse_kb_header(text)
     if head is None:
@@ -735,6 +741,8 @@ def validate_study(text: str) -> List[str]:
         problems.append("header: instances must map subassembly names to one of " + ", ".join(INSTANCE_STATUSES))
     if not re.search(r"^## How it fits\b", text, re.M):
         problems.append("a '## How it fits' section is required")
+    if (study_version or 1) >= 2 and not re.search(r"^## Made vs bought\b", text, re.M):
+        problems.append("a '## Made vs bought' section is required")
     return problems
 
 
@@ -852,6 +860,48 @@ def bom_summary(bom: Sequence[dict], instances: Optional[Sequence] = None,
                 groups.append((instance_base(label), current))
             continue
         if current is not None and row.get("partNumber"):
-            current.append("%d × %s (%s)" % (row.get("qty") or 0, row.get("name") or row.get("description"),
-                                             row["partNumber"]))
+            current.append("%d × %s (%s)%s" % (row.get("qty") or 0, row.get("name") or row.get("description"),
+                                               row["partNumber"],
+                                               " [%s]" % row["material"] if row.get("material") else ""))
     return [(g, lines) for g, lines in groups if lines]
+
+
+_SOURCE_LABELS = (("cots", "COTS"), ("team", "team-made"), ("unknown", "unknown"))
+
+
+def made_vs_bought_lines(bom: Sequence[dict], sourcing: Optional[dict]) -> List[str]:
+    """Text for a version 2 study's 'made vs bought' chunk: counts by source, materials, and the team-made parts.
+
+    `sourcing` is study.json's summary (scripts/lib/study.mjs sourcingSummary); `source` on each BOM row is a
+    heuristic (vendor part numbers and COTS words), so the notes confirm it against the shots."""
+    if not sourcing:
+        return []
+    parts, asms = sourcing.get("parts") or {}, sourcing.get("assemblies") or {}
+    out = ["Parts: " + ", ".join("%d %s rows (%d pieces)" % ((parts.get(k) or {}).get("rows", 0), label,
+                                                             (parts.get(k) or {}).get("qty", 0))
+                                 for k, label in _SOURCE_LABELS) + ".",
+           "Assemblies: " + ", ".join("%d %s" % (asms.get(k, 0), label) for k, label in _SOURCE_LABELS) + "."]
+    if sourcing.get("materialColumn"):
+        for k, label in _SOURCE_LABELS:
+            mats = (sourcing.get("materials") or {}).get(k) or {}
+            if mats:
+                out.append("%s materials: %s." % (label[0].upper() + label[1:],
+                                                  ", ".join("%s × %d" % (m, n) for m, n in mats.items())))
+        out.append("Team-made parts with no material: %d rows." % sourcing.get("teamPartsWithoutMaterial", 0))
+    else:
+        out.append("Materials: not readable in this view (no Material column in the BOM).")
+    team, seen = [], set()
+    for row in bom:
+        if row.get("source") != "team" or row.get("isAssembly"):
+            continue
+        label = row.get("name") or row.get("description") or row.get("partNumber")
+        if not label:
+            continue
+        if sourcing.get("materialColumn"):
+            label += " [%s]" % (row.get("material") or "no material")
+        if label not in seen:
+            seen.add(label)
+            team.append(label)
+    if team:
+        out.append("Team-made parts: " + "; ".join(team) + ".")
+    return out

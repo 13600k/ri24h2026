@@ -68,3 +68,33 @@ Ns::import(path : "<did>/<vid>/<eid>", version : "<element microversion>");
 - Imports from another document work the same for a Part Studio and a Feature Studio. Let the Feature Studio's Import dialog write the line: Search tools → "Import" → Other documents → search or paste URL → pick the element. It fills in the right microversion.
 - Put a namespace (`Ns::`) on every cross-document import, to avoid symbol clashes.
 - Runtime messages give `line:col` in our file plus frames inside imported modules (paths like `<did>/<vid>/<eid>`).
+
+## Materials (every part you model)
+
+Every part a subsystem file models gets a material, so the BOM says what to cut it from and the mass properties are real. COTS inserts bring their own materials. `npm test` (`scripts/test_fs_lint.mjs`) fails an `active` robot's `.fs` that models parts but never sets one.
+
+```
+/** Material for every part in `parts`: the name as it should read in the BOM, density in g/cm^3. */
+function setMaterial(context is Context, parts is Query, name is string, density is number)
+{
+    setProperty(context, { "entities" : parts, "propertyType" : PropertyType.MATERIAL,
+                "value" : material(name, density * gram / centimeter ^ 3) });
+}
+
+setMaterial(context, qCreatedBy(id + "armPlates", EntityType.BODY), "Polycarbonate", 1.20);
+```
+
+`material()` is proven under `import(path : "onshape/std/geometry.fs", ...)`, which three vendored features use (`onshape/vendor/3d-printed.fs:90`). Under `common.fs` it is not yet verified. If the push reports `material` as undefined, switch the file's std import to `geometry.fs`.
+
+| Use | Material name | Density (g/cm³) |
+|---|---|---|
+| Plates, tube, brackets, bellypan | Aluminum 6061-T6 | 2.70 |
+| High-strength machined parts | Aluminum 7075-T6 | 2.81 |
+| Plates outside the frame, guards, ramps | Polycarbonate | 1.20 |
+| Flexible plates | SRPP (polypropylene) | 0.90 |
+| Bushings, low-friction blocks | Acetal (Delrin) | 1.41 |
+| Wear strips | HDPE | 0.95 |
+| Dead axles, pins, steel plate | Steel | 7.85 |
+| Carbon fibre tube or plate | Carbon fiber | 1.55 |
+
+Printed parts use the premade `printed3d` instead ([premade features](premade-features.md)): it sets a density from infill and walls.

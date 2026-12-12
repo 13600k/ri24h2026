@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
-  tabType, orderTabs, parseInstanceTitle } from "./lib/study.mjs";
+  tabType, orderTabs, parseInstanceTitle, classifyBom, sourcingSummary } from "./lib/study.mjs";
 
 // Onshape view shortcuts (verified in the KB spike): Shift+3 is Left, Shift+4 is Right.
 const VIEWS = { iso: "Shift+7", front: "Shift+1", right: "Shift+4", top: "Shift+5" };
@@ -167,13 +167,16 @@ async function readBom() {
     await page.waitForTimeout(3000);
   } catch (e) { note("bom expand", e); await page.keyboard.press("Escape"); }
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
-  if (!(await headers()).some((h) => /^name$/i.test(h))) {
+  // Name tells team parts apart; Material is what the team assigned. Version views may refuse new columns (they
+  // refused Name in 469-2026): the error is noted and sourcing.materialColumn says whether materials were readable.
+  for (const label of ["Name", "Material"]) {
+    if ((await headers()).some((h) => h.toLowerCase() === label.toLowerCase())) continue;
     try {
       await page.locator(".add-bom-column").first().click();
       await page.waitForTimeout(700);
-      await page.locator(".os-add-property-dropdown span").filter({ hasText: /^Name$/ }).first().click();
+      await page.locator(".os-add-property-dropdown span").filter({ hasText: new RegExp(`^${label}$`) }).first().click();
       await page.waitForTimeout(1500);
-    } catch (e) { note("bom name column", e); await page.keyboard.press("Escape"); }
+    } catch (e) { note(`bom ${label.toLowerCase()} column`, e); await page.keyboard.press("Escape"); }
   }
   const header = await headers();
   const read = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-tbody")].map((g) =>
@@ -197,16 +200,18 @@ async function readBom() {
   }
   await tool.click().catch(() => {});  // close the panel so the canvas is full width again
   await page.waitForTimeout(1500);
-  return normalizeBomRows([...rows.values()], header);
+  return { rows: classifyBom(normalizeBomRows([...rows.values()], header)), header };
 }
 
 async function ensureConnected() {
   if (needsReconnect(await noticeTexts())) { note("session", "timed out; reloaded"); await page.reload(); await settle(); }
 }
 
-async function contextMenu(clickTarget, item) {
+/** Opens a context menu and clicks `item`; `seen`, if given, receives the menu's text. */
+async function contextMenu(clickTarget, item, seen) {
   await clickTarget();
   await page.waitForTimeout(700);
+  if (seen) seen.push(...await page.locator(MENU).allInnerTexts().catch(() => []));
   const entry = page.locator(MENU).getByText(item, { exact: true }).first();
   if (!(await entry.count())) { await page.keyboard.press("Escape"); return false; }
   await entry.click();
@@ -214,11 +219,15 @@ async function contextMenu(clickTarget, item) {
   return true;
 }
 
-async function isolatedShots(name, hidden = false) {
+async function isolatedShots(inst) {
+  const { name, hidden } = inst;
   const row = page.locator(".ns-assembly-instance-row .assemblyTreeName").filter({ hasText: name }).first();
   // Display changes are safe: the study refuses editable workspaces, so this is a version or a view-only link.
   if (hidden) await contextMenu(() => row.click({ button: "right" }), "Show");
-  if (!(await contextMenu(() => row.click({ button: "right" }), "Hide other instances"))) throw new Error("no Hide other instances");
+  const menu = [];
+  if (!(await contextMenu(() => row.click({ button: "right" }), "Hide other instances", menu))) throw new Error("no Hide other instances");
+  // Only an instance from another document offers this: a COTS insert, or the team's own subsystem document.
+  inst.linked = menu.some((t) => /Open linked document/i.test(t));
   const shots = await shoot(name.replace(/\s*<\d+>$/, ""), ["iso", "front"]);
   const box = await page.locator("canvas").first().boundingBox();
   const restored = await contextMenu(() => page.mouse.click(box.x + 20, box.y + box.height - 130, { button: "right" }),
@@ -227,7 +236,7 @@ async function isolatedShots(name, hidden = false) {
   return shots;
 }
 
-let tabs = [], instances = [], bom = [], shots = [], variables = [], mainAssembly = null;
+let tabs = [], instances = [], bom = [], bomHeader = [], shots = [], variables = [], mainAssembly = null;
 const features = {};
 try {
   if (!page.url().startsWith(opts.url.split("?")[0])) await page.goto(opts.url);
@@ -248,9 +257,9 @@ try {
     await openElement(main.eid);
     instances = await readInstances();
     shots.push(...await shoot("main", ["iso", "front", "right", "top"]));
-    try { await ensureConnected(); bom = await readBom(); } catch (e) { note("bom", e); }
+    try { await ensureConnected(); ({ rows: bom, header: bomHeader } = await readBom()); } catch (e) { note("bom", e); }
     for (const inst of instances.filter((i) => !i.suppressed).slice(0, opts.maxElements)) {
-      try { await ensureConnected(); shots.push(...await isolatedShots(inst.name, inst.hidden)); } catch (e) { note(`isolate ${inst.name}`, e); }
+      try { await ensureConnected(); shots.push(...await isolatedShots(inst)); } catch (e) { note(`isolate ${inst.name}`, e); }
     }
   } else {
     note("main", "no assembly tab; studying Part Studios only");
@@ -273,9 +282,12 @@ try {
   note("study", e);
 }
 
-const record = studyRecord({ url: opts.url, key: opts.key, tabs, mainAssembly, instances, bom, features, variables,
-  shots, errors });
+const sourcing = bom.length
+  ? sourcingSummary(bom, { materialColumn: bomHeader.some((h) => /^material$/i.test(h)) }) : null;
+const record = studyRecord({ url: opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader, sourcing, features,
+  variables, shots, errors });
 writeFileSync(join(studyDir, "study.json"), JSON.stringify(record, null, 1) + "\n");
 await browser.close().catch(() => {});
 console.log(JSON.stringify({ ok: errors.length === 0, key: opts.key, tabs: tabs.length, instances: instances.length,
-  bomRows: bom.length, shots: shots.length, errors }, null, 1));
+  bomRows: bom.length, parts: sourcing?.parts ?? null, materialColumn: sourcing?.materialColumn ?? false,
+  linked: instances.filter((i) => i.linked).map((i) => i.name), shots: shots.length, errors }, null, 1));

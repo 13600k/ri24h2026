@@ -31,9 +31,10 @@ export function pickMainAssembly(tabs) {
 }
 
 const BOM_FIELDS = { item: /^item$/i, qty: /^quantity$|^qty$/i, partNumber: /^part ?number$/i,
-  description: /^description$/i, name: /^name$/i, vendor: /^vendor$/i };
+  description: /^description$/i, name: /^name$/i, vendor: /^vendor$/i, material: /^material$/i };
 
-/** BOM table rows (strings, in header order) to {item, depth, isAssembly, qty, partNumber, description, name, vendor}. */
+/** BOM table rows (strings, in header order) to {item, depth, isAssembly, qty, partNumber, description, name, vendor,
+ *  material}. A column the view lacks reads as "". */
 export function normalizeBomRows(rows, header) {
   const col = {};
   for (const [field, re] of Object.entries(BOM_FIELDS)) col[field] = header.findIndex((h) => re.test(h.trim()));
@@ -50,13 +51,70 @@ export function normalizeBomRows(rows, header) {
       description: get(row, "description"),
       name: get(row, "name"),
       vendor: get(row, "vendor"),
+      material: get(row, "material"),
     };
   });
 }
 
-export function studyRecord({ url, key, tabs, mainAssembly = null, instances, bom, features, variables, shots, errors }) {
-  return { version: 1, key, url, takenAt: new Date().toISOString(), tabs, mainAssembly, instances, bom, features,
-    variables, shots, errors };
+// Vendor SKU shapes in the Part number column: WCP-0914, TTB-0263, REV-21-2805, am-3949_green, 217-5462 (REV/VEX),
+// 21-737785 (CTRE), 91251A355 (McMaster), FR8ZZ-HexHD / R4ZZ (bearings).
+const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}$|^f?r\d+zz/i;
+// Words that only COTS parts carry in their name or description (FRCDesignLib fills these in).
+const COTS_RE = new RegExp([
+  "bearing", "bushing", "hex shaft", "rounded hex", "hex adapter", "spur gear", "pulley", "sprocket", "\\bbelt\\b",
+  "\\bchain\\b", "kraken", "falcon", "\\bneo\\b", "vortex", "minion", "planetary", "\\bmk\\d", "maxswerve",
+  "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "\\bbolt\\b", "\\bnut\\b", "washer", "rivet", "standoff",
+  "spacer", "collar", "compliant wheel", "stealth wheel", "colson", "omni wheel", "traction wheel", "roborio",
+  "\\bpd[hp]\\b", "power distribution", "breaker", "\\bradio\\b", "battery", "cancoder", "canivore", "pigeon",
+  "limelight", "candle", "encoder", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
+  "brushless motor", "servo", "limit switch", "beam break", "solenoid", "\\bsds\\b", "\\bwcp\\b", "thrifty"].join("|"), "i");
+
+/** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
+ *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
+export function classifySource(row) {
+  const pn = (row.partNumber ?? "").trim();
+  const words = [pn, row.description, row.name].filter(Boolean).join(" ");
+  if (/\bcustom\b/i.test(words)) return "team";
+  if (SKU_RE.test(pn) || COTS_RE.test(words) || (row.vendor ?? "").trim()) return "cots";
+  return [row.description, row.name].some((t) => (t ?? "").trim()) || (pn && !/^(n\/?a|-+)$/i.test(pn)) ? "team" : "unknown";
+}
+
+/** New rows with `source` set. A row inside a COTS assembly (a motor's back cap, a module's wheel) is COTS too. */
+export function classifyBom(rows) {
+  const cotsAt = [];  // cotsAt[d]: the ancestor at depth d is a COTS assembly
+  return rows.map((row) => {
+    cotsAt.length = row.depth;
+    const source = cotsAt.some(Boolean) ? "cots" : classifySource(row);
+    if (row.isAssembly) cotsAt[row.depth] = source === "cots";
+    return { ...row, source };
+  });
+}
+
+/** Made-vs-bought and material counts for a classified BOM. `materialColumn` says whether the view showed a Material
+ *  column at all, so "(none)" can be told apart from "not readable". */
+export function sourcingSummary(rows, { materialColumn }) {
+  const sources = ["cots", "team", "unknown"];
+  const out = { materialColumn, assemblies: {}, parts: {}, materials: {}, teamPartsWithoutMaterial: 0 };
+  for (const s of sources) { out.assemblies[s] = 0; out.parts[s] = { rows: 0, qty: 0 }; out.materials[s] = {}; }
+  for (const row of rows) {
+    const s = sources.includes(row.source) ? row.source : "unknown";
+    if (row.isAssembly) { out.assemblies[s] += 1; continue; }
+    const qty = row.qty || 1;
+    out.parts[s].rows += 1;
+    out.parts[s].qty += qty;
+    if (!materialColumn) continue;
+    const m = (row.material ?? "").trim() || "(none)";
+    out.materials[s][m] = (out.materials[s][m] ?? 0) + qty;
+    if (s === "team" && m === "(none)") out.teamPartsWithoutMaterial += 1;
+  }
+  return out;
+}
+
+/** Version 2 adds per-row `source` and `material` in `bom`, `bomHeader`, `sourcing` and instance `linked` flags. */
+export function studyRecord({ url, key, tabs, mainAssembly = null, instances, bom, bomHeader = [], sourcing = null, features,
+  variables, shots, errors }) {
+  return { version: 2, key, url, takenAt: new Date().toISOString(), tabs, mainAssembly, instances, bom, bomHeader,
+    sourcing, features, variables, shots, errors };
 }
 
 /** File-name-safe slug. */

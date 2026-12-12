@@ -225,6 +225,40 @@ class StudyTests(DbTestCase):
         var = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%variables%%'").fetchone()[0]
         self.assertIn("chassisWidth = 29 in (module to module chassis width)", var)
 
+    def test_study_v2_ingest_adds_made_vs_bought_and_linked_flags(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9008-2026"
+            sdir.mkdir()
+            bom = [{"item": "1", "depth": 0, "isAssembly": True, "qty": 1, "partNumber": "", "description": "",
+                    "name": "Intake", "vendor": "", "material": "", "source": "team"},
+                   {"item": "1.1", "depth": 1, "isAssembly": False, "qty": 2, "partNumber": "", "description": "",
+                    "name": "Arm plate", "vendor": "", "material": "Polycarbonate", "source": "team"}]
+            (sdir / "study.json").write_text(json.dumps({
+                "version": 2, "key": "9008-2026", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "mainAssembly": "Robot",
+                "instances": [{"name": "Intake <1>", "linked": False}, {"name": "MK5n <1>", "linked": True}],
+                "bom": bom, "bomHeader": ["Item", "Quantity", "Name", "Material"],
+                "sourcing": {"materialColumn": True, "assemblies": {"cots": 0, "team": 1, "unknown": 0},
+                             "parts": {"cots": {"rows": 0, "qty": 0}, "team": {"rows": 1, "qty": 2},
+                                       "unknown": {"rows": 0, "qty": 0}},
+                             "materials": {"cots": {}, "team": {"Polycarbonate": 2}, "unknown": {}},
+                             "teamPartsWithoutMaterial": 0},
+                "features": {}, "variables": [], "shots": [], "errors": []}))
+            notes = ('<!-- kb: {"key": "9008-2026", "mechanisms": [{"kind": "intake-ground", "summary": "s"}]} -->\n'
+                     "## How it fits\n\nx\n")
+            (sdir / "notes.md").write_text(notes)
+            with self.assertRaises(ValueError):  # a version 2 study needs the Made vs bought section
+                kb_ingest.ingest_study(self.conn, self.cfg, "9008-2026", studies_dir=Path(tmp), captions=False)
+            (sdir / "notes.md").write_text(notes + "\n## Made vs bought\n\nPlates are team-made polycarbonate.\n")
+            kb_ingest.ingest_study(self.conn, self.cfg, "9008-2026", studies_dir=Path(tmp), captions=False)
+        made = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%› made vs bought (BOM)'").fetchone()[0]
+        self.assertIn("Arm plate [Polycarbonate]", made)
+        inst = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%top-level instances'").fetchone()[0]
+        self.assertIn("MK5n <1> (from another document)", inst)
+        self.assertNotIn("Intake <1> (from another document)", inst)
+
 
 class StudyNamedKeyTests(DbTestCase):
     def test_named_study_key_takes_team_and_year_from_the_header(self):
