@@ -218,6 +218,47 @@ class PureTests(unittest.TestCase):
         self.assertEqual(kblib.validate_study(good, study_version=2), ["a '## Made vs bought' section is required"])
         self.assertEqual(kblib.validate_study(good + "\n## Made vs bought\n\nz\n", study_version=2), [])
 
+    def test_study_findings_and_feature_lines(self):
+        study = {
+            "numbering": {"teamRows": 10, "coverage": 0.7, "patterns": [{"pattern": "letters+digits", "count": 7, "examples": ["SHT1101A"]}]},
+            "hardware": {"partPieces": 100, "share": 0.33, "total": {"screws": 30, "nuts": 3}},
+            "mass": {"totalLb": 112.5, "bySubsystemKg": {"Drivetrain": 30.1}},
+            "appearance": {"PLA": {"Blue": 12}},
+            "electrics": {"motorPieces": 10, "cameraPieces": 1, "motors": {"Kraken X44": 10}, "cameras": {"Limelight 4": 1},
+                          "byGroup": {"SHT0000": {"motors": 5, "cameras": 1}, "SHT1100": {"motors": 5, "cameras": 0}},
+                          "sameMotorSets": [{"motors": "5 Kraken X44", "a": "SHT0000 › SHT1000 Shooter", "b": "SHT1100"}]},
+            "duplicates": {"duplicates": [{"name": "SHT2000 Turret", "groups": ["SHT0000", "SHT4000_V2"]}],
+                           "versions": [{"name": "SHT4000_V2", "alsoShown": ["SHT4000 Indexer"]}]},
+            "caveats": [{"kind": "generic name", "where": "Part 3 <2>", "detail": "a loose part", "ask": "What does it do?"}],
+            "code": [{"studio": "Roller Floor", "usage": {"custom": {"Tube Converter": 2}, "builtin": {"extrude": 4}},
+                      "match": {"matched": [{"part": 'Tube 1"x1"x23"', "feature": "Tube Converter 1"}], "customUnmatched": []}},
+                     {"studio": "Arm", "doc": "INT0000 doc", "error": "no access", "match": {"customUnmatched": ["Lightening 1"]}},
+                     {"studio": "3A", "usage": {"custom": {"Surface Text": 2}}, "match": {"matched": [], "knownElsewhere": ["myFeature [e8db1f4]"],
+                      "folders": ["Side Panels (8)"]}}],
+        }
+        text = "\n".join(kblib.study_findings_lines(study))
+        self.assertIn("Part numbering: 70% of team rows carry a code.", text)
+        self.assertIn("Fasteners modelled: screws × 30, nuts × 3 (33% of part pieces).", text)
+        self.assertIn("Mass from the BOM: 112.5 lb", text)
+        self.assertIn("Team PLA parts look: Blue × 12.", text)
+        self.assertIn("Motors in the CAD: Kraken X44 × 10. Cameras: Limelight 4 × 1. By subsystem: SHT0000 5 motors, 1 cameras;", text)
+        self.assertIn("Same motors (5 Kraken X44) in SHT0000 › SHT1000 Shooter and SHT1100: possibly two versions", text)
+        self.assertIn("Duplicate subassembly SHT2000 Turret in SHT0000, SHT4000_V2.", text)
+        self.assertIn("Two versions shown: SHT4000_V2 beside SHT4000 Indexer.", text)
+        self.assertIn("Caveat (generic name) Part 3 <2>: a loose part Ask: What does it do?", text)
+        feats = "\n".join(kblib.feature_lines(study))
+        self.assertIn('Roller Floor: custom: Tube Converter × 2 | built-in: extrude × 4 | parts by feature: Tube 1"x1"x23" ← Tube Converter 1.', feats)
+        self.assertIn("Arm (INT0000 doc): code not read (no access) | not tied to parts: Lightening 1.", feats)
+        self.assertIn("3A: custom: Surface Text × 2 | also uses (tied in another studio): myFeature [e8db1f4] | feature folders: Side Panels (8).", feats)
+
+    def test_validate_study_v3_needs_feature_scripts_and_caveats(self):
+        notes = ('<!-- kb: {"key": "1-2026", "mechanisms": [{"kind": "swerve", "summary": "x"}]} -->\n'
+                 "## How it fits\nx\n## Made vs bought\nx\n")
+        self.assertEqual(kblib.validate_study(notes, 2), [])
+        self.assertEqual(kblib.validate_study(notes, 3), ["a '## Feature scripts' section is required",
+                                                          "a '## Caveats' section is required"])
+        self.assertEqual(kblib.validate_study(notes + "## Feature scripts\nx\n## Caveats\nx\n", 3), [])
+
     def test_made_vs_bought_lines(self):
         row = lambda item, asm, src, qty=1, name="", material="": {
             "item": item, "depth": item.count("."), "isAssembly": asm, "qty": qty, "partNumber": "", "name": name,
@@ -238,7 +279,7 @@ class PureTests(unittest.TestCase):
         off[-1]["offRobot"] = True
         text_off = "\n".join(kblib.made_vs_bought_lines(off, dict(sourcing, offRobotRows=1)))
         self.assertNotIn("Climber hook", text_off)
-        self.assertIn("Left out: 1 BOM rows under hidden instances (not on the robot).", text_off)
+        self.assertIn("Left out: 1 BOM rows under instances not on the robot (hidden or excluded).", text_off)
         no_col = dict(sourcing, materialColumn=False)
         self.assertIn("Materials: not readable in this view", "\n".join(kblib.made_vs_bought_lines(bom, no_col)))
         self.assertEqual(kblib.made_vs_bought_lines([], None), [])

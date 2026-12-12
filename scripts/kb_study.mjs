@@ -4,14 +4,23 @@
 // Start Chrome first: sh scripts/onshape-browser.sh
 //
 //   node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]
+//        [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N]
 //
-// Writes kb/studies/<key>/study.json and kb/media/studies/<key>/*.png, prints a JSON summary.
+// One sweep reads: instances with their badges (errors, linked, floating), whole-robot shots (zoom-to-fit, and framed
+// on the drivetrain so camera field-of-view bodies can't dwarf the robot), the structured BOM with Name, Material and
+// (when offered) Mass and Appearance, isolated and context shots, every Part Studio's feature list and Show code in
+// this document and in the linked team documents (caps --max-code, --max-linked), then derives made vs bought,
+// materials, processes, origins, duplicates, numbering, hardware and a caveats list (scripts/lib/study.mjs finishStudy).
+// Writes kb/studies/<key>/study.json and kb/media/studies/<key>/*.png, prints a JSON summary with the caveats.
 // Then write kb/studies/<key>/notes.md and run: uv run scripts/kb.py ingest study <key>
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
-  tabType, orderTabs, parseInstanceTitle, classifyBom, sourcingSummary, markOffRobot, uniqueSlug } from "./lib/study.mjs";
+  tabType, orderTabs, parseInstanceTitle, classifyBom, markOffRobot, uniqueSlug, finishStudy, pickChassisInstance, linkedTargets,
+  contextTargets, isOwnDocument, excludedInstances, parseNotesHeader, featureListIncomplete } from "./lib/study.mjs";
+import { featureUsage } from "./lib/study_insights.mjs";
+import { readShowCode } from "./lib/showcode.mjs";
 
 // Onshape view shortcuts (verified in the KB spike): Shift+3 is Left, Shift+4 is Right.
 const VIEWS = { iso: "Shift+7", front: "Shift+1", right: "Shift+4", top: "Shift+5" };
@@ -118,7 +127,7 @@ async function trimShot(png) {
 /** Screenshots of the graphics area (minus the bottom toolbar) in the given views. */
 const shotSlugs = new Map();  // file-name slug -> subject, so same-named subjects don't overwrite each other's shots
 
-async function shoot(subject, views) {
+async function shoot(subject, views, { frame = null } = {}) {
   const out = [];
   await page.keyboard.press("Escape");
   // Notice bubbles and panel toggles float over the canvas. visibility (not display) keeps their size, so
@@ -132,7 +141,7 @@ async function shoot(subject, views) {
     await page.mouse.move(...corner);
     await page.keyboard.press(VIEWS[view]);
     await page.waitForTimeout(1500);
-    await page.keyboard.press("f");
+    if (frame) await frame(); else await page.keyboard.press("f");
     await page.waitForTimeout(2500);
     await page.mouse.move(corner[0] + 2, corner[1] + 2);  // a canvas mousemove clears any hover highlight
     await page.waitForTimeout(700);
@@ -145,12 +154,107 @@ async function shoot(subject, views) {
   return out;
 }
 
-// Top-level instances with their state; the row tooltip carries "(Suppressed)", "(Hidden)", "(Rigid)".
-const readInstances = () => page.evaluate(() =>
-  [...document.querySelectorAll(".ns-assembly-instance-row.is-on-root")].map((r) => {
-    const name = r.querySelector(".assemblyTreeName")?.textContent.trim() ?? "";
-    return r.querySelector("[data-bs-original-title]")?.getAttribute("data-bs-original-title") || name;
-  }).filter((t) => /<\d+>/.test(t))).then((titles) => titles.map(parseInstanceTitle));
+// Top-level instances with their state; the name tooltip carries "(Suppressed)", "(Hidden)", "(Rigid)". The row's
+// other tooltips are badges: "Subassembly contains mate error", "Versioned assembly from other document", "Has
+// degrees of freedom", in-context "Context 1"; an error overlay marks a broken or failing instance.
+/** Top-level instances with their state, badges and error text. The tree is virtualised (about 45 rows exist at a
+ *  time) and expanded subassemblies push later rows down, so it is scrolled through (469's last rows were lost). */
+async function readInstances() {
+  const grab = (scroll) => page.evaluate((scroll) => {
+    const all = [...document.querySelectorAll(".ns-assembly-instance-row")];
+    let box = all[0]?.parentElement;
+    while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+    if (box && scroll === "top") box.scrollTop = 0;
+    if (box && scroll === "down") box.scrollTop += box.clientHeight * 0.7;
+    const rows = all.filter((r) => r.classList.contains("is-on-root")).map((r) => {
+      const name = r.querySelector(".assemblyTreeName")?.textContent.trim() ?? "";
+      const tips = [...r.querySelectorAll("[title], [data-bs-original-title]")]
+        .map((e) => (e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "").trim()).filter(Boolean);
+      const title = tips.find((t) => /<\d+>/.test(t)) || name;
+      // A failing instance's name tooltip carries the reason: "Faaaa <1> has error: Failed to resolve instance."
+      const errorText = tips.map((t) => /\bhas errors?:\s*(.+)$/i.exec(t)?.[1]).find(Boolean) ?? null;
+      return { id: r.getAttribute("data-id"), title, badges: [...new Set(tips.filter((t) => t !== title && !/<\d+>/.test(t)))],
+        error: Boolean(r.querySelector(".error-overlay")), errorText };
+    }).filter((x) => /<\d+>/.test(x.title));
+    return { rows, atEnd: !box || box.scrollTop + box.clientHeight >= box.scrollHeight - 2 };
+  }, scroll);
+  const seen = new Map();
+  let at = await grab("top");
+  await page.waitForTimeout(300);
+  at = await grab(null);
+  for (let i = 0; ; i++) {
+    for (const r of at.rows) if (!seen.has(r.id ?? r.title)) seen.set(r.id ?? r.title, r);
+    if (at.atEnd || i >= 40) break;
+    await grab("down");
+    await page.waitForTimeout(400);
+    at = await grab(null);
+  }
+  await grab("top");
+  return [...seen.values()].map((x) => ({ ...parseInstanceTitle(x.title), badges: x.badges, error: x.error,
+    ...(x.errorText ? { errorText: x.errorText } : {}), linked: x.badges.some((b) => /from other document/i.test(b)) }));
+}
+
+/** One level of the instance tree under each visible top-level subassembly: [{parent, name, hidden, suppressed,
+ *  rigid}]. Owners hide parts inside subassemblies too, and a part hidden at the top level can still be shown inside
+ *  another (469: DTN4481 inside SHT0000). Each row is expanded with its node-expander, read, and collapsed again. */
+async function readNested(instances) {
+  const out = [];
+  const visible = new Set(instances.filter((i) => !i.hidden && !i.suppressed).map((i) => i.name));
+  const roots = page.locator(".ns-assembly-instance-row.is-on-root");
+  const count = await roots.count();
+  for (let i = 0; i < count && i < 60; i++) {
+    const row = roots.nth(i);
+    const info = await row.evaluate((el) => {
+      const tips = [...el.querySelectorAll("[title], [data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "");
+      const exp = el.querySelector(".node-expander");
+      return { id: el.getAttribute("data-id"), title: tips.find((t) => /<\d+>/.test(t)) ?? "", leaf: !exp || exp.classList.contains("is-leaf"),
+        open: el.classList.contains("ns-assembly-expanded") };
+    }).catch(() => null);
+    if (!info || info.leaf) continue;
+    const parent = parseInstanceTitle(info.title).name;
+    if (!visible.has(parent)) continue;
+    try {
+      // The expander answers a full pointer and mouse sequence, not a bare DOM click (2026-12-12); events are sent to
+      // the element itself, since the virtualised tree may have scrolled the row out of view.
+      const toggle = () => page.evaluate((id) => {
+        const e = document.querySelector(`.ns-assembly-instance-row[data-id="${id}"] .node-expander`);
+        for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) e?.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }));
+      }, info.id);
+      // Expansion persists between visits: only toggle a closed row, and close it again after.
+      if (!info.open) { await toggle(); await page.waitForTimeout(1200); }
+      const kids = await page.evaluate((id) => {
+        const rows = [...document.querySelectorAll(".ns-assembly-instance-row")];
+        const at = rows.findIndex((r) => r.getAttribute("data-id") === id);
+        const titles = [];
+        for (const r of rows.slice(at + 1)) {
+          if (r.classList.contains("is-on-root")) break;
+          const tips = [...r.querySelectorAll("[title], [data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "");
+          const t = tips.find((x) => /<\d+>/.test(x));
+          if (t) titles.push(t);
+        }
+        return titles;
+      }, info.id);
+      for (const t of kids) {
+        const k = parseInstanceTitle(t);
+        out.push({ parent, name: k.name, ...(k.hidden ? { hidden: true } : {}), ...(k.suppressed ? { suppressed: true } : {}), ...(k.rigid ? { rigid: true } : {}) });
+      }
+      if (!info.open) { await toggle(); await page.waitForTimeout(500); }
+    } catch (e) { note(`nested ${parent}`, e); }
+  }
+  return out;
+}
+
+/** Polls `fn` in the page from Node until it returns true, or `timeout` ms pass. page.waitForFunction polls inside the
+ *  page, and Chrome throttles a long-hidden page's timers to about one a minute, so its checks never come (469 and
+ *  3005 BOMs, 2026-12-12: "no child rows" after 60 s with the rows there). */
+async function waitUntil(fn, arg, { timeout = 10000, every = 500 } = {}) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    if (await page.evaluate(fn, arg).catch(() => false)) return true;
+    await page.waitForTimeout(every);
+  }
+  return false;
+}
 
 async function readBom() {
   const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"], ' +
@@ -162,7 +266,18 @@ async function readBom() {
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
   // Name tells team parts apart; Material is what the team assigned. Version views may refuse new columns (they
   // refused Name in 469-2026): the error is noted and sourcing.materialColumn says whether materials were readable.
-  for (const label of ["Name", "Material"]) {
+  // What the Add-column list offers is recorded (bomColumnsOffered); Mass and Appearance are added when offered.
+  let offered = [];
+  try {
+    if (!(await page.locator(".os-add-property-dropdown span").filter({ visible: true }).count())) {
+      await page.locator(".add-bom-column").filter({ visible: true }).first().click();
+      await page.waitForTimeout(700);
+    }
+    offered = [...new Set((await page.locator(".os-add-property-dropdown span").filter({ visible: true }).allInnerTexts())
+      .map((t) => t.trim()).filter(Boolean))];
+  } catch (e) { note("bom columns offered", e); }
+  const has = (label) => offered.some((o) => o.toLowerCase() === label.toLowerCase());
+  for (const label of ["Name", "Material", ...["Mass", "Appearance"].filter(has)]) {
     if ((await headers()).some((h) => h.toLowerCase() === label.toLowerCase())) continue;
     try {
       // The dropdown stays open after a pick (Escape doesn't close it), and clicking the add button again would only
@@ -178,8 +293,8 @@ async function readBom() {
       await page.keyboard.press("Escape");
       // The column is added at once, but the table can take a while to redraw its header (seen 2026-12-11): wait,
       // then close and reopen the panel if it still hasn't.
-      const shown = () => page.waitForFunction((l) => [...document.querySelectorAll("os-table.os-bom-table .os-th")]
-        .some((h) => h.innerText.trim().toLowerCase() === l), label.toLowerCase(), { timeout: 8000 }).then(() => true, () => false);
+      const shown = () => waitUntil((l) => [...document.querySelectorAll("os-table.os-bom-table .os-th")]
+        .some((h) => h.innerText.trim().toLowerCase() === l), label.toLowerCase(), { timeout: 8000 });
       if (!(await shown())) {
         await tool.click();
         await page.waitForTimeout(1500);
@@ -189,20 +304,38 @@ async function readBom() {
       }
     } catch (e) { note(`bom ${label.toLowerCase()} column`, e); await page.keyboard.press("Escape"); }
   }
+  // The Add-column dropdown stays open and would swallow the next menu (it blocked "Expand all", 2026-12-11): a click
+  // on its button closes it.
+  if (await page.locator(".os-add-property-dropdown span").filter({ visible: true }).count()) {
+    await page.locator(".add-bom-column").filter({ visible: true }).first().click().catch(() => {});
+    await page.waitForTimeout(700);
+  }
   // Structure and expansion come after the columns: reopening the panel for a late column would reset them.
   await page.selectOption("select.bom-type-selector", { label: "Structured" }).catch((e) => note("bom structured", e));
   await page.waitForTimeout(2500);
   try {
     // The table's scroll container overlaps this header button, so a pointer click never lands: use a DOM click.
+    const rowCount = () => page.evaluate(() => document.querySelectorAll("os-table.os-bom-table .os-tr").length);
+    const before = await rowCount();
     await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
     await page.waitForTimeout(700);
     await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click({ timeout: 5000 });
-    await page.waitForTimeout(3000);
+    // Expansion can take many seconds (with Mass and Appearance columns, 469's took over 5 s): wait until rows are
+    // added. (A test on item numbers in the cells never matched in practice, though the rows were there.)
+    // A BOM with no subassemblies never grows; the caveat "BOM not expanded" catches one that should have.
+    const grew = await waitUntil((n) => document.querySelectorAll("os-table.os-bom-table .os-tr").length > n, before, { timeout: 30000 });
+    await page.waitForTimeout(grew ? 2000 : 0);
   } catch (e) { note("bom expand", e); await page.keyboard.press("Escape"); }
   const header = await headers();
   const read = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-tbody")].map((g) =>
     [...g.querySelectorAll(".os-tr")].map((tr) => ({ id: tr.getAttribute("data-id"), cells: [...tr.querySelectorAll(".os-td")]
-      .map((td) => { const i = td.querySelector("input"); return (i ? i.value : td.innerText).trim(); }) }))));
+      .map((td) => {
+        const i = td.querySelector("input");
+        const text = (i ? i.value : td.innerText).trim();
+        if (text) return text;
+        const swatch = td.querySelector("[style*='background']");  // Appearance shows a colour swatch, no text
+        return swatch ? swatch.style.backgroundColor || "" : "";
+      }) }))));
   const scroll = (to) => page.evaluate((to) => {
     const s = document.querySelector("div.tables-container");
     if (!s) return true;
@@ -221,7 +354,7 @@ async function readBom() {
   }
   await tool.click().catch(() => {});  // close the panel so the canvas is full width again
   await page.waitForTimeout(1500);
-  return { rows: classifyBom(normalizeBomRows([...rows.values()], header)), header };
+  return { rows: classifyBom(normalizeBomRows([...rows.values()], header)), header, offered };
 }
 
 async function ensureConnected() {
@@ -252,7 +385,7 @@ async function isolatedShots(inst) {
   const menu = [];
   if (!(await contextMenu(() => row.click({ button: "right" }), "Hide other instances", menu))) throw new Error("no Hide other instances");
   // Only an instance from another document offers this: a COTS insert, or the team's own subsystem document.
-  inst.linked = menu.some((t) => /Open linked document/i.test(t));
+  inst.linked = inst.linked || menu.some((t) => /Open linked document/i.test(t));
   return shoot(inst.name, ["iso", "front"]);  // uniqueSlug drops "<1>" from file names, keeps same-named instances apart
 }
 
@@ -269,13 +402,105 @@ async function restoreVisibility(instances) {
   }
 }
 
+/** Select an instance (clearing any earlier selection) and zoom to it; with `clear`, drop the highlight afterwards
+ *  and zoom out a few steps (robot framing). */
+async function zoomToInstance(name, { clear = false, out = 0 } = {}) {
+  const row = instanceRow(name);
+  await contextMenu(() => row.click({ button: "right" }), "Clear selection");
+  await row.click();
+  await page.waitForTimeout(500);
+  if (!(await contextMenu(() => row.click({ button: "right" }), "Zoom to selection"))) throw new Error(`no Zoom to selection for ${name}`);
+  if (clear) await contextMenu(() => row.click({ button: "right" }), "Clear selection");
+  const box = await page.locator("canvas").first().boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  for (let i = 0; i < out; i++) { await page.mouse.wheel(0, 120); await page.waitForTimeout(250); }  // positive = zoom out (checked 2026-12-12)
+}
+
+/** The URL "Open linked document" would open (window.open is stubbed, so no tab opens): /documents/<did>/v/<vid>/e/<eid>. */
+async function linkedUrlOf(inst) {
+  await page.evaluate(() => { window.__kbOpened = []; window.open = (u) => { window.__kbOpened.push(String(u)); return null; }; });
+  if (!(await contextMenu(() => instanceRow(inst.name).click({ button: "right" }), "Open linked document"))) return null;
+  return page.evaluate(() => window.__kbOpened.at(-1) ?? null);
+}
+
+/** The open Part Studio's feature list, then "Parts (n)" and the part names. It renders a while after the page (and
+ *  after Show code reloads it), and "Parts (0)" can show before the studio regenerates: wait until the list holds a
+ *  parts folder and stops growing (3005-2024 read 28 empty lists). The feature tree and the parts list are separate
+ *  panes, each virtualised (about 45 rows exist at a time), so each is scrolled through and read on its own. */
+async function featureListOf() {
+  const step = (scroll) => page.evaluate((scroll) => {
+    const boxOf = (el) => {
+      let b = el.parentElement;
+      while (b && !(b.scrollHeight > b.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(b).overflowY))) b = b.parentElement;
+      return b;
+    };
+    const boxes = [], panes = [];
+    for (const l of document.querySelectorAll(".os-list-item-label")) {
+      const b = boxOf(l);
+      let k = boxes.indexOf(b);
+      if (k < 0) { boxes.push(b); panes.push([]); k = boxes.length - 1; }
+      const t = l.innerText.trim();
+      if (t) panes[k].push(t);
+    }
+    for (const b of boxes) {
+      if (b && scroll === "top") b.scrollTop = 0;
+      if (b && scroll === "down") b.scrollTop += b.clientHeight * 0.7;
+    }
+    return panes.map((items, k) => ({ items, atEnd: !boxes[k] || boxes[k].scrollTop + boxes[k].clientHeight >= boxes[k].scrollHeight - 2 }));
+  }, scroll);
+  await page.waitForSelector(".os-list-item-label", { timeout: 30000 }).catch(() => null);
+  let first = [], last = -1;
+  for (let i = 0; i < 15; i++) {
+    await page.waitForTimeout(1000);
+    first = await step("top");
+    const all = first.flatMap((p) => p.items);
+    const parts = all.map((t) => /^parts \((\d+)\)$/i.exec(t)?.[1]).find((n) => n !== undefined);
+    if (parts !== undefined && all.length === last && (Number(parts) > 0 || i >= 8)) break;  // settled
+    last = all.length;
+  }
+  const panes = first.map((p) => [...p.items]);
+  for (let i = 0, at = first; i < 40 && at.some((p) => !p.atEnd); i++) {
+    await step("down");
+    await page.waitForTimeout(400);
+    at = await step(null);
+    at.forEach((p, k) => { for (const t of p.items) if (!(panes[k] ??= []).includes(t)) panes[k].push(t); });
+  }
+  await step("top");
+  // The parts pane last, after every feature.
+  const partsPane = panes.findIndex((p) => p.some((t) => /^parts \(\d+\)$/i.test(t)));
+  return [...panes.filter((_, k) => k !== partsPane).flat(), ...(partsPane >= 0 ? panes[partsPane] : [])].slice(0, 800);
+}
+
+let catalog = {};
+try { const c = JSON.parse(readFileSync(join(REPO_ROOT, "onshape", "catalog", "features.json"), "utf8")); catalog = c.features ?? c; }
+catch (e) { note("features catalog", e); }
+
+/** Show code of one Part Studio in the open document, parsed (the text itself is not kept). */
+async function readCode(studio, eid, doc) {
+  if (code.length >= opts.maxCode) return false;
+  const entry = { studio, doc, eid };
+  try {
+    entry.usage = featureUsage(await readShowCode(page, elementUrl(eid)), catalog);
+    if (!features[studio]) features[studio] = await featureListOf();
+  } catch (e) { entry.error = String(e?.message ?? e).split("\n")[0]; }
+  code.push(entry);
+  return true;
+}
+
+// A restudy keeps the instances its notes already label "excluded" off the robot (and out of linked visits).
+let excluded = [];
+try { excluded = excludedInstances(parseNotesHeader(readFileSync(join(studyDir, "notes.md"), "utf8"))); } catch { /* new study */ }
+
 let tabs = [], instances = [], bom = [], bomHeader = [], shots = [], variables = [], mainAssembly = null;
-const features = {};
+let bomColumnsOffered = [], nestedInstances = [];
+const features = {}, code = [], linkedDocs = [];
 try {
   if (!page.url().startsWith(opts.url.split("?")[0])) await page.goto(opts.url);
   await settle();
-  // A private copy (--copy-of) is ours to change; anyone else's editable workspace is refused.
-  if (!opts.copyOf && isEditableWorkspace(page.url(), await toolTitles())) {
+  // A private copy (--copy-of) or a document in our registry is ours to change; anyone else's editable workspace is refused.
+  let registry = null;
+  try { registry = JSON.parse(readFileSync(join(REPO_ROOT, "onshape", "registry.json"), "utf8")); } catch { /* treated as not ours */ }
+  if (!opts.copyOf && !isOwnDocument(opts.url, registry) && isEditableWorkspace(page.url(), await toolTitles())) {
     await browser.close().catch(() => {});
     console.error("refusing: this is an editable workspace, and a study's view changes (hidden instances, BOM " +
       "columns) could persist for its owners. Open a version (Versions and history) and pass its /v/ URL.");
@@ -284,47 +509,147 @@ try {
   await page.evaluate(() => document.querySelectorAll(".model-flyout-versions-history [class*='close'], " +
     ".document-panel [class*='close-button']").forEach((b) => b.offsetWidth && b.click()));
   tabs = await readTabs();
+  // Two tabs can share a name (469 has two "Deflector Plate" Part Studios): label repeats "Name (2)".
+  const seenNames = new Map();
+  for (const t of tabs) {
+    const n = (seenNames.get(t.name) ?? 0) + 1;
+    seenNames.set(t.name, n);
+    if (n > 1) t.name = `${t.name} (${n})`;
+  }
   const urlEid = opts.url.match(/\/e\/([0-9a-f]{24})/)?.[1];
   const main = tabs.find((t) => t.eid === urlEid && t.type === "assembly") ?? pickMainAssembly(tabs);
-  if (main) {
+  if (main && opts.only === "robot") {
+    // Fix-up: re-take the drivetrain-framed whole-robot shots only (chassis picked from the saved BOM).
     mainAssembly = main.name;
     await openElement(main.eid);
     instances = await readInstances();
+    let savedBom = [];
+    try { savedBom = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8")).bom ?? []; } catch { /* none */ }
+    const chassis = pickChassisInstance(instances, savedBom);
+    if (chassis) shots.push(...await shoot("robot", ["iso", "front", "right", "top"], { frame: () => zoomToInstance(chassis.name, { clear: true, out: 5 }) }));
+    else note("robot framing", "no drivetrain-like instance");
+  } else if (opts.only === "features") {
+    // Fix-up: re-read the feature lists (features, then parts) of saved Part Studios whose list came back empty or cut short.
+    const saved = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8"));
+    const docUrl = (entry) => entry.doc === "main" ? opts.url : saved.linkedDocs?.find((d) => d.title === entry.doc)?.url;
+    for (const entry of (saved.code ?? []).filter((c) => featureListIncomplete(saved.features?.[c.studio]))) {
+      const base = docUrl(entry)?.match(/^(https:\/\/[^/]+\/documents\/[0-9a-f]{24}\/[wvm]\/[0-9a-f]{24})/)?.[1];
+      if (!base || !entry.eid) { note(`features ${entry.studio}`, "no document URL saved"); continue; }
+      try {
+        await ensureConnected();
+        await page.goto(`${base}/e/${entry.eid}`);
+        await settle(45000);
+        features[entry.studio] = await featureListOf();
+      } catch (e) { note(`features ${entry.studio}`, e); }
+    }
+  } else if (main && opts.only === "bom") {
+    // Fix-up: re-read instances and the BOM only, and merge them into the saved study below.
+    mainAssembly = main.name;
+    await openElement(main.eid);
+    instances = await readInstances();
+    try { nestedInstances = await readNested(instances); } catch (e) { note("nested instances", e); }
+    try { await ensureConnected(); ({ rows: bom, header: bomHeader, offered: bomColumnsOffered } = await readBom()); } catch (e) { note("bom", e); }
+  } else if (main) {
+    mainAssembly = main.name;
+    await openElement(main.eid);
+    instances = await readInstances();
+    try { nestedInstances = await readNested(instances); } catch (e) { note("nested instances", e); }
     shots.push(...await shoot("main", ["iso", "front", "right", "top"]));
-    try { await ensureConnected(); ({ rows: bom, header: bomHeader } = await readBom()); } catch (e) { note("bom", e); }
-    if (opts.hiddenOffRobot) bom = markOffRobot(bom, instances);
+    try { await ensureConnected(); ({ rows: bom, header: bomHeader, offered: bomColumnsOffered } = await readBom()); } catch (e) { note("bom", e); }
+    if (opts.hiddenOffRobot || excluded.length) bom = markOffRobot(bom, instances, { useHidden: opts.hiddenOffRobot, excluded, nested: nestedInstances });
+    // Whole robot framed on the drivetrain while everything on the robot is still shown.
+    const chassis = pickChassisInstance(instances, bom);
+    if (chassis) {
+      try { await ensureConnected(); shots.push(...await shoot("robot", ["iso", "front", "right", "top"], { frame: () => zoomToInstance(chassis.name, { clear: true, out: 5 }) })); }
+      catch (e) { note("robot framing", e); }
+    } else note("robot framing", "no drivetrain-like instance; main-* shots only");
     // With --hidden-off-robot, hidden instances never went on the robot: no isolated shots for them.
     for (const inst of instances.filter((i) => !i.suppressed && !(opts.hiddenOffRobot && i.hidden)).slice(0, opts.maxElements)) {
       try { await ensureConnected(); shots.push(...await isolatedShots(inst)); } catch (e) { note(`isolate ${inst.name}`, e); }
     }
     try { await ensureConnected(); await restoreVisibility(instances); } catch (e) { note("restore visibility", e); }
+    // Loose and generic-named parts: highlighted where they sit, close up and from the top.
+    for (const t of contextTargets(instances, bom)) {
+      try {
+        await ensureConnected();
+        shots.push(...await shoot(`context ${t.name}`, ["iso"], { frame: () => zoomToInstance(t.name) }));
+        shots.push(...await shoot(`context ${t.name} whole`, ["top"], { frame: async () => { await zoomToInstance(t.name); await page.keyboard.press("f"); } }));
+        await contextMenu(() => instanceRow(t.name).click({ button: "right" }), "Clear selection");
+      } catch (e) { note(`context ${t.name}`, e); }
+    }
+    for (const inst of instances.filter((i) => i.linked && !i.hidden && !i.suppressed).slice(0, opts.maxLinked * 2)) {
+      try { inst.linkedUrl = await linkedUrlOf(inst); } catch (e) { note(`linked url ${inst.name}`, e); }
+    }
   } else {
     note("main", "no assembly tab; studying Part Studios only");
   }
-  for (const tab of orderTabs(tabs, main?.eid).slice(0, opts.maxElements)) {
+  for (const tab of opts.only ? [] : orderTabs(tabs, main?.eid).slice(0, opts.maxElements)) {
     try {
       await openElement(tab.eid);
       if (tab.type === "variables") {
         variables.push(...(await readVariables()).map((v) => ({ studio: tab.name, ...v })));
         continue;
       }
-      if (tab.type === "partstudio") {
-        features[tab.name] = [...new Set(await page.evaluate(() =>
-          [...document.querySelectorAll(".os-list-item-label")].map((e) => e.innerText.trim()).filter(Boolean)))].slice(0, 300);
-      }
+      if (tab.type === "partstudio") features[tab.name] = await featureListOf();
       shots.push(...await shoot(`tab ${tab.name}`, ["iso", "front"]));
     } catch (e) { note(`tab ${tab.name}`, e); }
+  }
+  // Show code: which FeatureScripts each Part Studio uses, here and in the team's linked subsystem documents.
+  for (const tab of opts.only ? [] : tabs.filter((t) => t.type === "partstudio")) {
+    try { await ensureConnected(); if (!(await readCode(tab.name, tab.eid, "main"))) break; } catch (e) { note(`code ${tab.name}`, e); }
+  }
+  const origin = new URL(page.url()).origin;
+  for (const target of opts.only ? [] : linkedTargets(instances, bom, opts.maxLinked)) {
+    if (code.length >= opts.maxCode) { linkedDocs.push({ instance: target.name, url: origin + target.linkedUrl, accessible: null, reason: "code cap reached" }); continue; }
+    const doc = { instance: target.name, url: origin + target.linkedUrl, accessible: false };
+    linkedDocs.push(doc);
+    try {
+      await page.goto(doc.url);
+      try { await settle(45000); } catch {
+        // The first alert with words in it (a notification badge's "8" is not a reason; 4946, 2026-12-12).
+        doc.reason = (await page.evaluate(() => [...document.querySelectorAll("[class*='alert'], [class*='notification'], .os-message-bubble")]
+          .map((e) => e.innerText.trim()).find((t) => /[A-Za-z]{3,}/.test(t)) ?? "")).slice(0, 160) || "did not open (no access through this share?)";
+        continue;
+      }
+      doc.accessible = true;
+      doc.title = (await page.title()).replace(/\s*[|-]\s*Onshape\s*$/i, "").split(" | ")[0].trim();
+      const docTabs = await readTabs();
+      // Named studios first: "Part Studio 13" tells less than "SHT3200 PARTS" (469's shooter document has 15).
+      const studios = docTabs.filter((t) => t.type === "partstudio")
+        .map((t, i) => ({ t, i, generic: /^part studio \d+$/i.test(t.name) })).sort((a, b) => a.generic - b.generic || a.i - b.i).map((x) => x.t);
+      doc.partStudios = studios.map((t) => t.name);
+      doc.read = 0;
+      for (const st of studios.slice(0, 6)) {
+        if (!(await readCode(`${doc.title} › ${st.name}`, st.eid, doc.title))) break;
+        doc.read += 1;
+      }
+    } catch (e) { doc.reason = String(e?.message ?? e).split("\n")[0]; note(`linked ${target.name}`, e); }
   }
 } catch (e) {
   note("study", e);
 }
 
-const sourcing = bom.length
-  ? sourcingSummary(bom, { materialColumn: bomHeader.some((h) => /^material$/i.test(h)) }) : null;
-const record = studyRecord({ url: opts.copyOf ?? opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader,
-  sourcing, features, variables, shots, errors, studiedFrom: opts.copyOf ? opts.url : null, hiddenOffRobot: opts.hiddenOffRobot });
+let saved = null;
+if (opts.only) {
+  try { saved = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8")); } catch (e) { note("--only bom", "no saved study.json to merge into"); }
+  // Keep what the full run learned about each instance (linked document URLs) where the names match.
+  const before = new Map((saved?.instances ?? []).map((i) => [i.name, i]));
+  instances = instances.map((i) => ({ ...before.get(i.name), ...i, linkedUrl: before.get(i.name)?.linkedUrl ?? i.linkedUrl }));
+}
+const raw = saved && opts.only === "features"
+  ? { ...saved, features: { ...saved.features, ...features }, errors: [...(saved.errors ?? []), ...errors] }
+  : saved && opts.only === "robot"
+  ? { ...saved, shots: [...(saved.shots ?? []).filter((x) => x.subject !== "robot"), ...shots], errors: [...(saved.errors ?? []), ...errors] }
+  : saved ? { ...saved, instances, nestedInstances, bom, bomHeader, bomColumnsOffered, errors: [...(saved.errors ?? []), ...errors], bomReadAt: new Date().toISOString() } : studyRecord({ version: 3, url: opts.copyOf ?? opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader,
+  features, variables, shots, errors, studiedFrom: opts.copyOf ? opts.url : null, hiddenOffRobot: opts.hiddenOffRobot,
+  bomColumnsOffered, linkedDocs, code, nestedInstances });
+const record = finishStudy(raw, { catalog, excluded });
+const sourcing = record.sourcing;
 writeFileSync(join(studyDir, "study.json"), JSON.stringify(record, null, 1) + "\n");
 await browser.close().catch(() => {});
 console.log(JSON.stringify({ ok: errors.length === 0, key: opts.key, tabs: tabs.length, instances: instances.length,
   bomRows: bom.length, parts: sourcing?.parts ?? null, materialColumn: sourcing?.materialColumn ?? false,
-  linked: instances.filter((i) => i.linked).map((i) => i.name), shots: shots.length, errors }, null, 1));
+  linked: instances.filter((i) => i.linked).map((i) => i.name), shots: shots.length,
+  code: { read: code.filter((c) => c.usage).length, failed: code.filter((c) => c.error).length },
+  linkedDocs: linkedDocs.map((d) => `${d.instance}: ${d.accessible ? `${d.title} (${d.read}/${d.partStudios?.length ?? 0} studios)` : `not read (${d.reason})`}`),
+  caveats: record.caveats.map((c) => `${c.kind}: ${c.where}${c.ask ? ` — ask: ${c.ask}` : ""}`), errors }, null, 1));

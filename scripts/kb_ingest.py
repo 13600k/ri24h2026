@@ -307,8 +307,11 @@ def load_videos() -> list:
 
 
 def _record_video(entry: dict) -> None:
+    """Add or update a video in kb/sources/videos.json, keeping keys the entry doesn't set ("why", "no_captions")."""
+    old = [v for v in load_videos() if kblib.youtube_id(v["url"]) == kblib.youtube_id(entry["url"])]
     videos = [v for v in load_videos() if kblib.youtube_id(v["url"]) != kblib.youtube_id(entry["url"])]
-    videos.append({k: v for k, v in entry.items() if v is not None})
+    merged = {**(old[0] if old else {}), **{k: v for k, v in entry.items() if v is not None}}
+    videos.append(merged)
     VIDEOS_FILE.parent.mkdir(parents=True, exist_ok=True)
     VIDEOS_FILE.write_text(json.dumps({"videos": videos}, indent=1) + "\n")
 
@@ -345,29 +348,37 @@ def ingest_youtube(conn, cfg: kblib.Config, url: str, *, raw_dir: Optional[Path]
     folder = (raw_dir or RAW) / "youtube" / vid
     folder.mkdir(parents=True, exist_ok=True)
     watch = "https://www.youtube.com/watch?v=" + vid
-    if not list(folder.glob("%s.en*.vtt" % vid)):
-        subprocess.run(["yt-dlp", "-q", "--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en.*",
-                        "--sub-format", "vtt", "--write-info-json", "-o", str(folder / "%(id)s.%(ext)s"), watch],
-                       check=True, timeout=600)
-    vtts = sorted(folder.glob("%s.en*.vtt" % vid), key=lambda p: ("orig" in p.name, p.name))
-    if not vtts:
-        raise RuntimeError("no English subtitles for %s — ask the user for a transcript" % watch)
     info_path = folder / ("%s.info.json" % vid)
+    if not list(folder.glob("%s.en*.vtt" % vid)):
+        try:
+            subprocess.run(["yt-dlp", "-q", "--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en.*",
+                            "--sub-format", "vtt", "--write-info-json", "-o", str(folder / "%(id)s.%(ext)s"), watch],
+                           check=True, timeout=600)
+        except subprocess.CalledProcessError:
+            # Subtitles can be rate-limited (HTTP 429) or missing; the title and description still say something.
+            if not info_path.exists():
+                subprocess.run(["yt-dlp", "-q", "--skip-download", "--write-info-json", "-o", str(folder / "%(id)s.%(ext)s"), watch],
+                               check=True, timeout=600)
+    vtts = sorted(folder.glob("%s.en*.vtt" % vid), key=lambda p: ("orig" in p.name, p.name))
     info = json.loads(info_path.read_text()) if info_path.exists() else {}
+    if not vtts and not (info.get("title") or info.get("description")):
+        raise RuntimeError("no English subtitles for %s — ask the user for a transcript" % watch)
     year = int(info["upload_date"][:4]) if info.get("upload_date") else None
     src = kb_db.upsert_source(conn, kind="youtube", url=watch, title=info.get("title"), author=info.get("channel"),
                               year=year, raw_path=str(folder.relative_to(kblib.REPO)) if folder.is_relative_to(kblib.REPO) else str(folder),
                               meta={"duration": info.get("duration")})
     era = kblib.era(year) if year else "modern"
-    wins = kblib.transcript_windows(kblib.parse_vtt(vtts[0].read_text()), chapters=info.get("chapters"))
+    wins = kblib.transcript_windows(kblib.parse_vtt(vtts[0].read_text()), chapters=info.get("chapters")) if vtts else []
     chunks = [{"heading": "%s › %s" % (info.get("title") or vid, w["heading"]), "body": w["body"],
                "url": "%s&t=%ds" % (watch, int(w["start"]))} for w in wins]
-    if info.get("description"):
-        chunks.append({"heading": "%s › description" % (info.get("title") or vid), "body": info["description"][:1600],
+    if info.get("description") or not wins:
+        # Without subtitles (a short, or rate-limited) the title and description are all there is.
+        body = "\n\n".join(x for x in [info.get("title"), info.get("description", "")[:1600]] if x)
+        chunks.append({"heading": "%s › description" % (info.get("title") or vid), "body": body if not wins else info["description"][:1600],
                        "url": watch})
     res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="transcript")
     out = {"windows": len(wins), "slides": 0, "captioned": 0, "embed_failed": res["embed_failed"]}
-    if slides:
+    if slides and wins:
         frames = _extract_slides(vid, folder, threshold, crop)
 
         def context_for(t):
@@ -609,6 +620,10 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
             chunks.append({"heading": "%s › BOM › %s" % (title, group), "body": piece})
     for piece in kblib.chunk_text("\n".join(kblib.made_vs_bought_lines(study.get("bom", []), study.get("sourcing")))):
         chunks.append({"heading": "%s › made vs bought (BOM)" % title, "body": piece})
+    for piece in kblib.chunk_text("\n".join(kblib.feature_lines(study))):
+        chunks.append({"heading": "%s › feature scripts" % title, "body": piece})
+    for piece in kblib.chunk_text("\n".join(kblib.study_findings_lines(study))):
+        chunks.append({"heading": "%s › CAD habits and caveats" % title, "body": piece})
     statuses = header.get("instances") or {}
     team_ref = header.get("role") == "team-reference"
     role_tag = " [team reference]" if team_ref else ""

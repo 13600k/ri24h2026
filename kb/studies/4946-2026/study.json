@@ -1,9 +1,9 @@
 {
- "version": 2,
+ "version": 3,
  "key": "4946-2026",
  "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
  "hiddenOffRobot": false,
- "takenAt": "2026-12-12T02:48:47.375Z",
+ "takenAt": "2026-12-12T06:33:00.353Z",
  "tabs": [
   {
    "name": "Moto Moto",
@@ -18,42 +18,76 @@
    "suppressed": false,
    "hidden": false,
    "rigid": false,
-   "linked": false
+   "badges": [
+    "Subassembly contains error",
+    "Versioned assembly from other document"
+   ],
+   "error": true,
+   "linked": true,
+   "linkedUrl": "/documents/021a7b35288b168947182d20/v/fa13c2ea0d8571ca5422a72a/e/dcc81e22a851370319c1b3aa"
   },
   {
    "name": "GAv3 <1>",
    "suppressed": false,
    "hidden": false,
    "rigid": false,
-   "linked": true
+   "badges": [
+    "Subassembly contains error",
+    "Versioned assembly from other document"
+   ],
+   "error": true,
+   "linked": true,
+   "linkedUrl": "/documents/d24f95ab07c705e576f14c8a/v/51685b2a774f5291479a5896/e/305f6b1b7a595dbffa1ebaf0"
   },
   {
    "name": "!V5.0 Assembly Main <1>",
    "suppressed": false,
    "hidden": false,
    "rigid": false,
-   "linked": true
+   "badges": [
+    "Subassembly contains mate error",
+    "Versioned assembly from other document"
+   ],
+   "error": true,
+   "linked": true,
+   "linkedUrl": "/documents/34bffef99d87615881c8bb03/v/93540888994ef1f71572246a/e/d67b293bbef14ef8337bbef7"
   },
   {
    "name": "Drivetrain <1>",
    "suppressed": false,
    "hidden": false,
    "rigid": false,
-   "linked": true
+   "badges": [
+    "Subassembly contains error",
+    "Versioned assembly from other document"
+   ],
+   "error": true,
+   "linked": true,
+   "linkedUrl": "/documents/48e9e4c1539e5aa571e918c1/v/2f475142253fd0eae2cd4597/e/20ae1d007bf4b1b11e3b27e3"
   },
   {
    "name": "Upright Assembly <1>",
    "suppressed": false,
    "hidden": false,
    "rigid": true,
-   "linked": true
+   "badges": [
+    "Versioned assembly from other document"
+   ],
+   "error": false,
+   "linked": true,
+   "linkedUrl": "/documents/48e9e4c1539e5aa571e918c1/v/2f475142253fd0eae2cd4597/e/3c36060a87c9cc13f5d70616"
   },
   {
    "name": "Bumpers <1>",
    "suppressed": false,
    "hidden": false,
    "rigid": false,
-   "linked": true
+   "badges": [
+    "Versioned assembly from other document"
+   ],
+   "error": false,
+   "linked": true,
+   "linkedUrl": "/documents/48e9e4c1539e5aa571e918c1/v/2f475142253fd0eae2cd4597/e/d16688ffe1aec7b37cec2113"
   }
  ],
  "bom": [
@@ -67,7 +101,11 @@
    "name": "Intake v3",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3"
   },
   {
    "item": "1.1",
@@ -79,7 +117,11 @@
    "name": "Intake Gearboxs",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3"
   },
   {
    "item": "1.1.1",
@@ -91,7 +133,13 @@
    "name": "Intake inner plates",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.386 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.2",
@@ -103,7 +151,13 @@
    "name": "Intake outer plates",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.401 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.3",
@@ -115,7 +169,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 12,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.4",
@@ -127,7 +187,13 @@
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.089 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.5",
@@ -139,7 +205,13 @@
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.07 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.6",
@@ -151,7 +223,13 @@
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.033 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.7",
@@ -163,7 +241,13 @@
    "name": "55T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.037 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "1.1.8",
@@ -175,7 +259,13 @@
    "name": "1/2\" Rounded Hex (29.438\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.577 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.9",
@@ -187,7 +277,13 @@
    "name": "32t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.069 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.10",
@@ -199,7 +295,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.11",
@@ -211,7 +312,13 @@
    "name": "62t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.279 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.12",
@@ -223,7 +330,16 @@
    "name": "Intake motor plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.048 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.13",
@@ -235,7 +351,13 @@
    "name": "Part 22",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.059 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.14",
@@ -247,7 +369,13 @@
    "name": "Part 1",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.085 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.15",
@@ -259,7 +387,13 @@
    "name": "Part 2",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.03 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.16",
@@ -271,7 +405,13 @@
    "name": "Shaft Spacer",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.011 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "1.1.17",
@@ -283,7 +423,13 @@
    "name": "Part 24",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.006 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 6,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.18",
@@ -295,7 +441,13 @@
    "name": "1/2\" Rounded Hex (2.623\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.051 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.19",
@@ -307,7 +459,13 @@
    "name": "1/2\" Rounded Hex (3.061\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.06 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.20",
@@ -319,7 +477,13 @@
    "name": "1/2\" Rounded Hex (2.678\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.21",
@@ -331,7 +495,13 @@
    "name": "12t Steel Spur Gear (20 DP, SplineXS Bore)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.042 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.22",
@@ -343,7 +513,13 @@
    "name": "Part 32",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.028 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.23",
@@ -355,7 +531,12 @@
    "name": "WCP Through Bore Encoder",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.063 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24",
@@ -367,7 +548,11 @@
    "name": "2 motor",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3"
   },
   {
    "item": "1.1.24.1",
@@ -379,7 +564,12 @@
    "name": "Intake gearbox Geared",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "process": "unknown"
   },
   {
    "item": "1.1.24.2",
@@ -391,7 +581,11 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3"
   },
   {
    "item": "1.1.24.2.1",
@@ -403,7 +597,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24.3",
@@ -415,7 +614,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24.4",
@@ -427,7 +632,13 @@
    "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.034 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24.5",
@@ -439,7 +650,13 @@
    "name": "38t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.1 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24.6",
@@ -451,7 +668,13 @@
    "name": "#10-32 x 0.5\" L Shaft End Screw (V2, Steel, Black Oxide)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.013 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.24.7",
@@ -463,7 +686,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.061 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.1.25",
@@ -475,7 +704,13 @@
    "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.04 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.1.26",
@@ -487,7 +722,12 @@
    "name": "Drop Hard Stop",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(153, 153, 153)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "process": "unknown"
   },
   {
    "item": "1.2",
@@ -499,7 +739,11 @@
    "name": "Light Intake Arm",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3"
   },
   {
    "item": "1.2.1",
@@ -511,7 +755,16 @@
    "name": "Inner plate",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.399 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Intake v3",
+   "family": "polycarbonate",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.2",
@@ -523,7 +776,13 @@
    "name": "40T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.027 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "1.2.3",
@@ -535,7 +794,13 @@
    "name": "80T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.055 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "1.2.4",
@@ -547,7 +812,13 @@
    "name": "140T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.096 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "1.2.5",
@@ -559,7 +830,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 26,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.6",
@@ -571,7 +848,13 @@
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.035 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.7",
@@ -583,7 +866,13 @@
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.076 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.8",
@@ -595,7 +884,11 @@
    "name": "Passive Shafts",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "0.595 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 4,
+   "group": "Intake v3"
   },
   {
    "item": "1.2.8.1",
@@ -607,7 +900,13 @@
    "name": "1/2\" Rounded Hex (1.75\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.034 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 8,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.8.2",
@@ -619,7 +918,13 @@
    "name": "Part 2",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.475 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 4,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.8.3",
@@ -631,7 +936,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.013 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 8,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.8.4",
@@ -643,7 +954,13 @@
    "name": "#10-32 x 1-1/4\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.008 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 8,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.8.5",
@@ -655,7 +972,13 @@
    "name": "#10-32 Thin Nylon-Insert Locknut",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.005 lb",
+   "appearance": "rgb(225, 231, 236)",
+   "source": "cots",
+   "pieces": 8,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "mcmaster"
   },
   {
    "item": "1.2.9",
@@ -667,7 +990,13 @@
    "name": "1/2\" Rounded Hex (28.125\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.551 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.10",
@@ -679,7 +1008,13 @@
    "name": "2.25\" Compliant Wheel (35A, 1\" Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "cots"
+   "mass": "0.08 lb",
+   "appearance": "rgb(89, 175, 49)",
+   "source": "cots",
+   "pieces": 10,
+   "group": "Intake v3",
+   "family": "polycarbonate",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.11",
@@ -691,7 +1026,13 @@
    "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.162 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.12",
@@ -703,7 +1044,13 @@
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.089 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.13",
@@ -715,7 +1062,13 @@
    "name": "1/2\" Rounded Hex (2.123\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.042 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.14",
@@ -727,7 +1080,13 @@
    "name": "Intake bar",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "1.279 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.15",
@@ -739,7 +1098,13 @@
    "name": "Part 26",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.006 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.16",
@@ -751,7 +1116,13 @@
    "name": "Part 25",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.004 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 14,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.2.17",
@@ -763,7 +1134,13 @@
    "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.349 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.2.18",
@@ -775,7 +1152,12 @@
    "name": "Intake bumper v2",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Intake v3",
+   "process": "unknown"
   },
   {
    "item": "1.3",
@@ -787,7 +1169,11 @@
    "name": "Single drop Bar",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "2.103 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3"
   },
   {
    "item": "1.3.1",
@@ -799,7 +1185,13 @@
    "name": "Part 10",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.114 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 3,
+   "group": "Intake v3",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "1.3.2",
@@ -811,7 +1203,13 @@
    "name": "Part 8",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.693 lb",
+   "appearance": "rgb(43, 40, 40)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.3.3",
@@ -823,7 +1221,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 6,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.4",
@@ -835,7 +1239,13 @@
    "name": "1/2\" Rounded Hex (24.75\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.485 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.5",
@@ -847,7 +1257,13 @@
    "name": "1.125\" OD Bearing Retention Plate (1.5\" C-C)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.008 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.6",
@@ -859,7 +1275,13 @@
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.076 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.7",
@@ -871,7 +1293,13 @@
    "name": "1.125\" OD Bearing Retention Plate (Centered, 2\" C-C)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.012 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.8",
@@ -883,7 +1311,13 @@
    "name": "100T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.068 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "1.3.9",
@@ -895,7 +1329,13 @@
    "name": "0.188\" ID Bearing (0.5\" OD, 0.196\" WD, Shielded)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.01 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "1.3.10",
@@ -907,7 +1347,13 @@
    "name": "Part 25",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.004 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Intake v3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "1.4",
@@ -919,7 +1365,16 @@
    "name": "Right panel",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.93 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "polycarbonate",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "1.5",
@@ -931,7 +1386,12 @@
    "name": "Part 2",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(230, 230, 230, 0.4)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "process": "unknown"
   },
   {
    "item": "1.6",
@@ -943,7 +1403,16 @@
    "name": "left panel",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.93 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Intake v3",
+   "family": "polycarbonate",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "2",
@@ -955,7 +1424,11 @@
    "name": "GAv3",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3"
   },
   {
    "item": "2.1",
@@ -967,7 +1440,11 @@
    "name": "Main Gearbox",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "5.92 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3"
   },
   {
    "item": "2.1.1",
@@ -979,7 +1456,16 @@
    "name": "Gearbox main plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.706 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.2",
@@ -991,7 +1477,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 10,
+   "group": "GAv3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.3",
@@ -1003,7 +1495,13 @@
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.035 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 5,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.4",
@@ -1015,7 +1513,11 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3"
   },
   {
    "item": "2.1.4.1",
@@ -1027,7 +1529,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.5",
@@ -1039,7 +1546,12 @@
    "name": "2\" Stealth Wheel (35A, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.1 lb",
+   "appearance": "rgb(109, 178, 76)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "GAv3",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.6",
@@ -1051,7 +1563,13 @@
    "name": "Sushi Roller (40A, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "cots"
+   "mass": "0.03 lb",
+   "appearance": "rgb(192, 192, 192)",
+   "source": "cots",
+   "pieces": 6,
+   "group": "GAv3",
+   "family": "polycarbonate",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.7",
@@ -1063,7 +1581,13 @@
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.089 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.8",
@@ -1075,7 +1599,13 @@
    "name": "28t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.063 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.9",
@@ -1087,7 +1617,16 @@
    "name": "Gearbox Helper Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.017 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.10",
@@ -1099,7 +1638,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.005 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 3,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.11",
@@ -1111,7 +1656,16 @@
    "name": "Gearbox Drive Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.704 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.12",
@@ -1123,7 +1677,13 @@
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.13",
@@ -1135,7 +1695,13 @@
    "name": "1/2\" Rounded Hex (6.875\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.135 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.14",
@@ -1147,7 +1713,13 @@
    "name": "1/2\" Rounded Hex (1.694\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.033 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.15",
@@ -1159,7 +1731,13 @@
    "name": "1/2\" Rounded Hex (8.267\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.162 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.16",
@@ -1171,7 +1749,13 @@
    "name": "100T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.068 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "2.1.17",
@@ -1183,7 +1767,13 @@
    "name": "30T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.02 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "2.1.18",
@@ -1195,7 +1785,13 @@
    "name": "90T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.062 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "2.1.19",
@@ -1207,7 +1803,13 @@
    "name": "Bearing mount Angle",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.153 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "2.1.20",
@@ -1219,7 +1821,13 @@
    "name": "Part 10",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.036 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 6,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.21",
@@ -1231,7 +1839,13 @@
    "name": "Part 12",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.031 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 8,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.22",
@@ -1243,7 +1857,13 @@
    "name": "Part 11",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.081 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 2,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.23",
@@ -1255,7 +1875,13 @@
    "name": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
    "vendor": "",
    "material": "Steel",
-   "source": "cots"
+   "mass": "0.007 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 10,
+   "group": "GAv3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.24",
@@ -1267,7 +1893,13 @@
    "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
    "vendor": "",
    "material": "Aluminum - 5052",
-   "source": "cots"
+   "mass": "0.002 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 40,
+   "group": "GAv3",
+   "family": "5052 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.25",
@@ -1279,7 +1911,13 @@
    "name": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.003 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 14,
+   "group": "GAv3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.26",
@@ -1291,7 +1929,13 @@
    "name": "3/16\" Blind Rivet (.250\" - .438\" Grip Length, Aluminum)",
    "vendor": "",
    "material": "Aluminum - 5052",
-   "source": "cots"
+   "mass": "0.003 lb",
+   "appearance": "rgb(229, 234, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "GAv3",
+   "family": "5052 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.27",
@@ -1303,7 +1947,13 @@
    "name": "Part 7",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.023 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.28",
@@ -1315,7 +1965,13 @@
    "name": "1/2\" Hex Clamping Shaft Collar",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.019 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.29",
@@ -1327,7 +1983,13 @@
    "name": "8mm Motor Spacer (1/8\" L, 5/8\" OD)",
    "vendor": "",
    "material": "ABS",
-   "source": "cots"
+   "mass": "0.001 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "ABS",
+   "origin": "vendor-number"
   },
   {
    "item": "2.1.30",
@@ -1339,7 +2001,13 @@
    "name": "8mm Motor Spacer (1/4\" L, 5/8\" OD)",
    "vendor": "",
    "material": "ABS",
-   "source": "cots"
+   "mass": "0.002 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "ABS",
+   "origin": "vendor-number"
   },
   {
    "item": "2.2",
@@ -1351,7 +2019,13 @@
    "name": "Ring Floor",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.178 lb",
+   "appearance": "rgb(153, 153, 153)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "2.3",
@@ -1363,7 +2037,13 @@
    "name": "Ring Ceiling",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.144 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4",
@@ -1375,7 +2055,11 @@
    "name": "Wings",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3"
   },
   {
    "item": "2.4.1",
@@ -1387,7 +2071,13 @@
    "name": "Part 1",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.346 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.2",
@@ -1399,7 +2089,13 @@
    "name": "Part 2",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.369 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.3",
@@ -1411,7 +2107,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.141 lb",
+   "appearance": "rgb(159, 170, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.4",
@@ -1423,7 +2125,13 @@
    "name": "Part 4",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.241 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.5",
@@ -1435,7 +2143,13 @@
    "name": "Part 5",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.253 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.6",
@@ -1447,7 +2161,13 @@
    "name": "Part 6",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.215 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.7",
@@ -1459,7 +2179,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "GAv3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.8",
@@ -1471,7 +2197,13 @@
    "name": "2.25\" Compliant Wheel (50A, 1\" Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "cots"
+   "mass": "0.08 lb",
+   "appearance": "rgb(51, 77, 163)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "GAv3",
+   "family": "polycarbonate",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.9",
@@ -1483,7 +2215,11 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3"
   },
   {
    "item": "2.4.9.1",
@@ -1495,7 +2231,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.10",
@@ -1507,7 +2248,13 @@
    "name": "Part 7",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.023 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.11",
@@ -1519,7 +2266,13 @@
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.12",
@@ -1531,7 +2284,13 @@
    "name": "Part 8",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.04 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.13",
@@ -1543,7 +2302,13 @@
    "name": "Part 9",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.014 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 11,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.14",
@@ -1555,7 +2320,12 @@
    "name": "rear left arm spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "other"
   },
   {
    "item": "2.4.15",
@@ -1567,7 +2337,12 @@
    "name": "Gearbox Side Shroud",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.16",
@@ -1579,7 +2354,12 @@
    "name": "Motor Side Shroud",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.17",
@@ -1591,7 +2371,12 @@
    "name": "Gearbox side shroud back",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.18",
@@ -1603,7 +2388,12 @@
    "name": "Part 15",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.19",
@@ -1615,7 +2405,13 @@
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.035 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.20",
@@ -1627,7 +2423,13 @@
    "name": "85T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.058 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "2.4.21",
@@ -1639,7 +2441,12 @@
    "name": "rear motor guard wall",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.22",
@@ -1651,7 +2458,13 @@
    "name": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.003 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 32,
+   "group": "GAv3",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.23",
@@ -1663,7 +2476,13 @@
    "name": "1/2\" Rounded Hex (3.5\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.069 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "2.4.24",
@@ -1675,7 +2494,12 @@
    "name": "new Gearbox side shroud front",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.4.25",
@@ -1687,7 +2511,12 @@
    "name": "front left arm spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "other"
   },
   {
    "item": "2.4.26",
@@ -1699,7 +2528,12 @@
    "name": "front left arm spacer tip",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "other"
   },
   {
    "item": "2.4.27",
@@ -1711,7 +2545,12 @@
    "name": "Right side spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "other"
   },
   {
    "item": "2.4.28",
@@ -1723,7 +2562,12 @@
    "name": "Right side spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "GAv3",
+   "origin": "other"
   },
   {
    "item": "2.5",
@@ -1735,7 +2579,12 @@
    "name": "ramp",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.6",
@@ -1747,7 +2596,12 @@
    "name": "Rear ramp",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "2.7",
@@ -1759,7 +2613,12 @@
    "name": "Wedge v5",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(35, 32, 32)",
+   "source": "team",
+   "pieces": 1,
+   "group": "GAv3",
+   "process": "unknown"
   },
   {
    "item": "3",
@@ -1771,7 +2630,11 @@
    "name": "!V5.0 Assembly Main",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main"
   },
   {
    "item": "3.1",
@@ -1783,7 +2646,13 @@
    "name": "Inner Race",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.288 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "3.2",
@@ -1795,7 +2664,13 @@
    "name": "Outer Race",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.299 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "3.3",
@@ -1807,7 +2682,13 @@
    "name": "Kraken X60 Back Cap (WCP)",
    "vendor": "",
    "material": "Steel",
-   "source": "cots"
+   "mass": "0.066 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "3.4",
@@ -1819,7 +2700,12 @@
    "name": "3\" Stealth Wheel (50A, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.17 lb",
+   "appearance": "rgb(55, 75, 139)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "origin": "vendor-number"
   },
   {
    "item": "3.5",
@@ -1831,7 +2717,12 @@
    "name": "Kraken X60 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "origin": "vendor-number"
   },
   {
    "item": "3.6",
@@ -1843,7 +2734,13 @@
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.076 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.7",
@@ -1855,7 +2752,13 @@
    "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.05 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 9,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "other"
   },
   {
    "item": "3.8",
@@ -1867,7 +2770,13 @@
    "name": "#10-32 x 3/8\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.002 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 8,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "3.9",
@@ -1879,7 +2788,13 @@
    "name": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
    "vendor": "",
    "material": "Steel",
-   "source": "cots"
+   "mass": "0.007 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "3.10",
@@ -1891,7 +2806,13 @@
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.035 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.11",
@@ -1903,7 +2824,13 @@
    "name": "1/2\" Rounded Hex (4.125\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.081 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.12",
@@ -1915,7 +2842,13 @@
    "name": "0.8 x 0.25 inch standoff",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.002 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 6,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.13",
@@ -1927,7 +2860,13 @@
    "name": "2 x 0.375 inch standoff",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.018 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.14",
@@ -1939,7 +2878,16 @@
    "name": "Adjustable Hood Mounting Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.179 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.15",
@@ -1951,7 +2899,13 @@
    "name": "Adjustable Spine",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.084 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "3.16",
@@ -1963,7 +2917,16 @@
    "name": "Adjustable Support Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.026 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.17",
@@ -1975,7 +2938,13 @@
    "name": "Bearing Mount Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.511 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.18",
@@ -1987,7 +2956,12 @@
    "name": "Bearing Mount Spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.19",
@@ -1999,7 +2973,13 @@
    "name": "Hood Bracket",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.078 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "3.20",
@@ -2011,7 +2991,12 @@
    "name": "Left 300T Spine  Gear",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.21",
@@ -2023,7 +3008,16 @@
    "name": "Left Shooter Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.326 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.22",
@@ -2035,7 +3029,12 @@
    "name": "Right 300T Spine Gear",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.23",
@@ -2047,7 +3046,16 @@
    "name": "Right Shooter Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.327 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.24",
@@ -2059,7 +3067,16 @@
    "name": "Shooter Plate Mounting Stick",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.049 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.25",
@@ -2071,7 +3088,12 @@
    "name": "Spur gear (20 teeth)",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.26",
@@ -2083,7 +3105,13 @@
    "name": "Worm Gear Pair",
    "vendor": "",
    "material": "300 Series Stainless Steel",
-   "source": "team"
+   "mass": "0.48 lb",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "stainless steel (300 series)",
+   "process": "machined"
   },
   {
    "item": "3.27",
@@ -2095,7 +3123,16 @@
    "name": "Upper Plate Mounting Stick",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.039 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.28",
@@ -2107,7 +3144,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "origin": "vendor-number"
   },
   {
    "item": "3.29",
@@ -2119,7 +3161,16 @@
    "name": "Upper Plate Big Mounting Stick",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.075 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.30",
@@ -2131,7 +3182,16 @@
    "name": "Upper Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.875 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.31",
@@ -2143,7 +3203,13 @@
    "name": "1/2\" Rounded Hex (5.142\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.101 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.32",
@@ -2155,7 +3221,12 @@
    "name": "Helical Gear Spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.33",
@@ -2167,7 +3238,13 @@
    "name": "#10-32 Nylon-Insert Locknut",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.006 lb",
+   "appearance": "rgb(225, 231, 236)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "mcmaster"
   },
   {
    "item": "3.34",
@@ -2179,7 +3256,13 @@
    "name": "Worm Standoff",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.018 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.35",
@@ -2191,7 +3274,16 @@
    "name": "Worm Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.013 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.36",
@@ -2203,7 +3295,13 @@
    "name": "1/2\" Rounded Hex (2.45\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.048 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.37",
@@ -2215,7 +3313,11 @@
    "name": "14\" Bearing",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "0.758 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main"
   },
   {
    "item": "3.37.1",
@@ -2227,7 +3329,13 @@
    "name": "14\" inner ring bearing",
    "vendor": "",
    "material": "Aluminum - 5052",
-   "source": "cots"
+   "mass": "0.383 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "5052 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.37.2",
@@ -2239,7 +3347,13 @@
    "name": "14\" outer ring bearing",
    "vendor": "",
    "material": "Aluminum - 5052",
-   "source": "cots"
+   "mass": "0.375 lb",
+   "appearance": "rgb(153, 153, 153)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "5052 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.38",
@@ -2251,7 +3365,13 @@
    "name": "Internal 120T Rack",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.416 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "3.39",
@@ -2263,7 +3383,11 @@
    "name": "12T Roller Pinion",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "0.081 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main"
   },
   {
    "item": "3.39.1",
@@ -2275,7 +3399,16 @@
    "name": "12T Pinion Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.015 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.39.2",
@@ -2287,7 +3420,13 @@
    "name": "Steel Rod .55 Inch",
    "vendor": "",
    "material": "400 Series Stainless Steel",
-   "source": "team"
+   "mass": "0.005 lb",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 11,
+   "group": "!V5.0 Assembly Main",
+   "family": "stainless steel (400 series)",
+   "process": "machined"
   },
   {
    "item": "3.40",
@@ -2299,7 +3438,12 @@
    "name": "Rack Sandwich 4",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.41",
@@ -2311,7 +3455,13 @@
    "name": "49T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.033 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "!V5.0 Assembly Main",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "3.42",
@@ -2323,7 +3473,12 @@
    "name": "1.61 Inch Standoff",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.43",
@@ -2335,7 +3490,12 @@
    "name": "Part 27",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.44",
@@ -2347,7 +3507,12 @@
    "name": "Part 28",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.45",
@@ -2359,7 +3524,15 @@
    "name": "Middle Support Plate",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.46",
@@ -2371,7 +3544,12 @@
    "name": "Lower sleeve back",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.47",
@@ -2383,7 +3561,12 @@
    "name": "Lower sleeve front",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.48",
@@ -2395,7 +3578,12 @@
    "name": "Lower sleeve left",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.49",
@@ -2407,7 +3595,12 @@
    "name": "Lower sleeve right",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.50",
@@ -2419,7 +3612,12 @@
    "name": "Upper sleeve back",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.51",
@@ -2431,7 +3629,12 @@
    "name": "Upper sleeve front",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.52",
@@ -2443,7 +3646,12 @@
    "name": "Upper sleeve left",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.53",
@@ -2455,7 +3663,12 @@
    "name": "Upper sleeve right",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.54",
@@ -2467,7 +3680,12 @@
    "name": "Part 38",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.55",
@@ -2479,7 +3697,12 @@
    "name": "Part 37",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.56",
@@ -2491,7 +3714,11 @@
    "name": "wormgear encoderV3",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main"
   },
   {
    "item": "3.56.1",
@@ -2503,7 +3730,12 @@
    "name": "gear 30:1",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(240, 223, 173)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.56.2",
@@ -2515,7 +3747,12 @@
    "name": "worm 30:1",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(240, 223, 173)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.56.3",
@@ -2527,7 +3764,12 @@
    "name": "1.75 inch 4mm shaft",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.56.4",
@@ -2539,7 +3781,13 @@
    "name": "Encoder Hex_Shaft",
    "vendor": "",
    "material": "Aluminum 7075",
-   "source": "cots"
+   "mass": "0.049 lb",
+   "appearance": "rgb(183, 183, 183)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.56.5",
@@ -2551,7 +3799,12 @@
    "name": "magnet holder",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.56.6",
@@ -2563,7 +3816,13 @@
    "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.05 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "other"
   },
   {
    "item": "3.56.7",
@@ -2575,7 +3834,13 @@
    "name": "5mm ID Bearing (11mm OD, 4mm WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.004 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "other"
   },
   {
    "item": "3.56.8",
@@ -2587,7 +3852,13 @@
    "name": "0.25\" OD x 0.5\" Diametric Magnet",
    "vendor": "",
    "material": "Neodymium",
-   "source": "cots"
+   "mass": "0.006 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "magnet",
+   "origin": "vendor-number"
   },
   {
    "item": "3.56.9",
@@ -2599,7 +3870,12 @@
    "name": "CANcoder",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.078 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "vendor-number"
   },
   {
    "item": "3.56.10",
@@ -2611,7 +3887,12 @@
    "name": "Part 2",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(159, 170, 179)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.56.11",
@@ -2623,7 +3904,12 @@
    "name": ".395spacer",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.57",
@@ -2635,7 +3921,13 @@
    "name": "SplineXS Shaft (2\" L)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.031 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "3.58",
@@ -2647,7 +3939,12 @@
    "name": "Turret Plate Mounting Spacer1",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.59",
@@ -2659,7 +3956,12 @@
    "name": "Turret Plate Mounting Spacer2",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.60",
@@ -2671,7 +3973,12 @@
    "name": "Turret Plate Mounting Spacer3",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "origin": "other"
   },
   {
    "item": "3.61",
@@ -2683,7 +3990,12 @@
    "name": "Right Ramp",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.62",
@@ -2695,7 +4007,12 @@
    "name": "Left Ramp",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "process": "unknown"
   },
   {
    "item": "3.63",
@@ -2707,7 +4024,13 @@
    "name": "1/2\" Rounded Hex (0.312\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.006 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.64",
@@ -2719,7 +4042,13 @@
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, Falcon Spline Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.019 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.65",
@@ -2731,7 +4060,13 @@
    "name": "30t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.09 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.66",
@@ -2743,7 +4078,13 @@
    "name": "1/2\" Rounded Hex (0.963\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.019 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "3.67",
@@ -2755,7 +4096,13 @@
    "name": "40T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.027 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "3.68",
@@ -2767,7 +4114,13 @@
    "name": "1 x 0.375 inch standoff",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.013 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "3.69",
@@ -2779,7 +4132,16 @@
    "name": "Turret Gear Plate",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.059 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.70",
@@ -2791,7 +4153,13 @@
    "name": "40T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.027 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "3.71",
@@ -2803,7 +4171,13 @@
    "name": "Cable passthrough V2",
    "vendor": "",
    "material": "PLA",
-   "source": "team"
+   "mass": "0.393 lb",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "PLA",
+   "process": "printed"
   },
   {
    "item": "3.72",
@@ -2815,7 +4189,13 @@
    "name": "Part 1",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.306 lb",
+   "appearance": "rgba(230, 230, 230, 0.52)",
+   "source": "team",
+   "pieces": 1,
+   "group": "!V5.0 Assembly Main",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "3.73",
@@ -2827,7 +4207,13 @@
    "name": "Flywheel",
    "vendor": "",
    "material": "Steel",
-   "source": "team"
+   "mass": "0.19 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 2,
+   "group": "!V5.0 Assembly Main",
+   "family": "steel",
+   "process": "machined"
   },
   {
    "item": "4",
@@ -2839,7 +4225,11 @@
    "name": "Drivetrain",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.1",
@@ -2851,7 +4241,16 @@
    "name": "Bellypan",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "6.42 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "4.2",
@@ -2863,7 +4262,11 @@
    "name": "SDS MK5n",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "5.9 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain"
   },
   {
    "item": "4.2.1",
@@ -2875,7 +4278,13 @@
    "name": "SDS MK5n Top Assembly (A)",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "2.069 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.2.2",
@@ -2887,7 +4296,13 @@
    "name": "SDS MK5 Turret Assembly",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "0.383 lb",
+   "appearance": "rgb(229, 233, 236)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.2.3",
@@ -2899,7 +4314,13 @@
    "name": "SDS MK5 Molded Wheel",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "1.199 lb",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.2.4",
@@ -2911,7 +4332,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.2.5",
@@ -2923,7 +4349,12 @@
    "name": "Kraken X60 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.2.6",
@@ -2935,7 +4366,13 @@
    "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.004 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "family": "steel",
+   "origin": "mcmaster"
   },
   {
    "item": "4.3",
@@ -2947,7 +4384,11 @@
    "name": "SDS MK5n",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "5.9 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain"
   },
   {
    "item": "4.3.1",
@@ -2959,7 +4400,13 @@
    "name": "SDS MK5n Top Assembly (A)",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "2.069 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.3.2",
@@ -2971,7 +4418,13 @@
    "name": "SDS MK5 Turret Assembly",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "0.383 lb",
+   "appearance": "rgb(229, 233, 236)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.3.3",
@@ -2983,7 +4436,13 @@
    "name": "SDS MK5 Molded Wheel",
    "vendor": "",
    "material": "SDS MK5 Components",
-   "source": "cots"
+   "mass": "1.199 lb",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "not a material",
+   "origin": "other"
   },
   {
    "item": "4.3.4",
@@ -2995,7 +4454,12 @@
    "name": "Kraken X44 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.3.5",
@@ -3007,7 +4471,12 @@
    "name": "Kraken X60 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.3.6",
@@ -3019,7 +4488,13 @@
    "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
    "vendor": "",
    "material": "Carbon Steel",
-   "source": "cots"
+   "mass": "0.004 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "family": "steel",
+   "origin": "mcmaster"
   },
   {
    "item": "4.4",
@@ -3031,7 +4506,13 @@
    "name": "Top Pan",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "5.484 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.5",
@@ -3043,7 +4524,16 @@
    "name": "Cross tube right",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "1.157 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "tube"
+   },
+   "process": "cut tube"
   },
   {
    "item": "4.6",
@@ -3055,7 +4545,12 @@
    "name": "Robot Battery",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "12.89 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.7",
@@ -3067,7 +4562,11 @@
    "name": "PDP 2.0",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "1.438 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.7.1",
@@ -3079,7 +4578,12 @@
    "name": "PDP 2.0",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "1.2 lb",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.7.2",
@@ -3091,7 +4595,12 @@
    "name": "40A ATO Auto-Resetting Breaker",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.01 lb",
+   "appearance": "rgb(247, 134, 1)",
+   "source": "cots",
+   "pieces": 24,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.8",
@@ -3103,7 +4612,12 @@
    "name": "Limelight 4 Camera",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.3 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.9",
@@ -3115,7 +4629,12 @@
    "name": "Pigeon 2.0",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.067 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.10",
@@ -3127,7 +4646,11 @@
    "name": "Bearing mount Slip ring",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.10.1",
@@ -3139,7 +4662,13 @@
    "name": "140T HTD Pulley",
    "vendor": "",
    "material": "Onyx",
-   "source": "cots"
+   "mass": "0.58 lb",
+   "appearance": "rgb(76, 76, 76)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "Onyx",
+   "origin": "other"
   },
   {
    "item": "4.10.2",
@@ -3151,7 +4680,13 @@
    "name": "Part 2",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "cots"
+   "mass": "0.126 lb",
+   "appearance": "rgba(196, 226, 243, 0.48)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "polycarbonate",
+   "origin": "other"
   },
   {
    "item": "4.10.3",
@@ -3163,7 +4698,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "cots"
+   "mass": "0.083 lb",
+   "appearance": "rgba(196, 226, 243, 0.48)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "polycarbonate",
+   "origin": "other"
   },
   {
    "item": "4.10.4",
@@ -3175,7 +4716,11 @@
    "name": "10\" Bearing",
    "vendor": "",
    "material": "N/A",
-   "source": "cots"
+   "mass": "0.65 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.10.4.1",
@@ -3187,7 +4732,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.308 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "4.10.4.2",
@@ -3199,7 +4750,13 @@
    "name": "Part 4",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.342 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "origin": "other"
   },
   {
    "item": "4.10.5",
@@ -3211,7 +4768,12 @@
    "name": "Part 1",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(50, 45, 45)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.10.6",
@@ -3223,7 +4785,12 @@
    "name": "Part 2",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.10.7",
@@ -3235,7 +4802,12 @@
    "name": "Part 3",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.10.8",
@@ -3247,7 +4819,12 @@
    "name": "Part 1",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.11",
@@ -3259,7 +4836,12 @@
    "name": "roboRIO 2.0",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.728 lb",
+   "appearance": "rgb(120, 120, 128)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.12",
@@ -3271,7 +4853,16 @@
    "name": "cross tube left",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "1.157 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "tube"
+   },
+   "process": "cut tube"
   },
   {
    "item": "4.13",
@@ -3283,7 +4874,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "4.14",
@@ -3295,7 +4892,13 @@
    "name": "3 inch tubing",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.087 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.15",
@@ -3307,7 +4910,13 @@
    "name": "Part 8",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.437 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.16",
@@ -3319,7 +4928,12 @@
    "name": "Assembly 1",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "0 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.17",
@@ -3331,7 +4945,11 @@
    "name": "new_MPM 1",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.17.1",
@@ -3343,7 +4961,13 @@
    "name": "new_MPM_PCB",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(149, 149, 149)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.2",
@@ -3355,7 +4979,13 @@
    "name": "new_MPM_soldermask",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(80, 124, 105, 0.83)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.3",
@@ -3367,7 +4997,13 @@
    "name": "new_MPM_soldermask",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(80, 124, 105, 0.83)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.4",
@@ -3379,7 +5015,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.5",
@@ -3391,7 +5033,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.6",
@@ -3403,7 +5051,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.7",
@@ -3415,7 +5069,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.8",
@@ -3427,7 +5087,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.9",
@@ -3439,7 +5105,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.10",
@@ -3451,7 +5123,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.11",
@@ -3463,7 +5141,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.12",
@@ -3475,7 +5159,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.13",
@@ -3487,7 +5177,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.14",
@@ -3499,7 +5195,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.15",
@@ -3511,7 +5213,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.16",
@@ -3523,7 +5231,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.17",
@@ -3535,7 +5249,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.18",
@@ -3547,7 +5267,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.19",
@@ -3559,7 +5285,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.20",
@@ -3571,7 +5303,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.21",
@@ -3583,7 +5321,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.22",
@@ -3595,7 +5339,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.23",
@@ -3607,7 +5357,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.24",
@@ -3619,7 +5375,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.25",
@@ -3631,7 +5393,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.26",
@@ -3643,7 +5411,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.27",
@@ -3655,7 +5429,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.28",
@@ -3667,7 +5447,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.29",
@@ -3679,7 +5465,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.30",
@@ -3691,7 +5483,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.31",
@@ -3703,7 +5501,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.32",
@@ -3715,7 +5519,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.33",
@@ -3727,7 +5537,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.34",
@@ -3739,7 +5555,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.35",
@@ -3751,7 +5573,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.36",
@@ -3763,7 +5591,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.37",
@@ -3775,7 +5609,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.38",
@@ -3787,7 +5627,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.39",
@@ -3799,7 +5645,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.40",
@@ -3811,7 +5663,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.41",
@@ -3823,7 +5681,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.42",
@@ -3835,7 +5699,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.43",
@@ -3847,7 +5717,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.44",
@@ -3859,7 +5735,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.45",
@@ -3871,7 +5753,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.46",
@@ -3883,7 +5771,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.47",
@@ -3895,7 +5789,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.48",
@@ -3907,7 +5807,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.49",
@@ -3919,7 +5825,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.50",
@@ -3931,7 +5843,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.51",
@@ -3943,7 +5861,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.52",
@@ -3955,7 +5879,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.53",
@@ -3967,7 +5897,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.54",
@@ -3979,7 +5915,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.55",
@@ -3991,7 +5933,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.56",
@@ -4003,7 +5951,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.57",
@@ -4015,7 +5969,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.58",
@@ -4027,7 +5987,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.59",
@@ -4039,7 +6005,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.60",
@@ -4051,7 +6023,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.61",
@@ -4063,7 +6041,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.62",
@@ -4075,7 +6059,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.63",
@@ -4087,7 +6077,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.64",
@@ -4099,7 +6095,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.65",
@@ -4111,7 +6113,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.66",
@@ -4123,7 +6131,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.67",
@@ -4135,7 +6149,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.68",
@@ -4147,7 +6167,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.69",
@@ -4159,7 +6185,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.70",
@@ -4171,7 +6203,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.71",
@@ -4183,7 +6221,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.72",
@@ -4195,7 +6239,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.73",
@@ -4207,7 +6257,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.74",
@@ -4219,7 +6275,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.75",
@@ -4231,7 +6293,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.76",
@@ -4243,7 +6311,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.77",
@@ -4255,7 +6329,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.78",
@@ -4267,7 +6347,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.79",
@@ -4279,7 +6365,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.80",
@@ -4291,7 +6383,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.81",
@@ -4303,7 +6401,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.82",
@@ -4315,7 +6419,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.83",
@@ -4327,7 +6437,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.84",
@@ -4339,7 +6455,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.85",
@@ -4351,7 +6473,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.86",
@@ -4363,7 +6491,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.87",
@@ -4375,7 +6509,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.88",
@@ -4387,7 +6527,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.89",
@@ -4399,7 +6545,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.90",
@@ -4411,7 +6563,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.91",
@@ -4423,7 +6581,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.92",
@@ -4435,7 +6599,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.93",
@@ -4447,7 +6617,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.94",
@@ -4459,7 +6635,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.95",
@@ -4471,7 +6653,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.96",
@@ -4483,7 +6671,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.97",
@@ -4495,7 +6689,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.98",
@@ -4507,7 +6707,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.99",
@@ -4519,7 +6725,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.100",
@@ -4531,7 +6743,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.101",
@@ -4543,7 +6761,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.102",
@@ -4555,7 +6779,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.103",
@@ -4567,7 +6797,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.104",
@@ -4579,7 +6815,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.105",
@@ -4591,7 +6833,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.106",
@@ -4603,7 +6851,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.107",
@@ -4615,7 +6869,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.108",
@@ -4627,7 +6887,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.109",
@@ -4639,7 +6905,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.110",
@@ -4651,7 +6923,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.111",
@@ -4663,7 +6941,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.112",
@@ -4675,7 +6959,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.113",
@@ -4687,7 +6977,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.114",
@@ -4699,7 +6995,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.115",
@@ -4711,7 +7013,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.116",
@@ -4723,7 +7031,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.117",
@@ -4735,7 +7049,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.118",
@@ -4747,7 +7067,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.119",
@@ -4759,7 +7085,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.120",
@@ -4771,7 +7103,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.121",
@@ -4783,7 +7121,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.122",
@@ -4795,7 +7139,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.123",
@@ -4807,7 +7157,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.124",
@@ -4819,7 +7175,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.125",
@@ -4831,7 +7193,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.126",
@@ -4843,7 +7211,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.127",
@@ -4855,7 +7229,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.128",
@@ -4867,7 +7247,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.129",
@@ -4879,7 +7265,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.130",
@@ -4891,7 +7283,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.131",
@@ -4903,7 +7301,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.132",
@@ -4915,7 +7319,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.133",
@@ -4927,7 +7337,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.134",
@@ -4939,7 +7355,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.135",
@@ -4951,7 +7373,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.136",
@@ -4963,7 +7391,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.137",
@@ -4975,7 +7409,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.138",
@@ -4987,7 +7427,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.139",
@@ -4999,7 +7445,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.140",
@@ -5011,7 +7463,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.141",
@@ -5023,7 +7481,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.142",
@@ -5035,7 +7499,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.143",
@@ -5047,7 +7517,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.144",
@@ -5059,7 +7535,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.145",
@@ -5071,7 +7553,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.146",
@@ -5083,7 +7571,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.147",
@@ -5095,7 +7589,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.148",
@@ -5107,7 +7607,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.149",
@@ -5119,7 +7625,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.150",
@@ -5131,7 +7643,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.151",
@@ -5143,7 +7661,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.152",
@@ -5155,7 +7679,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.153",
@@ -5167,7 +7697,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.154",
@@ -5179,7 +7715,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.155",
@@ -5191,7 +7733,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.156",
@@ -5203,7 +7751,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.157",
@@ -5215,7 +7769,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.158",
@@ -5227,7 +7787,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.159",
@@ -5239,7 +7805,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.160",
@@ -5251,7 +7823,13 @@
    "name": "new_MPM_silkscreen",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgba(255, 255, 255, 0.9)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.161",
@@ -5263,7 +7841,13 @@
    "name": "LED_D3.0mm",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(210, 209, 199)",
+   "source": "team",
+   "pieces": 3,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.162",
@@ -5275,7 +7859,13 @@
    "name": "R_1206_3216Metric",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(210, 209, 199)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.163",
@@ -5287,7 +7877,13 @@
    "name": "2601-1108",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(143, 145, 145)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.164",
@@ -5299,7 +7895,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(226, 109, 17)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.165",
@@ -5311,7 +7913,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(202, 209, 238)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.166",
@@ -5323,7 +7931,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(202, 209, 238)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.167",
@@ -5335,7 +7949,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(202, 209, 238)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.168",
@@ -5347,7 +7967,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(202, 209, 238)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.169",
@@ -5359,7 +7985,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(202, 209, 238)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.170",
@@ -5371,7 +8003,13 @@
    "name": "2606-1102",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(192, 192, 192)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.171",
@@ -5383,7 +8021,16 @@
    "name": "VRM Bottom plate",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "4.17.172",
@@ -5395,7 +8042,13 @@
    "name": "VRM cover",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.17.173",
@@ -5407,7 +8060,13 @@
    "name": "424",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(192, 192, 192)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "ecad": true,
+   "process": "unknown"
   },
   {
    "item": "4.18",
@@ -5419,7 +8078,12 @@
    "name": "CANivore",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.072 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.19",
@@ -5431,7 +8095,12 @@
    "name": "Part 9",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.20",
@@ -5443,7 +8112,12 @@
    "name": "Part 10",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.21",
@@ -5455,7 +8129,12 @@
    "name": "Limelight 4 Camera-Mirrored",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.22",
@@ -5467,7 +8146,13 @@
    "name": "polycarb cover",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "1.359 lb",
+   "appearance": "rgba(196, 226, 243, 0.49)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "4.23",
@@ -5479,7 +8164,12 @@
    "name": "Part 12",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.24",
@@ -5491,7 +8181,12 @@
    "name": "120A Main Breaker",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.24 lb",
+   "appearance": "rgb(75, 75, 75)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.25",
@@ -5503,7 +8198,12 @@
    "name": "Simplified MPM",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.04 lb",
+   "appearance": "rgb(75, 75, 75)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.26",
@@ -5515,7 +8215,12 @@
    "name": "Limelight mount",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(157, 207, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "4.27",
@@ -5527,7 +8232,13 @@
    "name": "Part 1",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.01 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 14,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.28",
@@ -5539,7 +8250,11 @@
    "name": "Dye Rotor Gearbox",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.28.1",
@@ -5551,7 +8266,13 @@
    "name": "Rotor Gearbox",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.125 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.28.2",
@@ -5563,7 +8284,13 @@
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "vendor": "",
    "material": "Alloy Steel",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "family": "steel",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.3",
@@ -5575,7 +8302,12 @@
    "name": "Kraken X60 Brushless Motor",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.4",
@@ -5587,7 +8319,13 @@
    "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.052 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.5",
@@ -5599,7 +8337,13 @@
    "name": "68t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.337 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.6",
@@ -5611,7 +8355,13 @@
    "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.06 lb",
+   "appearance": "rgb(223, 212, 182)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.7",
@@ -5623,7 +8373,13 @@
    "name": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "cots"
+   "mass": "0.128 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.8",
@@ -5635,7 +8391,13 @@
    "name": "170T HTD Belt",
    "vendor": "",
    "material": "Viton Rubber",
-   "source": "cots"
+   "mass": "0.195 lb",
+   "appearance": "rgb(135, 135, 135)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "Viton",
+   "origin": "generated"
   },
   {
    "item": "4.28.9",
@@ -5647,7 +8409,13 @@
    "name": "1/2\" Rounded Hex (4.438\" L, 13.75mm OD)",
    "vendor": "",
    "material": "Aluminum - 7075",
-   "source": "cots"
+   "mass": "0.087 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetrain",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
   },
   {
    "item": "4.28.10",
@@ -5659,7 +8427,12 @@
    "name": "Part 3",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 5,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.28.11",
@@ -5671,7 +8444,12 @@
    "name": "Part 2",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "team",
+   "pieces": 5,
+   "group": "Drivetrain",
+   "process": "unknown"
   },
   {
    "item": "4.29",
@@ -5683,7 +8461,13 @@
    "name": "Part 4",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.009 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 4,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.30",
@@ -5695,7 +8479,11 @@
    "name": "3-d print ring",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "25 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain"
   },
   {
    "item": "4.30.1",
@@ -5707,7 +8495,12 @@
    "name": "Inner Wall 3",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.2",
@@ -5719,7 +8512,12 @@
    "name": "Inner Wall 4",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.3",
@@ -5731,7 +8529,12 @@
    "name": "Inner Wall 5",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.4",
@@ -5743,7 +8546,12 @@
    "name": "Inner Wall 6",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.5",
@@ -5755,7 +8563,12 @@
    "name": "Inner Wall 7",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.6",
@@ -5767,7 +8580,12 @@
    "name": "Inner Wall 8",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.7",
@@ -5779,7 +8597,12 @@
    "name": "Inner Wall 1",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.30.8",
@@ -5791,7 +8614,12 @@
    "name": "Inner Wall 2",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "2.5 lb",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "process": "printed"
   },
   {
    "item": "4.31",
@@ -5803,7 +8631,13 @@
    "name": "Support Bracket",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.136 lb",
+   "appearance": "rgb(204, 204, 204)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "4.32",
@@ -5815,7 +8649,12 @@
    "name": "Battery Bracket",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetrain",
+   "origin": "other"
   },
   {
    "item": "5",
@@ -5827,7 +8666,11 @@
    "name": "Upright Assembly",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly"
   },
   {
    "item": "5.1",
@@ -5839,7 +8682,16 @@
    "name": "upright tube left",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.693 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "tube"
+   },
+   "process": "cut tube"
   },
   {
    "item": "5.2",
@@ -5851,7 +8703,16 @@
    "name": "upright tube right",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.693 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "tube"
+   },
+   "process": "cut tube"
   },
   {
    "item": "5.3",
@@ -5863,7 +8724,16 @@
    "name": "cross tube",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.777 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "tube"
+   },
+   "process": "cut tube"
   },
   {
    "item": "5.4",
@@ -5875,7 +8745,13 @@
    "name": "left upright bracket",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.074 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "5.5",
@@ -5887,7 +8763,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.037 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "5.6",
@@ -5899,7 +8781,13 @@
    "name": "Part 4",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.009 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "5.7",
@@ -5911,7 +8799,13 @@
    "name": "bottom",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "1.022 lb",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "5.8",
@@ -5923,7 +8817,12 @@
    "name": "Robot Radio (VH-109)",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.4 lb",
+   "appearance": "rgb(65, 65, 65)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "other"
   },
   {
    "item": "5.9",
@@ -5935,7 +8834,13 @@
    "name": "left upright bracket",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.052 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Upright Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "5.10",
@@ -5947,7 +8852,13 @@
    "name": "top poly",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.469 lb",
+   "appearance": "rgba(230, 230, 230, 0.58)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "5.11",
@@ -5959,7 +8870,13 @@
    "name": "Part 1",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.353 lb",
+   "appearance": "rgba(179, 179, 179, 0.67)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Upright Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "5.12",
@@ -5971,7 +8888,12 @@
    "name": "Radio Shield",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "other"
   },
   {
    "item": "5.13",
@@ -5983,7 +8905,11 @@
    "name": "Cable roller",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly"
   },
   {
    "item": "5.13.1",
@@ -5995,7 +8921,12 @@
    "name": "Roller",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "No value",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "process": "unknown"
   },
   {
    "item": "5.13.2",
@@ -6007,7 +8938,12 @@
    "name": "Pulley mount",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "other"
   },
   {
    "item": "5.13.3",
@@ -6019,7 +8955,12 @@
    "name": "Pulley mount 2",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "other"
   },
   {
    "item": "5.14",
@@ -6031,7 +8972,12 @@
    "name": "CANdle",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.099 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "vendor-number"
   },
   {
    "item": "5.15",
@@ -6043,7 +8989,13 @@
    "name": "0.192\" ID x 0.5\" OD x 0.375\" Spacer",
    "vendor": "",
    "material": "Aluminum",
-   "source": "cots"
+   "mass": "0.006 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Upright Assembly",
+   "family": "aluminium (alloy not given)",
+   "origin": "other"
   },
   {
    "item": "5.16",
@@ -6055,7 +9007,12 @@
    "name": "Robot Signal Light (RSL) (Allen Bradley)",
    "vendor": "",
    "material": "",
-   "source": "cots"
+   "mass": "0.108 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Upright Assembly",
+   "origin": "vendor-number"
   },
   {
    "item": "5.17",
@@ -6067,7 +9024,13 @@
    "name": "Hopper fins",
    "vendor": "",
    "material": "PLA",
-   "source": "team"
+   "mass": "0.053 lb",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 6,
+   "group": "Upright Assembly",
+   "family": "PLA",
+   "process": "printed"
   },
   {
    "item": "6",
@@ -6079,7 +9042,11 @@
    "name": "Bumpers",
    "vendor": "",
    "material": "N/A",
-   "source": "team"
+   "mass": "21.587 lb",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers"
   },
   {
    "item": "6.1",
@@ -6091,7 +9058,13 @@
    "name": "Hopper Walls",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "9.012 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "6.2",
@@ -6103,7 +9076,13 @@
    "name": "Part 2",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "1.903 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.3",
@@ -6115,7 +9094,13 @@
    "name": "Part 3",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.188 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.4",
@@ -6127,7 +9112,13 @@
    "name": "Part 4",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.107 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.5",
@@ -6139,7 +9130,13 @@
    "name": "Part 5",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.107 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.6",
@@ -6151,7 +9148,13 @@
    "name": "Part 6",
    "vendor": "",
    "material": "Polycarbonate",
-   "source": "team"
+   "mass": "0.58 lb",
+   "appearance": "rgba(230, 230, 230, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
   },
   {
    "item": "6.7",
@@ -6163,7 +9166,13 @@
    "name": "Part 8",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "0.909 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "6.8",
@@ -6175,7 +9184,13 @@
    "name": "Part 9",
    "vendor": "",
    "material": "Aluminum - 6061",
-   "source": "team"
+   "mass": "5.331 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
   },
   {
    "item": "6.9",
@@ -6187,7 +9202,13 @@
    "name": "Part 10",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.224 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.10",
@@ -6199,7 +9220,13 @@
    "name": "Part 11",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.073 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.11",
@@ -6211,7 +9238,13 @@
    "name": "Part 12",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.073 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.12",
@@ -6223,7 +9256,13 @@
    "name": "Part 13",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.209 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.13",
@@ -6235,7 +9274,12 @@
    "name": "Bumper flat",
    "vendor": "",
    "material": "",
-   "source": "team"
+   "mass": "0.5 lb",
+   "appearance": "rgb(255, 0, 0)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "process": "unknown"
   },
   {
    "item": "6.14",
@@ -6247,7 +9291,13 @@
    "name": "Bumper Round",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "2 lb",
+   "appearance": "rgb(255, 0, 0)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.15",
@@ -6259,7 +9309,13 @@
    "name": "Part 16",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.073 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   },
   {
    "item": "6.16",
@@ -6271,7 +9327,13 @@
    "name": "Part 17",
    "vendor": "",
    "material": "Balsa",
-   "source": "team"
+   "mass": "0.298 lb",
+   "appearance": "rgb(153, 90, 14)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Bumpers",
+   "family": "wood",
+   "process": "soft goods"
   }
  ],
  "bomHeader": [
@@ -6280,10 +9342,13 @@
   "Part number",
   "Description",
   "Name",
-  "Material"
+  "Material",
+  "Mass",
+  "Appearance"
  ],
  "sourcing": {
   "materialColumn": true,
+  "countedAs": "pieces",
   "assemblies": {
    "cots": 10,
    "team": 18,
@@ -6292,11 +9357,11 @@
   "parts": {
    "cots": {
     "rows": 173,
-    "qty": 444
+    "qty": 477
    },
    "team": {
-    "rows": 317,
-    "qty": 441
+    "rows": 144,
+    "qty": 271
    },
    "unknown": {
     "rows": 0,
@@ -6305,25 +9370,25 @@
   },
   "materials": {
    "cots": {
-    "Alloy Steel": 133,
-    "Aluminum - 7075": 44,
+    "Alloy Steel": 139,
+    "Aluminum - 7075": 50,
     "Aluminum - 6061": 57,
     "Viton Rubber": 15,
-    "(none)": 89,
-    "Carbon Steel": 16,
+    "(none)": 94,
+    "Carbon Steel": 26,
     "Polycarbonate": 20,
     "Steel": 13,
     "Aluminum - 5052": 44,
     "ABS": 2,
     "Aluminum 7075": 1,
     "Neodymium": 1,
-    "SDS MK5 Components": 6,
+    "SDS MK5 Components": 12,
     "Onyx": 1,
     "Aluminum": 2
    },
    "team": {
-    "Aluminum - 6061": 150,
-    "(none)": 240,
+    "Aluminum - 6061": 159,
+    "(none)": 61,
     "Polycarbonate": 18,
     "300 Series Stainless Steel": 1,
     "400 Series Stainless Steel": 11,
@@ -6334,8 +9399,52 @@
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 219,
-  "offRobotRows": 0
+  "families": {
+   "cots": {
+    "steel": 178,
+    "7075 aluminium": 51,
+    "6061 aluminium": 57,
+    "Viton": 15,
+    "(none)": 94,
+    "polycarbonate": 20,
+    "5052 aluminium": 44,
+    "ABS": 2,
+    "magnet": 1,
+    "not a material": 12,
+    "Onyx": 1,
+    "aluminium (alloy not given)": 2
+   },
+   "team": {
+    "6061 aluminium": 159,
+    "(none)": 62,
+    "polycarbonate": 18,
+    "stainless steel (300 series)": 1,
+    "stainless steel (400 series)": 11,
+    "PLA": 7,
+    "steel": 2,
+    "wood": 11
+   },
+   "unknown": {}
+  },
+  "teamPartsWithoutMaterial": 47,
+  "offRobotRows": 0,
+  "materialSpellings": {},
+  "nonMaterials": [],
+  "processes": {
+   "router-cut plate": 173,
+   "unknown": 53,
+   "machined": 14,
+   "printed": 15,
+   "cut tube": 5,
+   "soft goods": 11
+  },
+  "origins": {
+   "vendor-number": 349,
+   "generated": 15,
+   "other": 93,
+   "mcmaster": 20
+  },
+  "ecadRows": 173
  },
  "features": {},
  "variables": [],
@@ -6361,65 +9470,902 @@
    "subject": "main"
   },
   {
+   "file": "kb/media/studies/4946-2026/robot-iso.png",
+   "view": "iso",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/4946-2026/robot-front.png",
+   "view": "front",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/4946-2026/robot-right.png",
+   "view": "right",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/4946-2026/robot-top.png",
+   "view": "top",
+   "subject": "robot"
+  },
+  {
    "file": "kb/media/studies/4946-2026/intake-v3-iso.png",
    "view": "iso",
-   "subject": "Intake v3"
+   "subject": "Intake v3 <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/intake-v3-front.png",
    "view": "front",
-   "subject": "Intake v3"
+   "subject": "Intake v3 <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/gav3-iso.png",
    "view": "iso",
-   "subject": "GAv3"
+   "subject": "GAv3 <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/gav3-front.png",
    "view": "front",
-   "subject": "GAv3"
+   "subject": "GAv3 <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/v5-0-assembly-main-iso.png",
    "view": "iso",
-   "subject": "!V5.0 Assembly Main"
+   "subject": "!V5.0 Assembly Main <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/v5-0-assembly-main-front.png",
    "view": "front",
-   "subject": "!V5.0 Assembly Main"
+   "subject": "!V5.0 Assembly Main <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/drivetrain-iso.png",
    "view": "iso",
-   "subject": "Drivetrain"
+   "subject": "Drivetrain <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/drivetrain-front.png",
    "view": "front",
-   "subject": "Drivetrain"
+   "subject": "Drivetrain <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/upright-assembly-iso.png",
    "view": "iso",
-   "subject": "Upright Assembly"
+   "subject": "Upright Assembly <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/upright-assembly-front.png",
    "view": "front",
-   "subject": "Upright Assembly"
+   "subject": "Upright Assembly <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/bumpers-iso.png",
    "view": "iso",
-   "subject": "Bumpers"
+   "subject": "Bumpers <1>"
   },
   {
    "file": "kb/media/studies/4946-2026/bumpers-front.png",
    "view": "front",
-   "subject": "Bumpers"
+   "subject": "Bumpers <1>"
   }
  ],
- "errors": []
+ "errors": [],
+ "bomColumnsOffered": [
+  "Appearance",
+  "Name",
+  "Revision",
+  "State",
+  "Vendor",
+  "Project",
+  "Product line",
+  "Material",
+  "Title 1",
+  "Title 2",
+  "Title 3",
+  "Not revision managed",
+  "Unit of measure",
+  "Mass",
+  "Subassembly BOM behavior",
+  "Tessellation quality"
+ ],
+ "linkedDocs": [
+  {
+   "instance": "Intake v3 <1>",
+   "url": "https://cad.onshape.com/documents/021a7b35288b168947182d20/v/fa13c2ea0d8571ca5422a72a/e/dcc81e22a851370319c1b3aa",
+   "accessible": false,
+   "reason": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)"
+  },
+  {
+   "instance": "GAv3 <1>",
+   "url": "https://cad.onshape.com/documents/d24f95ab07c705e576f14c8a/v/51685b2a774f5291479a5896/e/305f6b1b7a595dbffa1ebaf0",
+   "accessible": false,
+   "reason": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)"
+  },
+  {
+   "instance": "!V5.0 Assembly Main <1>",
+   "url": "https://cad.onshape.com/documents/34bffef99d87615881c8bb03/v/93540888994ef1f71572246a/e/d67b293bbef14ef8337bbef7",
+   "accessible": false,
+   "reason": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)"
+  },
+  {
+   "instance": "Drivetrain <1>",
+   "url": "https://cad.onshape.com/documents/48e9e4c1539e5aa571e918c1/v/2f475142253fd0eae2cd4597/e/20ae1d007bf4b1b11e3b27e3",
+   "accessible": false,
+   "reason": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)"
+  }
+ ],
+ "code": [],
+ "nestedInstances": [
+  {
+   "parent": "Intake v3 <1>",
+   "name": "Intake Gearboxs <1>"
+  },
+  {
+   "parent": "Intake v3 <1>",
+   "name": "Light Intake Arm <1>"
+  },
+  {
+   "parent": "Intake v3 <1>",
+   "name": "Single drop Bar <1>"
+  },
+  {
+   "parent": "Intake v3 <1>",
+   "name": "Right panel <1>"
+  },
+  {
+   "parent": "Intake v3 <1>",
+   "name": "Part 2 <2>"
+  },
+  {
+   "parent": "Intake v3 <1>",
+   "name": "left panel <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Main Gearbox <1>",
+   "rigid": true
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Ring Floor <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Ring Ceiling <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Bearing mount Slip ring <1>",
+   "suppressed": true
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Wings <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "ramp <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Rear ramp <1>"
+  },
+  {
+   "parent": "GAv3 <1>",
+   "name": "Wedge v5 <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Inner Race <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Outer Race <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Kraken X60 Brushless Motor <1>",
+   "rigid": true
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "3\" Stealth Wheel (50A, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Kraken X60 Brushless Motor <3>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Shaft End Screw (WCP) <1>",
+   "rigid": true
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "3\" Stealth Wheel (50A, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <2>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "#10-32 x 3/8\" L BHCS (Steel, Black Oxide) <3>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <4>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "#10-32 x 3/8\" L BHCS (Steel, Black Oxide) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "1/2\" Rounded Hex (4.125\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <4>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <3>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "0.8 x 0.25 inch standoff <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "2 x 0.375 inch standoff <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Adjustable Hood Mounting Plate <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Adjustable Spine <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Adjustable Support Plate <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Bearing Mount Plate <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Bearing Mount Spacer <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Hood Bracket <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Left 300T Spine  Gear <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Left Shooter Plate <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Right 300T Spine Gear <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Right Shooter Plate <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Shooter Plate Mounting Stick <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Spur gear (20 teeth) <1>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Adjustable Hood Mounting Plate <2>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "Adjustable Support Plate <2>"
+  },
+  {
+   "parent": "!V5.0 Assembly Main <1>",
+   "name": "0.8 x 0.25 inch standoff <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Bellypan <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "SDS MK5n <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "SDS MK5n <2>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "SDS MK5n <3>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "SDS MK5n <4>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Top Pan <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Cross tube right <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Robot Battery <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "PDP 2.0 <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Limelight 4 Camera <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Pigeon 2.0 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Bearing mount Slip ring <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "roboRIO 2.0 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "cross tube left <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "3 inch tubing <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "3 inch tubing <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "3 inch tubing <3>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "3 inch tubing <4>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 8 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 8 <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Assembly 1 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "new_MPM 1 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "CANivore <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 9 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 10 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "polycarb cover <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 12 <1>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 12 <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 12 <3>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Part 12 <4>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "120A Main Breaker <2>"
+  },
+  {
+   "parent": "Drivetrain <1>",
+   "name": "Simplified MPM <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "upright tube left <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "upright tube right <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "cross tube <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "14\" Bearing <2>",
+   "suppressed": true
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "left upright bracket <3>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "left upright bracket <2>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Part 3 <2>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Part 4 <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "bottom <4>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Robot Radio (VH-109) <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "left upright bracket <5>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "left upright bracket <4>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "top poly <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Part 1 <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Part 1 <2>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Radio Shield <3>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Cable roller <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "CANdle LED Driver <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Robot Signal Light (RSL) (Allen Bradley) <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <1>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <2>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <3>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <4>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <5>"
+  },
+  {
+   "parent": "Upright Assembly <1>",
+   "name": "Hopper fins <6>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Hopper Walls <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 2 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 3 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 4 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 5 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 6 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 8 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 9 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 10 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 11 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 12 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 13 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Bumper flat <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Bumper Round <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 16 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Part 17 <1>"
+  },
+  {
+   "parent": "Bumpers <1>",
+   "name": "Sheet Walls <1>",
+   "suppressed": true
+  }
+ ],
+ "duplicates": {
+  "duplicates": [],
+  "versions": []
+ },
+ "hardware": {
+  "total": {
+   "standoffs and spacers": 33,
+   "screws": 84,
+   "nuts": 12,
+   "rivets": 42,
+   "retainers": 1
+  },
+  "bySubsystem": {
+   "Intake v3": {
+    "standoffs and spacers": 4,
+    "screws": 10,
+    "nuts": 8
+   },
+   "GAv3": {
+    "screws": 56,
+    "rivets": 42,
+    "retainers": 1,
+    "standoffs and spacers": 7
+   },
+   "!V5.0 Assembly Main": {
+    "screws": 10,
+    "standoffs and spacers": 20,
+    "nuts": 4
+   },
+   "Drivetrain": {
+    "screws": 8
+   },
+   "Upright Assembly": {
+    "standoffs and spacers": 2
+   }
+  },
+  "hardwarePieces": 172,
+  "partPieces": 748,
+  "share": 0.23
+ },
+ "electrics": {
+  "motors": {
+   "Kraken X44": 12,
+   "Kraken X60": 7
+  },
+  "cameras": {
+   "Limelight 4": 2
+  },
+  "byGroup": {
+   "Intake v3": {
+    "motors": 4,
+    "cameras": 0
+   },
+   "GAv3": {
+    "motors": 2,
+    "cameras": 0
+   },
+   "!V5.0 Assembly Main": {
+    "motors": 4,
+    "cameras": 0
+   },
+   "Drivetrain": {
+    "motors": 9,
+    "cameras": 2
+   }
+  },
+  "motorPieces": 19,
+  "cameraPieces": 2,
+  "sameMotorSets": []
+ },
+ "numbering": {
+  "patterns": [
+   {
+    "pattern": "generic (Part 3, Part Studio 2)",
+    "count": 59,
+    "examples": [
+     "Part 22",
+     "Part 1",
+     "Part 2",
+     "Part 24",
+     "Part 32"
+    ]
+   }
+  ],
+  "coverage": 0,
+  "generic": 59,
+  "teamRows": 162
+ },
+ "mass": {
+  "totalKg": 68.36,
+  "totalLb": 150.7,
+  "rowsWithoutMass": 65,
+  "batteryLb": 12.89,
+  "bumpersLb": 21.59,
+  "robotLb": 116.23,
+  "bySubsystemKg": {
+   "Intake v3": 10.03,
+   "GAv3": 4.23,
+   "!V5.0 Assembly Main": 5.63,
+   "Drivetrain": 36.14,
+   "Upright Assembly": 2.54,
+   "Bumpers": 9.79
+  },
+  "heaviestTeamParts": [
+   {
+    "name": "Hopper Walls",
+    "material": "Polycarbonate",
+    "lb": 9.01,
+    "group": "Bumpers"
+   },
+   {
+    "name": "Bellypan",
+    "material": "Aluminum - 6061",
+    "lb": 6.42,
+    "group": "Drivetrain"
+   },
+   {
+    "name": "Top Pan",
+    "material": "Aluminum - 6061",
+    "lb": 5.48,
+    "group": "Drivetrain"
+   },
+   {
+    "name": "Part 9",
+    "material": "Aluminum - 6061",
+    "lb": 5.33,
+    "group": "Bumpers"
+   },
+   {
+    "name": "Inner Wall 3",
+    "material": "",
+    "lb": 2.5,
+    "group": "Drivetrain"
+   }
+  ]
+ },
+ "appearance": {
+  "6061 aluminium": {
+   "light grey": 90,
+   "Default": 58,
+   "dark grey": 1,
+   "grey": 10
+  },
+  "(no material)": {
+   "light grey": 16,
+   "grey": 14,
+   "translucent light grey": 1,
+   "black": 7,
+   "Default": 12,
+   "dark grey": 10,
+   "N/A": 1,
+   "red": 1
+  },
+  "polycarbonate": {
+   "translucent light grey": 15,
+   "grey": 1,
+   "Default": 1,
+   "translucent light blue": 1
+  },
+  "stainless steel (300 series)": {
+   "grey": 1
+  },
+  "stainless steel (400 series)": {
+   "grey": 11
+  },
+  "PLA": {
+   "grey": 1,
+   "dark grey": 6
+  },
+  "steel": {
+   "grey": 2
+  },
+  "wood": {
+   "orange": 10,
+   "red": 1
+  }
+ },
+ "counts": {
+  "note": "Pieces multiply each row's quantity by its parents' (a structured BOM gives quantity per parent)."
+ },
+ "caveats": [
+  {
+   "kind": "CAD error",
+   "where": "Intake v3 <1>",
+   "detail": "Subassembly contains error",
+   "ask": null
+  },
+  {
+   "kind": "CAD error",
+   "where": "GAv3 <1>",
+   "detail": "Subassembly contains error",
+   "ask": null
+  },
+  {
+   "kind": "CAD error",
+   "where": "!V5.0 Assembly Main <1>",
+   "detail": "Subassembly contains mate error",
+   "ask": null
+  },
+  {
+   "kind": "CAD error",
+   "where": "Drivetrain <1>",
+   "detail": "Subassembly contains error",
+   "ask": null
+  },
+  {
+   "kind": "circuit board fragments",
+   "where": "Drivetrain",
+   "detail": "173 BOM rows are layers of an exported PCB; counted as one board, not as parts",
+   "ask": null
+  },
+  {
+   "kind": "cameras in the CAD",
+   "where": "Drivetrain 2",
+   "detail": "2 cameras (2 Limelight 4); CAD often keeps cameras that never ran, or mounts them twice",
+   "ask": null
+  },
+  {
+   "kind": "heavy team part",
+   "where": "Hopper Walls",
+   "detail": "9.01 lb each (Polycarbonate, in Bumpers): a solid placeholder, or a material set too dense?",
+   "ask": null
+  },
+  {
+   "kind": "team parts without material",
+   "where": "BOM",
+   "detail": "47 team part rows have no material",
+   "ask": null
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "Intake v3 <1>",
+   "detail": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "GAv3 <1>",
+   "detail": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "!V5.0 Assembly Main <1>",
+   "detail": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "Drivetrain <1>",
+   "detail": "did not open: a view-only link share does not grant its linked documents (\"Document failed to load for version\", 2026-12-11)",
+   "ask": "Can the subsystem documents be shared too?"
+  }
+ ]
 }

@@ -5,6 +5,7 @@ psycopg) or with the database down, the whole module is skipped.
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -632,6 +633,26 @@ class SpectrumIngestTests(DbTestCase):
         era = self.conn.execute("SELECT c.era FROM chunk c JOIN robot r ON r.id = c.robot_id WHERE r.team = 9002"
                                 ).fetchone()[0]
         self.assertEqual(era, "legacy")
+
+
+@unittest.skipUnless(psycopg is not None, "psycopg is not available")
+class VideoListTests(unittest.TestCase):
+    def test_record_video_keeps_keys_the_ingest_does_not_set(self):
+        import tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = kb_ingest.VIDEOS_FILE
+            kb_ingest.VIDEOS_FILE = Path(tmp) / "videos.json"
+            try:
+                kb_ingest.VIDEOS_FILE.write_text(json.dumps({"videos": [
+                    {"url": "https://www.youtube.com/shorts/apHuSv7LxyQ", "no_captions": True, "why": "469 pit stop"},
+                    "https://youtu.be/GBdY-TMNkeI"]}))
+                kb_ingest._record_video({"url": "https://www.youtube.com/watch?v=apHuSv7LxyQ", "crop": None, "threshold": None})
+                videos = json.loads(kb_ingest.VIDEOS_FILE.read_text())["videos"]
+            finally:
+                kb_ingest.VIDEOS_FILE = orig
+        self.assertEqual(len(videos), 2)
+        self.assertEqual(videos[-1], {"url": "https://www.youtube.com/watch?v=apHuSv7LxyQ", "no_captions": True, "why": "469 pit stop"})
 
 
 if __name__ == "__main__":

@@ -1,13 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
-  parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug } from "./lib/study.mjs";
+  parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
+  parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
+  featureListIncomplete } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
   assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),
-    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false });
+    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null });
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "5", "--max-linked", "0"]).maxLinked, 0);
+  assert.throws(() => parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "x"]), /--max-code must be an integer/);
   assert.equal(parseStudyArgs(["--url", URL, "--key", "469-2026-intake", "--max-elements", "4"]).maxElements, 4);
   assert.equal(parseStudyArgs(["--url", URL.replace("cad.", "1678."), "--key", "kyle-dumper"]).key, "kyle-dumper");
 });
@@ -90,6 +94,25 @@ test("classifyBom: rows inside a COTS assembly are cots too; rows after it are c
   assert.equal(bom[1].source, undefined, "classifyBom returns new rows");
 });
 
+test("markOffRobot also drops groups the notes label excluded, with or without hidden-off-robot", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "SHT0000" }), bomRow("1.1", { name: "Hood plate" }),
+    bomRow("2", { name: "CLM1010" }), bomRow("3", { isAssembly: true, name: "CLM5000" }), bomRow("3.1", { name: "Hook" })];
+  const instances = [{ name: "SHT0000 <1>" }, { name: "CLM1010 <1>" }, { name: "CLM5000 <1>", hidden: true }];
+  const off = (opts) => markOffRobot(bom, instances, opts).map((r) => Boolean(r.offRobot));
+  assert.deepEqual(off({ excluded: ["CLM1010"] }), [false, false, true, true, true]);
+  assert.deepEqual(off({ useHidden: false, excluded: ["CLM1010 <1>"] }), [false, false, true, false, false]);
+  assert.deepEqual(off({ useHidden: false }), [false, false, false, false, false]);
+});
+
+test("parseNotesHeader and excludedInstances read a study's kb header", () => {
+  const header = parseNotesHeader('<!-- kb: {"key": "469-2026",\n "instances": {"SHT0000": "as-built", "CLM1010": "excluded",' +
+    ' "Part 3": "unknown"}} -->\n# 469');
+  assert.equal(header.key, "469-2026");
+  assert.deepEqual(excludedInstances(header), ["CLM1010"]);
+  assert.equal(parseNotesHeader("# no header"), null);
+  assert.deepEqual(excludedInstances(null), []);
+});
+
 test("markOffRobot flags the rows of top-level groups whose instances are all hidden or suppressed", () => {
   const bom = [bomRow("1", { isAssembly: true, name: "SHT0000" }), bomRow("1.1", { name: "Hood plate" }),
     bomRow("2", { isAssembly: true, name: "CLM5000" }), bomRow("2.1", { name: "Hook" }),
@@ -106,13 +129,30 @@ test("sourcingSummary counts parts by source, materials by source, and team part
   const bom = classifyBom([bomRow("1", { isAssembly: true, name: "Intake" }),
     bomRow("1.1", { qty: 2, name: "Arm plate", material: "Polycarbonate" }), bomRow("1.2", { qty: 1, name: "Pivot plate" }),
     bomRow("1.3", { qty: 12, partNumber: "FR8ZZ-HexHD", material: "Steel" }), bomRow("1.4")]);
-  assert.deepEqual(sourcingSummary(bom, { materialColumn: true }), {
-    materialColumn: true,
-    assemblies: { cots: 0, team: 1, unknown: 0 },
-    parts: { cots: { rows: 1, qty: 12 }, team: { rows: 2, qty: 3 }, unknown: { rows: 1, qty: 1 } },
-    materials: { cots: { Steel: 12 }, team: { Polycarbonate: 2, "(none)": 1 }, unknown: { "(none)": 1 } },
-    teamPartsWithoutMaterial: 1, offRobotRows: 0 });
+  const sum = sourcingSummary(bom, { materialColumn: true });
+  assert.equal(sum.countedAs, "qty");
+  assert.deepEqual(sum.assemblies, { cots: 0, team: 1, unknown: 0 });
+  assert.deepEqual(sum.parts, { cots: { rows: 1, qty: 12 }, team: { rows: 2, qty: 3 }, unknown: { rows: 1, qty: 1 } });
+  assert.deepEqual(sum.materials, { cots: { Steel: 12 }, team: { Polycarbonate: 2, "(none)": 1 }, unknown: { "(none)": 1 } });
+  assert.deepEqual(sum.families.team, { polycarbonate: 2, "(none)": 1 });
+  assert.equal(sum.teamPartsWithoutMaterial, 1);
+  assert.equal(sum.offRobotRows, 0);
   assert.equal(sourcingSummary([], { materialColumn: false }).teamPartsWithoutMaterial, 0);
+});
+
+test("sourcingSummary counts pieces when rows carry them, and flags material spellings and non-materials", () => {
+  const rows = [
+    { depth: 0, isAssembly: true, qty: 2, source: "team", name: "Module" },
+    { depth: 1, isAssembly: false, qty: 3, pieces: 6, source: "team", name: "Plate", material: "Aluminum - 6061" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Rail", material: "6061-T6" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Gizmo", material: "SDS MK5 Components" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Cap", material: "N/A" }];
+  const sum = sourcingSummary(rows, { materialColumn: true });
+  assert.equal(sum.countedAs, "pieces");
+  assert.deepEqual(sum.parts.team, { rows: 4, qty: 12 });
+  assert.deepEqual(sum.materialSpellings, { "6061 aluminium": ["Aluminum - 6061", "6061-T6"] });
+  assert.deepEqual(sum.nonMaterials, ["SDS MK5 Components"]);
+  assert.equal(sum.teamPartsWithoutMaterial, 1);  // "N/A"
 });
 
 test("studyRecord stamps version 2 and time, keeps sourcing; slug makes safe file names", () => {
@@ -193,8 +233,67 @@ test("orderTabs puts layout and variables first, drops the main tab and anything
 
 test("parseInstanceTitle reads suppressed, hidden and rigid flags from the tree row tooltip", () => {
   assert.deepEqual(parseInstanceTitle("CLM0000 <1> (Suppressed)"), { name: "CLM0000 <1>", suppressed: true, hidden: false, rigid: false });
+  assert.deepEqual(parseInstanceTitle("Faaaa <1> has error: Failed to resolve instance."),
+    { name: "Faaaa <1>", suppressed: false, hidden: false, rigid: false });
   assert.deepEqual(parseInstanceTitle("INT0000 <1> (Hidden)"), { name: "INT0000 <1>", suppressed: false, hidden: true, rigid: false });
   assert.deepEqual(parseInstanceTitle("469_2026A_DTN_0000 <1> (Rigid)"),
     { name: "469_2026A_DTN_0000 <1>", suppressed: false, hidden: false, rigid: true });
   assert.deepEqual(parseInstanceTitle("SHT0000 <1>"), { name: "SHT0000 <1>", suppressed: false, hidden: false, rigid: false });
+});
+
+test("pickChassisInstance frames shots on the drivetrain, linkedTargets and contextTargets pick what to visit", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "SHT0000", source: "team" }), bomRow("1.1", { name: "Hood", source: "team" }),
+    bomRow("2", { isAssembly: true, name: "469_2026A_DTN_0000", source: "team" }), bomRow("2.1", { isAssembly: true, name: "SDS MK5n", source: "cots" }),
+    bomRow("2.2", { name: "MK5 Corner Block", source: "cots" }), bomRow("3", { isAssembly: true, name: "Limelight 4 Camera", source: "cots" }),
+    bomRow("4", { name: "Part 3", source: "team" }), bomRow("5", { name: "CLM1010", source: "team", offRobot: true })];
+  const L = (did) => `/documents/${did.repeat(24).slice(0, 24)}/v/${"b".repeat(24)}/e/${"c".repeat(24)}`;
+  const instances = [{ name: "SHT0000 <1>", linkedUrl: L("1") }, { name: "469_2026A_DTN_0000 <1>", linkedUrl: L("2") },
+    { name: "Limelight 4 Camera <1>", linkedUrl: L("3") }, { name: "Part 3 <2>" }, { name: "CLM1010 <1>", linkedUrl: L("4") },
+    { name: "Old <1>", hidden: true, linkedUrl: L("5") }, { name: "SHT0000 <2>", linkedUrl: L("1") }];
+  assert.equal(pickChassisInstance(instances, bom).name, "469_2026A_DTN_0000 <1>");
+  assert.equal(pickChassisInstance([{ name: "Shooter <1>" }], []), null);
+  assert.deepEqual(linkedTargets(instances, bom).map((i) => i.name), ["SHT0000 <1>", "469_2026A_DTN_0000 <1>"]);
+  assert.deepEqual(contextTargets(instances, bom).map((i) => i.name), ["Part 3 <2>"]);
+});
+
+test("finishStudy classifies, marks excluded rows, derives and lists caveats from a raw BOM", () => {
+  const study = { hiddenOffRobot: false, instances: [{ name: "SHT0000 <1>" }, { name: "CLM1010 <1>" }], bomHeader: ["Item", "Name", "Material"],
+    bom: [bomRow("1", { isAssembly: true, qty: 2, name: "SHT0000" }), bomRow("1.1", { qty: 3, name: "Hood plate", material: "- None -" }),
+      bomRow("1.2", { qty: 4, partNumber: "WCP-0914", name: "Hex Shaft" }), bomRow("2", { name: "CLM1010", material: "Aluminum - 6061" })] };
+  const done = finishStudy(study, { excluded: ["CLM1010"] });
+  assert.deepEqual(done.bom.map((r) => [r.source, r.pieces, Boolean(r.offRobot)]), [["team", 2, false], ["team", 6, false], ["cots", 8, false], ["team", 1, true]]);
+  assert.equal(done.bom[2].origin, "vendor-number");
+  assert.deepEqual(done.sourcing.parts.team, { rows: 1, qty: 6 });
+  assert.ok(done.caveats.some((c) => c.kind === "team parts without material"));
+  assert.ok(!done.caveats.some((c) => c.where === "CLM1010 <1>"), "excluded instances raise no loose-part caveat");
+});
+
+test("isOwnDocument accepts documents in our registry only", () => {
+  const reg = { robots: { "test-robot": { did: "885c29fec12d2f9c8cd0f9b3" } }, scratch: { did: "a".repeat(24) } };
+  assert.ok(isOwnDocument("https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/497cc439f630af5eb7bcc353", reg));
+  assert.ok(isOwnDocument(`https://cad.onshape.com/documents/${"a".repeat(24)}/w/${"b".repeat(24)}`, reg));
+  assert.ok(!isOwnDocument("https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/w/" + "c".repeat(24), reg));
+  assert.ok(!isOwnDocument("https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/x", null));
+});
+
+test("featureListIncomplete finds empty and virtualised (cut short) feature lists", () => {
+  assert.equal(featureListIncomplete([]), true);
+  assert.equal(featureListIncomplete(["Sketch 1", "Extrude 1", "Parts (2)", "Plate", "Spacer"]), false);
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (45)", "1A01"]), true);
+  assert.equal(featureListIncomplete(["Sketch 1", "Extrude 1"]), false, "no parts folder: nothing to compare");
+  assert.equal(featureListIncomplete(["Parts (0)"]), true, "read before the studio regenerated");
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (1)", "Plate", "Extrude 9", "Extrude 10", "Sketch 11", "Fillet 12"]), true,
+    "feature rows after the parts folder");
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (4)", "Tube", "Plate", "Spacer"]), false, "a repeated part name reads once");
+});
+
+test("markOffRobot leaves out a child hidden inside a visible subassembly, with its subtree", () => {
+  const row = (item, name, depth) => ({ item, name, depth, qty: 1, isAssembly: false });
+  const rows = [row("1", "SHT0000", 0), row("1.1", "SHT1000 Shooter", 1), row("1.1.1", "Kraken X44", 2), row("1.2", "DTN4481", 1),
+    row("1.2.1", "Limelight 4 Camera", 2), row("2", "SHT1100", 0), row("2.1", "DTN4481", 1)];
+  const out = markOffRobot(rows, [{ name: "SHT0000 <1>" }, { name: "SHT1100 <1>" }], {
+    nested: [{ parent: "SHT0000 <1>", name: "DTN4481 <1>", hidden: true }, { parent: "SHT0000 <1>", name: "SHT1000 Shooter <1>" }] });
+  assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.2", "1.2.1"]);
+  assert.deepEqual(markOffRobot(rows, [], { useHidden: false, nested: [{ parent: "SHT0000 <1>", name: "DTN4481 <1>", hidden: true }] })
+    .filter((r) => r.offRobot), [], "only with --hidden-off-robot");
 });
