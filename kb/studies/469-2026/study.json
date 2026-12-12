@@ -446,6 +446,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -462,6 +463,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 10,
    "group": "SHT0000",
    "family": "steel",
@@ -480,6 +482,7 @@
    "mass": "0.02 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -498,6 +501,7 @@
    "mass": "0.53 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "origin": "vendor-number"
@@ -515,6 +519,7 @@
    "mass": "0.031 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "PETG",
@@ -533,6 +538,7 @@
    "mass": "0.75 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 5,
    "group": "SHT0000",
    "family": "not a material",
@@ -551,6 +557,7 @@
    "mass": "0.07 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -569,6 +576,7 @@
    "mass": "0.023 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -587,6 +595,7 @@
    "mass": "0.033 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -605,6 +614,7 @@
    "mass": "0.028 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -623,6 +633,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "steel",
@@ -641,6 +652,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -659,6 +671,7 @@
    "mass": "0.009 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 9,
    "group": "SHT0000",
    "family": "steel",
@@ -677,6 +690,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "PETG",
@@ -695,6 +709,7 @@
    "mass": "0.054 lb",
    "appearance": "rgb(51, 51, 51)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "neoprene",
@@ -713,6 +728,7 @@
    "mass": "0.04 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "steel",
@@ -731,6 +747,7 @@
    "mass": "0.108 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -749,6 +766,7 @@
    "mass": "0.076 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -767,6 +785,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "PETG",
@@ -785,6 +804,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -803,6 +823,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 5,
    "group": "SHT0000",
    "family": "PETG",
@@ -821,6 +842,7 @@
    "mass": "0.009 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -839,6 +861,7 @@
    "mass": "0.198 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -857,6 +880,7 @@
    "mass": "0.079 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -875,6 +899,7 @@
    "mass": "0.065 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -893,6 +918,7 @@
    "mass": "0.025 lb",
    "appearance": "rgb(51, 51, 51)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "neoprene",
@@ -911,6 +937,7 @@
    "mass": "0.003 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -929,6 +956,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -947,6 +975,7 @@
    "mass": "0.02 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -965,6 +994,7 @@
    "mass": "0.026 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -983,6 +1013,7 @@
    "mass": "1.543 lb",
    "appearance": "rgb(246, 214, 129)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "brass",
@@ -1001,6 +1032,7 @@
    "mass": "0.018 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1019,6 +1051,7 @@
    "mass": "0.07 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1037,6 +1070,7 @@
    "mass": "0.037 lb",
    "appearance": "rgb(51, 51, 51)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "neoprene",
@@ -1055,6 +1089,7 @@
    "mass": "0.016 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1073,6 +1108,7 @@
    "mass": "0.023 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -1091,6 +1127,7 @@
    "mass": "0.133 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1109,6 +1146,7 @@
    "mass": "0.027 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1127,6 +1165,7 @@
    "mass": "0.011 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1145,6 +1184,7 @@
    "mass": "0.192 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1163,6 +1203,7 @@
    "mass": "0.192 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1181,6 +1222,7 @@
    "mass": "0.023 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -1199,6 +1241,7 @@
    "mass": "0.133 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1217,6 +1260,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1235,6 +1279,7 @@
    "mass": "0.018 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1253,6 +1298,7 @@
    "mass": "0.039 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -1271,6 +1317,7 @@
    "mass": "0.135 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1289,6 +1336,7 @@
    "mass": "0.123 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1307,6 +1355,7 @@
    "mass": "0.026 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1325,6 +1374,7 @@
    "mass": "0.033 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1343,6 +1393,7 @@
    "mass": "0.06 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1361,6 +1412,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1379,6 +1431,7 @@
    "mass": "0.031 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "steel",
@@ -1397,6 +1450,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1415,6 +1469,7 @@
    "mass": "0.061 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1433,6 +1488,7 @@
    "mass": "0.062 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1451,6 +1507,7 @@
    "mass": "0.045 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -1469,6 +1526,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "PETG",
@@ -1487,6 +1545,7 @@
    "mass": "0.006 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1505,6 +1564,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1523,6 +1583,7 @@
    "mass": "0.008 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1541,6 +1602,7 @@
    "mass": "0.04 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "steel",
@@ -1559,6 +1621,7 @@
    "mass": "0 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "PETG",
@@ -1577,6 +1640,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1595,6 +1659,7 @@
    "mass": "0.017 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1613,6 +1678,7 @@
    "mass": "0.019 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1631,6 +1697,7 @@
    "mass": "0.573 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1649,6 +1716,7 @@
    "mass": "0.595 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1667,6 +1735,7 @@
    "mass": "0.23 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1685,6 +1754,7 @@
    "mass": "0.021 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -1703,6 +1773,7 @@
    "mass": "0.021 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1721,6 +1792,7 @@
    "mass": "0.011 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 6,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1739,6 +1811,7 @@
    "mass": "0.021 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1757,6 +1830,7 @@
    "mass": "0.044 lb",
    "appearance": "rgb(77, 77, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1775,6 +1849,7 @@
    "mass": "0.038 lb",
    "appearance": "rgb(77, 77, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -1793,6 +1868,7 @@
    "mass": "0.3 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "origin": "other"
@@ -1810,6 +1886,7 @@
    "mass": "0.052 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -1828,6 +1905,7 @@
    "mass": "No value",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "process": "unknown"
@@ -2920,6 +2998,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -2936,6 +3015,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -2953,6 +3033,7 @@
    "mass": "0.3 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "origin": "other"
@@ -3911,6 +3992,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -3927,6 +4009,7 @@
    "mass": "0.201 lb",
    "appearance": "Default",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -3945,6 +4028,7 @@
    "mass": "0.006 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -3963,6 +4047,7 @@
    "mass": "0.143 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -3981,6 +4066,7 @@
    "mass": "0.006 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 13,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -3999,6 +4085,7 @@
    "mass": "0.024 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4017,6 +4104,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 5,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4035,6 +4123,7 @@
    "mass": "0.008 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4053,6 +4142,7 @@
    "mass": "0.014 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -4071,6 +4161,7 @@
    "mass": "0.016 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -4089,6 +4180,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4107,6 +4199,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4125,6 +4218,7 @@
    "mass": "0.28 lb",
    "appearance": "rgb(204, 204, 204)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4143,6 +4237,7 @@
    "mass": "0.171 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4161,6 +4256,7 @@
    "mass": "0.733 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4179,6 +4275,7 @@
    "mass": "0.032 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4197,6 +4294,7 @@
    "mass": "1.2 lb",
    "appearance": "N/A",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -4213,6 +4311,7 @@
    "mass": "1.2 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "origin": "vendor-number"
@@ -4230,6 +4329,7 @@
    "mass": "0.026 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4248,6 +4348,7 @@
    "mass": "0.01 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "steel",
@@ -4266,6 +4367,7 @@
    "mass": "0.03 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -4284,6 +4386,7 @@
    "mass": "0.011 lb",
    "appearance": "rgb(225, 231, 236)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4302,6 +4405,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 6,
    "group": "SHT0000",
    "family": "steel",
@@ -4320,6 +4424,7 @@
    "mass": "0.009 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 9,
    "group": "SHT0000",
    "family": "steel",
@@ -4338,6 +4443,7 @@
    "mass": "0.115 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4356,6 +4462,7 @@
    "mass": "0.072 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4374,6 +4481,7 @@
    "mass": "0.078 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4392,6 +4500,7 @@
    "mass": "0.07 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4410,6 +4519,7 @@
    "mass": "0.143 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4428,6 +4538,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4446,6 +4557,7 @@
    "mass": "0.146 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4464,6 +4576,7 @@
    "mass": "0.038 lb",
    "appearance": "rgba(67, 72, 77, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4482,6 +4595,7 @@
    "mass": "0.055 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4500,6 +4614,7 @@
    "mass": "0.028 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4518,6 +4633,7 @@
    "mass": "0.525 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4536,6 +4652,7 @@
    "mass": "0.003 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4554,6 +4671,7 @@
    "mass": "0.067 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4572,6 +4690,7 @@
    "mass": "0.036 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4590,6 +4709,7 @@
    "mass": "0.02 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -4608,6 +4728,7 @@
    "mass": "0.012 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -4626,6 +4747,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -4644,6 +4766,7 @@
    "mass": "0.04 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "steel",
@@ -4662,6 +4785,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -4679,6 +4803,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -4696,6 +4821,7 @@
    "mass": "0.372 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4714,6 +4840,7 @@
    "mass": "0.325 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4732,6 +4859,7 @@
    "mass": "0.087 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4750,6 +4878,7 @@
    "mass": "0.098 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4768,6 +4897,7 @@
    "mass": "0.123 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4786,6 +4916,7 @@
    "mass": "0.132 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4804,6 +4935,7 @@
    "mass": "0.12 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4822,6 +4954,7 @@
    "mass": "0.132 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4840,6 +4973,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "process": "unknown"
@@ -4857,6 +4991,7 @@
    "mass": "0.049 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4875,6 +5010,7 @@
    "mass": "0 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "team",
+   "offRobot": true,
    "pieces": 6,
    "group": "SHT0000",
    "family": "printed (plastic not given)",
@@ -4893,6 +5029,7 @@
    "mass": "0.082 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4911,6 +5048,7 @@
    "mass": "0.057 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4929,6 +5067,7 @@
    "mass": "0.09 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -4947,6 +5086,7 @@
    "mass": "0.101 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -4965,6 +5105,7 @@
    "mass": "No value",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -4982,6 +5123,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "7075 aluminium",
@@ -5000,6 +5142,7 @@
    "mass": "0.664 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -5018,6 +5161,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5035,6 +5179,7 @@
    "mass": "0.007 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 7,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -5053,6 +5198,7 @@
    "mass": "0.027 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -5071,6 +5217,7 @@
    "mass": "0.015 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "SHT0000",
    "family": "stainless steel",
@@ -5089,6 +5236,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5106,6 +5254,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5123,6 +5272,7 @@
    "mass": "6.012 lb",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -5139,6 +5289,7 @@
    "mass": "1.076 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "PETG",
@@ -5157,6 +5308,7 @@
    "mass": "1.234 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 4,
    "group": "SHT0000",
    "family": "PETG",
@@ -5175,6 +5327,7 @@
    "mass": "0.93 lb",
    "appearance": "rgba(77, 74, 67, 0.69)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "polycarbonate",
@@ -5193,6 +5346,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000"
   },
@@ -5209,6 +5363,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5226,6 +5381,7 @@
    "mass": "0.3 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "origin": "other"
@@ -5243,6 +5399,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5260,6 +5417,7 @@
    "mass": "0.098 lb",
    "appearance": "rgb(234, 234, 234)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -5278,6 +5436,7 @@
    "mass": "0.075 lb",
    "appearance": "rgb(230, 230, 230)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "family": "6061 aluminium",
@@ -5296,6 +5455,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -5313,6 +5473,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT0000",
    "process": "unknown"
@@ -6844,6 +7005,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -6860,6 +7022,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -6876,6 +7039,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -6892,6 +7056,7 @@
    "mass": "0.169 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -6910,6 +7075,7 @@
    "mass": "0.25 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "filled nylon",
@@ -6928,6 +7094,7 @@
    "mass": "0.417 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -6946,6 +7113,7 @@
    "mass": "0.026 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "INT0000",
    "family": "steel",
@@ -6964,6 +7132,7 @@
    "mass": "No value",
    "appearance": "rgb(76, 76, 76)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "origin": "vendor-number"
@@ -6981,6 +7150,7 @@
    "mass": "0.365 lb",
    "appearance": "rgb(0, 0, 0)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "carbon fibre",
@@ -6999,6 +7169,7 @@
    "mass": "0.052 lb",
    "appearance": "rgb(77, 77, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "filled nylon",
@@ -7017,6 +7188,7 @@
    "mass": "0.252 lb",
    "appearance": "rgb(10, 13, 15)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "carbon fibre",
@@ -7035,6 +7207,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 77, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "process": "unknown"
@@ -7052,6 +7225,7 @@
    "mass": "0.065 lb",
    "appearance": "rgb(234, 234, 234)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7070,6 +7244,7 @@
    "mass": "0.044 lb",
    "appearance": "rgb(230, 230, 230)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7088,6 +7263,7 @@
    "mass": "0.078 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7106,6 +7282,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 3,
    "group": "INT0000",
    "family": "steel",
@@ -7124,6 +7301,7 @@
    "mass": "0.034 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "filled nylon",
@@ -7142,6 +7320,7 @@
    "mass": "1.941 lb",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -7158,6 +7337,7 @@
    "mass": "0.131 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7176,6 +7356,7 @@
    "mass": "0.036 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PLA",
@@ -7194,6 +7375,7 @@
    "mass": "0 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "team",
+   "offRobot": true,
    "pieces": 5,
    "group": "INT0000",
    "family": "printed (plastic not given)",
@@ -7212,6 +7394,7 @@
    "mass": "0.044 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7230,6 +7413,7 @@
    "mass": "0 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7248,6 +7432,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7266,6 +7451,7 @@
    "mass": "0.006 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7284,6 +7470,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7302,6 +7489,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7320,6 +7508,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "steel",
@@ -7338,6 +7527,7 @@
    "mass": "1.2 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "origin": "vendor-number"
@@ -7355,6 +7545,7 @@
    "mass": "0.018 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7373,6 +7564,7 @@
    "mass": "0.4 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7391,6 +7583,7 @@
    "mass": "2.804 lb",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -7407,6 +7600,7 @@
    "mass": "0.57 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7425,6 +7619,7 @@
    "mass": "0.028 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7443,6 +7638,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "PETG",
@@ -7461,6 +7657,7 @@
    "mass": "0.03 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7479,6 +7676,7 @@
    "mass": "0 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "team",
+   "offRobot": true,
    "pieces": 6,
    "group": "INT0000",
    "family": "printed (plastic not given)",
@@ -7497,6 +7695,7 @@
    "mass": "0.081 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7515,6 +7714,7 @@
    "mass": "0.018 lb",
    "appearance": "rgb(222, 211, 181)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7533,6 +7733,7 @@
    "mass": "0.05 lb",
    "appearance": "rgb(198, 198, 198)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 4,
    "group": "INT0000",
    "family": "steel",
@@ -7551,6 +7752,7 @@
    "mass": "0.041 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7569,6 +7771,7 @@
    "mass": "0.026 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "steel",
@@ -7587,6 +7790,7 @@
    "mass": "1.2 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "origin": "vendor-number"
@@ -7604,6 +7808,7 @@
    "mass": "0.064 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "steel",
@@ -7622,6 +7827,7 @@
    "mass": "0.063 lb",
    "appearance": "rgb(64, 64, 64)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "origin": "vendor-number"
@@ -7639,6 +7845,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7657,6 +7864,7 @@
    "mass": "0.284 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -7675,6 +7883,7 @@
    "mass": "0.021 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "7075 aluminium",
@@ -7693,6 +7902,7 @@
    "mass": "0.012 lb",
    "appearance": "rgb(255, 198, 168)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "bronze",
@@ -7711,6 +7921,7 @@
    "mass": "0.008 lb",
    "appearance": "rgb(235, 205, 166)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "bronze",
@@ -7729,6 +7940,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7747,6 +7959,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7765,6 +7978,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7783,6 +7997,7 @@
    "mass": "0.001 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7801,6 +8016,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -7819,6 +8035,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "steel",
@@ -7837,6 +8054,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "steel",
@@ -7855,6 +8073,7 @@
    "mass": "0.376 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -7873,6 +8092,7 @@
    "mass": "0.379 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -7891,6 +8111,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -7907,6 +8128,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -7923,6 +8145,7 @@
    "mass": "0.968 lb",
    "appearance": "rgba(215, 215, 215, 0.15)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -7944,6 +8167,7 @@
    "mass": "0.57 lb",
    "appearance": "rgba(234, 234, 234, 0.15)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -7965,6 +8189,7 @@
    "mass": "0.629 lb",
    "appearance": "rgba(234, 234, 234, 0.33)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -7986,6 +8211,7 @@
    "mass": "0.409 lb",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -8002,6 +8228,7 @@
    "mass": "0.109 lb",
    "appearance": "rgb(77, 77, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "PETG",
@@ -8020,6 +8247,7 @@
    "mass": "0.3 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "origin": "other"
@@ -8037,6 +8265,7 @@
    "mass": "0.878 lb",
    "appearance": "rgba(234, 234, 234, 0.33)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -8055,6 +8284,7 @@
    "mass": "0.011 lb",
    "appearance": "rgb(197, 197, 197)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 10,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8073,6 +8303,7 @@
    "mass": "0.028 lb",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 6,
    "group": "INT0000",
    "family": "filled nylon",
@@ -8091,6 +8322,7 @@
    "mass": "0.009 lb",
    "appearance": "rgb(165, 165, 165)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8109,6 +8341,7 @@
    "mass": "No value",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 4,
    "group": "INT0000",
    "process": "unknown"
@@ -8126,6 +8359,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -8142,6 +8376,7 @@
    "mass": "0.944 lb",
    "appearance": "rgba(234, 234, 234, 0.33)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -8160,6 +8395,7 @@
    "mass": "0.067 lb",
    "appearance": "rgb(165, 165, 165)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8178,6 +8414,7 @@
    "mass": "0.846 lb",
    "appearance": "rgba(234, 234, 234, 0.33)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "polycarbonate",
@@ -8196,6 +8433,7 @@
    "mass": "0.079 lb",
    "appearance": "rgb(127, 127, 127)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8214,6 +8452,7 @@
    "mass": "0.296 lb",
    "appearance": "Default",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8232,6 +8471,7 @@
    "mass": "0.081 lb",
    "appearance": "rgb(165, 165, 165)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "aluminium (alloy not given)",
@@ -8250,6 +8490,7 @@
    "mass": "0.072 lb",
    "appearance": "rgb(165, 165, 165)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "aluminium (alloy not given)",
@@ -8268,6 +8509,7 @@
    "mass": "0.072 lb",
    "appearance": "rgb(165, 165, 165)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8286,6 +8528,7 @@
    "mass": "0.345 lb",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000"
   },
@@ -8302,6 +8545,7 @@
    "mass": "0.146 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "filled nylon",
@@ -8320,6 +8564,7 @@
    "mass": "0.005 lb",
    "appearance": "rgb(234, 234, 234)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "aluminium (alloy not given)",
@@ -8338,6 +8583,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 6,
    "group": "INT0000",
    "family": "steel",
@@ -8356,6 +8602,7 @@
    "mass": "0.008 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "steel",
@@ -8374,6 +8621,7 @@
    "mass": "0.004 lb",
    "appearance": "rgb(246, 214, 129)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "brass",
@@ -8392,6 +8640,7 @@
    "mass": "0.151 lb",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "INT0000",
    "family": "filled nylon",
@@ -8410,6 +8659,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000"
   },
@@ -8426,6 +8676,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8443,6 +8694,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8460,6 +8712,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8477,6 +8730,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8494,6 +8748,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8511,6 +8766,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8528,6 +8784,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8545,6 +8802,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8562,6 +8820,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8579,6 +8838,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8596,6 +8856,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8613,6 +8874,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8630,6 +8892,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "origin": "mcmaster"
@@ -8647,6 +8910,7 @@
    "mass": "No value",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "process": "unknown"
@@ -8664,6 +8928,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "family": "steel",
@@ -8682,6 +8947,7 @@
    "mass": "No value",
    "appearance": "rgb(67, 72, 77)",
    "source": "team",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "process": "unknown"
@@ -8699,6 +8965,7 @@
    "mass": "0.003 lb",
    "appearance": "Default",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "family": "stainless steel",
@@ -8717,6 +8984,7 @@
    "mass": "0.002 lb",
    "appearance": "rgb(154, 165, 175)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "family": "stainless steel",
@@ -8735,6 +9003,7 @@
    "mass": "No value",
    "appearance": "Default",
    "source": "team",
+   "offRobot": true,
    "pieces": 8,
    "group": "INT0000",
    "process": "unknown"
@@ -8752,6 +9021,7 @@
    "mass": "0.022 lb",
    "appearance": "rgb(207, 219, 229)",
    "source": "team",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -8770,6 +9040,7 @@
    "mass": "0.011 lb",
    "appearance": "rgb(197, 197, 197)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 2,
    "group": "INT0000",
    "family": "6061 aluminium",
@@ -13558,6 +13829,7 @@
    "mass": "No value",
    "appearance": "N/A",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT4000_V2"
   },
@@ -13574,6 +13846,7 @@
    "mass": "No value",
    "appearance": "rgb(77, 74, 67)",
    "source": "team",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT4000_V2",
    "process": "unknown"
@@ -13591,6 +13864,7 @@
    "mass": "0.3 lb",
    "appearance": "rgb(55, 55, 55)",
    "source": "cots",
+   "offRobot": true,
    "pieces": 1,
    "group": "SHT4000_V2",
    "origin": "other"
@@ -17791,18 +18065,18 @@
   "materialColumn": true,
   "countedAs": "pieces",
   "assemblies": {
-   "cots": 6,
-   "team": 47,
+   "cots": 5,
+   "team": 30,
    "unknown": 0
   },
   "parts": {
    "cots": {
-    "rows": 416,
-    "qty": 1157
+    "rows": 291,
+    "qty": 756
    },
    "team": {
-    "rows": 453,
-    "qty": 603
+    "rows": 322,
+    "qty": 403
    },
    "unknown": {
     "rows": 0,
@@ -17811,117 +18085,113 @@
   },
   "materials": {
    "cots": {
-    "Alloy Steel": 171,
-    "Aluminum - 7075": 118,
-    "(none)": 223,
-    "Corgi": 11,
-    "Aluminum - 6061": 207,
-    "Carbon Steel": 67,
-    "Steel": 56,
-    "Neoprene": 28,
-    "Stainless Steel": 233,
+    "Alloy Steel": 131,
+    "Stainless Steel": 152,
+    "Aluminum - 6061": 153,
+    "Carbon Steel": 36,
+    "(none)": 106,
+    "Aluminum - 7075": 70,
+    "Steel": 38,
+    "Corgi": 6,
+    "Neoprene": 25,
     "Polycarbonate": 2,
     "SDS MK5 Components": 12,
-    "Oil Impregnated Bronze": 2,
-    "Bronze": 2,
-    "Brass": 2,
     "N/A": 22,
+    "Oil Impregnated Bronze": 1,
+    "Bronze": 1,
     "6061-T6 Aluminum": 1
    },
    "team": {
-    "PETG": 128,
-    "Aluminum - 6061": 168,
-    "Brass": 2,
-    "Polycarbonate": 49,
-    "3D Printed PETG": 7,
-    "(none)": 115,
-    "Aluminum - 7075": 6,
-    "3D Printed PLA": 10,
+    "Aluminum - 7075": 5,
+    "Aluminum - 6061": 136,
+    "PETG": 69,
+    "Polycarbonate": 29,
+    "(none)": 68,
+    "3D Printed PLA": 9,
     "Silicone Rubber": 2,
-    "3D Printed": 58,
-    "Steel": 1,
+    "3D Printed": 41,
     "6061-T6": 3,
+    "3D Printed PETG": 4,
     "HDPE (High-Density Polyethylene)": 2,
     "Birch": 5,
     "Foam Factory XPE": 1,
     "Aluminum - 5052": 4,
-    "Glass-filled nylon (35%)": 15,
-    "Carbon fiber epoxy (61%)": 6,
-    "Aluminum": 8,
+    "Carbon fiber epoxy (61%)": 4,
     "Nylon": 4,
+    "Brass": 1,
     "Acetal (Delrin)": 8,
-    "7075 Aluminum": 1
+    "7075 Aluminum": 1,
+    "Glass-filled nylon (35%)": 3,
+    "Aluminum": 4
    },
    "unknown": {}
   },
   "families": {
    "cots": {
-    "steel": 294,
-    "7075 aluminium": 118,
-    "(none)": 245,
-    "not a material": 23,
-    "6061 aluminium": 208,
-    "neoprene": 28,
-    "stainless steel": 233,
+    "steel": 205,
+    "stainless steel": 152,
+    "6061 aluminium": 154,
+    "(none)": 128,
+    "7075 aluminium": 70,
+    "not a material": 18,
+    "neoprene": 25,
     "polycarbonate": 2,
-    "bronze": 4,
-    "brass": 2
+    "bronze": 2
    },
    "team": {
-    "PETG": 135,
-    "6061 aluminium": 171,
-    "brass": 2,
-    "polycarbonate": 49,
-    "(none)": 115,
-    "7075 aluminium": 7,
-    "PLA": 10,
+    "7075 aluminium": 6,
+    "6061 aluminium": 139,
+    "PETG": 73,
+    "polycarbonate": 29,
+    "(none)": 68,
+    "PLA": 9,
     "silicone": 2,
-    "printed (plastic not given)": 58,
-    "steel": 1,
+    "printed (plastic not given)": 41,
     "polyethylene (HDPE/UHMW)": 2,
     "wood": 5,
     "foam": 1,
     "5052 aluminium": 4,
-    "filled nylon": 15,
-    "carbon fibre": 6,
-    "aluminium (alloy not given)": 8,
+    "carbon fibre": 4,
     "nylon": 4,
-    "acetal (Delrin)": 8
+    "brass": 1,
+    "acetal (Delrin)": 8,
+    "filled nylon": 3,
+    "aluminium (alloy not given)": 4
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 82,
-  "offRobotRows": 54,
+  "teamPartsWithoutMaterial": 63,
+  "offRobotRows": 328,
   "materialSpellings": {
-   "PETG": [
-    "PETG",
-    "3D Printed PETG"
+   "7075 aluminium": [
+    "Aluminum - 7075",
+    "7075 Aluminum"
    ],
    "6061 aluminium": [
     "Aluminum - 6061",
     "6061-T6"
    ],
-   "7075 aluminium": [
-    "Aluminum - 7075",
-    "7075 Aluminum"
+   "PETG": [
+    "PETG",
+    "3D Printed PETG"
    ]
   },
   "nonMaterials": [],
   "processes": {
-   "printed": 203,
-   "router-cut plate": 246,
-   "machined": 3,
-   "unknown": 136,
+   "router-cut plate": 187,
+   "printed": 123,
+   "unknown": 77,
    "soft goods": 6,
    "bent sheet": 4,
-   "cut tube": 5
+   "cut tube": 5,
+   "machined": 1
   },
   "origins": {
-   "other": 150,
-   "vendor-number": 582,
-   "generated": 30,
-   "onshape-standard": 233,
-   "mcmaster": 156,
+   "vendor-number": 411,
+   "onshape-standard": 152,
+   "mcmaster": 50,
+   "other": 110,
+   "generated": 27,
    "vendor-step": 6
   }
  },
@@ -28508,61 +28778,33 @@
     ]
    },
    {
-    "name": "DTN4004",
-    "groups": [
-     "SHT0000",
-     "SHT4000_V2"
-    ]
-   },
-   {
     "name": "DTN3339",
     "groups": [
      "SHT0000",
      "SHT4000_V2",
      "(top level)"
     ]
-   },
-   {
-    "name": "INT_1000",
-    "groups": [
-     "INT0000",
-     "(top level)"
-    ]
    }
   ],
-  "versions": [
-   {
-    "name": "SHT4000_V2",
-    "alsoShown": [
-     "SHT4000 Indexer"
-    ]
-   }
-  ]
+  "versions": []
  },
  "hardware": {
   "total": {
-   "retainers": 18,
-   "screws": 324,
-   "standoffs and spacers": 168,
-   "nuts": 52,
-   "washers": 19
+   "screws": 228,
+   "standoffs and spacers": 125,
+   "nuts": 27,
+   "retainers": 14,
+   "washers": 3
   },
   "bySubsystem": {
    "SHT0000": {
-    "retainers": 4,
-    "screws": 154,
-    "standoffs and spacers": 46,
-    "nuts": 15
+    "screws": 70,
+    "standoffs and spacers": 14,
+    "nuts": 10
    },
    "469_2026A_DTN_0000": {
     "standoffs and spacers": 14,
     "screws": 28
-   },
-   "INT0000": {
-    "standoffs and spacers": 11,
-    "washers": 16,
-    "screws": 12,
-    "nuts": 20
    },
    "SHT4000_V2": {
     "retainers": 5,
@@ -28585,26 +28827,26 @@
     "screws": 3
    }
   },
-  "hardwarePieces": 581,
-  "partPieces": 1760,
-  "share": 0.33
+  "hardwarePieces": 397,
+  "partPieces": 1159,
+  "share": 0.34
  },
  "numbering": {
   "patterns": [
    {
     "pattern": "letters+digits (SHT1101A, INT_MK2_1100-C)",
-    "count": 353,
+    "count": 230,
     "examples": [
      "SHT0000",
-     "SHT1000 Shooter",
-     "SHT1014G",
-     "SHT1014A",
-     "SHT1014B"
+     "SHT2000 Turret",
+     "SHT2001",
+     "SHT2002",
+     "SHT2003A"
     ]
    },
    {
     "pattern": "generic (Part 3, Part Studio 2)",
-    "count": 72,
+    "count": 65,
     "examples": [
      "Part 2",
      "Part 1",
@@ -28614,22 +28856,21 @@
     ]
    }
   ],
-  "coverage": 0.71,
-  "generic": 72,
-  "teamRows": 500
+  "coverage": 0.65,
+  "generic": 65,
+  "teamRows": 352
  },
  "mass": {
-  "totalKg": 86.01,
-  "totalLb": 189.63,
-  "rowsWithoutMass": 110,
+  "totalKg": 66.55,
+  "totalLb": 146.72,
+  "rowsWithoutMass": 77,
   "batteryLb": 12.89,
   "bumpersLb": 0,
-  "robotLb": 176.74,
+  "robotLb": 133.83,
   "bySubsystemKg": {
-   "SHT0000": 21.65,
+   "SHT0000": 8.78,
    "469_2026A_DTN_0000": 27.23,
-   "INT0000": 6.46,
-   "SHT4000_V2": 16.35,
+   "SHT4000_V2": 16.22,
    "SHT1100": 5.59,
    "DTN3339": 0.11,
    "Hopper": 2.61,
@@ -28674,52 +28915,45 @@
   ]
  },
  "appearance": {
-  "PETG": {
-   "dark grey": 135
+  "7075 aluminium": {
+   "light grey": 3,
+   "dark grey": 3
   },
   "6061 aluminium": {
-   "light grey": 145,
-   "dark grey": 11,
+   "light grey": 123,
    "black": 6,
-   "grey": 4,
-   "Default": 5
+   "Default": 4,
+   "dark grey": 6
   },
-  "brass": {
-   "light orange": 2
+  "PETG": {
+   "dark grey": 73
   },
   "polycarbonate": {
-   "translucent dark grey": 21,
-   "dark grey": 5,
-   "translucent light grey": 21,
+   "translucent dark grey": 10,
+   "translucent light grey": 15,
    "translucent grey": 1,
+   "dark grey": 2,
    "translucent green": 1
   },
   "(no material)": {
-   "light grey": 18,
-   "translucent dark grey": 3,
-   "dark grey": 58,
+   "translucent dark grey": 2,
+   "dark grey": 22,
+   "light grey": 16,
    "white": 12,
-   "Default": 13,
    "black": 1,
    "translucent grey": 2,
+   "Default": 5,
    "grey": 8
-  },
-  "7075 aluminium": {
-   "light grey": 4,
-   "dark grey": 3
   },
   "PLA": {
    "grey": 3,
-   "dark grey": 7
+   "dark grey": 6
   },
   "silicone": {
    "dark grey": 2
   },
   "printed (plastic not given)": {
-   "dark grey": 58
-  },
-  "steel": {
-   "Default": 1
+   "dark grey": 41
   },
   "polyethylene (HDPE/UHMW)": {
    "light grey": 1,
@@ -28734,24 +28968,26 @@
   "5052 aluminium": {
    "light grey": 4
   },
-  "filled nylon": {
-   "dark grey": 15
-  },
   "carbon fibre": {
-   "black": 5,
+   "black": 3,
    "dark grey": 1
-  },
-  "aluminium (alloy not given)": {
-   "grey": 2,
-   "light grey": 4,
-   "dark grey": 2
   },
   "nylon": {
    "dark grey": 2,
    "black": 2
   },
+  "brass": {
+   "light orange": 1
+  },
   "acetal (Delrin)": {
    "Default": 8
+  },
+  "filled nylon": {
+   "dark grey": 3
+  },
+  "aluminium (alloy not given)": {
+   "dark grey": 2,
+   "light grey": 2
   }
  },
  "counts": {
@@ -28772,27 +29008,9 @@
   },
   {
    "kind": "duplicate subassembly",
-   "where": "DTN4004",
-   "detail": "appears in SHT0000, SHT4000_V2; BOM counts include every copy",
-   "ask": "Which copy of DTN4004 is the real one?"
-  },
-  {
-   "kind": "duplicate subassembly",
    "where": "DTN3339",
    "detail": "appears in SHT0000, SHT4000_V2, (top level); BOM counts include every copy",
    "ask": "Which copy of DTN3339 is the real one?"
-  },
-  {
-   "kind": "duplicate subassembly",
-   "where": "INT_1000",
-   "detail": "appears in INT0000, (top level); BOM counts include every copy",
-   "ask": "Which copy of INT_1000 is the real one?"
-  },
-  {
-   "kind": "two versions shown",
-   "where": "SHT4000_V2",
-   "detail": "shown beside SHT4000 Indexer",
-   "ask": "Was SHT4000_V2 built instead of SHT4000 Indexer, or both?"
   },
   {
    "kind": "generic name",
@@ -28817,12 +29035,6 @@
    "where": "Part 4 <1>",
    "detail": "a part placed straight into the robot assembly; see its context shot",
    "ask": "What does Part 4 <1> do, and is it on the robot?"
-  },
-  {
-   "kind": "hidden at top level, shown inside",
-   "where": "SHT0000 › DTN4481 <1>",
-   "detail": "DTN4481 is hidden as a top-level instance but shown inside SHT0000, so the BOM still counts it",
-   "ask": "Is the DTN4481 inside SHT0000 on the robot?"
   },
   {
    "kind": "Part Studios named as old",
@@ -28856,7 +29068,7 @@
   },
   {
    "kind": "newer version available",
-   "where": "pinned to an older version: SHT0000 <1>, 469_2026A_DTN_0000 <1>, INT0000 <1>, SHT1100 <1>, DTN3339 <1>; containing older-version instances: SHT4000_V2 <1>, DTN3647 <1>, INT_1000 <1>, kevin shi <1>",
+   "where": "pinned to an older version: SHT0000 <1>, 469_2026A_DTN_0000 <1>, SHT1100 <1>, DTN3339 <1>; containing older-version instances: SHT4000_V2 <1>, DTN3647 <1>, INT_1000 <1>, kevin shi <1>",
    "detail": "linked documents moved on after these were inserted; the newer versions may be what was built",
    "ask": "Which version was on the robot?"
   },
@@ -28891,45 +29103,21 @@
    "ask": null
   },
   {
-   "kind": "more motors than power channels",
-   "where": "BOM",
-   "detail": "30 motors counted; a PDP 2.0 has 24 channels and a REV PDH 23, so some are duplicates or not on the robot",
-   "ask": "Which motors were not on the robot?"
-  },
-  {
-   "kind": "possible two versions (same motors)",
-   "where": "SHT0000 › SHT1000 Shooter / SHT1100",
-   "detail": "both hold 5 Kraken X44; hiding top-level instances can't hide a superseded child",
-   "ask": "Were SHT1000 Shooter and SHT1100 both on the robot, or is one an older version?"
-  },
-  {
-   "kind": "possible two versions (same motors)",
-   "where": "INT0000 / INT_1000",
-   "detail": "both hold 2 Kraken X60; hiding top-level instances can't hide a superseded child",
-   "ask": "Were INT0000 and INT_1000 both on the robot, or is one an older version?"
-  },
-  {
    "kind": "cameras in the CAD",
-   "where": "SHT0000 5, INT0000 1, SHT4000_V2 3, DTN3339 1, DTN3647 3, kevin shi 1",
-   "detail": "14 cameras (9 Limelight 4, 5 Limelight 3G); CAD often keeps cameras that never ran, or mounts them twice",
-   "ask": "Did all 14 cameras run at competition?"
-  },
-  {
-   "kind": "BOM mass too high",
-   "where": "BOM",
-   "detail": "176.74 lb without battery and bumpers (189.63 lb in all): well over the weight limit, so duplicates or parts not on the robot are still in the BOM",
-   "ask": "Which subassemblies are not on the robot?"
+   "where": "SHT0000 2, SHT4000_V2 2, DTN3339 1, DTN3647 3, kevin shi 1",
+   "detail": "9 cameras (5 Limelight 3G, 4 Limelight 4); CAD often keeps cameras that never ran, or mounts them twice",
+   "ask": "Did all 9 cameras run at competition?"
   },
   {
    "kind": "team parts without material",
    "where": "BOM",
-   "detail": "82 team part rows have no material",
+   "detail": "63 team part rows have no material",
    "ask": null
   },
   {
    "kind": "material spelled several ways",
-   "where": "PETG",
-   "detail": "PETG | 3D Printed PETG",
+   "where": "7075 aluminium",
+   "detail": "Aluminum - 7075 | 7075 Aluminum",
    "ask": null
   },
   {
@@ -28940,14 +29128,14 @@
   },
   {
    "kind": "material spelled several ways",
-   "where": "7075 aluminium",
-   "detail": "Aluminum - 7075 | 7075 Aluminum",
+   "where": "PETG",
+   "detail": "PETG | 3D Printed PETG",
    "ask": null
   },
   {
    "kind": "printed parts without the plastic",
    "where": "BOM",
-   "detail": "58 printed team pieces say only \"3D printed\"",
+   "detail": "41 printed team pieces say only \"3D printed\"",
    "ask": null
   },
   {
@@ -28972,29 +29160,25 @@
  "bomReadAt": "2026-12-12T06:40:32.362Z",
  "electrics": {
   "motors": {
-   "Kraken X44": 17,
-   "Kraken X60": 13
+   "Kraken X60": 10,
+   "Kraken X44": 12
   },
   "cameras": {
-   "Limelight 4": 9,
-   "Limelight 3G": 5
+   "Limelight 3G": 5,
+   "Limelight 4": 4
   },
   "byGroup": {
    "SHT0000": {
-    "motors": 8,
-    "cameras": 5
+    "motors": 2,
+    "cameras": 2
    },
    "469_2026A_DTN_0000": {
     "motors": 8,
     "cameras": 0
    },
-   "INT0000": {
-    "motors": 2,
-    "cameras": 1
-   },
    "SHT4000_V2": {
     "motors": 5,
-    "cameras": 3
+    "cameras": 2
    },
    "SHT1100": {
     "motors": 5,
@@ -29017,20 +29201,9 @@
     "cameras": 1
    }
   },
-  "motorPieces": 30,
-  "cameraPieces": 14,
-  "sameMotorSets": [
-   {
-    "motors": "5 Kraken X44",
-    "a": "SHT0000 › SHT1000 Shooter",
-    "b": "SHT1100"
-   },
-   {
-    "motors": "2 Kraken X60",
-    "a": "INT0000",
-    "b": "INT_1000"
-   }
-  ]
+  "motorPieces": 22,
+  "cameraPieces": 9,
+  "sameMotorSets": []
  },
  "nestedInstances": [
   {

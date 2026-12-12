@@ -135,6 +135,7 @@ export function classifyBom(rows) {
  *  - groups named in `excluded`: instances the study notes label "excluded" (e.g. one the owner forgot to hide).
  *  Groups are matched on the BOM row's name, without the "<n>" instance suffix. */
 export function markOffRobot(rows, instances, { useHidden = true, excluded = [], nested = [] } = {}) {
+  // `excluded`: top-level names, or BOM paths "A › B", that the notes header labels excluded or superseded.
   const base = (n) => String(n ?? "").replace(/\s*<\d+>\s*$/, "").trim();
   const groups = new Map();
   for (const i of instances) {
@@ -142,7 +143,10 @@ export function markOffRobot(rows, instances, { useHidden = true, excluded = [],
     if (!groups.has(b)) groups.set(b, []);
     groups.get(b).push(i);
   }
-  const off = new Set(excluded.map(base));
+  // "Parent › Child › …" entries name a subassembly by its BOM path from the top (the owner's answer about something
+  // inside a visible subassembly: 469's SHT0000 › SHT1000 Shooter, an old shooter version).
+  const paths = excluded.filter((e) => e.includes(" › ")).map((e) => e.split(" › ").map(base));
+  const off = new Set(excluded.filter((e) => !e.includes(" › ")).map(base));
   if (useHidden) for (const [b, list] of groups) if (list.every((i) => i.hidden || i.suppressed)) off.add(b);
   // One level down (`nested`, read from the expanded instance tree): a child whose instances under that parent are
   // all hidden or suppressed is off the robot too, with everything below it.
@@ -154,10 +158,15 @@ export function markOffRobot(rows, instances, { useHidden = true, excluded = [],
   }
   const nestedOff = new Set(useHidden ? [...kids].filter(([, list]) => list.every((n) => n.hidden || n.suppressed)).map(([k]) => k) : []);
   let inOff = false, top = "", inNested = false;
+  const stack = [];
   return rows.map((row) => {
-    if (row.depth === 0) { inOff = off.has(base(row.name || row.description)); top = base(row.name || row.description); inNested = false; }
-    if (row.depth === 1) inNested = nestedOff.has(`${top}|${base(row.name || row.description)}`);
-    return inOff || (inNested && row.depth >= 1) ? { ...row, offRobot: true } : row;
+    const name = base(row.name || row.description);
+    if (row.depth === 0) { inOff = off.has(name); top = name; inNested = false; }
+    if (row.depth === 1) inNested = nestedOff.has(`${top}|${name}`);
+    stack.length = row.depth;
+    stack[row.depth] = name;
+    const onPath = paths.some((p) => p.length <= stack.length && p.every((n, i) => n === stack[i]));
+    return inOff || onPath || (inNested && row.depth >= 1) ? { ...row, offRobot: true } : row;
   });
 }
 
@@ -170,7 +179,7 @@ export function parseNotesHeader(text) {
 
 /** Instance names a study's notes label "excluded" (not on the real robot). */
 export function excludedInstances(header) {
-  return Object.entries(header?.instances ?? {}).filter(([, label]) => label === "excluded").map(([name]) => name);
+  return Object.entries(header?.instances ?? {}).filter(([, label]) => label === "excluded" || label === "superseded").map(([name]) => name);
 }
 
 /** Made-vs-bought and material counts for a classified BOM. Rows marked offRobot are left out and counted.

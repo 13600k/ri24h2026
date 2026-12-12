@@ -570,7 +570,15 @@ export function caveats(study) {
   }
   // One level down in the instance tree (`nestedInstances`): what the owner hid inside a subassembly, and copies shown
   // inside a subassembly of something hidden at the top level (469: DTN4481 hidden on its own, shown inside SHT0000).
-  const nested = (study.nestedInstances ?? []).filter((n) => !offNames.has(baseName(n.parent)));
+  // Children the owner already placed off the robot (excluded BOM paths: their depth-1 rows are offRobot) need no caveat.
+  const offChildren = new Set();
+  let topName = "";
+  for (const r of rows) {
+    if (r.depth === 0) topName = baseName(r.name || r.description);
+    if (r.depth === 1 && r.offRobot && !offNames.has(topName)) offChildren.add(`${topName}|${baseName(r.name || r.description)}`);
+  }
+  const nested = (study.nestedInstances ?? []).filter((n) => !offNames.has(baseName(n.parent)) &&
+    !offChildren.has(`${baseName(n.parent)}|${baseName(n.name)}`));
   const hiddenInside = nested.filter((n) => n.hidden);
   if (hiddenInside.length) {
     add("hidden inside a subassembly", hiddenInside.map((n) => `${baseName(n.parent)} › ${n.name}`).join(", "),

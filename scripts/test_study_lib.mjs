@@ -297,3 +297,12 @@ test("markOffRobot leaves out a child hidden inside a visible subassembly, with 
   assert.deepEqual(markOffRobot(rows, [], { useHidden: false, nested: [{ parent: "SHT0000 <1>", name: "DTN4481 <1>", hidden: true }] })
     .filter((r) => r.offRobot), [], "only with --hidden-off-robot");
 });
+
+test("markOffRobot takes excluded BOM paths for parts inside visible subassemblies (469 answers, 2026-12-12)", () => {
+  const row = (item, name, depth) => ({ item, name, depth, qty: 1, isAssembly: false });
+  const rows = [row("1", "SHT0000", 0), row("1.1", "SHT1000 Shooter", 1), row("1.1.1", "Kraken X44", 2), row("1.2", "SHT2000 Turret", 1),
+    row("1.2.1", "DTN4004", 2), row("1.2.1.1", "Limelight 4 Camera", 3), row("1.2.2", "DTN4002", 2), row("2", "INT0000", 0), row("2.1", "INT3000", 1)];
+  const out = markOffRobot(rows, [], { useHidden: false, excluded: ["INT0000", "SHT0000 › SHT1000 Shooter", "SHT0000 › SHT2000 Turret › DTN4004"] });
+  assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.1", "1.1.1", "1.2.1", "1.2.1.1", "2", "2.1"]);
+  assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded" } }), ["B", "C › D"]);
+});
