@@ -1,8 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "key": "4946-2026",
  "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
- "takenAt": "2026-12-11T20:25:26.009Z",
+ "hiddenOffRobot": false,
+ "takenAt": "2026-12-12T02:48:47.375Z",
  "tabs": [
   {
    "name": "Moto Moto",
@@ -12,12 +13,48 @@
  ],
  "mainAssembly": "Moto Moto",
  "instances": [
-  "Intake v3 <1>",
-  "GAv3 <1>",
-  "!V5.0 Assembly Main <1>",
-  "Drivetrain <1>",
-  "Upright Assembly <1>",
-  "Bumpers <1>"
+  {
+   "name": "Intake v3 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "linked": false
+  },
+  {
+   "name": "GAv3 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "linked": true
+  },
+  {
+   "name": "!V5.0 Assembly Main <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "linked": true
+  },
+  {
+   "name": "Drivetrain <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "linked": true
+  },
+  {
+   "name": "Upright Assembly <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": true,
+   "linked": true
+  },
+  {
+   "name": "Bumpers <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "linked": true
+  }
  ],
  "bom": [
   {
@@ -28,7 +65,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake v3",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.1",
@@ -38,7 +77,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake Gearboxs",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.1.1",
@@ -48,7 +89,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake inner plates",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.2",
@@ -58,7 +101,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake outer plates",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.3",
@@ -68,7 +113,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.1.4",
@@ -78,7 +125,9 @@
    "partNumber": "217-3214",
    "description": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.5",
@@ -88,7 +137,9 @@
    "partNumber": "WCP-0564",
    "description": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.1.6",
@@ -98,7 +149,9 @@
    "partNumber": "WCP-0563",
    "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.1.7",
@@ -108,7 +161,9 @@
    "partNumber": "",
    "description": "",
    "name": "55T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "1.1.8",
@@ -118,7 +173,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (29.438\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.9",
@@ -128,7 +185,9 @@
    "partNumber": "217-5470",
    "description": "32t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "32t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.10",
@@ -138,7 +197,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "1.1.11",
@@ -148,7 +209,9 @@
    "partNumber": "217-5476",
    "description": "62t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "62t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.12",
@@ -158,7 +221,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake motor plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.13",
@@ -168,7 +233,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 22",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.14",
@@ -178,7 +245,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.15",
@@ -188,7 +257,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.16",
@@ -198,7 +269,9 @@
    "partNumber": "",
    "description": "",
    "name": "Shaft Spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.1.17",
@@ -208,7 +281,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 24",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.18",
@@ -218,7 +293,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (2.623\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.19",
@@ -228,7 +305,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (3.061\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.20",
@@ -238,7 +317,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (2.678\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.21",
@@ -248,7 +329,9 @@
    "partNumber": "WCP-1010",
    "description": "12t Steel Spur Gear (20 DP, SplineXS Bore)",
    "name": "12t Steel Spur Gear (20 DP, SplineXS Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "1.1.22",
@@ -258,7 +341,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 32",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.23",
@@ -268,7 +353,9 @@
    "partNumber": "WCP-1655",
    "description": "WCP Through Bore Encoder",
    "name": "WCP Through Bore Encoder",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "1.1.24",
@@ -278,7 +365,9 @@
    "partNumber": "",
    "description": "",
    "name": "2 motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.1.24.1",
@@ -288,7 +377,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake gearbox Geared",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "1.1.24.2",
@@ -298,7 +389,9 @@
    "partNumber": "",
    "description": "",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "1.1.24.2.1",
@@ -308,7 +401,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "1.1.24.3",
@@ -318,7 +413,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.1.24.4",
@@ -328,7 +425,9 @@
    "partNumber": "217-5462",
    "description": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.24.5",
@@ -338,7 +437,9 @@
    "partNumber": "217-5471",
    "description": "38t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "38t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.1.24.6",
@@ -348,7 +449,9 @@
    "partNumber": "REV-21-2805",
    "description": "#10-32 x 0.5\" L Shaft End Screw (V2, Steel, Black Oxide)",
    "name": "#10-32 x 0.5\" L Shaft End Screw (V2, Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "1.1.24.7",
@@ -358,7 +461,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.1.25",
@@ -368,7 +473,9 @@
    "partNumber": "WCP-1118",
    "description": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
    "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "1.1.26",
@@ -378,7 +485,9 @@
    "partNumber": "",
    "description": "",
    "name": "Drop Hard Stop",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "1.2",
@@ -388,7 +497,9 @@
    "partNumber": "",
    "description": "",
    "name": "Light Intake Arm",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.2.1",
@@ -398,7 +509,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "1.2.2",
@@ -408,7 +521,9 @@
    "partNumber": "",
    "description": "",
    "name": "40T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "1.2.3",
@@ -418,7 +533,9 @@
    "partNumber": "",
    "description": "",
    "name": "80T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "1.2.4",
@@ -428,7 +545,9 @@
    "partNumber": "",
    "description": "",
    "name": "140T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "1.2.5",
@@ -438,7 +557,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.2.6",
@@ -448,7 +569,9 @@
    "partNumber": "217-3225",
    "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.2.7",
@@ -458,7 +581,9 @@
    "partNumber": "217-3227",
    "description": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.2.8",
@@ -468,7 +593,9 @@
    "partNumber": "",
    "description": "",
    "name": "Passive Shafts",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.2.8.1",
@@ -478,7 +605,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (1.75\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.8.2",
@@ -488,7 +617,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.2.8.3",
@@ -498,7 +629,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.2.8.4",
@@ -508,7 +641,9 @@
    "partNumber": "WCP-0256",
    "description": "#10-32 x 1-1/4\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 1-1/4\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.2.8.5",
@@ -518,7 +653,9 @@
    "partNumber": "90633A411",
    "description": "#10-32 Thin Nylock Nut",
    "name": "#10-32 Thin Nylon-Insert Locknut",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "1.2.9",
@@ -528,7 +665,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (28.125\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.10",
@@ -538,7 +677,9 @@
    "partNumber": "am-3949_green",
    "description": "2.25\" Compliant Wheel (35A, 1\" Wide, 1/2\" Hex Bore)",
    "name": "2.25\" Compliant Wheel (35A, 1\" Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "cots"
   },
   {
    "item": "1.2.11",
@@ -548,7 +689,9 @@
    "partNumber": "217-2716",
    "description": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
    "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.12",
@@ -558,7 +701,9 @@
    "partNumber": "217-3214",
    "description": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.13",
@@ -568,7 +713,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (2.123\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.14",
@@ -578,7 +725,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake bar",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.2.15",
@@ -588,7 +737,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 26",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.2.16",
@@ -598,7 +749,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 25",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.2.17",
@@ -608,7 +761,9 @@
    "partNumber": "217-2716",
    "description": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
    "name": "72t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore, VersaKeys)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.2.18",
@@ -618,7 +773,9 @@
    "partNumber": "",
    "description": "",
    "name": "Intake bumper v2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "1.3",
@@ -628,7 +785,9 @@
    "partNumber": "",
    "description": "",
    "name": "Single drop Bar",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "1.3.1",
@@ -638,7 +797,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 10",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "1.3.2",
@@ -648,7 +809,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 8",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.3.3",
@@ -658,7 +821,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.3.4",
@@ -668,7 +833,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (24.75\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "1.3.5",
@@ -678,7 +845,9 @@
    "partNumber": "WCP-0488",
    "description": "1.125\" OD Bearing Retention Plate (1.5\" C-C)",
    "name": "1.125\" OD Bearing Retention Plate (1.5\" C-C)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.3.6",
@@ -688,7 +857,9 @@
    "partNumber": "217-3227",
    "description": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.3.7",
@@ -698,7 +869,9 @@
    "partNumber": "TTB-0059",
    "description": "1.125\" OD Bearing Retention Plate (Centered, 2\" C-C)",
    "name": "1.125\" OD Bearing Retention Plate (Centered, 2\" C-C)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "1.3.8",
@@ -708,7 +881,9 @@
    "partNumber": "",
    "description": "",
    "name": "100T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "1.3.9",
@@ -718,7 +893,9 @@
    "partNumber": "R3ZZ",
    "description": "R3ZZ",
    "name": "0.188\" ID Bearing (0.5\" OD, 0.196\" WD, Shielded)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "1.3.10",
@@ -728,7 +905,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 25",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "1.4",
@@ -738,7 +917,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right panel",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "1.5",
@@ -748,7 +929,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "1.6",
@@ -758,7 +941,9 @@
    "partNumber": "",
    "description": "",
    "name": "left panel",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "2",
@@ -768,7 +953,9 @@
    "partNumber": "",
    "description": "",
    "name": "GAv3",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "2.1",
@@ -778,7 +965,9 @@
    "partNumber": "",
    "description": "",
    "name": "Main Gearbox",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "2.1.1",
@@ -788,7 +977,9 @@
    "partNumber": "",
    "description": "",
    "name": "Gearbox main plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.2",
@@ -798,7 +989,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "2.1.3",
@@ -808,7 +1001,9 @@
    "partNumber": "217-3225",
    "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.1.4",
@@ -818,7 +1013,9 @@
    "partNumber": "",
    "description": "",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "2.1.4.1",
@@ -828,7 +1025,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.1.5",
@@ -838,7 +1037,9 @@
    "partNumber": "am-3155_green",
    "description": "2\" Stealth Wheel (35A, 1/2\" Hex Bore)",
    "name": "2\" Stealth Wheel (35A, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.1.6",
@@ -848,7 +1049,9 @@
    "partNumber": "am-4541_orange",
    "description": "Sushi Roller (40A, 1/2\" Hex Bore)",
    "name": "Sushi Roller (40A, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "cots"
   },
   {
    "item": "2.1.7",
@@ -858,7 +1061,9 @@
    "partNumber": "217-3214",
    "description": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.1.8",
@@ -868,7 +1073,9 @@
    "partNumber": "217-5467",
    "description": "28t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "28t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.1.9",
@@ -878,7 +1085,9 @@
    "partNumber": "",
    "description": "",
    "name": "Gearbox Helper Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.10",
@@ -888,7 +1097,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.11",
@@ -898,7 +1109,9 @@
    "partNumber": "",
    "description": "",
    "name": "Gearbox Drive Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.12",
@@ -908,7 +1121,9 @@
    "partNumber": "WCP-1017",
    "description": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.1.13",
@@ -918,7 +1133,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (6.875\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.1.14",
@@ -928,7 +1145,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (1.694\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.1.15",
@@ -938,7 +1157,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (8.267\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.1.16",
@@ -948,7 +1169,9 @@
    "partNumber": "",
    "description": "",
    "name": "100T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "2.1.17",
@@ -958,7 +1181,9 @@
    "partNumber": "",
    "description": "",
    "name": "30T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "2.1.18",
@@ -968,7 +1193,9 @@
    "partNumber": "",
    "description": "",
    "name": "90T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "2.1.19",
@@ -978,7 +1205,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bearing mount Angle",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.1.20",
@@ -988,7 +1217,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 10",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.21",
@@ -998,7 +1229,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 12",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.22",
@@ -1008,7 +1241,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 11",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.23",
@@ -1018,7 +1253,9 @@
    "partNumber": "WCP-1740",
    "description": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
    "name": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Steel",
+   "source": "cots"
   },
   {
    "item": "2.1.24",
@@ -1028,7 +1265,9 @@
    "partNumber": "REV-29-2971",
    "description": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
    "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 5052",
+   "source": "cots"
   },
   {
    "item": "2.1.25",
@@ -1038,7 +1277,9 @@
    "partNumber": "WCP-0253",
    "description": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "2.1.26",
@@ -1048,7 +1289,9 @@
    "partNumber": "WCP-0450",
    "description": "3/16\" Blind Rivet (.250\" - .438\" Grip Length, Aluminum)",
    "name": "3/16\" Blind Rivet (.250\" - .438\" Grip Length, Aluminum)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 5052",
+   "source": "cots"
   },
   {
    "item": "2.1.27",
@@ -1058,7 +1301,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 7",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.1.28",
@@ -1068,7 +1313,9 @@
    "partNumber": "217-2737",
    "description": "1/2\" Hex Clamping Shaft Collar",
    "name": "1/2\" Hex Clamping Shaft Collar",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.1.29",
@@ -1078,7 +1325,9 @@
    "partNumber": "WCP-1404",
    "description": "8mm Motor Spacer (1/8\" L)",
    "name": "8mm Motor Spacer (1/8\" L, 5/8\" OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "ABS",
+   "source": "cots"
   },
   {
    "item": "2.1.30",
@@ -1088,7 +1337,9 @@
    "partNumber": "WCP-1405",
    "description": "8mm Motor Spacer (1/4\" L)",
    "name": "8mm Motor Spacer (1/4\" L, 5/8\" OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "ABS",
+   "source": "cots"
   },
   {
    "item": "2.2",
@@ -1098,7 +1349,9 @@
    "partNumber": "",
    "description": "",
    "name": "Ring Floor",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "2.3",
@@ -1108,7 +1361,9 @@
    "partNumber": "",
    "description": "",
    "name": "Ring Ceiling",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "2.4",
@@ -1118,7 +1373,9 @@
    "partNumber": "",
    "description": "",
    "name": "Wings",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "2.4.1",
@@ -1128,7 +1385,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.2",
@@ -1138,7 +1397,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.3",
@@ -1148,7 +1409,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.4",
@@ -1158,7 +1421,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.5",
@@ -1168,7 +1433,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 5",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.6",
@@ -1178,7 +1445,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 6",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.7",
@@ -1188,7 +1457,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "2.4.8",
@@ -1198,7 +1469,9 @@
    "partNumber": "am-3949_blue",
    "description": "2.25\" Compliant Wheel (50A, 1\" Wide, 1/2\" Hex Bore)",
    "name": "2.25\" Compliant Wheel (50A, 1\" Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "cots"
   },
   {
    "item": "2.4.9",
@@ -1208,7 +1481,9 @@
    "partNumber": "",
    "description": "",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "2.4.9.1",
@@ -1218,7 +1493,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.4.10",
@@ -1228,7 +1505,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 7",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.11",
@@ -1238,7 +1517,9 @@
    "partNumber": "WCP-1017",
    "description": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.4.12",
@@ -1248,7 +1529,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 8",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.13",
@@ -1258,7 +1541,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 9",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "2.4.14",
@@ -1268,7 +1553,9 @@
    "partNumber": "",
    "description": "",
    "name": "rear left arm spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.4.15",
@@ -1278,7 +1565,9 @@
    "partNumber": "",
    "description": "",
    "name": "Gearbox Side Shroud",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.16",
@@ -1288,7 +1577,9 @@
    "partNumber": "",
    "description": "",
    "name": "Motor Side Shroud",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.17",
@@ -1298,7 +1589,9 @@
    "partNumber": "",
    "description": "",
    "name": "Gearbox side shroud back",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.18",
@@ -1308,7 +1601,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 15",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.19",
@@ -1318,7 +1613,9 @@
    "partNumber": "217-3225",
    "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "2.4.20",
@@ -1328,7 +1625,9 @@
    "partNumber": "",
    "description": "",
    "name": "85T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "2.4.21",
@@ -1338,7 +1637,9 @@
    "partNumber": "",
    "description": "",
    "name": "rear motor guard wall",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.22",
@@ -1348,7 +1649,9 @@
    "partNumber": "WCP-0253",
    "description": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 1/2\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "2.4.23",
@@ -1358,7 +1661,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (3.5\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "2.4.24",
@@ -1368,7 +1673,9 @@
    "partNumber": "",
    "description": "",
    "name": "new Gearbox side shroud front",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.4.25",
@@ -1378,7 +1685,9 @@
    "partNumber": "",
    "description": "",
    "name": "front left arm spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.4.26",
@@ -1388,7 +1697,9 @@
    "partNumber": "",
    "description": "",
    "name": "front left arm spacer tip",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.4.27",
@@ -1398,7 +1709,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right side spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.4.28",
@@ -1408,7 +1721,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right side spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "2.5",
@@ -1418,7 +1733,9 @@
    "partNumber": "",
    "description": "",
    "name": "ramp",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.6",
@@ -1428,7 +1745,9 @@
    "partNumber": "",
    "description": "",
    "name": "Rear ramp",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "2.7",
@@ -1438,7 +1757,9 @@
    "partNumber": "",
    "description": "",
    "name": "Wedge v5",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3",
@@ -1448,7 +1769,9 @@
    "partNumber": "",
    "description": "",
    "name": "!V5.0 Assembly Main",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "3.1",
@@ -1458,7 +1781,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Race",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.2",
@@ -1468,7 +1793,9 @@
    "partNumber": "",
    "description": "",
    "name": "Outer Race",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.3",
@@ -1478,7 +1805,9 @@
    "partNumber": "WCP-0940",
    "description": "",
    "name": "Kraken X60 Back Cap (WCP)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Steel",
+   "source": "cots"
   },
   {
    "item": "3.4",
@@ -1488,7 +1817,9 @@
    "partNumber": "am-4716_blue",
    "description": "3\" Stealth Wheel (50A, 1/2\" Hex Bore)",
    "name": "3\" Stealth Wheel (50A, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.5",
@@ -1498,7 +1829,9 @@
    "partNumber": "WCP-0940",
    "description": "Kraken X60 Powered by Talon FX",
    "name": "Kraken X60 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.6",
@@ -1508,7 +1841,9 @@
    "partNumber": "217-3227",
    "description": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.7",
@@ -1518,7 +1853,9 @@
    "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "3.8",
@@ -1528,7 +1865,9 @@
    "partNumber": "WCP-0252",
    "description": "#10-32 x 3/8\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 3/8\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "3.9",
@@ -1538,7 +1877,9 @@
    "partNumber": "WCP-1740",
    "description": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
    "name": "#10-32 x 0.25\" L Shaft End Screw (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Steel",
+   "source": "cots"
   },
   {
    "item": "3.10",
@@ -1548,7 +1889,9 @@
    "partNumber": "217-3225",
    "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.11",
@@ -1558,7 +1901,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (4.125\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "3.12",
@@ -1568,7 +1913,9 @@
    "partNumber": "",
    "description": "",
    "name": "0.8 x 0.25 inch standoff",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.13",
@@ -1578,7 +1925,9 @@
    "partNumber": "",
    "description": "",
    "name": "2 x 0.375 inch standoff",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.14",
@@ -1588,7 +1937,9 @@
    "partNumber": "",
    "description": "",
    "name": "Adjustable Hood Mounting Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.15",
@@ -1598,7 +1949,9 @@
    "partNumber": "",
    "description": "",
    "name": "Adjustable Spine",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.16",
@@ -1608,7 +1961,9 @@
    "partNumber": "",
    "description": "",
    "name": "Adjustable Support Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.17",
@@ -1618,7 +1973,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bearing Mount Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.18",
@@ -1628,7 +1985,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bearing Mount Spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.19",
@@ -1638,7 +1997,9 @@
    "partNumber": "",
    "description": "",
    "name": "Hood Bracket",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.20",
@@ -1648,7 +2009,9 @@
    "partNumber": "",
    "description": "",
    "name": "Left 300T Spine  Gear",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.21",
@@ -1658,7 +2021,9 @@
    "partNumber": "",
    "description": "",
    "name": "Left Shooter Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.22",
@@ -1668,7 +2033,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right 300T Spine Gear",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.23",
@@ -1678,7 +2045,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right Shooter Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.24",
@@ -1688,7 +2057,9 @@
    "partNumber": "",
    "description": "",
    "name": "Shooter Plate Mounting Stick",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.25",
@@ -1698,7 +2069,9 @@
    "partNumber": "",
    "description": "",
    "name": "Spur gear (20 teeth)",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.26",
@@ -1708,7 +2081,9 @@
    "partNumber": "",
    "description": "",
    "name": "Worm Gear Pair",
-   "vendor": ""
+   "vendor": "",
+   "material": "300 Series Stainless Steel",
+   "source": "team"
   },
   {
    "item": "3.27",
@@ -1718,7 +2093,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper Plate Mounting Stick",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.28",
@@ -1728,7 +2105,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.29",
@@ -1738,7 +2117,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper Plate Big Mounting Stick",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.30",
@@ -1748,7 +2129,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.31",
@@ -1758,7 +2141,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (5.142\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "3.32",
@@ -1768,7 +2153,9 @@
    "partNumber": "",
    "description": "",
    "name": "Helical Gear Spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.33",
@@ -1778,7 +2165,9 @@
    "partNumber": "90631A411",
    "description": "#10-32 Nylock Nut",
    "name": "#10-32 Nylon-Insert Locknut",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "3.34",
@@ -1788,7 +2177,9 @@
    "partNumber": "",
    "description": "",
    "name": "Worm Standoff",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.35",
@@ -1798,7 +2189,9 @@
    "partNumber": "",
    "description": "",
    "name": "Worm Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.36",
@@ -1808,7 +2201,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (2.45\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "3.37",
@@ -1818,7 +2213,9 @@
    "partNumber": "",
    "description": "",
    "name": "14\" Bearing",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "3.37.1",
@@ -1828,7 +2225,9 @@
    "partNumber": "",
    "description": "",
    "name": "14\" inner ring bearing",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 5052",
+   "source": "cots"
   },
   {
    "item": "3.37.2",
@@ -1838,7 +2237,9 @@
    "partNumber": "",
    "description": "",
    "name": "14\" outer ring bearing",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 5052",
+   "source": "cots"
   },
   {
    "item": "3.38",
@@ -1848,7 +2249,9 @@
    "partNumber": "",
    "description": "",
    "name": "Internal 120T Rack",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.39",
@@ -1858,7 +2261,9 @@
    "partNumber": "",
    "description": "",
    "name": "12T Roller Pinion",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "3.39.1",
@@ -1868,7 +2273,9 @@
    "partNumber": "",
    "description": "",
    "name": "12T Pinion Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.39.2",
@@ -1878,7 +2285,9 @@
    "partNumber": "",
    "description": "",
    "name": "Steel Rod .55 Inch",
-   "vendor": ""
+   "vendor": "",
+   "material": "400 Series Stainless Steel",
+   "source": "team"
   },
   {
    "item": "3.40",
@@ -1888,7 +2297,9 @@
    "partNumber": "",
    "description": "",
    "name": "Rack Sandwich 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.41",
@@ -1898,7 +2309,9 @@
    "partNumber": "",
    "description": "",
    "name": "49T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "3.42",
@@ -1908,7 +2321,9 @@
    "partNumber": "",
    "description": "",
    "name": "1.61 Inch Standoff",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.43",
@@ -1918,7 +2333,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 27",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.44",
@@ -1928,7 +2345,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 28",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.45",
@@ -1938,7 +2357,9 @@
    "partNumber": "",
    "description": "",
    "name": "Middle Support Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.46",
@@ -1948,7 +2369,9 @@
    "partNumber": "",
    "description": "",
    "name": "Lower sleeve back",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.47",
@@ -1958,7 +2381,9 @@
    "partNumber": "",
    "description": "",
    "name": "Lower sleeve front",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.48",
@@ -1968,7 +2393,9 @@
    "partNumber": "",
    "description": "",
    "name": "Lower sleeve left",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.49",
@@ -1978,7 +2405,9 @@
    "partNumber": "",
    "description": "",
    "name": "Lower sleeve right",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.50",
@@ -1988,7 +2417,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper sleeve back",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.51",
@@ -1998,7 +2429,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper sleeve front",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.52",
@@ -2008,7 +2441,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper sleeve left",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.53",
@@ -2018,7 +2453,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upper sleeve right",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.54",
@@ -2028,7 +2465,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 38",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.55",
@@ -2038,7 +2477,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 37",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.56",
@@ -2048,7 +2489,9 @@
    "partNumber": "",
    "description": "",
    "name": "wormgear encoderV3",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "3.56.1",
@@ -2058,7 +2501,9 @@
    "partNumber": "",
    "description": "",
    "name": "gear 30:1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.2",
@@ -2068,7 +2513,9 @@
    "partNumber": "",
    "description": "",
    "name": "worm 30:1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.3",
@@ -2078,7 +2525,9 @@
    "partNumber": "",
    "description": "",
    "name": "1.75 inch 4mm shaft",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.4",
@@ -2088,7 +2537,9 @@
    "partNumber": "",
    "description": "",
    "name": "Encoder Hex_Shaft",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum 7075",
+   "source": "cots"
   },
   {
    "item": "3.56.5",
@@ -2098,7 +2549,9 @@
    "partNumber": "",
    "description": "",
    "name": "magnet holder",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.6",
@@ -2108,7 +2561,9 @@
    "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
    "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "3.56.7",
@@ -2118,7 +2573,9 @@
    "partNumber": "MF115ZZ",
    "description": "MF115ZZ",
    "name": "5mm ID Bearing (11mm OD, 4mm WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "3.56.8",
@@ -2128,7 +2585,9 @@
    "partNumber": "WCP-0156",
    "description": "0.25\" OD x 0.5\" (Diametric)",
    "name": "0.25\" OD x 0.5\" Diametric Magnet",
-   "vendor": ""
+   "vendor": "",
+   "material": "Neodymium",
+   "source": "cots"
   },
   {
    "item": "3.56.9",
@@ -2138,7 +2597,9 @@
    "partNumber": "19-676768",
    "description": "CANcoder",
    "name": "CANcoder",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.10",
@@ -2148,7 +2609,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.56.11",
@@ -2158,7 +2621,9 @@
    "partNumber": "",
    "description": "",
    "name": ".395spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.57",
@@ -2168,7 +2633,9 @@
    "partNumber": "TTB-0301",
    "description": "SplineXS Shaft (2\" L)",
    "name": "SplineXS Shaft (2\" L)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "3.58",
@@ -2178,7 +2645,9 @@
    "partNumber": "",
    "description": "",
    "name": "Turret Plate Mounting Spacer1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.59",
@@ -2188,7 +2657,9 @@
    "partNumber": "",
    "description": "",
    "name": "Turret Plate Mounting Spacer2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.60",
@@ -2198,7 +2669,9 @@
    "partNumber": "",
    "description": "",
    "name": "Turret Plate Mounting Spacer3",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "3.61",
@@ -2208,7 +2681,9 @@
    "partNumber": "",
    "description": "",
    "name": "Right Ramp",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.62",
@@ -2218,7 +2693,9 @@
    "partNumber": "",
    "description": "",
    "name": "Left Ramp",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "3.63",
@@ -2228,7 +2705,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (0.312\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "3.64",
@@ -2238,7 +2717,9 @@
    "partNumber": "WCP-0454",
    "description": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, Falcon Spline Bore)",
    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, Falcon Spline Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.65",
@@ -2248,7 +2729,9 @@
    "partNumber": "217-3229",
    "description": "30t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
    "name": "30t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.66",
@@ -2258,7 +2741,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (0.963\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "3.67",
@@ -2268,7 +2753,9 @@
    "partNumber": "",
    "description": "",
    "name": "40T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "3.68",
@@ -2278,7 +2765,9 @@
    "partNumber": "",
    "description": "",
    "name": "1 x 0.375 inch standoff",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "3.69",
@@ -2288,7 +2777,9 @@
    "partNumber": "",
    "description": "",
    "name": "Turret Gear Plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "3.70",
@@ -2298,7 +2789,9 @@
    "partNumber": "",
    "description": "",
    "name": "40T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "3.71",
@@ -2308,7 +2801,9 @@
    "partNumber": "",
    "description": "",
    "name": "Cable passthrough V2",
-   "vendor": ""
+   "vendor": "",
+   "material": "PLA",
+   "source": "team"
   },
   {
    "item": "3.72",
@@ -2318,7 +2813,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "3.73",
@@ -2328,7 +2825,9 @@
    "partNumber": "",
    "description": "",
    "name": "Flywheel",
-   "vendor": ""
+   "vendor": "",
+   "material": "Steel",
+   "source": "team"
   },
   {
    "item": "4",
@@ -2338,7 +2837,9 @@
    "partNumber": "",
    "description": "",
    "name": "Drivetrain",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "4.1",
@@ -2348,7 +2849,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bellypan",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.2",
@@ -2358,7 +2861,9 @@
    "partNumber": "N/A",
    "description": "SDS MK5n",
    "name": "SDS MK5n",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "4.2.1",
@@ -2368,7 +2873,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5n Top Assembly (A)",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.2.2",
@@ -2378,7 +2885,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5 Turret Assembly",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.2.3",
@@ -2388,7 +2897,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5 Molded Wheel",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.2.4",
@@ -2398,7 +2909,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.2.5",
@@ -2408,7 +2921,9 @@
    "partNumber": "WCP-0940",
    "description": "Kraken X60 Powered by Talon FX",
    "name": "Kraken X60 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.2.6",
@@ -2418,7 +2933,9 @@
    "partNumber": "91255A263",
    "description": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "4.3",
@@ -2428,7 +2945,9 @@
    "partNumber": "N/A",
    "description": "SDS MK5n",
    "name": "SDS MK5n",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "4.3.1",
@@ -2438,7 +2957,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5n Top Assembly (A)",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.3.2",
@@ -2448,7 +2969,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5 Turret Assembly",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.3.3",
@@ -2458,7 +2981,9 @@
    "partNumber": "",
    "description": "",
    "name": "SDS MK5 Molded Wheel",
-   "vendor": ""
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "source": "cots"
   },
   {
    "item": "4.3.4",
@@ -2468,7 +2993,9 @@
    "partNumber": "WCP-0941",
    "description": "Kraken X44 Brushless Motor",
    "name": "Kraken X44 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.3.5",
@@ -2478,7 +3005,9 @@
    "partNumber": "WCP-0940",
    "description": "Kraken X60 Powered by Talon FX",
    "name": "Kraken X60 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.3.6",
@@ -2488,7 +3017,9 @@
    "partNumber": "91255A263",
    "description": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
    "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Carbon Steel",
+   "source": "cots"
   },
   {
    "item": "4.4",
@@ -2498,7 +3029,9 @@
    "partNumber": "",
    "description": "",
    "name": "Top Pan",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.5",
@@ -2508,7 +3041,9 @@
    "partNumber": "",
    "description": "",
    "name": "Cross tube right",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.6",
@@ -2518,7 +3053,9 @@
    "partNumber": "ES17-12",
    "description": "Robot Battery",
    "name": "Robot Battery",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.7",
@@ -2528,7 +3065,9 @@
    "partNumber": "24-806880",
    "description": "PDP 2.0",
    "name": "PDP 2.0",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "4.7.1",
@@ -2538,7 +3077,9 @@
    "partNumber": "24-806880",
    "description": "Power Distribution Panel 2.0",
    "name": "PDP 2.0",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.7.2",
@@ -2548,7 +3089,9 @@
    "partNumber": "REV-11-1863",
    "description": "ATO Auto-Resetting Breaker",
    "name": "40A ATO Auto-Resetting Breaker",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.8",
@@ -2558,7 +3101,9 @@
    "partNumber": "N/A",
    "description": "Limelight 4 Camera",
    "name": "Limelight 4 Camera",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.9",
@@ -2568,7 +3113,9 @@
    "partNumber": "21-737785",
    "description": "Pigeon 2.0 IMU",
    "name": "Pigeon 2.0",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.10",
@@ -2578,7 +3125,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bearing mount Slip ring",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "4.10.1",
@@ -2588,7 +3137,9 @@
    "partNumber": "",
    "description": "",
    "name": "140T HTD Pulley",
-   "vendor": ""
+   "vendor": "",
+   "material": "Onyx",
+   "source": "cots"
   },
   {
    "item": "4.10.2",
@@ -2598,7 +3149,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "cots"
   },
   {
    "item": "4.10.3",
@@ -2608,7 +3161,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "cots"
   },
   {
    "item": "4.10.4",
@@ -2618,7 +3173,9 @@
    "partNumber": "",
    "description": "",
    "name": "10\" Bearing",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "cots"
   },
   {
    "item": "4.10.4.1",
@@ -2628,7 +3185,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "4.10.4.2",
@@ -2638,7 +3197,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "4.10.5",
@@ -2648,7 +3209,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.10.6",
@@ -2658,7 +3221,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.10.7",
@@ -2668,7 +3233,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.10.8",
@@ -2678,7 +3245,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.11",
@@ -2688,7 +3257,9 @@
    "partNumber": "am-3000a",
    "description": "roboRIO",
    "name": "roboRIO 2.0",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.12",
@@ -2698,7 +3269,9 @@
    "partNumber": "",
    "description": "",
    "name": "cross tube left",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.13",
@@ -2708,7 +3281,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "4.14",
@@ -2718,7 +3293,9 @@
    "partNumber": "",
    "description": "",
    "name": "3 inch tubing",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.15",
@@ -2728,7 +3305,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 8",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.16",
@@ -2738,7 +3317,9 @@
    "partNumber": "",
    "description": "",
    "name": "Assembly 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "4.17",
@@ -2748,7 +3329,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "4.17.1",
@@ -2758,7 +3341,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_PCB",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.2",
@@ -2768,7 +3353,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_soldermask",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.3",
@@ -2778,7 +3365,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_soldermask",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.4",
@@ -2788,7 +3377,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.5",
@@ -2798,7 +3389,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.6",
@@ -2808,7 +3401,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.7",
@@ -2818,7 +3413,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.8",
@@ -2828,7 +3425,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.9",
@@ -2838,7 +3437,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.10",
@@ -2848,7 +3449,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.11",
@@ -2858,7 +3461,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.12",
@@ -2868,7 +3473,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.13",
@@ -2878,7 +3485,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.14",
@@ -2888,7 +3497,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.15",
@@ -2898,7 +3509,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.16",
@@ -2908,7 +3521,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.17",
@@ -2918,7 +3533,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.18",
@@ -2928,7 +3545,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.19",
@@ -2938,7 +3557,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.20",
@@ -2948,7 +3569,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.21",
@@ -2958,7 +3581,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.22",
@@ -2968,7 +3593,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.23",
@@ -2978,7 +3605,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.24",
@@ -2988,7 +3617,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.25",
@@ -2998,7 +3629,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.26",
@@ -3008,7 +3641,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.27",
@@ -3018,7 +3653,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.28",
@@ -3028,7 +3665,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.29",
@@ -3038,7 +3677,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.30",
@@ -3048,7 +3689,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.31",
@@ -3058,7 +3701,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.32",
@@ -3068,7 +3713,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.33",
@@ -3078,7 +3725,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.34",
@@ -3088,7 +3737,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.35",
@@ -3098,7 +3749,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.36",
@@ -3108,7 +3761,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.37",
@@ -3118,7 +3773,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.38",
@@ -3128,7 +3785,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.39",
@@ -3138,7 +3797,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.40",
@@ -3148,7 +3809,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.41",
@@ -3158,7 +3821,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.42",
@@ -3168,7 +3833,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.43",
@@ -3178,7 +3845,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.44",
@@ -3188,7 +3857,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.45",
@@ -3198,7 +3869,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.46",
@@ -3208,7 +3881,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.47",
@@ -3218,7 +3893,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.48",
@@ -3228,7 +3905,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.49",
@@ -3238,7 +3917,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.50",
@@ -3248,7 +3929,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.51",
@@ -3258,7 +3941,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.52",
@@ -3268,7 +3953,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.53",
@@ -3278,7 +3965,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.54",
@@ -3288,7 +3977,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.55",
@@ -3298,7 +3989,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.56",
@@ -3308,7 +4001,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.57",
@@ -3318,7 +4013,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.58",
@@ -3328,7 +4025,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.59",
@@ -3338,7 +4037,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.60",
@@ -3348,7 +4049,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.61",
@@ -3358,7 +4061,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.62",
@@ -3368,7 +4073,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.63",
@@ -3378,7 +4085,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.64",
@@ -3388,7 +4097,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.65",
@@ -3398,7 +4109,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.66",
@@ -3408,7 +4121,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.67",
@@ -3418,7 +4133,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.68",
@@ -3428,7 +4145,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.69",
@@ -3438,7 +4157,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.70",
@@ -3448,7 +4169,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.71",
@@ -3458,7 +4181,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.72",
@@ -3468,7 +4193,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.73",
@@ -3478,7 +4205,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.74",
@@ -3488,7 +4217,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.75",
@@ -3498,7 +4229,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.76",
@@ -3508,7 +4241,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.77",
@@ -3518,7 +4253,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.78",
@@ -3528,7 +4265,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.79",
@@ -3538,7 +4277,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.80",
@@ -3548,7 +4289,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.81",
@@ -3558,7 +4301,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.82",
@@ -3568,7 +4313,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.83",
@@ -3578,7 +4325,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.84",
@@ -3588,7 +4337,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.85",
@@ -3598,7 +4349,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.86",
@@ -3608,7 +4361,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.87",
@@ -3618,7 +4373,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.88",
@@ -3628,7 +4385,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.89",
@@ -3638,7 +4397,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.90",
@@ -3648,7 +4409,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.91",
@@ -3658,7 +4421,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.92",
@@ -3668,7 +4433,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.93",
@@ -3678,7 +4445,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.94",
@@ -3688,7 +4457,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.95",
@@ -3698,7 +4469,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.96",
@@ -3708,7 +4481,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.97",
@@ -3718,7 +4493,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.98",
@@ -3728,7 +4505,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.99",
@@ -3738,7 +4517,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.100",
@@ -3748,7 +4529,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.101",
@@ -3758,7 +4541,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.102",
@@ -3768,7 +4553,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.103",
@@ -3778,7 +4565,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.104",
@@ -3788,7 +4577,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.105",
@@ -3798,7 +4589,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.106",
@@ -3808,7 +4601,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.107",
@@ -3818,7 +4613,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.108",
@@ -3828,7 +4625,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.109",
@@ -3838,7 +4637,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.110",
@@ -3848,7 +4649,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.111",
@@ -3858,7 +4661,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.112",
@@ -3868,7 +4673,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.113",
@@ -3878,7 +4685,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.114",
@@ -3888,7 +4697,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.115",
@@ -3898,7 +4709,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.116",
@@ -3908,7 +4721,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.117",
@@ -3918,7 +4733,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.118",
@@ -3928,7 +4745,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.119",
@@ -3938,7 +4757,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.120",
@@ -3948,7 +4769,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.121",
@@ -3958,7 +4781,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.122",
@@ -3968,7 +4793,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.123",
@@ -3978,7 +4805,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.124",
@@ -3988,7 +4817,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.125",
@@ -3998,7 +4829,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.126",
@@ -4008,7 +4841,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.127",
@@ -4018,7 +4853,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.128",
@@ -4028,7 +4865,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.129",
@@ -4038,7 +4877,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.130",
@@ -4048,7 +4889,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.131",
@@ -4058,7 +4901,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.132",
@@ -4068,7 +4913,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.133",
@@ -4078,7 +4925,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.134",
@@ -4088,7 +4937,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.135",
@@ -4098,7 +4949,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.136",
@@ -4108,7 +4961,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.137",
@@ -4118,7 +4973,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.138",
@@ -4128,7 +4985,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.139",
@@ -4138,7 +4997,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.140",
@@ -4148,7 +5009,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.141",
@@ -4158,7 +5021,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.142",
@@ -4168,7 +5033,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.143",
@@ -4178,7 +5045,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.144",
@@ -4188,7 +5057,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.145",
@@ -4198,7 +5069,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.146",
@@ -4208,7 +5081,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.147",
@@ -4218,7 +5093,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.148",
@@ -4228,7 +5105,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.149",
@@ -4238,7 +5117,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.150",
@@ -4248,7 +5129,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.151",
@@ -4258,7 +5141,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.152",
@@ -4268,7 +5153,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.153",
@@ -4278,7 +5165,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.154",
@@ -4288,7 +5177,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.155",
@@ -4298,7 +5189,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.156",
@@ -4308,7 +5201,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.157",
@@ -4318,7 +5213,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.158",
@@ -4328,7 +5225,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.159",
@@ -4338,7 +5237,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.160",
@@ -4348,7 +5249,9 @@
    "partNumber": "",
    "description": "",
    "name": "new_MPM_silkscreen",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.161",
@@ -4358,7 +5261,9 @@
    "partNumber": "",
    "description": "",
    "name": "LED_D3.0mm",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.162",
@@ -4368,7 +5273,9 @@
    "partNumber": "",
    "description": "",
    "name": "R_1206_3216Metric",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.163",
@@ -4378,7 +5285,9 @@
    "partNumber": "",
    "description": "",
    "name": "2601-1108",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.164",
@@ -4388,7 +5297,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.165",
@@ -4398,7 +5309,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.166",
@@ -4408,7 +5321,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.167",
@@ -4418,7 +5333,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.168",
@@ -4428,7 +5345,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.169",
@@ -4438,7 +5357,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.170",
@@ -4448,7 +5369,9 @@
    "partNumber": "",
    "description": "",
    "name": "2606-1102",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.171",
@@ -4458,7 +5381,9 @@
    "partNumber": "",
    "description": "",
    "name": "VRM Bottom plate",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.172",
@@ -4468,7 +5393,9 @@
    "partNumber": "",
    "description": "",
    "name": "VRM cover",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.17.173",
@@ -4478,7 +5405,9 @@
    "partNumber": "",
    "description": "",
    "name": "424",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.18",
@@ -4488,7 +5417,9 @@
    "partNumber": "21-678682",
    "description": "CANivore",
    "name": "CANivore",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.19",
@@ -4498,7 +5429,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 9",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.20",
@@ -4508,7 +5441,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 10",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.21",
@@ -4518,7 +5453,9 @@
    "partNumber": "",
    "description": "",
    "name": "Limelight 4 Camera-Mirrored",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.22",
@@ -4528,7 +5465,9 @@
    "partNumber": "",
    "description": "",
    "name": "polycarb cover",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "4.23",
@@ -4538,7 +5477,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 12",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.24",
@@ -4548,7 +5489,9 @@
    "partNumber": "am-0282",
    "description": "120A Main Breaker",
    "name": "120A Main Breaker",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.25",
@@ -4558,7 +5501,9 @@
    "partNumber": "",
    "description": "",
    "name": "Simplified MPM",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.26",
@@ -4568,7 +5513,9 @@
    "partNumber": "",
    "description": "",
    "name": "Limelight mount",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.27",
@@ -4578,7 +5525,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.28",
@@ -4588,7 +5537,9 @@
    "partNumber": "",
    "description": "",
    "name": "Dye Rotor Gearbox",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "4.28.1",
@@ -4598,7 +5549,9 @@
    "partNumber": "",
    "description": "",
    "name": "Rotor Gearbox",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.28.2",
@@ -4608,7 +5561,9 @@
    "partNumber": "FR8ZZ-HexHD",
    "description": "FR8ZZ-HexHD",
    "name": "1/2\" Hex Bore Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Alloy Steel",
+   "source": "cots"
   },
   {
    "item": "4.28.3",
@@ -4618,7 +5573,9 @@
    "partNumber": "WCP-0940",
    "description": "Kraken X60 Powered by Talon FX",
    "name": "Kraken X60 Brushless Motor",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "4.28.4",
@@ -4628,7 +5585,9 @@
    "partNumber": "217-5465",
    "description": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "4.28.5",
@@ -4638,7 +5597,9 @@
    "partNumber": "217-5477",
    "description": "68t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "68t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "4.28.6",
@@ -4648,7 +5609,9 @@
    "partNumber": "217-2705",
    "description": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
    "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "4.28.7",
@@ -4658,7 +5621,9 @@
    "partNumber": "217-4102",
    "description": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
    "name": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "cots"
   },
   {
    "item": "4.28.8",
@@ -4668,7 +5633,9 @@
    "partNumber": "",
    "description": "",
    "name": "170T HTD Belt",
-   "vendor": ""
+   "vendor": "",
+   "material": "Viton Rubber",
+   "source": "cots"
   },
   {
    "item": "4.28.9",
@@ -4678,7 +5645,9 @@
    "partNumber": "WCP-0914",
    "description": "Hex Shaft (WCP)",
    "name": "1/2\" Rounded Hex (4.438\" L, 13.75mm OD)",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "source": "cots"
   },
   {
    "item": "4.28.10",
@@ -4688,7 +5657,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.28.11",
@@ -4698,7 +5669,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.29",
@@ -4708,7 +5681,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.30",
@@ -4718,7 +5693,9 @@
    "partNumber": "",
    "description": "",
    "name": "3-d print ring",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "4.30.1",
@@ -4728,7 +5705,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.2",
@@ -4738,7 +5717,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.3",
@@ -4748,7 +5729,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 5",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.4",
@@ -4758,7 +5741,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 6",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.5",
@@ -4768,7 +5753,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 7",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.6",
@@ -4778,7 +5765,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 8",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.7",
@@ -4788,7 +5777,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.30.8",
@@ -4798,7 +5789,9 @@
    "partNumber": "",
    "description": "",
    "name": "Inner Wall 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "4.31",
@@ -4808,7 +5801,9 @@
    "partNumber": "",
    "description": "",
    "name": "Support Bracket",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "4.32",
@@ -4818,7 +5813,9 @@
    "partNumber": "",
    "description": "",
    "name": "Battery Bracket",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5",
@@ -4828,7 +5825,9 @@
    "partNumber": "",
    "description": "",
    "name": "Upright Assembly",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "5.1",
@@ -4838,7 +5837,9 @@
    "partNumber": "",
    "description": "",
    "name": "upright tube left",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.2",
@@ -4848,7 +5849,9 @@
    "partNumber": "",
    "description": "",
    "name": "upright tube right",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.3",
@@ -4858,7 +5861,9 @@
    "partNumber": "",
    "description": "",
    "name": "cross tube",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.4",
@@ -4868,7 +5873,9 @@
    "partNumber": "",
    "description": "",
    "name": "left upright bracket",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.5",
@@ -4878,7 +5885,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.6",
@@ -4888,7 +5897,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.7",
@@ -4898,7 +5909,9 @@
    "partNumber": "",
    "description": "",
    "name": "bottom",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.8",
@@ -4908,7 +5921,9 @@
    "partNumber": "VH-109 / WCP-1538",
    "description": "Robot Radio",
    "name": "Robot Radio (VH-109)",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.9",
@@ -4918,7 +5933,9 @@
    "partNumber": "",
    "description": "",
    "name": "left upright bracket",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "5.10",
@@ -4928,7 +5945,9 @@
    "partNumber": "",
    "description": "",
    "name": "top poly",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "5.11",
@@ -4938,7 +5957,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 1",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "5.12",
@@ -4948,7 +5969,9 @@
    "partNumber": "",
    "description": "",
    "name": "Radio Shield",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.13",
@@ -4958,7 +5981,9 @@
    "partNumber": "",
    "description": "",
    "name": "Cable roller",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "5.13.1",
@@ -4968,7 +5993,9 @@
    "partNumber": "",
    "description": "",
    "name": "Roller",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "5.13.2",
@@ -4978,7 +6005,9 @@
    "partNumber": "",
    "description": "",
    "name": "Pulley mount",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.13.3",
@@ -4988,7 +6017,9 @@
    "partNumber": "",
    "description": "",
    "name": "Pulley mount 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.14",
@@ -4998,7 +6029,9 @@
    "partNumber": "20-676876",
    "description": "CANdle LED Driver",
    "name": "CANdle",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.15",
@@ -5008,7 +6041,9 @@
    "partNumber": "",
    "description": "0.192\" ID x 0.5\" OD x 0.375\" Spacer",
    "name": "0.192\" ID x 0.5\" OD x 0.375\" Spacer",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum",
+   "source": "cots"
   },
   {
    "item": "5.16",
@@ -5018,7 +6053,9 @@
    "partNumber": "am-3583",
    "description": "Robot Signal Light (RSL) (Allen Bradley)",
    "name": "Robot Signal Light (RSL) (Allen Bradley)",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "cots"
   },
   {
    "item": "5.17",
@@ -5028,7 +6065,9 @@
    "partNumber": "",
    "description": "",
    "name": "Hopper fins",
-   "vendor": ""
+   "vendor": "",
+   "material": "PLA",
+   "source": "team"
   },
   {
    "item": "6",
@@ -5038,7 +6077,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bumpers",
-   "vendor": ""
+   "vendor": "",
+   "material": "N/A",
+   "source": "team"
   },
   {
    "item": "6.1",
@@ -5048,7 +6089,9 @@
    "partNumber": "",
    "description": "",
    "name": "Hopper Walls",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "6.2",
@@ -5058,7 +6101,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 2",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.3",
@@ -5068,7 +6113,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 3",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.4",
@@ -5078,7 +6125,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 4",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.5",
@@ -5088,7 +6137,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 5",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.6",
@@ -5098,7 +6149,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 6",
-   "vendor": ""
+   "vendor": "",
+   "material": "Polycarbonate",
+   "source": "team"
   },
   {
    "item": "6.7",
@@ -5108,7 +6161,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 8",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "6.8",
@@ -5118,7 +6173,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 9",
-   "vendor": ""
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "source": "team"
   },
   {
    "item": "6.9",
@@ -5128,7 +6185,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 10",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.10",
@@ -5138,7 +6197,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 11",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.11",
@@ -5148,7 +6209,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 12",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.12",
@@ -5158,7 +6221,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 13",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.13",
@@ -5168,7 +6233,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bumper flat",
-   "vendor": ""
+   "vendor": "",
+   "material": "",
+   "source": "team"
   },
   {
    "item": "6.14",
@@ -5178,7 +6245,9 @@
    "partNumber": "",
    "description": "",
    "name": "Bumper Round",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.15",
@@ -5188,7 +6257,9 @@
    "partNumber": "",
    "description": "",
    "name": "Part 16",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   },
   {
    "item": "6.16",
@@ -5198,9 +6269,74 @@
    "partNumber": "",
    "description": "",
    "name": "Part 17",
-   "vendor": ""
+   "vendor": "",
+   "material": "Balsa",
+   "source": "team"
   }
  ],
+ "bomHeader": [
+  "Item",
+  "Quantity",
+  "Part number",
+  "Description",
+  "Name",
+  "Material"
+ ],
+ "sourcing": {
+  "materialColumn": true,
+  "assemblies": {
+   "cots": 10,
+   "team": 18,
+   "unknown": 0
+  },
+  "parts": {
+   "cots": {
+    "rows": 173,
+    "qty": 444
+   },
+   "team": {
+    "rows": 317,
+    "qty": 441
+   },
+   "unknown": {
+    "rows": 0,
+    "qty": 0
+   }
+  },
+  "materials": {
+   "cots": {
+    "Alloy Steel": 133,
+    "Aluminum - 7075": 44,
+    "Aluminum - 6061": 57,
+    "Viton Rubber": 15,
+    "(none)": 89,
+    "Carbon Steel": 16,
+    "Polycarbonate": 20,
+    "Steel": 13,
+    "Aluminum - 5052": 44,
+    "ABS": 2,
+    "Aluminum 7075": 1,
+    "Neodymium": 1,
+    "SDS MK5 Components": 6,
+    "Onyx": 1,
+    "Aluminum": 2
+   },
+   "team": {
+    "Aluminum - 6061": 150,
+    "(none)": 240,
+    "Polycarbonate": 18,
+    "300 Series Stainless Steel": 1,
+    "400 Series Stainless Steel": 11,
+    "PLA": 7,
+    "Steel": 2,
+    "N/A": 1,
+    "Balsa": 11
+   },
+   "unknown": {}
+  },
+  "teamPartsWithoutMaterial": 219,
+  "offRobotRows": 0
+ },
  "features": {},
  "variables": [],
  "shots": [

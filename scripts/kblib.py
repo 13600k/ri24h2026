@@ -853,6 +853,9 @@ def bom_summary(bom: Sequence[dict], instances: Optional[Sequence] = None,
     for row in bom:
         if row.get("depth") == 0:
             top_index += 1
+            if row.get("offRobot"):  # a hidden instance in a --hidden-off-robot study: never on the robot
+                current = None
+                continue
             label = row.get("name") or (live[top_index] if top_index < len(live) else "") \
                 or row.get("description") or "item %s" % row.get("item")
             current = None if statuses.get(instance_base(label)) == "excluded" else []
@@ -890,9 +893,11 @@ def made_vs_bought_lines(bom: Sequence[dict], sourcing: Optional[dict]) -> List[
         out.append("Team-made parts with no material: %d rows." % sourcing.get("teamPartsWithoutMaterial", 0))
     else:
         out.append("Materials: not readable in this view (no Material column in the BOM).")
+    if sourcing.get("offRobotRows"):
+        out.append("Left out: %d BOM rows under hidden instances (not on the robot)." % sourcing["offRobotRows"])
     team, seen = [], set()
     for row in bom:
-        if row.get("source") != "team" or row.get("isAssembly"):
+        if row.get("source") != "team" or row.get("isAssembly") or row.get("offRobot"):
             continue
         label = row.get("name") or row.get("description") or row.get("partNumber")
         if not label:

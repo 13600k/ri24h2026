@@ -21,7 +21,7 @@
 ]} -->
 # 4946 The Alpha Dogs, 2026 ("Moto Moto")
 
-Houston finalist. Studied in the browser on 2026-12-11: top assembly `Moto Moto`, 6 top-level subassemblies, 518-row structured BOM (112 rows with vendor part numbers), 16 screenshots. Every count below comes from the BOM; every dimension marked *estimate* is read off screenshots or inferred from shaft lengths.
+Houston finalist. Re-studied in the browser on 2026-12-11 through the view-only link (study.json version 2): top assembly `Moto Moto`, 6 top-level subassemblies, a 518-row structured BOM with Name and Material columns, 16 screenshots. Every count below comes from the BOM; every dimension marked *estimate* is read off screenshots or inferred from shaft lengths.
 
 ## Overview
 
@@ -47,6 +47,20 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 - **The modelled envelope is visible.** The ball volume is a transparent shell (the grey cylinder in `main-iso`), and the Limelight fields of view are drawn as transparent frustums (`drivetrain-iso`, `main-top`). Clearance and camera sightlines were checked in CAD rather than on the robot.
 - **Electronics live in the gaps the rotor leaves.** The PDP 2.0 with its 24 breakers runs along one side under the disc (`main-top`, right), and the roboRIO 2, CANivore and Pigeon 2 sit on the bellypan. The radio, CANdle and RSL are on the upright, high and clear of balls.
 - **Wire management across rotation.** A slip ring at the rotor bearing, and a "cable roller" on the upright for the turret.
+
+## Made vs bought
+
+From the BOM (`source` tags checked against the shots). Subassemblies: five of the six top-level instances come from other documents (`linked`); only Intake v3 lives in the robot document.
+
+- **Bought (COTS):** 173 part rows, 444 pieces. Every motor (Kraken X60/X44), the SDS MK5n modules, all bearings (FR8ZZ-HexHD), WCP rounded-hex shafts, REV/WCP gears and HTD pulleys, AndyMark Stealth and compliant wheels, sushi rollers, CTRE electronics (Pigeon 2.0, CANivore), the PDP 2.0 and breakers, rivets and #10-32 hardware. The COTS models carry their vendors' materials (alloy steel hardware, 6061/7075/5052 aluminium, Viton belts).
+- **Made by the team:** about 147 part rows and 265 pieces of real parts. The drivetrain also holds about 170 rows of fragments from a KiCad-exported circuit board (`new_MPM_silkscreen` ×157, resistor and LED footprints). They are one team-designed board, whose WAGO 2606/2601 connectors are COTS, so they are left out here.
+  - Plates: intake inner/outer/motor plates, gearbox main/helper/drive plates, shooter side plates, hood plates, the turret's inner and outer races and the internal 120T rack, upright brackets and tubes. All are **Aluminum - 6061** (150 pieces).
+  - Polycarbonate (18 pieces): intake side panels, the "Ring Floor" and "Ring Ceiling" of the feeder, the hopper walls on the bumpers, and the top poly of the upright.
+  - Steel: the turret roller pinion's 11 steel pins ("Steel Rod .55 Inch", 400-series stainless) and two steel flywheels; a 300-series stainless worm pair.
+  - PLA: the six printed "Hopper fins" on the upright.
+  - Bumpers: the backing pieces are modelled as **Balsa**, standing in for plywood.
+- **Team parts with no material: 64 pieces.** These are the feeder's curved shrouds and ramps (thin rolled sheet with rivet lines; *estimate*: polycarbonate or aluminium sheet), the turret's 300T spine gears and lower/upper sleeves, the intake "Drop Hard Stop" and "Intake bumper v2". So 4946 set materials on almost every machined plate and left them off the formed and printed-looking parts.
+- **Naming:** no part-number scheme. Parts are named descriptively ("Intake outer plates") or left as "Part 25", and vendor numbers sit in the Part number column.
 
 ## Dimensions seen
 

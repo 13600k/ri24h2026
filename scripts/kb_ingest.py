@@ -676,15 +676,20 @@ def ingest_study(conn, cfg: kblib.Config, key: str, *, studies_dir: Optional[Pat
     if captions:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             caps = list(pool.map(lambda j: caption_image(j[0], j[2]), jobs))
+    kept = []
     for (path, s, context), cap in zip(jobs, caps):
         kinds = list((header.get("subsystems") or {}).get(kblib.instance_base(s.get("subject") or ""), [])) \
             or kblib.guess_kinds(s.get("subject") or "")
         mech = next((mech_ids[k] for k in kinds if k in mech_ids), None)
-        if store_image(conn, cfg, path, source_id=src, url=study["url"], heading=s["heading"],
-                       context=context, era=era, media_dir="studies", robot_id=robot_id, mechanism_id=mech,
-                       view=s.get("view"), caption=cap if cap else False, media_root=media_root,
-                       kinds=kinds) is not None:
+        image_id = store_image(conn, cfg, path, source_id=src, url=study["url"], heading=s["heading"],
+                               context=context, era=era, media_dir="studies", robot_id=robot_id, mechanism_id=mech,
+                               view=s.get("view"), caption=cap if cap else False, media_root=media_root,
+                               kinds=kinds)
+        if image_id is not None:
             out["images"] += 1
+            kept.append(image_id)
+    # a re-study replaces its shots: drop images (and, by cascade, their caption chunks) it no longer lists
+    conn.execute("DELETE FROM image WHERE source_id = %s AND NOT (id = ANY(%s))", (src, kept))
     # captions are keyed on "<image heading> › image <sha8>": drop ones left behind by relabelled images
     live = [h for (h,) in conn.execute(
         "SELECT c.heading FROM chunk c JOIN image i ON i.id = c.image_id WHERE c.source_id = %s AND c.ctype = 'caption' "

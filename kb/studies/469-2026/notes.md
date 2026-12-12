@@ -1,71 +1,121 @@
 <!-- kb: {"key": "469-2026", "role": "team-reference",
- "subsystems": {"SHT0000": ["turret", "shooter"], "INT0000": ["intake-ground"],
-                "469_2026A_DTN_0000": ["swerve", "electronics", "bumper"], "DTN4481": ["electronics"],
-                "what": ["electronics"], "whit": ["electronics"]},
- "instances": {"SHT0000": "as-built", "INT0000": "as-built", "469_2026A_DTN_0000": "as-built", "DTN4481": "as-built",
-               "what": "as-built", "whit": "as-built", "CLM0000": "excluded", "CLM1010": "excluded", "CLM5000": "excluded"},
+ "subsystems": {"SHT0000": ["turret", "shooter"], "SHT1100": ["shooter"], "SHT4000_V2": ["indexer"], "Hopper": ["indexer"],
+                "INT0000": ["intake-ground"], "INT_1000": ["intake-ground"],
+                "469_2026A_DTN_0000": ["swerve", "electronics", "bumper"],
+                "DTN3339": ["electronics"], "DTN3647": ["electronics"], "kevin shi": ["electronics"]},
+ "instances": {"SHT0000": "as-built", "SHT1100": "as-built", "SHT4000_V2": "as-built", "Hopper": "as-built",
+               "INT0000": "as-built", "INT_1000": "as-built", "469_2026A_DTN_0000": "as-built",
+               "DTN3339": "as-built", "DTN3647": "as-built", "kevin shi": "as-built",
+               "Part 2": "unknown", "Part 3": "unknown", "Part 4": "unknown", "CLM1010": "unknown",
+               "CLM0000": "excluded", "CLM5000": "excluded", "DTN4481": "excluded", "what": "excluded", "whit": "excluded",
+               "Limelight 4 Camera": "excluded", "Part 1": "excluded", "Faaaa": "excluded"},
  "mechanisms": [
- {"kind": "swerve", "summary": "4x SDS MK5n on a 29 x 25 in (module to module) frame of holed 2x1 tube, lattice-pocketed bellypan, sized from masterVariables",
+ {"kind": "swerve", "summary": "4x SDS MK5n (Kraken X60 drive, X44 steer) on a 29 x 25 in (module to module) frame of holed 2x1 tube with MK5 corner blocks, lattice-pocketed bellypan, sized from masterVariables",
   "params": {"modules": "SDS MK5n", "count": 4, "chassis_in": [29, 25], "source": "masterVariables chassisWidth/chassisLength"}},
- {"kind": "turret", "summary": "turreted shooter on a round plate atop the superstructure, Kraken X44-driven",
-  "params": {"motors": [{"model": "Kraken X44", "n": 5, "note": "whole SHT0000 group: turret, flywheel, hood, feed"}]}},
- {"kind": "shooter", "summary": "flywheel shooter: 4 in solid urethane wheels (45A) with a 4 in brass flywheel for inertia, 20 DP gears and HTD 5 mm belts",
-  "params": {"wheels": "TTB 4 in solid urethane 45A x2", "flywheel": "4 in brass", "gears": "20 DP 18-32 T", "pulleys": "HTD 5 mm 15-36 T"}},
- {"kind": "intake-ground", "summary": "pivoting ground intake: 2x Kraken X60, pivot through #25 chain (12T to 42T) with a through-bore encoder, rollers through 20 DP gears",
-  "params": {"motors": [{"model": "Kraken X60", "n": 2}], "pivot": "#25 chain 12T:42T", "encoder": "WCP through-bore"}},
- {"kind": "electronics", "summary": "PDP 2.0 with 24 breakers, roboRIO, CANivore, Pigeon 2 on the bellypan; Limelight 4 x2 and 3G on fixed mounts with modelled FOV frustums",
-  "params": {"cameras": ["Limelight 4", "Limelight 4", "Limelight 3G"]}},
- {"kind": "bumper", "summary": "rectangular bumpers, ground clearance set as a master variable (1.75 in in V16)",
-  "params": {"ground_clearance_in": 1.75}}
+ {"kind": "turret", "summary": "turreted shooter on a round plate atop the superstructure, Kraken X44-driven, 20 DP gears up to a 42t pocketed gear",
+  "params": {"motors": [{"model": "Kraken X44", "n": 6, "note": "whole SHT0000 group: turret, hood, feed"}]}},
+ {"kind": "shooter", "summary": "flywheel module SHT1100: 4 in solid urethane wheels (45A) and a 4 in brass flywheel, five Kraken X44s through HTD 5 mm 9 mm belts (18-30t pulleys, 37T-53T belts)",
+  "params": {"wheels": "TTB 4 in solid urethane 45A x2", "flywheel": "4 in brass", "motors": [{"model": "Kraken X44", "n": 5}], "pulleys": "HTD 5 mm 18-30 t", "belts": "37T, 53T 5M 9 mm"}},
+ {"kind": "indexer", "summary": "roller floor SHT4000_V2: stub rollers on 1/2 in shafts with 1-1/8 in hubs, 1 in urethane wheels, polycarbonate floor plates and carbon-fiber tubes, three Kraken X60s through 41T/45T 5M belts",
+  "params": {"motors": [{"model": "Kraken X60", "n": 3}], "rollers": "stub rollers, 1 in urethane wheels 45A", "belts": "41T, 45T 5M 9 mm"}},
+ {"kind": "intake-ground", "summary": "pivoting ground intake (INT0000 + INT_1000 gearbox): Kraken X60s, pivot through #25 chain 12T:42T, rollers through 14T:48T 20 DP gears, printed glass-filled-nylon and PETG brackets",
+  "params": {"motors": [{"model": "Kraken X60", "n": 4}], "pivot": "#25 chain 12T:42T", "gears": "14T steel : 48T pocketed 20 DP"}},
+ {"kind": "electronics", "summary": "PDP 2.0 with 24 ATO breakers, roboRIO, Pigeon 2, five Pololu regulators; Limelight 4s (BOM: 3 in DTN3647, 1 in kevin shi, 3 in SHT0000) and a Limelight 3G (DTN3339) on redesigned mounts",
+  "params": {"cameras": ["Limelight 4 (up to 7 in the BOM)", "Limelight 3G"], "regulators": "Pololu S18V20x x5, D42V55F"}},
+ {"kind": "bumper", "summary": "rectangular bumpers on birch backing with XPE foam, ground clearance set as a master variable",
+  "params": {"backing": "birch", "ground_clearance_in": 1.75}}
 ]} -->
 # 469 Robotics Team 469, 2026 (CORNELIUS XXVI), team reference
 
-**Role: team reference, not a best-practice exemplar.** Much of this CAD, including the camera mounts, was designed by the user (469), who says it is not necessarily the best example. Use it to see how 469 structures a robot document (top-down layout, master variables, naming) and what was actually built. For how to design a mechanism well, prefer the exemplar studies.
+**Role: team reference, not a best-practice exemplar.** Much of this CAD, including the camera mounts, was designed by the user (469), who says it is not necessarily the best example. Use it to see how 469 structures a robot document (top-down layout, master variables, part numbering) and what was actually built. For how to design a mechanism well, prefer the exemplar studies.
 
-Studied in the browser on 2026-12-11 from version **"V16 post troy"** (Mar 30), read-only, not the live workspace. The workspace's Main branch has later edits that overlay newer shooter and intake versions (SHT4000_V2, SHT1100, INT_1000), so it is not as-built.
+Re-studied on 2026-12-11 (study.json version 2) from the team's **Main** workspace, after the user hid every top-level instance that was not on the real robot. To leave the team document untouched:
+1. With the user's go-ahead, a version **"As-built view (study)"** was created in Main. This study's `url` points at it.
+2. Main was copied to a private document in Claude FRC Robots, which was studied with `--hidden-off-robot` and then trashed.
 
-Captured: top assembly `469_2026A_0000` (9 top-level instances), a 521-row structured BOM (187 with part numbers), the `469_2026A_GEO` layout Part Studio, `masterVariables`, and 24 screenshots.
+The study read a 976-row structured BOM with Name and Material columns; the 53 rows under hidden instances are left out of the counts. It also took 64 screenshots.
 
 ## Overview
 
-A square swerve robot with a turreted flywheel shooter on top of a holed-tube superstructure, a funnel hopper feeding the turret, a pivoting ground intake (hidden in V16's display state), and three Limelights.
+A square swerve robot with:
+- a turreted flywheel shooter (SHT0000, flywheel module SHT1100) on top of a holed-tube superstructure;
+- a roller floor (SHT4000_V2) and a hopper (Hopper) feeding the turret;
+- a pivoting ground intake (INT0000 with the INT_1000 gearbox);
+- Limelight cameras: the BOM lists Limelight 4s in DTN3647 (3), kevin shi (1) and SHT0000 (3), plus a Limelight 3G in DTN3339. Whether all seven Limelight 4s were fitted at once is not clear from the CAD.
 
-Top-level instances in V16 and how they relate to the real robot. The user confirmed these labels on 2026-12-11; the cameras are DTN4481, what and whit.
+Top-level instances and how they relate to the real robot:
 
-- **SHT0000:** turret, shooter, hopper funnel and the superstructure uprights. As-built.
-- **469_2026A_DTN_0000:** drivetrain, electronics and bumpers. As-built.
-- **INT0000:** ground intake, hidden in the V16 display but on the robot. As-built.
-- **DTN4481, what, whit:** Limelight 4, Limelight 4 and Limelight 3G mounts. As-built.
-- **CLM0000** (suppressed), **CLM1010**, **CLM5000:** climber attempts. **Excluded**: the user says the climber never worked and never went on the real robot. Whole-robot shots that show CLM1010 are labelled accordingly.
+- **As-built:**
+  - SHT0000 (turret, shooter group and superstructure)
+  - SHT1100 (flywheel)
+  - SHT4000_V2 (roller floor)
+  - Hopper
+  - INT0000 and INT_1000 (intake and its gearbox)
+  - 469_2026A_DTN_0000 (drivetrain, electronics, bumpers)
+  - DTN3339, DTN3647 and "kevin shi" (the current camera mounts)
+- **Hidden by the user, so excluded:**
+  - DTN4481, what and whit (the V16 camera mounts, since replaced)
+  - Limelight 4 Camera
+  - CLM5000
+  - "Part 1"
+  - "Part 2 <2>"
+- **Suppressed:** CLM0000.
+- **Broken:** "Faaaa" fails to resolve.
+- **Unknown, still visible:** the loose parts "Part 2 <1>", "Part 3" and "Part 4", and the climber part CLM1010. The user said earlier that the climber never went on the robot, so CLM1010 needs checking.
 
 ## How it fits
 
-- **Top-down layout.** `469_2026A_GEO` is a layout-only Part Studio (0 parts) of sketches and planes:
+- **Top-down layout.** `469_2026A_GEO` is a layout-only Part Studio of sketches and planes:
   - "Game Manual Defined Variables";
-  - locked "[DO NOT EDIT]" top and side chassis-plus-bumper sketches;
+  - locked "[DO NOT EDIT]" chassis-plus-bumper sketches;
   - a "ball path" sketch;
-  - shooter planning sketches on `SHT_TOP` and `SHT_SIDE` planes;
-  - a "Camera Plane" and a "Fixed Position Limelight" sketch;
+  - shooter planning on `SHT_TOP` and `SHT_SIDE`;
+  - "Camera Plane" and "Fixed Position Limelight";
   - "Intake Side".
-
-  Subsystems are built against these, which matches the frcdesign and 3005 top-down workflow.
-- **Master variables drive the chassis.** `chassisWidth` 29 in and `chassisLength` 25 in (module to module), plus `chassisLoweringKit` 0 in, `bumperGroundClearance` 1.75 in, `bumperCutoutCenter` 0 in and `bumperCutoutWidth` 0 in.
-- **Frame.** Holed 2x1/1x1 tube with tube plugs, and 2 in and 1 in #10 standoffs. The bellypan is pocketed in a diamond lattice. The electronics sit on it: PDP 2.0 with 24 ATO breakers along one side, roboRIO, CANivore and Pigeon 2.
-- **Shooter.**
-  - Two 4 in solid urethane wheels (TTB, 45A) plus a 4 in brass flywheel for stored energy.
-  - Shafts are 1/2 in hex (WCP-0911/0914/0915) in 1.125 in OD flanged rounded-hex bearings, retained by snap rings and shaft-end screws.
-  - Kraken X44s drive through 8 mm SplineXS hex adapters, 20 DP gears (18, 20, 32 T) and HTD 5 mm pulleys (15–36 T).
+- **Master variables drive the chassis.** `chassisWidth` 29 in and `chassisLength` 25 in (module to module), plus `bumperGroundClearance`.
+- **Frame and electronics.**
+  - The frame is holed 2x1 and 1x1 tube with aluminium tube plugs and SDS MK5 corner blocks.
+  - The bellypan is pocketed in a diamond lattice.
+  - On it sit a PDP 2.0 with 24 ATO breakers, a roboRIO, a Pigeon 2 and five Pololu S18V20x regulators (vendor STEP imports, COTS).
+- **Shooter and turret.**
+  - The shooter uses 4 in solid urethane wheels with a 4 in brass flywheel.
+  - Shafts are WCP 1/2 in hex (29 in SHT0000 alone) in 1.125 in OD rounded-hex bearings, retained by snap rings.
+  - Kraken X44s drive through SplineXS hex adapters, 20 DP gears (18–42t, pocketed) and HTD 5 mm 9 mm belts.
+- **Roller floor.** Rows of stub rollers on short 1/2 in shafts with 1-1/8 in hubs and 1 in urethane wheels. They sit under polycarbonate floor plates (RLF02xx) with 1 in carbon-fiber tubes, and three Kraken X60s drive them through 41T and 45T belts.
 - **Intake.**
-  - The pivot runs from a Kraken X60 through #25 chain (12T steel to 42T SplineXL sprocket), with a WCP through-bore encoder on the pivot.
-  - The rollers run from a second X60 through 14T:48T 20 DP gears.
-  - A bronze flanged bushing is used where a bearing would not fit.
-- **Cameras.** Two Limelight 4s and a Limelight 3G sit on fixed mounts, with their fields of view modelled as transparent frustums for sightline checks. They are large in the whole-robot shots, so ignore them when judging proportions.
+  - The pivot runs through #25 chain (12T steel to 42T SplineXL).
+  - The rollers run through a 14T steel to 48T pocketed 20 DP stage.
+  - 13 McMaster stainless ball bearings and bronze flanged bushings are used where a hex bearing would not fit.
+- **Cameras.** INT0000 carries a camera field-of-view frustum modelled as a large surface, which dwarfs the robot in `main-iso` and `int0000-*`. Judge proportions from `main-front`, `main-right`, `main-top` and the subsystem shots.
+
+## Made vs bought
+
+From the BOM (`source` tags checked against the shots; the rows under hidden instances are left out).
+
+- **Bought (COTS): 416 part rows, 1,002 pieces.**
+  - From FRCDesignLib: WCP shafts, bearings, gears, pulleys, belts, stub rollers and tube plugs; SDS MK5n modules; Kraken X60/X44; CTRE and REV electronics; Limelights; McMaster hardware.
+  - Not from FRCDesignLib, still COTS: the Pololu regulators, imported as vendor STEP files (the user confirmed, 2026-12-11).
+- **Made by the team: 454 part rows, 578 pieces.** Parts carry the subsystem's code: SHT1101A, DTN1001, INT_3202, INT_MK2_1100-C, RLF0201 for the roller floor. Leftover "Part N" bodies appear in most subassemblies.
+  - **Aluminum - 6061, 169 pieces:** frame and gusset plates, shooter side plates, intake plates, `Tube 1"x1"x23"` and `Tube 2"x1"x11.688"`.
+  - **Printed, about 200 pieces**, written in five different ways:
+    - "PETG" (123);
+    - a generic "3D Printed" (58);
+    - "3D Printed PLA" (10);
+    - "3D Printed PETG" (7);
+    - "Glass-filled nylon (35%)" (15) for the stiffest intake brackets.
+
+    The `0.196" ID Custom Spacer (… OD, … L)` spacers and two `36t Custom HTD 5mm Pulley (…)` pulleys are prints made from a generator or a configurable part. Their names don't match Belt & Pulley Gen's format ("HTD 5mm 36 Tooth Custom Pulley"), so the source is unidentified.
+  - **Polycarbonate, 49 pieces:** roller-floor plates, hopper walls and guards.
+  - Others: carbon-fiber epoxy tubes (6), Acetal/Delrin hopper slides (8), 7075 and 5052 aluminium, birch bumper backing with XPE foam, and an HDPE bellypan part (DTN3001).
+- **Team parts with no material: 82 rows.** Mostly "Part N" leftovers, hopper parts (INT_MK2_20xx) and camera-mount pieces.
+- **Lesson:** 469 sets a material on most of its parts, but the names are inconsistent: five spellings for printed plastic, and both "Aluminum - 6061" and "6061-T6". A design should use one name per material (see the Materials table in the skill's push-loop reference).
 
 ## Dimensions seen
 
-- Chassis 29 × 25 in module to module (masterVariables). Bumper ground clearance 1.75 in (masterVariables, V16).
-- Shooter wheels 4 in (BOM).
+- Chassis 29 × 25 in module to module (masterVariables); bumper ground clearance from masterVariables (1.75 in in V16).
+- Shooter wheels 4 in, flywheel 4 in brass (BOM). Roller-floor wheels 1 in urethane on 1-1/8 in stub-roller hubs (BOM).
+- Belts 37T, 41T, 45T and 53T HTD 5 mm, all 9 mm wide (BOM).
 
 ## Reference shots
 
-`main-iso`, `main-front`, `main-right`, `main-top` (these include the excluded CLM1010 and the camera frustums); isolated: `sht0000-*`, `int0000-*`, `469-2026a-dtn-0000-*`, `dtn4481-*`, `what-*`, `whit-*`; layout: `tab-469-2026a-geo-*`. The `clm*` shots are excluded at ingest.
+`main-front`, `main-right`, `main-top`, and `main-iso` (which is dominated by the intake camera frustum). Isolated: `sht0000-*`, `sht1100-*`, `sht4000-v2-*`, `hopper-*`, `int0000-*`, `int-1000-*`, `469-2026a-dtn-0000-*`, and the camera mounts `dtn3339-*`, `dtn3647-*`, `kevin-shi-*`. Layout: `tab-469-2026a-geo-*`; Part Studio tabs `tab-roller-floor-*`, `tab-sht4000-v2-*`, `tab-the-belts-*` and others.

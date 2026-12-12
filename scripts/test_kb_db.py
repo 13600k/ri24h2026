@@ -415,6 +415,30 @@ class StudyReingestTests(DbTestCase):
         self.assertIn("[team reference]",
                       self.conn.execute("SELECT heading FROM chunk WHERE ctype = 'caption'").fetchone()[0])
 
+    def test_restudy_prunes_images_the_new_study_no_longer_has(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9009-2025"
+            sdir.mkdir()
+            old, new = Path(tmp) / "old-iso.png", Path(tmp) / "new-iso.png"
+            old.write_bytes(b"\x89PNG\r\n\x1a\nold-shot")
+            new.write_bytes(b"\x89PNG\r\n\x1a\nnew-shot")
+            study = {"version": 1, "key": "9009-2025", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                     "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "instances": [], "bom": [],
+                     "features": {}, "variables": [], "errors": [], "shots": [{"file": str(old), "view": "iso", "subject": "main"}]}
+            (sdir / "study.json").write_text(json.dumps(study))
+            (sdir / "notes.md").write_text('<!-- kb: {"key": "9009-2025", "mechanisms": [{"kind": "elevator", '
+                                           '"summary": "s"}]} -->\n## How it fits\n\nx\n')
+            kb_ingest.ingest_study(self.conn, self.cfg, "9009-2025", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "m")
+            study["shots"] = [{"file": str(new), "view": "iso", "subject": "main"}]
+            (sdir / "study.json").write_text(json.dumps(study))
+            kb_ingest.ingest_study(self.conn, self.cfg, "9009-2025", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "m")
+        paths = [p for (p,) in self.conn.execute("SELECT path FROM image").fetchall()]
+        self.assertEqual(len(paths), 1, paths)
+
 
 class CuratedTests(DbTestCase):
     def _write(self, root, statement):

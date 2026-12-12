@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
-  tabType, orderTabs, parseInstanceTitle, classifyBom, sourcingSummary } from "./lib/study.mjs";
+  tabType, orderTabs, parseInstanceTitle, classifyBom, sourcingSummary, markOffRobot, uniqueSlug } from "./lib/study.mjs";
 
 // Onshape view shortcuts (verified in the KB spike): Shift+3 is Left, Shift+4 is Right.
 const VIEWS = { iso: "Shift+7", front: "Shift+1", right: "Shift+4", top: "Shift+5" };
@@ -116,6 +116,8 @@ async function trimShot(png) {
 }
 
 /** Screenshots of the graphics area (minus the bottom toolbar) in the given views. */
+const shotSlugs = new Map();  // file-name slug -> subject, so same-named subjects don't overwrite each other's shots
+
 async function shoot(subject, views) {
   const out = [];
   await page.keyboard.press("Escape");
@@ -134,7 +136,7 @@ async function shoot(subject, views) {
     await page.waitForTimeout(2500);
     await page.mouse.move(corner[0] + 2, corner[1] + 2);  // a canvas mousemove clears any hover highlight
     await page.waitForTimeout(700);
-    const file = join(shotDir, `${slug(subject)}-${view}.png`);
+    const file = join(shotDir, `${uniqueSlug(subject, shotSlugs)}-${view}.png`);
     const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.width, height: Math.max(box.height - 100, 100) } });
     writeFileSync(file, await trimShot(png));
     out.push({ file: relative(REPO_ROOT, file), view, subject });
@@ -157,6 +159,37 @@ async function readBom() {
   await tool.click();
   await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
   await page.waitForTimeout(3000);
+  const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
+  // Name tells team parts apart; Material is what the team assigned. Version views may refuse new columns (they
+  // refused Name in 469-2026): the error is noted and sourcing.materialColumn says whether materials were readable.
+  for (const label of ["Name", "Material"]) {
+    if ((await headers()).some((h) => h.toLowerCase() === label.toLowerCase())) continue;
+    try {
+      // The dropdown stays open after a pick (Escape doesn't close it), and clicking the add button again would only
+      // close it: open it only when it isn't open already.
+      const options = page.locator(".os-add-property-dropdown span").filter({ visible: true });
+      if (!(await options.count())) {
+        await page.locator(".add-bom-column").filter({ visible: true }).first().click();
+        await page.waitForTimeout(700);
+      }
+      await page.locator(".os-add-property-dropdown span").filter({ hasText: new RegExp(`^${label}$`), visible: true }).first()
+        .click({ timeout: 10000 });
+      await page.waitForTimeout(1500);
+      await page.keyboard.press("Escape");
+      // The column is added at once, but the table can take a while to redraw its header (seen 2026-12-11): wait,
+      // then close and reopen the panel if it still hasn't.
+      const shown = () => page.waitForFunction((l) => [...document.querySelectorAll("os-table.os-bom-table .os-th")]
+        .some((h) => h.innerText.trim().toLowerCase() === l), label.toLowerCase(), { timeout: 8000 }).then(() => true, () => false);
+      if (!(await shown())) {
+        await tool.click();
+        await page.waitForTimeout(1500);
+        await tool.click();
+        await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
+        if (!(await shown())) throw new Error(`${label} column did not appear`);
+      }
+    } catch (e) { note(`bom ${label.toLowerCase()} column`, e); await page.keyboard.press("Escape"); }
+  }
+  // Structure and expansion come after the columns: reopening the panel for a late column would reset them.
   await page.selectOption("select.bom-type-selector", { label: "Structured" }).catch((e) => note("bom structured", e));
   await page.waitForTimeout(2500);
   try {
@@ -166,18 +199,6 @@ async function readBom() {
     await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click({ timeout: 5000 });
     await page.waitForTimeout(3000);
   } catch (e) { note("bom expand", e); await page.keyboard.press("Escape"); }
-  const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
-  // Name tells team parts apart; Material is what the team assigned. Version views may refuse new columns (they
-  // refused Name in 469-2026): the error is noted and sourcing.materialColumn says whether materials were readable.
-  for (const label of ["Name", "Material"]) {
-    if ((await headers()).some((h) => h.toLowerCase() === label.toLowerCase())) continue;
-    try {
-      await page.locator(".add-bom-column").first().click();
-      await page.waitForTimeout(700);
-      await page.locator(".os-add-property-dropdown span").filter({ hasText: new RegExp(`^${label}$`) }).first().click();
-      await page.waitForTimeout(1500);
-    } catch (e) { note(`bom ${label.toLowerCase()} column`, e); await page.keyboard.press("Escape"); }
-  }
   const header = await headers();
   const read = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-tbody")].map((g) =>
     [...g.querySelectorAll(".os-tr")].map((tr) => ({ id: tr.getAttribute("data-id"), cells: [...tr.querySelectorAll(".os-td")]
@@ -219,21 +240,33 @@ async function contextMenu(clickTarget, item, seen) {
   return true;
 }
 
+const instanceRow = (name) => page.locator(".ns-assembly-instance-row .assemblyTreeName").filter({ hasText: name }).first();
+
+/** Iso and front shots of one top-level instance on its own. Earlier isolations (or the owner) may have hidden it, so
+ *  it is shown first, then everything else is hidden. The owner's visibility is put back once, by restoreVisibility:
+ *  a per-shot "Show all instances" would un-hide what the owner hid, and in a private copy that change persists (it
+ *  wiped 469's as-built hiding on 2026-12-11). */
 async function isolatedShots(inst) {
-  const { name, hidden } = inst;
-  const row = page.locator(".ns-assembly-instance-row .assemblyTreeName").filter({ hasText: name }).first();
-  // Display changes are safe: the study refuses editable workspaces, so this is a version or a view-only link.
-  if (hidden) await contextMenu(() => row.click({ button: "right" }), "Show");
+  const row = instanceRow(inst.name);
+  await contextMenu(() => row.click({ button: "right" }), "Show");  // no "Show" entry when it is already visible
   const menu = [];
   if (!(await contextMenu(() => row.click({ button: "right" }), "Hide other instances", menu))) throw new Error("no Hide other instances");
   // Only an instance from another document offers this: a COTS insert, or the team's own subsystem document.
   inst.linked = menu.some((t) => /Open linked document/i.test(t));
-  const shots = await shoot(name.replace(/\s*<\d+>$/, ""), ["iso", "front"]);
+  return shoot(inst.name, ["iso", "front"]);  // uniqueSlug drops "<1>" from file names, keeps same-named instances apart
+}
+
+/** Back to the owner's visibility after the isolated shots: show all, then hide again what was hidden. */
+async function restoreVisibility(instances) {
   const box = await page.locator("canvas").first().boundingBox();
-  const restored = await contextMenu(() => page.mouse.click(box.x + 20, box.y + box.height - 130, { button: "right" }),
-    "Show all instances");
-  if (!restored) { await page.reload(); await settle(); }  // never "Show all": it also shows every mate connector
-  return shots;
+  // Right-click empty canvas for "Show all instances"; never the toolbar's "Show all", which also shows mate connectors.
+  if (!(await contextMenu(() => page.mouse.click(box.x + 20, box.y + box.height - 130, { button: "right" }), "Show all instances"))) {
+    note("restore visibility", "no Show all instances");
+    return;
+  }
+  for (const inst of instances.filter((i) => i.hidden && !i.suppressed)) {
+    if (!(await contextMenu(() => instanceRow(inst.name).click({ button: "right" }), "Hide"))) note(`restore ${inst.name}`, "no Hide");
+  }
 }
 
 let tabs = [], instances = [], bom = [], bomHeader = [], shots = [], variables = [], mainAssembly = null;
@@ -241,7 +274,8 @@ const features = {};
 try {
   if (!page.url().startsWith(opts.url.split("?")[0])) await page.goto(opts.url);
   await settle();
-  if (isEditableWorkspace(page.url(), await toolTitles())) {
+  // A private copy (--copy-of) is ours to change; anyone else's editable workspace is refused.
+  if (!opts.copyOf && isEditableWorkspace(page.url(), await toolTitles())) {
     await browser.close().catch(() => {});
     console.error("refusing: this is an editable workspace, and a study's view changes (hidden instances, BOM " +
       "columns) could persist for its owners. Open a version (Versions and history) and pass its /v/ URL.");
@@ -258,9 +292,12 @@ try {
     instances = await readInstances();
     shots.push(...await shoot("main", ["iso", "front", "right", "top"]));
     try { await ensureConnected(); ({ rows: bom, header: bomHeader } = await readBom()); } catch (e) { note("bom", e); }
-    for (const inst of instances.filter((i) => !i.suppressed).slice(0, opts.maxElements)) {
+    if (opts.hiddenOffRobot) bom = markOffRobot(bom, instances);
+    // With --hidden-off-robot, hidden instances never went on the robot: no isolated shots for them.
+    for (const inst of instances.filter((i) => !i.suppressed && !(opts.hiddenOffRobot && i.hidden)).slice(0, opts.maxElements)) {
       try { await ensureConnected(); shots.push(...await isolatedShots(inst)); } catch (e) { note(`isolate ${inst.name}`, e); }
     }
+    try { await ensureConnected(); await restoreVisibility(instances); } catch (e) { note("restore visibility", e); }
   } else {
     note("main", "no assembly tab; studying Part Studios only");
   }
@@ -284,8 +321,8 @@ try {
 
 const sourcing = bom.length
   ? sourcingSummary(bom, { materialColumn: bomHeader.some((h) => /^material$/i.test(h)) }) : null;
-const record = studyRecord({ url: opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader, sourcing, features,
-  variables, shots, errors });
+const record = studyRecord({ url: opts.copyOf ?? opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader,
+  sourcing, features, variables, shots, errors, studiedFrom: opts.copyOf ? opts.url : null, hiddenOffRobot: opts.hiddenOffRobot });
 writeFileSync(join(studyDir, "study.json"), JSON.stringify(record, null, 1) + "\n");
 await browser.close().catch(() => {});
 console.log(JSON.stringify({ ok: errors.length === 0, key: opts.key, tabs: tabs.length, instances: instances.length,

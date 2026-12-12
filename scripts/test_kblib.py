@@ -234,6 +234,11 @@ class PureTests(unittest.TestCase):
         self.assertIn("Team-made parts with no material: 1 rows.", text)
         self.assertIn("Arm plate [Polycarbonate]", text)
         self.assertIn("Pivot plate [no material]", text)
+        off = bom + [row("2", False, "team", 1, "Climber hook", "Steel")]
+        off[-1]["offRobot"] = True
+        text_off = "\n".join(kblib.made_vs_bought_lines(off, dict(sourcing, offRobotRows=1)))
+        self.assertNotIn("Climber hook", text_off)
+        self.assertIn("Left out: 1 BOM rows under hidden instances (not on the robot).", text_off)
         no_col = dict(sourcing, materialColumn=False)
         self.assertIn("Materials: not readable in this view", "\n".join(kblib.made_vs_bought_lines(bom, no_col)))
         self.assertEqual(kblib.made_vs_bought_lines([], None), [])
@@ -264,6 +269,8 @@ class PureTests(unittest.TestCase):
         self.assertEqual(out, [("SHT0000", ["2 × Kraken X44 (WCP-0941)"]), ("Bumpers", ["1 × Noodle (X-1)"])])
         bom[1]["material"] = "Steel"
         self.assertEqual(kblib.bom_summary(bom, instances)[0], ("SHT0000", ["2 × Kraken X44 (WCP-0941) [Steel]"]))
+        bom[2]["offRobot"] = bom[3]["offRobot"] = True  # rows under a hidden instance are not on the robot
+        self.assertEqual([g for g, _ in kblib.bom_summary(bom, instances)], ["SHT0000", "Bumpers"])
 
     def test_validate_exemplars(self):
         ok = {"robots": [{"key": "4946-2026", "team": 4946, "year": 2026, "url": "https://cad.onshape.com/documents/"
