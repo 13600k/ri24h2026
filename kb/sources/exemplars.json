@@ -104,6 +104,54 @@
    "url": "https://cad.onshape.com/documents/3f2c86345b72bf6a5b9f9ccf/v/7ebbed769b350ad636e2837b/e/4c56f094b6ad44e217e54222",
    "status": "studied",
    "why": "Kyle's design: the user's pick for good high-fidelity block CAD usage and very good design practice overall. Study the July 19th version: later Onshape updates may have broken the document."
+  },
+  {
+   "key": "316-2026",
+   "team": 316,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/cd8b73404035ab18fe1b60d0/w/e6ca12871e71f66cff1e4245/e/466b6cb394cbb0f74cdbca28",
+   "why": "LUNATECS 2026 REBUILT robot 'Sugar Cube' (view-only link share); sent by the user 2026-12-12",
+   "status": "studied"
+  },
+  {
+   "key": "1987-2026",
+   "team": 1987,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/7f7a0e7897e017a2df0e247c/w/510b18fb1ae56f683adfc249/e/bf0a353c4f33ce0507c5c152",
+   "why": "Broncobots 2026 REBUILT robot (view-only link share); sent by the user 2026-12-12",
+   "status": "todo"
+  },
+  {
+   "key": "2910-2026-reblitz",
+   "team": 2910,
+   "year": 2026,
+   "url": "https://2910.onshape.com/documents/dfb391aac173a4555d00a5b5/w/3dc64f602735252892b0e47b/e/6c654da4eb6b1710fb0900bd?aa=true",
+   "why": "Jack in the Bot 2026 REBUILT robot 2 'ReBlitz' top level, public release branch (view-only link share, 2910 enterprise); sent by the user 2026-12-12",
+   "status": "todo"
+  },
+  {
+   "key": "2910-2026-blitz",
+   "team": 2910,
+   "year": 2026,
+   "url": "https://2910.onshape.com/documents/28894ad47d9c63a665e2a36b/w/078272beb4618ea6cffc78e0/e/aea9a72f86f273a5a9484208",
+   "why": "Jack in the Bot 2026 robot 1 'Blitz' (Spectrum's second 2026 link for 2910; not yet sent by the user)",
+   "status": "todo"
+  },
+  {
+   "key": "359-2026",
+   "team": 359,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/bcc523399a3d349bc389d9d3/w/42b827539a86fd655058fc10/e/2ecfcce91fc5172e2e5ad136",
+   "why": "Hawaiian Kids 2026 REBUILT robot, '359 2026 V2 - PUBLIC RELEASE' (view-only link share); sent by the user 2026-12-12",
+   "status": "todo"
+  },
+  {
+   "key": "359-2026-v1",
+   "team": 359,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/35224a4c458071af6493e731/w/90f22522cb903c559f49ab11/e/6e5c04726aaa7861a47a10ef",
+   "why": "Hawaiian Kids 2026: Spectrum's other 2026 link for 359 (probably the earlier version of the V2 release; unconfirmed, not yet sent by the user)",
+   "status": "todo"
   }
  ]
 }

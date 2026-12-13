@@ -1,0 +1,6841 @@
+{
+ "version": 3,
+ "key": "316-2026",
+ "url": "https://cad.onshape.com/documents/cd8b73404035ab18fe1b60d0/w/e6ca12871e71f66cff1e4245/e/466b6cb394cbb0f74cdbca28",
+ "hiddenOffRobot": false,
+ "takenAt": "2026-12-13T01:18:32.408Z",
+ "tabs": [
+  {
+   "name": "Assembly 1",
+   "eid": "466b6cb394cbb0f74cdbca28",
+   "type": "assembly"
+  }
+ ],
+ "mainAssembly": "Assembly 1",
+ "instances": [
+  {
+   "name": "Drivetain Assembly <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": true,
+   "badges": [
+    "Versioned assembly from other document"
+   ],
+   "error": false,
+   "linked": true,
+   "linkedUrl": "/documents/4c5db27edcdc7ebba70d8387/v/fb24b12a38a1e88048f6ba22/e/6231dc64e4d40106b38e8e16?showReturnToWorkspaceLink=true"
+  },
+  {
+   "name": "MA Intake <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Versioned assembly from other document"
+   ],
+   "error": false,
+   "linked": true,
+   "linkedUrl": "/documents/21185563cfb77b56da636220/v/df2d3fe510bb254dc3ab24d9/e/b1c5858ba21e5052ffd328b3?showReturnToWorkspaceLink=true"
+  },
+  {
+   "name": "Assembly 1 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Subassembly contains error",
+    "Versioned assembly from other document"
+   ],
+   "error": true,
+   "linked": true,
+   "linkedUrl": "/documents/6e306ece900273ca87db2210/v/912fc77f6ffbdc1119cc3c63/e/93a4c99e3fb01b0af220bedf?showReturnToWorkspaceLink=true"
+  },
+  {
+   "name": "Trench Roller Feeder Assembly <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Versioned assembly from other document"
+   ],
+   "error": false,
+   "linked": true,
+   "linkedUrl": "/documents/8f3e84a4083541664a84dcf3/v/fb56ba21f430b6614c12b873/e/491dabfd3b998ce8a5b9d680?showReturnToWorkspaceLink=true"
+  }
+ ],
+ "bom": [
+  {
+   "item": "1",
+   "depth": 0,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Drivetain Assembly",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly"
+  },
+  {
+   "item": "1.1",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D01",
+   "description": "",
+   "name": "D01",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "1.131 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.2",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D02",
+   "description": "",
+   "name": "D02",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "1.131 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.3",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D03",
+   "description": "",
+   "name": "D03",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "1.131 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.4",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D04",
+   "description": "",
+   "name": "D04",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "1.131 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.5",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "SDS MK5n",
+   "name": "SDS MK5n",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "5.9 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly"
+  },
+  {
+   "item": "1.5.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5n Top Assembly (A)",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "2.069 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.5.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 Turret Assembly",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "0.383 lb",
+   "appearance": "rgb(229, 233, 236)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.5.3",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 Molded Wheel",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "1.199 lb",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.5.4",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0941",
+   "description": "Kraken X44 Brushless Motor",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.5.5",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0940",
+   "description": "Kraken X60 Powered by Talon FX",
+   "name": "Kraken X60 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.5.6",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "91255A263",
+   "description": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.004 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetain Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "1.5.7",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 L Plate",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.164 lb",
+   "appearance": "rgb(229, 234, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "7075 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "1.5.8",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "#10 Aluminum Spacer (2\" L, 0.375\" OD)",
+   "name": "#10 Aluminum Spacer (2\" L, 0.375\" OD)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.016 lb",
+   "appearance": "rgb(229, 234, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "1.5.9",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "91251A355",
+   "description": "#10-32 x 2-1/2\" L SHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 2-1/2\" L SHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.019 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 10,
+   "group": "Drivetain Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "1.6",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "SDS MK5n",
+   "name": "SDS MK5n",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "5.9 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly"
+  },
+  {
+   "item": "1.6.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5n Top Assembly (A)",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "2.069 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.6.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 Turret Assembly",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "0.383 lb",
+   "appearance": "rgb(229, 233, 236)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.6.3",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 Molded Wheel",
+   "vendor": "",
+   "material": "SDS MK5 Components",
+   "mass": "1.199 lb",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "not a material",
+   "origin": "other"
+  },
+  {
+   "item": "1.6.4",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0941",
+   "description": "Kraken X44 Brushless Motor",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.6.5",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0940",
+   "description": "Kraken X60 Powered by Talon FX",
+   "name": "Kraken X60 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.6.6",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "91255A263",
+   "description": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 0.375\" L BHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.004 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetain Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "1.6.7",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "SDS MK5 L Plate",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.164 lb",
+   "appearance": "rgb(229, 234, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "7075 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "1.6.8",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "#10 Aluminum Spacer (2\" L, 0.375\" OD)",
+   "name": "#10 Aluminum Spacer (2\" L, 0.375\" OD)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.016 lb",
+   "appearance": "rgb(229, 234, 237)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "1.6.9",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "91251A355",
+   "description": "#10-32 x 2-1/2\" L SHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 2-1/2\" L SHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.019 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 10,
+   "group": "Drivetain Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "1.7",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "D06",
+   "description": "",
+   "name": "D06",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "2.605 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "aluminium (alloy not given)",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.8",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D05",
+   "description": "",
+   "name": "D05",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.759 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.9",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 40,
+   "partNumber": "REV-29-2971",
+   "description": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
+   "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)",
+   "vendor": "",
+   "material": "Aluminum - 5052",
+   "mass": "0.002 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 40,
+   "group": "Drivetain Assembly",
+   "family": "5052 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.10",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D07",
+   "description": "",
+   "name": "D07",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.931 lb",
+   "appearance": "rgba(127, 127, 127, 0.85)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.11",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "",
+   "description": "",
+   "name": "MK5 Corner Block",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(170, 178, 196)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Drivetain Assembly",
+   "origin": "other"
+  },
+  {
+   "item": "1.12",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "REV-11-1850",
+   "description": "Power Distribution Hub (PDH)",
+   "name": "Power Distribution Hub (PDH)",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "1.338 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly"
+  },
+  {
+   "item": "1.12.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-11-1850",
+   "description": "Power Distribution Hub (PDH)",
+   "name": "Power Distribution Hub (PDH)",
+   "vendor": "",
+   "material": "",
+   "mass": "1.14 lb",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.12.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 20,
+   "partNumber": "REV-11-1863",
+   "description": "ATO Auto-Resetting Breaker",
+   "name": "40A ATO Auto-Resetting Breaker",
+   "vendor": "",
+   "material": "",
+   "mass": "0.01 lb",
+   "appearance": "rgb(247, 134, 1)",
+   "source": "cots",
+   "pieces": 20,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.13",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "am-3000a",
+   "description": "roboRIO",
+   "name": "roboRIO 2.0",
+   "vendor": "",
+   "material": "",
+   "mass": "0.728 lb",
+   "appearance": "rgb(120, 120, 128)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.14",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "14-868277",
+   "description": "Voltage Regulator Module (VRM)",
+   "name": "Voltage Regulator Module (VRM)",
+   "vendor": "",
+   "material": "",
+   "mass": "0.113 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.15",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-11-1856",
+   "description": "Radio Power Module (RPM)",
+   "name": "Radio Power Module (RPM)",
+   "vendor": "",
+   "material": "",
+   "mass": "0.09 lb",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.16",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-11-1956",
+   "description": "Mini Power Module (MPM)",
+   "name": "Mini Power Module (MPM)",
+   "vendor": "",
+   "material": "",
+   "mass": "0.04 lb",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.17",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D09",
+   "description": "",
+   "name": "D09",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "0.034 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "aluminium (alloy not given)",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.18",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "D10",
+   "description": "",
+   "name": "D10",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "0.034 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "aluminium (alloy not given)",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.19",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "20-676876",
+   "description": "CANdle LED Driver",
+   "name": "CANdle",
+   "vendor": "",
+   "material": "",
+   "mass": "0.099 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.20",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "0.192\" ID x 0.5\" OD x 0.375\" Spacer",
+   "name": "0.192\" ID x 0.5\" OD x 0.375\" Spacer",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "0.006 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "family": "aluminium (alloy not given)",
+   "origin": "other"
+  },
+  {
+   "item": "1.21",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "21-678682",
+   "description": "CANivore",
+   "name": "CANivore",
+   "vendor": "",
+   "material": "",
+   "mass": "0.072 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.22",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-11-1105",
+   "description": "Blinkin LED Driver",
+   "name": "Blinkin LED Driver",
+   "vendor": "",
+   "material": "",
+   "mass": "0.1 lb",
+   "appearance": "rgb(254, 254, 254)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.23",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "21-737785",
+   "description": "Pigeon 2.0 IMU",
+   "name": "Pigeon 2.0",
+   "vendor": "",
+   "material": "",
+   "mass": "0.067 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.24",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "D12",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.25",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 46",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.055 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Drivetain Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.26",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 31",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.27",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 48",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.28",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 49",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.29",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "am-0282",
+   "description": "120A Main Breaker",
+   "name": "120A Main Breaker",
+   "vendor": "",
+   "material": "",
+   "mass": "0.24 lb",
+   "appearance": "rgb(75, 75, 75)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "1.30",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Bumpers",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly"
+  },
+  {
+   "item": "1.30.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "Foamcore",
+   "mass": "29.237 lb",
+   "appearance": "rgb(186, 64, 27)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "foam",
+   "process": "soft goods"
+  },
+  {
+   "item": "1.30.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(245, 213, 120)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.30.3",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 3",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(245, 213, 120)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "1.30.4",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 4",
+   "vendor": "",
+   "material": "Aluminum - 2024",
+   "mass": "8.968 lb",
+   "appearance": "rgb(245, 213, 120)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "family": "2024 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "1.30.5",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 5",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(245, 213, 120)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Drivetain Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "2",
+   "depth": 0,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "MA Intake",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake"
+  },
+  {
+   "item": "2.1",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.698 lb",
+   "appearance": "rgba(165, 165, 165, 0.56)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "2.2",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "WCP-1017",
+   "description": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
+   "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "MA Intake",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.3",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 3",
+   "vendor": "",
+   "material": "PLA",
+   "mass": "0.094 lb",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "2.4",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.25\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "2.5",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "FR6ZZ",
+   "description": "FR6ZZ",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.031 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "MA Intake",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.6",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "description": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.04 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 5,
+   "group": "MA Intake",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "2.7",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "Carbon Fiber Nylon",
+   "mass": "0.037 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "nylon",
+   "process": "unknown"
+  },
+  {
+   "item": "2.8",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2.135\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.042 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.9",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2.51\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.049 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.10",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.99\" L)",
+   "name": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.99\" L)",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "stock": {
+    "kind": "round tube",
+    "od": 2,
+    "length": 20.99
+   },
+   "process": "cut tube"
+  },
+  {
+   "item": "2.11",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.14\" L)",
+   "name": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.14\" L)",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "stock": {
+    "kind": "round tube",
+    "od": 2,
+    "length": 20.14
+   },
+   "process": "cut tube"
+  },
+  {
+   "item": "2.12",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "217-8631",
+   "description": "1/2\" Rounded Hex (0.3125\"L 13.75mm OD)",
+   "name": "1/2\" Rounded Hex (0.3125\"L 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.006 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.13",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0940",
+   "description": "Kraken X60 Powered by Talon FX",
+   "name": "Kraken X60 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "MA Intake",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.14",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 6",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.15",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.6\" Circular Bore)",
+   "vendor": "",
+   "material": "Carbon Fiber Nylon",
+   "mass": "0.046 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "nylon",
+   "process": "printed"
+  },
+  {
+   "item": "2.16",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 7",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.17",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1420",
+   "description": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.18",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1754",
+   "description": "20t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "20t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.044 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.19",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0706",
+   "description": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.06 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.20",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0704",
+   "description": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.044 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.21",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 8",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.22",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.185\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 3,
+   "group": "MA Intake",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "2.23",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "45t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.023 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "2.24",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "24t Custom HTD 5mm Pulley (0.715\" Wide,‎ *0.6\" Circular Bore)",
+   "vendor": "",
+   "material": "Carbon Fiber Nylon",
+   "mass": "0.051 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "nylon",
+   "process": "printed"
+  },
+  {
+   "item": "2.25",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "NI03",
+   "description": "",
+   "name": "NI03",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.76 lb",
+   "appearance": "rgba(165, 165, 165, 0.52)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "2.26",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0336",
+   "description": "Nut Strip (1/2\" Square, #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.021 lb",
+   "appearance": "rgb(197, 197, 197)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.27",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "45t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.023 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "2.28",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Tube 2\"x1\"x22.5\"",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "1.45 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "box tube",
+    "size": "2x1",
+    "length": 22.5
+   },
+   "process": "cut tube"
+  },
+  {
+   "item": "2.29",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 17",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.30",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 18",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.48)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.31",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "90 Tooth x 9mm HTD5 Belt",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(35, 35, 35)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "origin": "generated"
+  },
+  {
+   "item": "2.32",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "50t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.026 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "2.33",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0911",
+   "description": "Hex Shaft (WCP)",
+   "name": "3/8\" Rounded Hex (22.625\" L, 10.25mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.228 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.34",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 14",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.48)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.35",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1748",
+   "description": "20t Pulley w/ 1-1/8\" OD Aluminum Stub Roller Hub (5mm HTD)",
+   "name": "20t Pulley w/ 1-1/8\" OD Aluminum Stub Roller Hub (5mm HTD)",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "0.143 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.36",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1746",
+   "description": "1-1/8\" OD Aluminum Stub Roller Hub",
+   "name": "1-1/8\" OD Aluminum Stub Roller Hub",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "0.132 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "MA Intake",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "2.37",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "process": "unknown"
+  },
+  {
+   "item": "2.38",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,22.625\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0.005 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 1,
+   "group": "MA Intake",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "2.39",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.024 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 2,
+   "group": "MA Intake",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3",
+   "depth": 0,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Assembly 1",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1"
+  },
+  {
+   "item": "3.1",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 3",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.645 lb",
+   "appearance": "rgb(230, 230, 230)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.2",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 13,
+   "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.05 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 13,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "3.3",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "WCP-0940",
+   "description": "Kraken X60 Powered by Talon FX",
+   "name": "Kraken X60 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "1.2 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 5,
+   "group": "Assembly 1",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.4",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 7,
+   "partNumber": "WCP-1118",
+   "description": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.04 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 7,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.5",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "WCP-0336",
+   "description": "Nut Strip (1/2\" Square, #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.021 lb",
+   "appearance": "rgb(197, 197, 197)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.6",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "240328",
+   "description": "24t Reinforced Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "24t Reinforced Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.074 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "3.7",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "am-3833_4",
+   "description": "Limelight 4 Camera",
+   "name": "Limelight 4 Camera",
+   "vendor": "",
+   "material": "",
+   "mass": "0.3 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.8",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 6",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.157 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.9",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "WCP-0309",
+   "description": "#10 Aluminum Spacer (3/8\" L, 3/8\" OD)",
+   "name": "#10 Aluminum Spacer (3/8\" L, 3/8\" OD)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.003 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.10",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "240107",
+   "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.034 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "3.11",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 5",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.414 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.12",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0702",
+   "description": "22t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.03 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.13",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "WCP-0703",
+   "description": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.036 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.14",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 12,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.313\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 12,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.15",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0991",
+   "description": "18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+   "name": "18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.049 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.16",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.046 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 5,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "3.17",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "15t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.375\" Hex Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.01 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.18",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.75\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.19",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.481 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.20",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.47 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.21",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 8",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.22",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0790",
+   "description": "1/2\" Hex Shaft Spacer (1/2\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/2\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0.005 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.23",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0789",
+   "description": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0.003 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.24",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 8",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.282 lb",
+   "appearance": "rgba(234, 234, 234, 0.52)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.25",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(67, 72, 77)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.26",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.036 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.27",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.28",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 4",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.29",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0750",
+   "description": "10T Steel Spur Gear (10 DP, 1/2\" Hex Bore)",
+   "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.062 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.30",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.375\" Hex Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.033 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Assembly 2",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1"
+  },
+  {
+   "item": "3.31.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 20,
+   "partNumber": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "description": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.04 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 20,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "3.31.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "28t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.102 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.3",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "27t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.098 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.4",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "26t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.094 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.5",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "23t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.081 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.6",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 5",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.268 lb",
+   "appearance": "rgba(234, 234, 234, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.31.7",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 6",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.268 lb",
+   "appearance": "rgba(234, 234, 234, 0.5)",
+   "source": "team",
+   "pieces": 3,
+   "group": "Assembly 1",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.31.8",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.05 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "3.31.9",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.465 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.31.10",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 8,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.039 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 8,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.31.11",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 35",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.31.12",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0787",
+   "description": "1/2\" Hex Shaft Spacer (1/16\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/16\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0.001 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.31.13",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 9",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.31.14",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "25t Custom HTD 5mm Pulley (0.75\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.113 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.15",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2.375\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.047 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.31.16",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.437\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.085 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "3.31.17",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 4",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.259 lb",
+   "appearance": "rgba(234, 234, 234, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.31.18",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 25",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.31.19",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "217-2592",
+   "description": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+   "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.065 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.31.20",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "2.213 lb",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.32",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "0.75 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1"
+  },
+  {
+   "item": "3.32.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0941",
+   "description": "Kraken X44 Brushless Motor",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.33",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1006",
+   "description": "8t Steel Spur Gear (20 DP, 10T Center Distance, SplineXS Bore)",
+   "name": "8t Steel Spur Gear (20 DP, 10T Center Distance, SplineXS Bore)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.021 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.34",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "FR6ZZ",
+   "description": "FR6ZZ",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.031 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.35",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0734",
+   "description": "20t Steel Spur Gear (20 DP, 1/2\" Rounded Hex Bore)",
+   "name": "20t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.066 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.36",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0709",
+   "description": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.09 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.37",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.473 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.38",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0563",
+   "description": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.033 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.39",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 6,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.537\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 6,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.40",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0118",
+   "description": "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "name": "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.072 lb",
+   "appearance": "rgb(222, 211, 181)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.41",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 7",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.42",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "115t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.06 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.43",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 7",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.818 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "3.44",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 33",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(77, 77, 77)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.45",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Tube 2\"x1\"x24\"",
+   "vendor": "",
+   "material": "6061-T6",
+   "mass": "0.77 lb",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "stock": {
+    "kind": "box tube",
+    "size": "2x1",
+    "length": 24
+   },
+   "process": "cut tube"
+  },
+  {
+   "item": "3.46",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.121\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.47",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.038 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.48",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 9",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.49",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "55t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.029 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.50",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "60t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.031 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.51",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.465 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.52",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.023 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "3.53",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "140t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.073 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.54",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 12",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.55",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "110t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.057 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.56",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "45t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.023 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.57",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.375\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.58",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1420",
+   "description": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.59",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Kraken X60 Brushless Motor-Mirrored",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "origin": "other"
+  },
+  {
+   "item": "3.60",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)-Mirrored",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.035 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "3.61",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)-Mirrored",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.049 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "3.62",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "24t Reinforced Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)-Mirrored",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.082 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "3.63",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 25",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(234, 234, 234)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "3.64",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "WCP-0307",
+   "description": "#10 Aluminum Spacer (1/8\" L, 3/8\" OD)",
+   "name": "#10 Aluminum Spacer (1/8\" L, 3/8\" OD)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.001 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Assembly 1",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.65",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "95t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.05 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.66",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.686\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "3.67",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0911",
+   "description": "Hex Shaft (WCP)",
+   "name": "3/8\" Rounded Hex (23\" L, 10.25mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.232 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.68",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0911",
+   "description": "Hex Shaft (WCP)",
+   "name": "3/8\" Rounded Hex (24\" L, 10.25mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.242 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "3.69",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "50t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.026 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.70",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "55t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.029 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.71",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "55t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.029 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.72",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "44t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.023 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.73",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "55t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.029 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Assembly 1",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "3.74",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 38",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(127, 127, 127)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Assembly 1",
+   "process": "unknown"
+  },
+  {
+   "item": "4",
+   "depth": 0,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Trench Roller Feeder Assembly",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly"
+  },
+  {
+   "item": "4.1",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "R01",
+   "description": "",
+   "name": "R01",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "1.049 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "aluminium (alloy not given)",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.2",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 3",
+   "vendor": "",
+   "material": "Aluminum",
+   "mass": "1.049 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "aluminium (alloy not given)",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.3",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "R02",
+   "description": "",
+   "name": "R02",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "1.048 lb",
+   "appearance": "rgba(165, 165, 165, 0.48)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.4",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 9",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "1.048 lb",
+   "appearance": "rgba(165, 165, 165, 0.48)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.5",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 6,
+   "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.05 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 6,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "4.6",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "90969A170",
+   "description": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Ultra Low Profile, Steel, Black Oxide)",
+   "name": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Ultra Low Profile, Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Hardened Alloy Steel",
+   "mass": "0.022 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "4.7",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 7,
+   "partNumber": "R188ZZ",
+   "description": "R188ZZ",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.01 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 7,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.8",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0750",
+   "description": "10T Steel Spur Gear (10 DP, 1/2\" Hex Bore)",
+   "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.062 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.9",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "R04",
+   "description": "",
+   "name": "R04",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.095 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.10",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 6,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (0.688\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.013 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 6,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.11",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0564",
+   "description": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.07 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.12",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.036 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "4.13",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Shaft",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.512 lb",
+   "appearance": "rgb(56, 56, 56)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "process": "turned"
+  },
+  {
+   "item": "4.14",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0993",
+   "description": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+   "name": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.115 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.15",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "WCP-0786",
+   "description": "1/2\" Hex Shaft Spacer (1/32\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/32\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.16",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)-Mirrored",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.07 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "4.17",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "65t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.034 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.18",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "19t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.065 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "4.19",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "20t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.068 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "4.20",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 28,
+   "partNumber": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "description": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.28\" WD, Shielded, Flanged)",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.04 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 28,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "4.21",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "REV-25-2109",
+   "description": "MAXPlanetary",
+   "name": "MAXPlanetary (REV)",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "0.98 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly"
+  },
+  {
+   "item": "4.21.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-21-2106",
+   "description": "MAXPlanetary Input Slice",
+   "name": "MAXPlanetary Input Slice",
+   "vendor": "",
+   "material": "",
+   "mass": "0.312 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.2",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-21-2138",
+   "description": "Kraken Spline MAXPlanetary Input Coupler",
+   "name": "Kraken Spline MAXPlanetary Input Coupler",
+   "vendor": "",
+   "material": "",
+   "mass": "0.047 lb",
+   "appearance": "rgb(179, 179, 179)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.3",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "REV-29-2912",
+   "description": "#10-32 x 0.375\" L SHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 0.375\" L SHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.006 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.4",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-21-2129",
+   "description": "MAXPlanetary 9:1 Slice",
+   "name": "MAXPlanetary 9:1 Slice",
+   "vendor": "",
+   "material": "",
+   "mass": "0.269 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.5",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "REV-29-2922-PK50",
+   "description": "#10-32 x 1\" L SHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 1\" L SHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.012 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.6",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-21-2104",
+   "description": "MAXPlanetary Output Slice",
+   "name": "MAXPlanetary Output Slice",
+   "vendor": "",
+   "material": "",
+   "mass": "0.312 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.21.7",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "REV-29-2943",
+   "description": "#10-32 x 0.5\" L BHCS (Steel, Black Oxide)",
+   "name": "#10-32 x 0.5\" L BHCS (Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Carbon Steel",
+   "mass": "0.005 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.22",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (1.5\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.029 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.23",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0789",
+   "description": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0.003 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.24",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-1420",
+   "description": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.25",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "0.75 lb",
+   "appearance": "N/A",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly"
+  },
+  {
+   "item": "4.25.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0941",
+   "description": "Kraken X44 Brushless Motor",
+   "name": "Kraken X44 Brushless Motor",
+   "vendor": "",
+   "material": "",
+   "mass": "0.75 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.26",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 3,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  },
+  {
+   "item": "4.27",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "45t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.024 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.28",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2.05\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.04 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.29",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (3.425\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.067 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.30",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 5,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "21t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.072 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 5,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "4.31",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (2.175\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.043 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.32",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.076 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 3,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "4.33",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (3.925\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.077 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.34",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (1.925\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.038 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.35",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.36",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 3",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.37",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 4",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.38",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.39",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.40",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.41",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.42",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.43",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.44",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.45",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0788",
+   "description": "1/2\" Hex Shaft Spacer (1/8\" L, 3/4\" OD, Acetal)",
+   "name": "1/2\" Hex Shaft Spacer (1/8\" L, 3/4\" OD, Acetal)",
+   "vendor": "",
+   "material": "Acetal (Delrin)",
+   "mass": "0.001 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "acetal (Delrin)",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.46",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 10",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "1.269 lb",
+   "appearance": "rgba(165, 165, 165, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.47",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 5",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "1.135 lb",
+   "appearance": "rgba(165, 165, 165, 0.5)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.48",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "R03",
+   "description": "",
+   "name": "R03",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "0.267 lb",
+   "appearance": "rgba(230, 230, 230, 0.23)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "4.49",
+   "depth": 1,
+   "isAssembly": true,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Assembly 3",
+   "vendor": "",
+   "material": "N/A",
+   "mass": "No value",
+   "appearance": "N/A",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly"
+  },
+  {
+   "item": "4.49.1",
+   "depth": 2,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.57)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.50",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 1",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.51",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "3D Printed Pulley",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *1\" Circular Bore)",
+   "vendor": "",
+   "material": "3D Printed PLA",
+   "mass": "0.066 lb",
+   "appearance": "rgb(165, 165, 165)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "PLA",
+   "process": "printed"
+  },
+  {
+   "item": "4.52",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "description": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged)",
+   "vendor": "",
+   "material": "Alloy Steel",
+   "mass": "0.046 lb",
+   "appearance": "rgb(198, 198, 198)",
+   "source": "cots",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "other"
+  },
+  {
+   "item": "4.53",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 27",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.51)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.54",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "217-2592",
+   "description": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+   "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.065 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.55",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 9",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.19)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.56",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 8",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.19)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.57",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 7",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.58",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 5",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(234, 234, 234, 0.25)",
+   "source": "team",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.59",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0336",
+   "description": "Nut Strip (1/2\" Square, #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.021 lb",
+   "appearance": "rgb(197, 197, 197)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.60",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "WCP-0911",
+   "description": "Hex Shaft (WCP)",
+   "name": "3/8\" Rounded Hex (25.688\" L, 10.25mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.259 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.61",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 4,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.57)",
+   "source": "team",
+   "pieces": 4,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.62",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "40t 5mm Belt",
+   "vendor": "",
+   "material": "Timing Belt",
+   "mass": "0.021 lb",
+   "appearance": "rgb(54, 54, 54)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "not a material",
+   "origin": "generated"
+  },
+  {
+   "item": "4.63",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "WCP-0914",
+   "description": "Hex Shaft (WCP)",
+   "name": "1/2\" Rounded Hex (3.55\" L, 13.75mm OD)",
+   "vendor": "",
+   "material": "Aluminum - 7075",
+   "mass": "0.07 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "7075 aluminium",
+   "origin": "vendor-number"
+  },
+  {
+   "item": "4.64",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "SR-STANDOFF-1032-20",
+   "description": "#10-32 Aluminum Standoff (7mm OD, 2\" L)",
+   "name": "#10-32 Aluminum Standoff (7mm OD, 2\" L)",
+   "vendor": "",
+   "material": "Aluminum - 6061",
+   "mass": "0.008 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "6061 aluminium",
+   "origin": "other"
+  },
+  {
+   "item": "4.65",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "90969A160",
+   "description": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide)",
+   "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide)",
+   "vendor": "",
+   "material": "Hardened Alloy Steel",
+   "mass": "0.018 lb",
+   "appearance": "rgb(55, 55, 55)",
+   "source": "cots",
+   "pieces": 3,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "steel",
+   "origin": "mcmaster"
+  },
+  {
+   "item": "4.66",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 29",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.51)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.67",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 2,
+   "partNumber": "",
+   "description": "",
+   "name": "Part 28",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgba(165, 165, 165, 0.51)",
+   "source": "team",
+   "pieces": 2,
+   "group": "Trench Roller Feeder Assembly",
+   "process": "unknown"
+  },
+  {
+   "item": "4.68",
+   "depth": 1,
+   "isAssembly": false,
+   "qty": 6,
+   "partNumber": "N/A",
+   "description": "Custom Spacer",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L)",
+   "vendor": "",
+   "material": "3D Printed",
+   "mass": "0 lb",
+   "appearance": "rgb(64, 64, 64)",
+   "source": "team",
+   "pieces": 6,
+   "group": "Trench Roller Feeder Assembly",
+   "family": "printed (plastic not given)",
+   "process": "printed"
+  }
+ ],
+ "bomHeader": [
+  "Item",
+  "Quantity",
+  "Part number",
+  "Description",
+  "Name",
+  "Material",
+  "Mass",
+  "Appearance"
+ ],
+ "sourcing": {
+  "materialColumn": true,
+  "countedAs": "pieces",
+  "assemblies": {
+   "cots": 6,
+   "team": 7,
+   "unknown": 0
+  },
+  "parts": {
+   "cots": {
+    "rows": 142,
+    "qty": 407
+   },
+   "team": {
+    "rows": 115,
+    "qty": 192
+   },
+   "unknown": {
+    "rows": 0,
+    "qty": 0
+   }
+  },
+  "materials": {
+   "cots": {
+    "SDS MK5 Components": 12,
+    "(none)": 60,
+    "Carbon Steel": 26,
+    "Aluminum - 7075": 57,
+    "Aluminum - 6061": 45,
+    "Alloy Steel": 115,
+    "Aluminum - 5052": 40,
+    "Aluminum": 2,
+    "Timing Belt": 28,
+    "N/A": 2,
+    "Acetal (Delrin)": 13,
+    "Hardened Alloy Steel": 7
+   },
+   "team": {
+    "6061-T6": 6,
+    "Aluminum": 6,
+    "Aluminum - 6061": 13,
+    "Polycarbonate": 16,
+    "(none)": 59,
+    "Foamcore": 1,
+    "Aluminum - 2024": 1,
+    "PLA": 1,
+    "3D Printed": 43,
+    "Carbon Fiber Nylon": 4,
+    "Aluminum - 7075": 15,
+    "3D Printed PLA": 27
+   },
+   "unknown": {}
+  },
+  "families": {
+   "cots": {
+    "not a material": 40,
+    "(none)": 62,
+    "steel": 148,
+    "7075 aluminium": 57,
+    "6061 aluminium": 45,
+    "5052 aluminium": 40,
+    "aluminium (alloy not given)": 2,
+    "acetal (Delrin)": 13
+   },
+   "team": {
+    "6061 aluminium": 19,
+    "aluminium (alloy not given)": 6,
+    "polycarbonate": 16,
+    "(none)": 59,
+    "foam": 1,
+    "2024 aluminium": 1,
+    "PLA": 28,
+    "printed (plastic not given)": 43,
+    "nylon": 4,
+    "7075 aluminium": 15
+   },
+   "unknown": {}
+  },
+  "teamPartsWithoutMaterial": 43,
+  "offRobotRows": 0,
+  "materialSpellings": {
+   "6061 aluminium": [
+    "6061-T6",
+    "Aluminum - 6061"
+   ],
+   "PLA": [
+    "PLA",
+    "3D Printed PLA"
+   ]
+  },
+  "nonMaterials": [],
+  "processes": {
+   "router-cut plate": 40,
+   "unknown": 58,
+   "soft goods": 1,
+   "printed": 74,
+   "cut tube": 4,
+   "turned": 15
+  },
+  "origins": {
+   "other": 122,
+   "vendor-number": 221,
+   "mcmaster": 35,
+   "generated": 29
+  }
+ },
+ "features": {},
+ "variables": [],
+ "shots": [
+  {
+   "file": "kb/media/studies/316-2026/main-iso.png",
+   "view": "iso",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/316-2026/main-front.png",
+   "view": "front",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/316-2026/main-right.png",
+   "view": "right",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/316-2026/main-top.png",
+   "view": "top",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/316-2026/robot-iso.png",
+   "view": "iso",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/316-2026/robot-front.png",
+   "view": "front",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/316-2026/robot-right.png",
+   "view": "right",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/316-2026/robot-top.png",
+   "view": "top",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/316-2026/drivetain-assembly-iso.png",
+   "view": "iso",
+   "subject": "Drivetain Assembly <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/drivetain-assembly-front.png",
+   "view": "front",
+   "subject": "Drivetain Assembly <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/ma-intake-iso.png",
+   "view": "iso",
+   "subject": "MA Intake <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/ma-intake-front.png",
+   "view": "front",
+   "subject": "MA Intake <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/assembly-1-iso.png",
+   "view": "iso",
+   "subject": "Assembly 1 <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/assembly-1-front.png",
+   "view": "front",
+   "subject": "Assembly 1 <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/trench-roller-feeder-assembly-iso.png",
+   "view": "iso",
+   "subject": "Trench Roller Feeder Assembly <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/trench-roller-feeder-assembly-front.png",
+   "view": "front",
+   "subject": "Trench Roller Feeder Assembly <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/context-assembly-1-iso.png",
+   "view": "iso",
+   "subject": "context Assembly 1 <1>"
+  },
+  {
+   "file": "kb/media/studies/316-2026/context-assembly-1-1-whole-top.png",
+   "view": "top",
+   "subject": "context Assembly 1 <1> whole"
+  }
+ ],
+ "errors": [],
+ "bomColumnsOffered": [
+  "Appearance",
+  "Name",
+  "Revision",
+  "State",
+  "Vendor",
+  "Project",
+  "Product line",
+  "Material",
+  "Title 1",
+  "Title 2",
+  "Title 3",
+  "Not revision managed",
+  "Unit of measure",
+  "Category",
+  "Mass",
+  "Subassembly BOM behavior",
+  "Tessellation quality"
+ ],
+ "linkedDocs": [
+  {
+   "instance": "Drivetain Assembly <1>",
+   "url": "https://cad.onshape.com/documents/4c5db27edcdc7ebba70d8387/v/fb24b12a38a1e88048f6ba22/e/6231dc64e4d40106b38e8e16?showReturnToWorkspaceLink=true",
+   "accessible": false,
+   "reason": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose"
+  },
+  {
+   "instance": "MA Intake <1>",
+   "url": "https://cad.onshape.com/documents/21185563cfb77b56da636220/v/df2d3fe510bb254dc3ab24d9/e/b1c5858ba21e5052ffd328b3?showReturnToWorkspaceLink=true",
+   "accessible": false,
+   "reason": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose"
+  },
+  {
+   "instance": "Assembly 1 <1>",
+   "url": "https://cad.onshape.com/documents/6e306ece900273ca87db2210/v/912fc77f6ffbdc1119cc3c63/e/93a4c99e3fb01b0af220bedf?showReturnToWorkspaceLink=true",
+   "accessible": false,
+   "reason": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose"
+  },
+  {
+   "instance": "Trench Roller Feeder Assembly <1>",
+   "url": "https://cad.onshape.com/documents/8f3e84a4083541664a84dcf3/v/fb56ba21f430b6614c12b873/e/491dabfd3b998ce8a5b9d680?showReturnToWorkspaceLink=true",
+   "accessible": false,
+   "reason": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose"
+  }
+ ],
+ "code": [],
+ "nestedInstances": [
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Origin Cube <3>",
+   "linkedUrl": "/documents/0d72d228893402740f28a60d/v/2bf296cd65c8eeb0c6221b4b/e/18c1e96b18c6c8a721f1b5ea?showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Origin Cube <2>",
+   "linkedUrl": "/documents/4c5db27edcdc7ebba70d8387/v/fb24b12a38a1e88048f6ba22/e/485bc6a911e6d573ab913f3b?showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Robot Layout <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D01 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D02 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D03 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D04 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "SDS MK5n <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "SDS MK5n <2>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "SDS MK5n <3>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "SDS MK5n <4>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D06 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D05 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum) <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D07 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "MK5 Corner Block <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "MK5 Corner Block <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "MK5 Corner Block <3>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "MK5 Corner Block <4>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Power Distribution Hub (PDH) <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "roboRIO 2.0 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Voltage Regulator Module (VRM) <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Radio Power Module (RPM) <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Mini Power Module (MPM) <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum) <19>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D09 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D10 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum) <24>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "CANdle LED Driver <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "CANivore <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Blinkin LED Driver <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Pigeon 2.0 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D12 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D12 <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 46 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 46 <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 46 <3>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 31 <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 48 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 49 <1>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "120A Main Breaker <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "D06 <2>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Part 46 <4>"
+  },
+  {
+   "parent": "Drivetain Assembly <1>",
+   "name": "Bumpers <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Origin Cube <1>",
+   "linkedUrl": "/documents/21185563cfb77b56da636220/v/df2d3fe510bb254dc3ab24d9/e/22cb0a2a6f649125ffc1ebb7?showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 2 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Kraken X60 Brushless Motor <1>",
+   "rigid": true
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 3 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.25\" L) <4>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <2>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_35mm_ID_x_47mm_OD_x_7mm_WD;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <5>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_0_500__ID_x_1_125__OD_x_0_313__WD__Radial_;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <6>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_35mm_ID_x_47mm_OD_x_7mm_WD;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 1 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <11>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_0_500__ID_x_1_125__OD_x_0_313__WD__Radial_;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <12>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_0_500__ID_x_1_125__OD_x_0_313__WD__Radial_;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "1/2\" Rounded Hex (2.135\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "1/2\" Rounded Hex (2.51\" L, 13.75mm OD) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.99\" L) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.14\" L) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "1/2\" Rounded Hex (0.3125\"L 13.75mm OD) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 2 <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Kraken X60 Brushless Motor <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 6 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.25\" L) <3>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.6\" Circular Bore) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Main Sketch <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 7 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <1>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_35mm_ID_x_47mm_OD_x_7mm_WD;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>",
+   "linkedUrl": "/documents/7348c911d6b36d3b222c1dfe/v/bb1e46a8453a5c9a0b5fc665/e/b568cf62768f549c2f067e7c?configuration=List_b49DPDa7oomn2X=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "20t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "26t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <3>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_35mm_ID_x_47mm_OD_x_7mm_WD;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 8 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "1/2\" Rounded Hex (0.3125\"L 13.75mm OD) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.185\" L) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.185\" L) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.185\" L) <3>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "45t 5mm Belt <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "24t Custom HTD 5mm Pulley (0.715\" Wide,‎ *0.6\" Circular Bore) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.6\" Circular Bore) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <4>",
+   "linkedUrl": "/documents/836cd26e60025118646fa104/v/70b37b037ae6b9421831d995/e/cfbd251bf34e4159e9b98da2?configuration=List_RoqEXBA4BSMIR1=_0_500__ID_x_1_125__OD_x_0_313__WD__Radial_;List_ov2tlpSsgPV0v3=Default&showReturnToWorkspaceLink=true"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore) <3>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <7>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 7 <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "NI03 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Nut Strip (1/2\" Square ,2\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Nut Strip (1/2\" Square ,2\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "45t 5mm Belt <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Tube 2\"x1\"x22.5\" <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 17 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 18 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "45t 5mm Belt <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "90 Tooth x 9mm HTD5 Belt <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "50t 5mm Belt <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "3/8\" Rounded Hex (22.625\" L, 10.25mm OD) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 14 <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 14 <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Tube Roller Hub - Dead Stub Axle (WCP) <1>",
+   "rigid": true
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Tube Roller Hub - Dead Stub Axle (WCP) <2>",
+   "rigid": true
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Part 1 <2>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,22.625\" L) <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Shaft <1>"
+  },
+  {
+   "parent": "MA Intake <1>",
+   "name": "Shaft <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 3 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X60 Brushless Motor <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Nut Strip (1/2\" Square ,1.5\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Nut Strip (1/2\" Square ,1.5\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "24t Reinforced Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Nut Strip (1/2\" Square ,1.5\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Nut Strip (1/2\" Square ,1.5\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Limelight 4 Camera <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 6 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "#10 Aluminum Spacer (3/8\" L, 3/8\" OD) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X60 Brushless Motor <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 5 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "22t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X60 Brushless Motor <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 5 <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <7>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.313\" L) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore) <8>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <12>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <13>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X60 Brushless Motor <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "15t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.375\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <16>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.75\" L) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <7>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <18>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 8 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/2\" L, 3/4\" OD, Acetal) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/2\" L, 3/4\" OD, Acetal) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 8 <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 1 <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 1 <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 8 <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 1 <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 1 <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <8>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Origin Cube <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 2 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 4 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.75\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.313\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <8>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <11>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <14>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "24t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.375\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Assembly 2 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X44 Brushless Motor <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "8t Steel Spur Gear (20 DP, 10T Center Distance, SplineXS Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <15>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "20t Steel Spur Gear (20 DP, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <19>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.375\" ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <20>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <22>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.537\" L) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "44t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 7 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.537\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "115t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 7 <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 33 <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 33 <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <24>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Tube 2\"x1\"x24\" <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "36t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.121\" L) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.537\" L) <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Kraken X60 Brushless Motor <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 9 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "55t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "60t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.537\" L) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Shaft <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "140t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 12 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.121\" L) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.121\" L) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1.121\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "110t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "45t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.375\" L) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 25 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Limelight 4 Camera <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "#10 Aluminum Spacer (1/8\" L, 3/8\" OD) <5>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "95t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.686\" L) <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.686\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,0.375\" L) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "3/8\" Rounded Hex (23\" L, 10.25mm OD) <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "3/8\" Rounded Hex (24\" L, 10.25mm OD) <2>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "50t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "55t 5mm Belt <3>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "55t 5mm Belt <4>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "44t 5mm Belt <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "55t 5mm Belt <6>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 38 <1>"
+  },
+  {
+   "parent": "Assembly 1 <1>",
+   "name": "Part 38 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "R01 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 3 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "R02 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 9 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1.125\" OD, 0.313\" WD, Shielded, Flanged) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Ultra Low Profile, Steel, Black Oxide) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/4\" Round x 1 1/4\" L Shoulder (#10-24 x 1.625\" L, Ultra Low Profile, Steel, Black Oxide) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "10t Steel Spur Gear (10 DP, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "R04 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (0.688\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Shaft <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Shaft <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "30t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/32\" L, 3/4\" OD, Acetal) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/32\" L, 3/4\" OD, Acetal) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "19t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "20t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <7>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "MAXPlanetary (REV) <1>",
+   "rigid": true
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (1.5\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "15t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Kraken X44 Brushless Motor <2>",
+   "rigid": true
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/4\" L, 3/4\" OD, Acetal) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1\" L) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "45t 5mm Belt <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "65t 5mm Belt <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "20t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (2.05\" L, 13.75mm OD) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <10>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "20t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (2.175\" L, 13.75mm OD) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "21t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <15>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "21t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <16>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (2.05\" L, 13.75mm OD) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <17>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "21t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.425\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.425\" L, 13.75mm OD) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <20>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "21t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <7>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.925\" L, 13.75mm OD) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.925\" L, 13.75mm OD) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (1.925\" L, 13.75mm OD) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (1.925\" L, 13.75mm OD) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.425\" L, 13.75mm OD) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <27>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <28>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.925\" L, 13.75mm OD) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 2 <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 3 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 4 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 1 <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Origin Cube <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <7>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1\" L) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.196\" ID Custom Spacer (0.375\" OD,1\" L) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Shaft Spacer (1/8\" L, 3/4\" OD, Acetal) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 10 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 5 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "R03 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Assembly 3 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Shaft <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <9>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <11>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 1 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "22t Custom HTD 5mm Pulley (0.375\" Wide,‎ *1\" Circular Bore) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (13.75mm) ID Bearing (1\" OD, 0.313\" WD, Shielded, Flanged) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 27 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 9 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 8 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 7 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 5 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Nut Strip (1/2\" Square ,2\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Nut Strip (1/2\" Square ,2\"  , #10-32 Tapped, Alternating .5\" Hole Spacing) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (25.688\" L, 10.25mm OD) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (25.688\" L, 10.25mm OD) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 2 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 2 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 2 <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 2 <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "40t 5mm Belt <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "19t Custom HTD 5mm Pulley (0.375\" Wide,‎ *0.875\" Circular Bore) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <14>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "3/8\" Rounded Hex (10.25mm) ID Bearing (0.875\" OD, 0.281\" WD, Shielded, Flanged) <30>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/2\" Rounded Hex (3.55\" L, 13.75mm OD) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "#10-32 Aluminum Standoff (7mm OD, 2\" L) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "#10-32 Aluminum Standoff (7mm OD, 2\" L) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide) <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 29 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 28 <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 27 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 28 <2>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded) <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <3>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <4>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <5>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Bearing (0.5\" OD, 0.188\" WD, Shielded) <7>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "0.25\" ID Custom Spacer (0.5\" OD,0.125\" L) <6>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "1/4\" Round x 1\" L Shoulder (#10-24 x 1.375\" L, Ultra Low Profile, Steel, Black Oxide) <1>"
+  },
+  {
+   "parent": "Trench Roller Feeder Assembly <1>",
+   "name": "Part 29 <2>"
+  }
+ ],
+ "duplicates": {
+  "duplicates": [],
+  "versions": []
+ },
+ "hardware": {
+  "total": {
+   "screws": 33,
+   "standoffs and spacers": 72,
+   "rivets": 40,
+   "nuts": 8
+  },
+  "bySubsystem": {
+   "Drivetain Assembly": {
+    "screws": 28,
+    "standoffs and spacers": 6,
+    "rivets": 40
+   },
+   "MA Intake": {
+    "standoffs and spacers": 6,
+    "nuts": 2
+   },
+   "Assembly 1": {
+    "nuts": 4,
+    "standoffs and spacers": 42
+   },
+   "Trench Roller Feeder Assembly": {
+    "standoffs and spacers": 18,
+    "screws": 5,
+    "nuts": 2
+   }
+  },
+  "hardwarePieces": 153,
+  "partPieces": 599,
+  "share": 0.26
+ },
+ "electrics": {
+  "motors": {
+   "Kraken X44": 6,
+   "Kraken X60": 13
+  },
+  "cameras": {
+   "Limelight 4": 2
+  },
+  "byGroup": {
+   "Drivetain Assembly": {
+    "motors": 8,
+    "cameras": 0
+   },
+   "MA Intake": {
+    "motors": 2,
+    "cameras": 0
+   },
+   "Assembly 1": {
+    "motors": 8,
+    "cameras": 2
+   },
+   "Trench Roller Feeder Assembly": {
+    "motors": 1,
+    "cameras": 0
+   }
+  },
+  "motorPieces": 19,
+  "cameraPieces": 2,
+  "sameMotorSets": []
+ },
+ "numbering": {
+  "patterns": [
+   {
+    "pattern": "generic (Part 3, Part Studio 2)",
+    "count": 62,
+    "examples": [
+     "Part 46",
+     "Part 31",
+     "Part 48",
+     "Part 49",
+     "Part 1"
+    ]
+   }
+  ],
+  "coverage": 0,
+  "generic": 62,
+  "teamRows": 122
+ },
+ "mass": {
+  "totalKg": 55.64,
+  "totalLb": 122.66,
+  "rowsWithoutMass": 46,
+  "batteryLb": 0,
+  "bumpersLb": 38.21,
+  "robotLb": 84.46,
+  "bySubsystemKg": {
+   "Drivetain Assembly": 34.67,
+   "MA Intake": 3.46,
+   "Assembly 1": 10.64,
+   "Trench Roller Feeder Assembly": 6.88
+  },
+  "heaviestTeamParts": [
+   {
+    "name": "Part 1",
+    "material": "Foamcore",
+    "lb": 29.24,
+    "group": "Drivetain Assembly",
+    "bumper": true
+   },
+   {
+    "name": "Part 4",
+    "material": "Aluminum - 2024",
+    "lb": 8.97,
+    "group": "Drivetain Assembly",
+    "bumper": true
+   },
+   {
+    "name": "D06",
+    "material": "Aluminum",
+    "lb": 2.6,
+    "group": "Drivetain Assembly"
+   },
+   {
+    "name": "Part 2",
+    "material": "Aluminum - 6061",
+    "lb": 2.21,
+    "group": "Assembly 1"
+   },
+   {
+    "name": "Tube 2\"x1\"x22.5\"",
+    "material": "6061-T6",
+    "lb": 1.45,
+    "group": "MA Intake"
+   }
+  ]
+ },
+ "appearance": {
+  "6061 aluminium": {
+   "light grey": 15,
+   "Default": 2,
+   "grey": 2
+  },
+  "aluminium (alloy not given)": {
+   "Default": 3,
+   "grey": 3
+  },
+  "polycarbonate": {
+   "grey": 1,
+   "translucent grey": 7,
+   "translucent light grey": 8
+  },
+  "(no material)": {
+   "light grey": 11,
+   "grey": 5,
+   "light orange": 3,
+   "dark grey": 11,
+   "Default": 6,
+   "translucent grey": 14,
+   "translucent light grey": 9
+  },
+  "foam": {
+   "red": 1
+  },
+  "2024 aluminium": {
+   "light orange": 1
+  },
+  "PLA": {
+   "dark grey": 13,
+   "grey": 15
+  },
+  "printed (plastic not given)": {
+   "dark grey": 43
+  },
+  "nylon": {
+   "dark grey": 4
+  },
+  "7075 aluminium": {
+   "dark grey": 15
+  }
+ },
+ "counts": {
+  "note": "Pieces multiply each row's quantity by its parents' (a structured BOM gives quantity per parent)."
+ },
+ "caveats": [
+  {
+   "kind": "generic name",
+   "where": "Assembly 1 <1>",
+   "detail": "a subassembly with a generic name; its isolated shots and contents say what it is",
+   "ask": "What does Assembly 1 <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "CAD error",
+   "where": "Assembly 1 <1>",
+   "detail": "Subassembly contains error",
+   "ask": null
+  },
+  {
+   "kind": "cameras in the CAD",
+   "where": "Assembly 1 2",
+   "detail": "2 cameras (2 Limelight 4); CAD often keeps cameras that never ran, or mounts them twice",
+   "ask": null
+  },
+  {
+   "kind": "heavy team part",
+   "where": "Part 1",
+   "detail": "29.24 lb each (Foamcore, in Drivetain Assembly; a bumper part, left out of the robot mass): a solid placeholder, or a material set too dense?",
+   "ask": null
+  },
+  {
+   "kind": "heavy team part",
+   "where": "Part 4",
+   "detail": "8.97 lb each (Aluminum - 2024, in Drivetain Assembly; a bumper part, left out of the robot mass): a solid placeholder, or a material set too dense?",
+   "ask": null
+  },
+  {
+   "kind": "team parts without material",
+   "where": "BOM",
+   "detail": "43 team part rows have no material",
+   "ask": null
+  },
+  {
+   "kind": "material spelled several ways",
+   "where": "6061 aluminium",
+   "detail": "6061-T6 | Aluminum - 6061",
+   "ask": null
+  },
+  {
+   "kind": "material spelled several ways",
+   "where": "PLA",
+   "detail": "PLA | 3D Printed PLA",
+   "ask": null
+  },
+  {
+   "kind": "printed parts without the plastic",
+   "where": "BOM",
+   "detail": "43 printed team pieces say only \"3D printed\"",
+   "ask": null
+  },
+  {
+   "kind": "team part with a vendor-style name",
+   "where": "BOM",
+   "detail": "2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.99\" L); 2\" OD Aluminum VersaRoller Tube (1.875\" ID, 20.14\" L)",
+   "ask": "Are these bought parts?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "Drivetain Assembly <1>",
+   "detail": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "MA Intake <1>",
+   "detail": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "Assembly 1 <1>",
+   "detail": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose",
+   "ask": "Can the subsystem documents be shared too?"
+  },
+  {
+   "kind": "linked document not readable",
+   "where": "Trench Roller Feeder Assembly <1>",
+   "detail": "Document failed to load for version. Resource does not exist, or you do not have permission to access it.\n×\nClose",
+   "ask": "Can the subsystem documents be shared too?"
+  }
+ ]
+}
