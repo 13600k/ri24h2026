@@ -65,19 +65,19 @@ Top-level layout (`robot-top`, `robot-front`, `robot-right`):
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. All subassemblies and the camera are `linked`.
 
-- **Bought (COTS): 203 part rows, 681 pieces.** By origin:
+- **Bought (COTS): 198 part rows, 673 pieces.** By origin:
   - Onshape Standard Content fasteners, 231;
   - vendor part numbers, 177: Kraken X60 and X44 (WCP-0940/0941), the REV MAXPlanetary, the REV PDH, WCP and Thrifty parts, bearings, the #25 sprocket, the bevel gears, AndyMark's Limelight 4 (am-3833_4);
   - McMaster, 51;
   - generated, 14 (belts);
   - vendor STEP, 4;
-  - other, 204: the simplified X2 modules, the springs, the Brainboxes network switch, and hardware without vendor numbers.
+  - other, 196: the simplified X2 modules, the springs, the Brainboxes network switch, and hardware without vendor numbers.
   - **Fasteners are modelled in full:** 261 screws, 86 standoffs and spacers, 67 nuts and 50 rivets, 51% of all part pieces. The shooter alone has 163 screws and 50 rivets.
-- **Made by the team: 177 part rows, 232 pieces.**
+- **Made by the team: 182 part rows, 240 pieces.** Since 2026-12-12 this includes the PLA prints that carry COTS names: the WCP X2I Swyft CANnect Mount, the PDH Strain Reliever, the Energy Chain Cylinder and the encoder top and bottom.
   - **By process:**
     - router-cut plate, 86 (with the bumper boards);
     - unknown, 66;
-    - printed, 44;
+    - printed, 52;
     - turned, 14: ThunderHex cut to length, and shaft support plates;
     - bent sheet, 8;
     - soft goods, 4;
@@ -86,7 +86,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   - **By material family:**
     - **6061 aluminium, 63 pieces:** plates such as arm, coax, motor, hood, side and crossbar plates, plus the billet side rail.
     - **Polycarbonate, 18:** hopper walls, the underplate (2.88 lb), the intake racks, ramps and the roller tube.
-    - **PLA, 26:** the tube, ramp, swerve corners, the Eye of Souron, and spring holders. Another 18 say only "3D Printed": the custom spacers.
+    - **PLA, 34:** the tube, ramp, swerve corners, the Eye of Souron, spring holders, encoder housings and the CANnect mount. Another 18 say only "3D Printed": the custom spacers.
     - **7075, 12:** ThunderHex shafts.
     - **5052, 8:** bent sheet.
     - **1060 aluminium, 4:** the three drivetrain tubes and the "Dye Rotor Hopper Plate". 1060 is close to pure aluminium and unlikely for structural tube, so it is probably a mis-pick in the material list.

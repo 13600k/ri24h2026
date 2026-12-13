@@ -60,19 +60,19 @@ Top-level layout (`robot-top`, `robot-right`):
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. 2910 names its own parts by number in the Name column (subsystem, assembly, part: `21-01-04`), with the words in Description ("Inner Frame Rails"). The first sweep read these as vendor STEP file names; the rules were fixed this session.
 
-- **Bought (COTS): 219 part rows, 1,253 pieces.** By origin:
-  - other, 545: FRCDesignLib parts without vendor numbers (compliant wheels, bearings, hex spacers), the SDS MK5n modules, Krakens and CTRE electronics;
+- **Bought (COTS): 213 part rows, 1,245 pieces.** By origin:
+  - other, 538: FRCDesignLib parts without vendor numbers (compliant wheels, bearings, hex spacers), the SDS MK5n modules, Krakens and CTRE electronics;
   - Onshape Standard Content fasteners, 486;
   - McMaster, 190;
   - generated, 22 (belts);
   - vendor part numbers, 8;
   - a vendor STEP file, 1.
   - **Fasteners:** 510 screws, 151 standoffs and spacers, 114 washers, 73 nuts, 58 rivets and 19 retainers, 59% of all part pieces. That is the highest share studied so far.
-- **Made by the team: 148 part rows, 322 pieces.**
+- **Made by the team: 154 part rows, 330 pieces.** Printed hex spacers inside spacer stacks count as made.
   - **By process:**
     - turned, 99: 7075 hex shafts cut to length ("1/2" Hex (25.125")"), 6061 standoffs and spacers given as OD/ID/length, and round rod;
     - router-cut plate, 88;
-    - printed, 68;
+    - printed, 76;
     - unknown, 31;
     - cut tube, 22: the drum (4" OD, 23"), the hood rollers (1.25" OD), 1.5" OD rollers, 1x1 tube and the "Left-Half Box Tube"s;
     - bent sheet, 12;
@@ -82,7 +82,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - **7075, 54:** the plates and the hex shafts.
     - **7050, 2:** the inner frame rails.
     - **5052, 12:** bent brackets and belt guards.
-    - **Printed, 69:** 30 Onyx (Limelight mount and cover, tube plugs, 40T and 20T pulleys), 6 PLA, 6 glass-filled nylon (hood idler pulley, pivot bearing retainers), 1 PETG, and 26 that say only "3D Printed": the custom spacers.
+    - **Printed, 77:** 30 Onyx (Limelight mount and cover, tube plugs, 40T and 20T pulleys), 6 PLA, 6 glass-filled nylon (hood idler pulley, pivot bearing retainers), 1 PETG, and 34 that say only "3D Printed": the custom spacers.
     - **Polycarbonate, 11:** the hopper walls and the intake roller tube.
     - **HDPE, 10:** bumper backing and plates.
     - **Silicone, 14:** roller sleeves and grip tape, bought stock cut to size.
@@ -119,7 +119,7 @@ The sweep's caveats list (study.json `caveats`), answered. 2910 isn't the user's
 - **Cameras in the CAD, 1 Limelight 4 (resolved from context):** one camera, on the shooter in a printed Onyx mount with a cover. The first sweep counted 3, because the mount and cover are numbered parts whose Description says "Limelight". That rule is fixed.
 - **Game piece in the BOM, 32 - R2 Shooter & Feeder › Fuel (resolved):** a reference ball sitting in the shooter (`robot-iso`, gold). Labelled `excluded` by BOM path, so it is out of the counts.
 - **Team parts without material (noted):** 7 rows, listed above.
-- **Printed parts without the plastic (noted):** the 26 "3D Printed" custom spacers. *Estimate:* PLA or Onyx, like the other prints.
+- **Printed parts without the plastic (noted):** the 34 "3D Printed" custom spacers. *Estimate:* PLA or Onyx, like the other prints.
 - **Linked documents not readable (open):** all four subsystem documents.
 - **Rules fixed with this robot:**
   - The first sweep also raised "duplicate subassembly: Custom Spacer Stack" and "hidden inside a subassembly: … Origin Cube". The spacer stacks are a generator's generic name in different subsystems, and Origin Cubes are hidden layout references the BOM leaves out. Neither is raised now.

@@ -60,17 +60,17 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. All six subassemblies come from other documents (`linked`).
 
-- **Bought (COTS): 156 part rows, 456 pieces.** By origin:
+- **Bought (COTS): 155 part rows, 455 pieces.** By origin:
   - vendor part numbers, 349: SDS MK5n modules, Kraken X60/X44, FR8ZZ-HexHD bearings, WCP rounded-hex shafts, REV/WCP gears and HTD pulleys, AndyMark Stealth and compliant wheels, sushi rollers, CTRE electronics (Pigeon 2.0, CANivore), the PDP 2.0 and breakers;
   - McMaster, 20;
   - FeatureScript-generated belts, 15;
-  - other, 72: Limelights, the battery, rivets and hardware without vendor numbers.
+  - other, 71: Limelights, the battery, rivets and hardware without vendor numbers.
 
   The COTS models carry their vendors' materials (alloy steel hardware, 6061/7075/5052 aluminium, Viton belts). **Fasteners:** 84 screws, 42 blind rivets, 33 standoffs and spacers, 12 nuts. That is 23% of part pieces, the least of the three studied robots: the riveted GAv3 gearbox is the exception.
-- **Made by the team: 161 part rows, 292 pieces**, leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
+- **Made by the team: 162 part rows, 293 pieces** (with a printed Onyx 140T HTD pulley, counted as made since 2026-12-12), leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
   - **By process:**
     - router-cut plate, 194 (with the bumper plywood);
-    - printed, 15;
+    - printed, 16;
     - machined, 14;
     - cut tube, 5;
     - unknown, 64.

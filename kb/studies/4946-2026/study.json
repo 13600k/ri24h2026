@@ -4676,11 +4676,11 @@
    "material": "Onyx",
    "mass": "0.58 lb",
    "appearance": "rgb(76, 76, 76)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
    "family": "Onyx",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "4.10.2",
@@ -9368,12 +9368,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 156,
-    "qty": 456
+    "rows": 155,
+    "qty": 455
    },
    "team": {
-    "rows": 161,
-    "qty": 292
+    "rows": 162,
+    "qty": 293
    },
    "unknown": {
     "rows": 0,
@@ -9395,7 +9395,6 @@
     "Aluminum 7075": 1,
     "Neodymium": 1,
     "SDS MK5 Components": 12,
-    "Onyx": 1,
     "Aluminum": 2
    },
    "team": {
@@ -9406,6 +9405,7 @@
     "400 Series Stainless Steel": 11,
     "PLA": 7,
     "Steel": 2,
+    "Onyx": 1,
     "N/A": 1,
     "Balsa": 11
    },
@@ -9423,7 +9423,6 @@
     "ABS": 2,
     "magnet": 1,
     "not a material": 12,
-    "Onyx": 1,
     "aluminium (alloy not given)": 2
    },
    "team": {
@@ -9434,6 +9433,7 @@
     "stainless steel (400 series)": 11,
     "PLA": 7,
     "steel": 2,
+    "Onyx": 1,
     "wood": 11
    },
    "unknown": {}
@@ -9446,13 +9446,13 @@
    "router-cut plate": 194,
    "unknown": 64,
    "machined": 14,
-   "printed": 15,
+   "printed": 16,
    "cut tube": 5
   },
   "origins": {
    "vendor-number": 349,
    "generated": 15,
-   "other": 72,
+   "other": 71,
    "mcmaster": 20
   },
   "ecadRows": 173
@@ -10211,7 +10211,7 @@
   ],
   "coverage": 0,
   "generic": 65,
-  "teamRows": 180
+  "teamRows": 181
  },
  "mass": {
   "totalKg": 68.36,
@@ -10299,6 +10299,9 @@
   },
   "steel": {
    "grey": 2
+  },
+  "Onyx": {
+   "dark grey": 1
   },
   "wood": {
    "orange": 10,

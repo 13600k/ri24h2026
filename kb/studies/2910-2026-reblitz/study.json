@@ -1907,9 +1907,6 @@
    "pieces": 2,
    "group": "32 - R2 Shooter & Feeder",
    "family": "Onyx",
-   "stock": {
-    "kind": "tube"
-   },
    "process": "printed"
   },
   {
@@ -2345,7 +2342,9 @@
    "group": "32 - R2 Shooter & Feeder",
    "family": "Onyx",
    "stock": {
-    "kind": "tube"
+    "kind": "round tube",
+    "od": 1.5,
+    "id": 1.36
    },
    "process": "printed"
   },
@@ -4436,9 +4435,6 @@
    "pieces": 6,
    "group": "32 - R2 Shooter & Feeder",
    "family": "Onyx",
-   "stock": {
-    "kind": "tube"
-   },
    "process": "printed"
   },
   {
@@ -4772,11 +4768,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "32 - R2 Shooter & Feeder",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.122",
@@ -4822,11 +4818,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "32 - R2 Shooter & Feeder",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.123",
@@ -4872,11 +4868,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 2,
    "group": "32 - R2 Shooter & Feeder",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.123.1.2",
@@ -4890,11 +4886,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 2,
    "group": "32 - R2 Shooter & Feeder",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.124",
@@ -5979,11 +5975,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "42 - R2 Intake Assembly",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "3.15.20",
@@ -5997,11 +5993,11 @@
    "material": "3D Printed",
    "mass": "0 lb",
    "appearance": "rgb(75, 75, 75)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "42 - R2 Intake Assembly",
    "family": "printed (plastic not given)",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "3.15.21",
@@ -7297,12 +7293,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 219,
-    "qty": 1253
+    "rows": 213,
+    "qty": 1245
    },
    "team": {
-    "rows": 148,
-    "qty": 322
+    "rows": 154,
+    "qty": 330
    },
    "unknown": {
     "rows": 0,
@@ -7328,7 +7324,6 @@
     "Aluminum - 5052": 2,
     "Hardened Carbon Steel": 1,
     "Brass": 1,
-    "3D Printed": 8,
     "ABS": 6,
     "Steel 4130": 1
    },
@@ -7336,7 +7331,7 @@
     "Aluminum - 7050": 2,
     "Aluminum - 7075": 54,
     "Aluminum - 6061": 116,
-    "3D Printed": 26,
+    "3D Printed": 34,
     "Polycarbonate": 11,
     "Polyurethane": 2,
     "Stainless Steel": 1,
@@ -7371,14 +7366,13 @@
     "acetal (Delrin)": 40,
     "5052 aluminium": 2,
     "brass": 1,
-    "printed (plastic not given)": 8,
     "ABS": 6
    },
    "team": {
     "7050 aluminium": 2,
     "7075 aluminium": 54,
     "6061 aluminium": 116,
-    "printed (plastic not given)": 26,
+    "printed (plastic not given)": 34,
     "polycarbonate": 11,
     "urethane": 2,
     "stainless steel": 1,
@@ -7405,7 +7399,7 @@
   "nonMaterials": [],
   "processes": {
    "router-cut plate": 88,
-   "printed": 68,
+   "printed": 76,
    "turned": 99,
    "unknown": 31,
    "cut tube": 22,
@@ -7413,7 +7407,7 @@
    "bent sheet": 12
   },
   "origins": {
-   "other": 546,
+   "other": 538,
    "onshape-standard": 486,
    "mcmaster": 190,
    "generated": 22,
@@ -8793,9 +8787,9 @@
     ]
    }
   ],
-  "coverage": 0.78,
+  "coverage": 0.75,
   "generic": 1,
-  "teamRows": 165
+  "teamRows": 171
  },
  "mass": {
   "totalKg": 63.27,
@@ -8858,7 +8852,7 @@
    "dark grey": 49
   },
   "printed (plastic not given)": {
-   "dark grey": 26
+   "dark grey": 34
   },
   "polycarbonate": {
    "red": 2,
@@ -8941,7 +8935,7 @@
   {
    "kind": "printed parts without the plastic",
    "where": "BOM",
-   "detail": "26 printed team pieces say only \"3D printed\"",
+   "detail": "34 printed team pieces say only \"3D printed\"",
    "ask": null
   },
   {

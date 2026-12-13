@@ -1279,11 +1279,11 @@
    "material": "PLA",
    "mass": "0.293 lb",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 4,
    "group": "Drive Train Assembly",
    "family": "PLA",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.12.2",
@@ -1481,11 +1481,11 @@
    "material": "PLA",
    "mass": "0.672 lb",
    "appearance": "rgb(127, 127, 127)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "PLA",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.14.8",
@@ -3616,11 +3616,11 @@
    "material": "PLA",
    "mass": "0.229 lb",
    "appearance": "rgb(102, 102, 102)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "PLA",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "2.31",
@@ -4340,11 +4340,11 @@
    "material": "3D Printed PLA",
    "mass": "0.058 lb",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "V3 shooter",
    "family": "PLA",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "3.1.29",
@@ -4358,11 +4358,11 @@
    "material": "3D Printed PLA",
    "mass": "0.103 lb",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "V3 shooter",
    "family": "PLA",
-   "origin": "other"
+   "process": "printed"
   },
   {
    "item": "3.1.30",
@@ -7354,12 +7354,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 203,
-    "qty": 681
+    "rows": 198,
+    "qty": 673
    },
    "team": {
-    "rows": 177,
-    "qty": 232
+    "rows": 182,
+    "qty": 240
    },
    "unknown": {
     "rows": 0,
@@ -7378,11 +7378,9 @@
     "Silicone Rubber": 8,
     "Stainless Steel": 231,
     "X2 Module": 4,
-    "PLA": 6,
     "(none)": 93,
     "Polycarbonate": 2,
     "Aluminum - 5052": 50,
-    "3D Printed PLA": 2,
     "N/A": 2,
     "Bronze": 2,
     "Aluminum": 3
@@ -7390,12 +7388,12 @@
    "team": {
     "Aluminum - 6061": 61,
     "7075 Aluminum": 12,
-    "3D Printed PLA": 14,
+    "3D Printed PLA": 16,
     "(none)": 69,
     "Aluminum - 5052": 8,
     "Polycarbonate": 18,
     "Aluminum - 1060": 4,
-    "PLA": 12,
+    "PLA": 18,
     "Acetal (Delrin)": 1,
     "6061-T6": 2,
     "Walnut, Black": 4,
@@ -7416,7 +7414,6 @@
     "silicone": 8,
     "stainless steel": 231,
     "not a material": 4,
-    "PLA": 8,
     "(none)": 95,
     "polycarbonate": 2,
     "5052 aluminium": 50,
@@ -7426,7 +7423,7 @@
    "team": {
     "6061 aluminium": 63,
     "7075 aluminium": 12,
-    "PLA": 26,
+    "PLA": 34,
     "(none)": 69,
     "5052 aluminium": 8,
     "polycarbonate": 18,
@@ -7457,7 +7454,7 @@
   "processes": {
    "router-cut plate": 86,
    "turned": 14,
-   "printed": 44,
+   "printed": 52,
    "unknown": 66,
    "bent sheet": 8,
    "cut tube": 7,
@@ -7465,7 +7462,7 @@
    "machined": 3
   },
   "origins": {
-   "other": 204,
+   "other": 196,
    "vendor-number": 177,
    "generated": 14,
    "onshape-standard": 231,
@@ -7940,7 +7937,7 @@
   "patterns": [
    {
     "pattern": "letters+digits (SHT1101A, INT_MK2_1100-C)",
-    "count": 87,
+    "count": 89,
     "examples": [
      "ASM-070 (Hopper)",
      "PRT-077 (arm plate)",
@@ -7963,7 +7960,7 @@
   ],
   "coverage": 0.45,
   "generic": 12,
-  "teamRows": 192
+  "teamRows": 197
  },
  "mass": {
   "totalKg": 59.66,
@@ -8026,8 +8023,8 @@
    "dark grey": 12
   },
   "PLA": {
-   "dark grey": 24,
-   "grey": 1,
+   "dark grey": 30,
+   "grey": 3,
    "Default": 1
   },
   "(no material)": {

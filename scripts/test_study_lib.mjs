@@ -7,6 +7,18 @@ import { wrapperOf, wrappedBom, parseStudyArgs, pickMainAssembly, normalizeBomRo
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
+test("a printed part is the team's, even inside a bought kit; molded ABS and SKUs are not (359, 1987, 3005)", () => {
+  const rows = classifyBom([
+    bomRow("1", { isAssembly: true, name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }),
+    bomRow("1.1", { name: "3DP Climber Clamp Block", material: "3D Printed PLA" }),
+    bomRow("1.2", { name: "am-4646 Climber In A Box Winch Plate", material: "Aluminum - 6061" }),
+    bomRow("2", { name: "PDH Strain Reliever", material: "PLA" }),
+    bomRow("3", { name: "REV-11-1956", material: "ABS" }),
+    bomRow("4", { name: "WCP-0419-006", material: "Onyx" }),
+  ]);
+  assert.deepEqual(rows.map((r) => r.source), ["cots", "team", "cots", "team", "cots", "cots"]);
+});
+
 test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (359 Main)", () => {
   const nested = [{ parent: "Main <1>", name: "Drivebase Assembly <1>" }, { parent: "Main <1>", name: "Turret Assembly <1>" },
     { parent: "Main <1>", name: "Old turret <1>", hidden: true }];

@@ -117,8 +117,21 @@ const FILE_NAME_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$/;
 
 /** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
  *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
+// A print material says the team printed the part, from a vendor's design or not: vendors ship machined or molded
+// parts. ABS is left out, as REV's molded parts carry it (3005-2024's REV-11-1956).
+const PRINT_MATERIAL_RE = /3d[- ]?print|\bpla\b|\bpetg\b|\bonyx\b|\btpu\b|\basa\b|\bpa-?12\b/i;
+
+/** A part (not an assembly) whose Material is a print plastic and whose name or part number is not a vendor SKU:
+ *  printed by the team, even inside a bought kit (359-2026's 3DP Climber Clamp Block in AndyMark's climber; team-printed
+ *  motor spacers, strain reliefs and encoder housings). */
+export function printedByTeam(row) {
+  const pn = (row.partNumber ?? "").trim(), name = (row.name ?? "").trim();
+  return !row.isAssembly && PRINT_MATERIAL_RE.test(row.material ?? "") && !SKU_RE.test(pn) && !SKU_RE.test(name);
+}
+
 export function classifySource(row) {
   const pn = (row.partNumber ?? "").trim();
+  if (printedByTeam(row)) return "team";
   const words = [pn, row.description, row.name].filter(Boolean).join(" ");
   // "custom" and "3D printed" parts, and team-coded names ("3A35: Pivot Sprocket", "2-06: Short Shaft Pulley Roller") are the team's own,
   // whatever COTS words follow.
@@ -135,7 +148,7 @@ export function classifyBom(rows) {
   const cotsAt = [];  // cotsAt[d]: the ancestor at depth d is a COTS assembly
   return rows.map((row) => {
     cotsAt.length = row.depth;
-    const source = cotsAt.some(Boolean) ? "cots" : classifySource(row);
+    const source = printedByTeam(row) ? "team" : cotsAt.some(Boolean) ? "cots" : classifySource(row);
     if (row.isAssembly) cotsAt[row.depth] = source === "cots";
     return { ...row, source };
   });
