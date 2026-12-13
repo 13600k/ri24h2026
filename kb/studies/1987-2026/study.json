@@ -2949,7 +2949,7 @@
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.19.2",
@@ -3003,7 +3003,7 @@
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.19.5",
@@ -3075,7 +3075,7 @@
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.19.9",
@@ -3093,7 +3093,7 @@
    "pieces": 1,
    "group": "Drive Train Assembly",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.19.10",
@@ -7455,13 +7455,13 @@
   },
   "nonMaterials": [],
   "processes": {
-   "router-cut plate": 82,
+   "router-cut plate": 86,
    "turned": 14,
    "printed": 44,
    "unknown": 66,
    "bent sheet": 8,
    "cut tube": 7,
-   "soft goods": 8,
+   "soft goods": 4,
    "machined": 3
   },
   "origins": {

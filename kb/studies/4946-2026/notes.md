@@ -69,10 +69,9 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   The COTS models carry their vendors' materials (alloy steel hardware, 6061/7075/5052 aluminium, Viton belts). **Fasteners:** 84 screws, 42 blind rivets, 33 standoffs and spacers, 12 nuts. That is 23% of part pieces, the least of the three studied robots: the riveted GAv3 gearbox is the exception.
 - **Made by the team: 161 part rows, 292 pieces**, leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
   - **By process:**
-    - router-cut plate, 183;
+    - router-cut plate, 194 (with the bumper plywood);
     - printed, 15;
     - machined, 14;
-    - soft goods, 11;
     - cut tube, 5;
     - unknown, 64.
 

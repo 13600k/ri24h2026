@@ -75,12 +75,12 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   - **Fasteners are modelled in full:** 261 screws, 86 standoffs and spacers, 67 nuts and 50 rivets, 51% of all part pieces. The shooter alone has 163 screws and 50 rivets.
 - **Made by the team: 177 part rows, 232 pieces.**
   - **By process:**
-    - router-cut plate, 82;
+    - router-cut plate, 86 (with the bumper boards);
     - unknown, 66;
     - printed, 44;
     - turned, 14: ThunderHex cut to length, and shaft support plates;
     - bent sheet, 8;
-    - soft goods, 8;
+    - soft goods, 4;
     - cut tube, 7;
     - machined, 3: the steel kicker bars.
   - **By material family:**

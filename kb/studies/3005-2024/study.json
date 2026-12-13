@@ -3913,9 +3913,6 @@
    "pieces": 16,
    "group": "3: Launcher",
    "family": "PLA",
-   "stock": {
-    "kind": "tube"
-   },
    "process": "printed"
   },
   {
@@ -9823,7 +9820,7 @@
    "pieces": 2,
    "group": "9: Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.2",
@@ -9841,7 +9838,7 @@
    "pieces": 2,
    "group": "9: Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.3",
@@ -11221,11 +11218,10 @@
   "nonMaterials": [],
   "processes": {
    "unknown": 69,
-   "router-cut plate": 123,
+   "router-cut plate": 127,
    "printed": 183,
    "bent sheet": 38,
    "turned": 11,
-   "soft goods": 4,
    "cut tube": 5
   },
   "origins": {

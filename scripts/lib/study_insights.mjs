@@ -72,9 +72,11 @@ const num = (s) => (s.includes("/") ? Number(s.split("/")[0]) / Number(s.split("
 /** Stock read from a team part's name and description: {kind: "box tube"|"round tube"|"plate"|"tube", size, wall,
  *  length, thickness} (only what the text gives), or null. */
 export function stockOf(row) {
-  const t = [row.name, row.description].filter(Boolean).join(" ");
+  // Underscores separate words in generated names ("Deadaxle Tube_24.75_in", 359-2026).
+  const t = [row.name, row.description].filter(Boolean).join(" ").replace(/_/g, " ");
   const box = new RegExp(`${NUM}"?\\s*x\\s*${NUM}"?(?:\\s*x\\s*${NUM}"?)?`, "i").exec(t);
-  if (/\btube\b/i.test(t)) {
+  // Tube plugs, caps, inserts and clamps go on tube; they are not tube stock.
+  if (/\btube\b/i.test(t) && !/\btubes?\s*(plugs?|caps?|inserts?|clamps?|end\s*caps?|nuts?)\b/i.test(t)) {
     const od = new RegExp(`${NUM}"?\\s*(?:in\\s*)?od\\b[^,)]*\\btube`, "i").exec(t);
     if (od) return { kind: "round tube", od: num(od[1]), ...lengthOf(t) };
     if (box) {
@@ -117,7 +119,8 @@ export function processOf(row, family = materialFamily(row.material), stock = st
     return "turned";
   }
   if (f === "5052 aluminium") return "bent sheet";
-  if (/wood|foam|rubber/.test(f)) return "soft goods";
+  // Wood is plywood or hardwood cut on the router (bumper backing), not soft goods.
+  if (/foam|rubber/.test(f)) return "soft goods";
   if (/aluminium|polycarbonate|polypropylene|polyethylene|carbon fibre|acetal|wood/.test(f) || stock?.kind === "plate") {
     return "router-cut plate";
   }

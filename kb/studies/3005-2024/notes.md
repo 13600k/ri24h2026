@@ -66,11 +66,10 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
 - **Made by the team: 269 part rows, 433 pieces.** Two rules changed these counts on 2026-12-12. The "OMAP Radio Mount (2337)", team 2337's public printed design, counts as made. The Robot Signal Light counts as bought. 108 rows carry a code, and 12 are left as "Part N".
   - **By process (guessed from material, name and stock):**
     - printed, 183;
-    - router-cut plate, 123;
+    - router-cut plate, 127 (with the wooden bumper backing);
     - bent 5052 sheet, 38;
     - turned 7075 shafts, 11;
     - cut tube, 5;
-    - soft goods, 4;
     - unknown, 69 (mostly parts without a material).
   - **By material family:**
     - **PLA, 172 pieces, the largest:** anti-crush tube inserts, standoff spacers, wheel hubs, end plugs and caps, braces, cable covers. A few prints are Onyx (11), nylon (4) or glass-filled nylon (1, the climber winch drum).

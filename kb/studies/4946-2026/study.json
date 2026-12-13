@@ -9094,7 +9094,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.3",
@@ -9112,7 +9112,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.4",
@@ -9130,7 +9130,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.5",
@@ -9148,7 +9148,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.6",
@@ -9220,7 +9220,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.10",
@@ -9238,7 +9238,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.11",
@@ -9256,7 +9256,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.12",
@@ -9274,7 +9274,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.13",
@@ -9309,7 +9309,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.15",
@@ -9327,7 +9327,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.16",
@@ -9345,7 +9345,7 @@
    "pieces": 1,
    "group": "Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   }
  ],
  "bomHeader": [
@@ -9443,12 +9443,11 @@
   "materialSpellings": {},
   "nonMaterials": [],
   "processes": {
-   "router-cut plate": 183,
+   "router-cut plate": 194,
    "unknown": 64,
    "machined": 14,
    "printed": 15,
-   "cut tube": 5,
-   "soft goods": 11
+   "cut tube": 5
   },
   "origins": {
    "vendor-number": 349,

@@ -42,6 +42,10 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   assert.equal(fam("Carbon Fiber Nylon"), "filled nylon");
   assert.equal(fam("WCP Bumper Foam"), "foam");
   assert.equal(fam("Pool Noodle"), "foam", "359 (2026) names its bumper noodles' material");
+  // 359 (2026): polycarbonate roller tubes named by length; birch bumper plywood.
+  assert.equal(processOf({ name: "Deadaxle Tube_24.75_in", material: "Polycarbonate" }), "cut tube");
+  assert.notEqual(processOf({ name: "Tube Plug", material: "Aluminum - 6061" }), "cut tube");
+  assert.equal(processOf({ name: "bumperwood front-sides", material: "Birch" }), "router-cut plate");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
@@ -93,7 +97,7 @@ test("processOf guesses how a team part is made", () => {
   assert.equal(pd('3/8" Round Rod (24.5"L)', "Aluminum - 6061"), "turned");
   assert.equal(p("Intake inner plates", "Aluminum - 6061"), "router-cut plate");
   assert.equal(p("Roller floor plate", "Polycarbonate"), "router-cut plate");
-  assert.equal(p("Bumper backing", "Birch"), "soft goods");
+  assert.equal(p("Bumper backing", "Birch"), "router-cut plate");
   assert.equal(p("Mystery", ""), "unknown");
 });
 
