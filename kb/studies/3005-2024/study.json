@@ -5976,11 +5976,11 @@
    "material": "RSL",
    "mass": "0.13 lb",
    "appearance": "rgb(54, 54, 54)",
-   "source": "team",
+   "source": "cots",
    "pieces": 1,
    "group": "4: Pivot",
    "family": "not a material",
-   "process": "unknown"
+   "origin": "other"
   },
   {
    "item": "3.42",
@@ -11107,12 +11107,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 314,
-    "qty": 1384
+    "rows": 315,
+    "qty": 1385
    },
    "team": {
-    "rows": 270,
-    "qty": 434
+    "rows": 269,
+    "qty": 433
    },
    "unknown": {
     "rows": 0,
@@ -11138,6 +11138,7 @@
     "Brass": 36,
     "Carbon Steel": 7,
     "Radio": 1,
+    "RSL": 1,
     "Acetal (Delrin)": 2,
     "300 Series Stainless Steel": 16,
     "Viton Rubber": 10,
@@ -11157,7 +11158,6 @@
     "Polypropylene": 23,
     "7075 Aluminum": 23,
     "Polycarbonate": 15,
-    "RSL": 1,
     "Aluminum - 7075": 4,
     "Silicone Rubber": 3,
     "Nylon": 4,
@@ -11175,7 +11175,7 @@
     "aluminium (alloy not given)": 204,
     "steel": 457,
     "7075 aluminium": 103,
-    "not a material": 65,
+    "not a material": 66,
     "stainless steel": 121,
     "neoprene": 1,
     "ABS": 101,
@@ -11194,7 +11194,6 @@
     "polypropylene": 23,
     "7075 aluminium": 27,
     "polycarbonate": 15,
-    "not a material": 1,
     "silicone": 3,
     "nylon": 4,
     "Onyx": 11,
@@ -11219,11 +11218,9 @@
     "Aluminum - 7075"
    ]
   },
-  "nonMaterials": [
-   "RSL"
-  ],
+  "nonMaterials": [],
   "processes": {
-   "unknown": 70,
+   "unknown": 69,
    "router-cut plate": 123,
    "printed": 183,
    "bent sheet": 38,
@@ -11235,7 +11232,7 @@
    "vendor-number": 785,
    "onshape-standard": 371,
    "mcmaster": 73,
-   "other": 133,
+   "other": 134,
    "generated": 22
   }
  },
@@ -27712,7 +27709,7 @@
   ],
   "coverage": 0.37,
   "generic": 12,
-  "teamRows": 292
+  "teamRows": 291
  },
  "mass": {
   "totalKg": 47.94,
@@ -27812,9 +27809,6 @@
    "translucent light grey": 3,
    "translucent dark grey": 7
   },
-  "not a material": {
-   "dark grey": 1
-  },
   "silicone": {
    "dark grey": 3
   },
@@ -27900,12 +27894,6 @@
    "kind": "material spelled several ways",
    "where": "7075 aluminium",
    "detail": "7075 Aluminum | Aluminum - 7075",
-   "ask": null
-  },
-  {
-   "kind": "material field misused",
-   "where": "BOM",
-   "detail": "team parts with a non-material: RSL",
    "ask": null
   },
   {

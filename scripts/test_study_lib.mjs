@@ -93,7 +93,7 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "Brainboxes SW-005 Network Switch", partNumber: "SW-005" },
     { name: "Constant Force Spring (50\" Travel, 16.5 lbs)", partNumber: "ELEV-SPRING-002" },
     // 2910 (2026): an HTD belt named by its code (410 mm, 5M, 9 mm wide).
-    { name: "410-5M-09" }, { name: "CANrange", description: "CANrange" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
+    { name: "410-5M-09" }, { name: "CANrange", description: "CANrange" }, { name: "Robot Signal Light (RSL) (Allen Bradley)" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },

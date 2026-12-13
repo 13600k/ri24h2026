@@ -98,7 +98,7 @@ const COTS_RE = new RegExp([
   "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "nyloc?k", "locknut", "\\bbolt\\b", "\\bnut\\b", "washer", "\\brivets?\\b", "standoff",
   "spacer", "collar", "compliant wheel", "stealth wheel", "colson", "omni wheel", "traction wheel", "roborio",
   "\\bpd[hp]\\b", "power distribution", "breaker", "\\bradio\\b", "battery", "cancoder", "canivore", "pigeon",
-  "limelight", "candle", "encoder", "canrange", "\\bcandi\\b", "canand(color|mag|gyro)", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
+  "limelight", "candle", "signal light", "\\brsl\\b", "encoder", "canrange", "\\bcandi\\b", "canand(color|mag|gyro)", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
   "brushless motor", "servo", "limit switch", "beam break", "solenoid", "\\bsds\\b", "\\bwcp\\b", "thrifty",
   "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}",
   // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.

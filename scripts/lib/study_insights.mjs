@@ -619,6 +619,7 @@ export function matchPartsToFeatures(list, usage = null) {
 
 const UNUSED_RE = /\b(old|unused|backup|copy|test|wip|scrap|archive|delete|temp|spare|do not use|ignore)\b/i;
 const GENERIC_RE = /^(part|part studio|body|assembly)\s*\d+$/i;
+const GAME_PIECE_RE = /^(fuel|frc game piece|game ?piece|note|coral|algae|cargo|power cell)(\s*\d+)?$/i;
 const VENDOR_STYLE_RE = /\((?:[^)]*\b(bore|od|id|wd|wide|dp|durometer|\d+a)\b[^)]*)\)/i;
 
 /** What a study should answer or ask about, as [{kind, where, detail, ask}]. `ask` is the question for the owner (or
@@ -722,6 +723,12 @@ export function caveats(study) {
   for (const [name, n] of simplified) {
     add("simplified COTS model", name, `${n} pieces modelled as single bodies: motors and parts inside them are not in the BOM, so motor counts are low`,
       null);
+  }
+  // A game piece modelled in the robot for reference (2910-2026: "Fuel" in the shooter) is in the BOM but not a part.
+  const pieces = rows.filter((x) => !x.offRobot && GAME_PIECE_RE.test((x.name ?? "").trim()));
+  if (pieces.length) {
+    add("game piece in the BOM", [...new Set(pieces.map((x) => `${x.group} › ${x.name}`))].join(", "),
+      `${pieces.reduce((t, x) => t + (x.pieces ?? x.qty ?? 1), 0)} game-piece models counted as parts; label them excluded by BOM path`, null);
   }
   const suppressed = inst.filter((x) => x.suppressed).map((x) => x.name);
   if (suppressed.length) add("suppressed instances", suppressed.join(", "), "suppressed, so left out of the BOM");

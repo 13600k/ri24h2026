@@ -55,7 +55,7 @@ Top-level instances: 1 Drivetrain, 2 Intake, 3 Launcher, 4 Pivot, 5 Diverter, 7 
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. 3005 gives every part it makes a code: subsystem digit, letter, two digits ("3A11: Side Crossbar"; assemblies "2-06: ..."). Vendor parts keep their vendor numbers, often in the Name (REV-21-xxxx, McMaster numbers). That makes the split unusually clean.
 
-- **Bought (COTS): 314 part rows, 1,384 pieces.** By origin:
+- **Bought (COTS): 315 part rows, 1,385 pieces.** By origin:
   - vendor part numbers, 785: REV motion and electronics, GT2 belts and pulleys, the MAXSwerve modules;
   - Onshape Standard Content fasteners, 371;
   - McMaster, 73: inserts, rod ends, set screws;
@@ -63,7 +63,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   - other, 134: ArduCam UC-844 cameras, a TP-Link LS1005G switch, a NucBox PC, a Limelight 2.
 
   The REV models carry REV's materials (hardened alloy steel hardware, aluminium, ABS housings). **Fasteners are modelled in full**: 523 screws, 252 rivets, 110 nuts, 77 standoffs and spacers, 11 washers. That is 54% of all part pieces, the most of the three studied robots.
-- **Made by the team: 270 part rows, 434 pieces.** (The "OMAP Radio Mount (2337)", team 2337's public printed design, counts as made since 2026-12-12.) 108 rows carry a code, and 12 are left as "Part N".
+- **Made by the team: 269 part rows, 433 pieces.** Two rules changed these counts on 2026-12-12. The "OMAP Radio Mount (2337)", team 2337's public printed design, counts as made. The Robot Signal Light counts as bought. 108 rows carry a code, and 12 are left as "Part N".
   - **By process (guessed from material, name and stock):**
     - printed, 183;
     - router-cut plate, 123;
@@ -80,7 +80,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - **Polypropylene, 23:** all the launcher panels, the sprocket stiffeners, the intake side plates and the radio plate.
     - **Polycarbonate, 15:** feed rollers (tubes), mounting strips and covers.
     - Birch bumper backing (4), silicone (3) and neoprene (1) pads.
-  - **Spelling drift:** 6061 is "Aluminum - 6061" and "6061-T6"; PLA is "PLA" and "3D Printed PLA"; 7075 is "7075 Aluminum" and "Aluminum - 7075". One part's Material field says "RSL", a part name rather than a material.
+  - **Spelling drift:** 6061 is "Aluminum - 6061" and "6061-T6"; PLA is "PLA" and "3D Printed PLA"; 7075 is "7075 Aluminum" and "Aluminum - 7075". The bought Robot Signal Light's Material field says "RSL", a part name rather than a material.
   - **Appearance follows material:**
     - PLA prints are **blue** (162 of 172 pieces);
     - 6061, 5052 and polypropylene are dark grey (anodised or black);
