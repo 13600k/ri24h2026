@@ -4,16 +4,16 @@
  "mechanisms": [
  {"kind": "swerve", "summary": "4x SDS MK5n, Kraken X60 drive + Kraken X44 steer per module, under a lightened bellypan",
   "params": {"modules": "SDS MK5n", "count": 4, "motors": [{"model": "Kraken X60", "n": 4, "role": "drive"}, {"model": "Kraken X44", "n": 4, "role": "steer"}]}},
- {"kind": "indexer", "summary": "spinning hopper floor (rotor/spindexer): large pocketed disc on a 10\" bearing, Kraken X60 through two 20 DP spur stages and a 30T-to-140T HTD 15 mm belt",
-  "params": {"motors": [{"model": "Kraken X60", "n": 1}], "bearing": "10\" ring bearing", "stages": ["26t:68t (20 DP)", "30t:68t (20 DP)", "30T:140T HTD 5 mm, 15 mm wide"], "ratio_estimate": "about 27.7:1 if all three stages are in series (estimate)"}},
+ {"kind": "indexer", "summary": "dye rotor (the type named after the Dye Rotor paintball loader, as on 1987-2026; the binder's 'Hopper/Spindexer'): a large pocketed disc on a 10\" bearing turning inside a 35\" circular tray of printed walls, driven from the drivetrain by a Kraken X60 through two 20 DP spur stages and a 30T-to-140T HTD 15 mm belt",
+  "params": {"type": "dye rotor", "motors": [{"model": "Kraken X60", "n": 1, "role": "rotor rotation"}], "bearing": "10\" ring bearing ('lazy susan' bearings, binder p.8)", "stages": ["26t:68t (20 DP)", "30t:68t (20 DP)", "30T:140T HTD 5 mm, 15 mm wide"], "ratio_estimate": "about 27.7:1 if all three stages are in series (estimate)", "hopper_diameter_in": 35, "turret_diameter_in": 11, "slots": "about 8", "source": "BOM and binder p.7-8"}},
  {"kind": "turret", "summary": "centre tower on a 14\" custom ring bearing, driven by a 12T roller pinion (11 steel pins), absolute angle from a 30:1 worm-geared CANcoder",
   "params": {"bearing": "14\" inner/outer ring", "pinion": "12T roller pinion, 0.55\" steel rods", "encoder": "CANcoder via 30:1 worm, diametric magnet"}},
  {"kind": "shooter", "summary": "flywheel in the turret tower: 3\" Stealth wheels (50A) on 1/2\" rounded hex, 2x Kraken X60 via 12t Falcon-spline pulleys and HTD 5 mm belts",
   "params": {"wheels": "3\" Stealth 50A", "motors": [{"model": "Kraken X60", "n": 2}, {"model": "Kraken X44", "n": 2}]}},
  {"kind": "intake-ground", "summary": "full-width over-bumper intake: 10x 2.25\" compliant wheels on two 28.125\" rounded-hex shafts, pivoting arm with side plates, Kraken X44s through 20 DP gears and HTD 5 mm belts",
   "params": {"wheels": "2.25\" compliant 35A x10", "shaft": "1/2\" rounded hex 28.125\"", "motors": [{"model": "Kraken X44", "n": 3}], "belts": ["40T", "80T", "140T", "100T"]}},
- {"kind": "indexer", "summary": "feeder 'GAv3' between hopper and tower: sushi rollers and 2\" Stealth wheels in a riveted sheet-metal gearbox, plus driven 'wings'",
-  "params": {"rollers": "6x sushi roller 40A, 4x 2\" Stealth 35A, 2x 2.25\" compliant 50A", "motors": [{"model": "Kraken X44", "n": 2}]}},
+ {"kind": "indexer", "summary": "'GAv3', the dye rotor's spinner (likely): sushi rollers and 2\" Stealth wheels in a riveted sheet-metal gearbox, plus driven 'wings', that ride the rotor and send fuel up into the turret; its two motors take power and CAN through the slip ring",
+  "params": {"type": "dye rotor spinner", "rollers": "6x sushi roller 40A, 4x 2\" Stealth 35A, 2x 2.25\" compliant 50A", "motors": [{"model": "Kraken X44", "n": 2, "role": "the two roller systems, run separately (binder p.7)"}], "wiring": "slip ring at the centre of rotation (post 13; 'Bearing mount Slip ring' in GAv3)"}},
  {"kind": "bumper", "summary": "D-shaped bumper that follows the round hopper at the back and a straight front behind the intake",
   "params": {}},
  {"kind": "electronics", "summary": "PDP 2.0 with 24x 40A ATO breakers, roboRIO 2, CANivore, Pigeon 2, Limelight 4 cameras (FOV frustums modelled), CANdle and radio up on the upright",
@@ -33,12 +33,12 @@ The view-only link opens none of the six subsystem documents, so no Part Studio 
 
 ## Overview
 
-A round robot built around a ball hopper. The drivetrain carries a large spinning disc (the hopper floor), and a turreted shooter tower rises through its centre. Fuel comes in over the front bumper through a full-width roller intake, is stirred toward the centre by the rotor, pushed up by a feeder (`GAv3`), and fired from a flywheel in the turret.
+A round robot built around a ball hopper. The hopper is a **dye rotor**, a mechanism type named after the Dye Rotor paintball loader; 1987-2026 built the same type. The drivetrain carries a large spinning disc (the hopper floor), and a turreted shooter tower rises through its centre. Fuel comes in over the front bumper through a full-width roller intake, is swept toward the centre by the rotor, pushed up by the rotor's spinner (`GAv3`), and fired from a flywheel in the turret.
 
 Top-level layout (`main-top`, `main-front`, `main-right`):
 
 - **Intake v3**, front: pivoting arm with wolf-logo side plates, two full-width compliant-wheel rollers and a drop bar.
-- **GAv3**, centre-left: feeder with its own gearbox and a curved "wings" plate that guides balls toward the tower.
+- **GAv3**, centre-left: the dye rotor's spinner (*likely*), with its own gearbox and a curved "wings" plate that guides balls toward the tower.
 - **!V5.0 Assembly Main**, centre: turret plus shooter, a stepped cylindrical tower on a 14" ring bearing.
 - **Drivetrain**: square swerve base, blue triangulated bellypan, rotor disc on a 10" bearing with a slip ring, electronics under and beside the disc.
 - **Upright Assembly**: two vertical hole-pattern tubes with a gusseted top plate that ties the tower's top bearing back to the frame and carries the radio, CANdle and RSL.
@@ -46,6 +46,12 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 
 ## How it fits
 
+- **The dye rotor (binder p.7–8).**
+  - **Origins:** the first prototype was based on 125's 2017 spindexer. The rotor carries fuel round a circular tray, and a spinner sends it up into the turret.
+  - **Two motors on the spinner:** it started with one motor driving everything through bevel gears. Two motors, one per roller system, let each run at its own speed, stop, or reverse alone. Their wires run to the centre of rotation through a slip ring (post 13).
+  - **The tray:** interlocking, modular printed walls, with printed shells over gears and pulleys where fuel used to jam. The rotor turns on "lazy susan" bearings, driven by a pulley system and gearbox in the drivetrain.
+  - **Sizing:** the hopper is 35" across. Allowing 24" for four fuel widths leaves an 11" turret, so two fuel fit between the hopper wall and the turret wall.
+  - **Throughput:** a fuel falls 6" in 0.2 s. A single-file omni-wheel feeder managed 5 per second; the rotor's roughly 8 slots refill in parallel, for a theoretical 40 per second with a full hopper.
 - **One shaft standard everywhere.** Every driven shaft is WCP 1/2" rounded hex (13.75 mm OD), cut to per-use lengths listed in the BOM (1.694" to 28.125"). They run in FR8ZZ-HexHD flanged bearings (1.125" OD, 0.313" wide): 45 in the intake alone. Bearings sit in plate bores and are retained by flanges or WCP/TTB retention plates; the drop bar uses both.
 - **Belts and gears are COTS.** HTD 5 mm belts are 9 mm wide for rollers and 15 mm wide for the rotor drive. Belt lengths are named in tooth counts (40T, 80T, 100T, 140T, 170T), so centre distances were solved for stock belts. Gears are 20 DP aluminium on 1/2" hex (22t to 72t); motor pinions are 12t SplineXS or Falcon-spline.
 - **Big rotating joints use custom ring bearings.** The turret runs on a 14" two-piece ring bearing and the rotor on a 10" bearing. The turret is driven by a 12T roller pinion made of 11 steel pins (0.55" rods) between two plates; a roller pinion tolerates a printed or cut ring gear better than a spur.
