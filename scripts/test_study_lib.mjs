@@ -75,7 +75,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     // 1987 (2026): WCP Swerve X2 modules, simplified; a bought spring, a network switch and a constant-force spring.
     { name: "Simplified Swerve X2", partNumber: "N/A", material: "X2 Module" }, { name: "X2I + CANnect" }, { name: "10.6lb spring" },
     { name: "Brainboxes SW-005 Network Switch", partNumber: "SW-005" },
-    { name: "Constant Force Spring (50\" Travel, 16.5 lbs)", partNumber: "ELEV-SPRING-002" }]) {
+    { name: "Constant Force Spring (50\" Travel, 16.5 lbs)", partNumber: "ELEV-SPRING-002" },
+    // 2910 (2026): an HTD belt named by its code (410 mm, 5M, 9 mm wide).
+    { name: "410-5M-09" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -86,7 +88,10 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" },
     // A team's mount for a bought part carries the part's name (1987: "Limelight Plate"; "toob bearing plate").
     { name: "Limelight Plate" }, { name: "toob bearing plate" }, { name: "Battery Bracket" }, { name: "Spring Holder" },
-    { name: "spring guide" }, { name: "Pigeon Mount" }]) {
+    { name: "spring guide" }, { name: "Pigeon Mount" },
+    // 2910 (2026) names parts by number (subsystem-assembly-part), with the words in Description: not STEP file names.
+    { name: "21-01-04", description: "Inner Frame Rails", material: "Aluminum - 7050" }, { name: "32-10-1", description: "Hood Idler Pulley" },
+    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");

@@ -82,6 +82,7 @@ test("processOf guesses how a team part is made", () => {
 test("cotsOrigin tells vendor numbers, McMaster, Standard Content, generated and STEP imports apart", () => {
   assert.equal(cotsOrigin({ partNumber: "WCP-0914", name: '1/2" Rounded Hex (0.963" L, 13.75mm OD)' }), "vendor-number");
   assert.equal(cotsOrigin({ name: "REV-11-1956" }), "vendor-number");
+  assert.notEqual(cotsOrigin({ name: "21-01-04" }), "vendor-step", "2910's part numbers are not file names");
   assert.equal(cotsOrigin({ name: "3in MAXSwerve Module (REV-21-3005)", partNumber: "REV-21-3005" }), "vendor-number");
   assert.equal(cotsOrigin({ partNumber: "90631A411", name: "#10-32 Nylon-Insert Locknut" }), "mcmaster");
   assert.equal(cotsOrigin({ name: "6138K24_Stainless Steel Ball Bearing" }), "mcmaster");
@@ -126,6 +127,11 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   // 1987 (2026) numbers parts in the Part number column ("PRT-077"): the examples show the codes, not the names.
   const pn = numberingScheme([{ name: "arm plate", partNumber: "PRT-077", source: "team" }, { name: "Hopper", partNumber: "ASM-070", source: "team" }]);
   assert.deepEqual(pn.patterns[0].examples, ["PRT-077 (arm plate)", "ASM-070 (Hopper)"]);
+  // 2910 (2026): "21-01-04" (subsystem, assembly, part) in the Name, "32-17 Hood Assembly" for assemblies.
+  const digits = numberingScheme(["21-01-04", "32-10-1", "32-17 Hood Assembly", "Part 2", "Bumper Assembly"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(digits.patterns.map((p) => [p.pattern, p.count]), [["digit groups (21-01-04, 32-17 …)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
+  assert.equal(digits.coverage, 0.6);
+  assert.equal(digits.generic, 1);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -143,6 +149,12 @@ test("duplicateAssemblies flags 469's repeated turret, the top-level intake gear
   const d = duplicateAssemblies(rows);
   assert.deepEqual(d.duplicates.map((x) => x.name).sort(), ["INT_1000", "SHT2000 Turret"]);
   assert.deepEqual(d.versions, [{ name: "SHT4000_V2", alsoShown: ["SHT4000 Indexer"] }]);
+  // 2910 (2026): "Custom Spacer Stack" is a generator's generic name, in the shooter and the intake: not one design twice.
+  const gen = withGroup([row("1", { isAssembly: true, name: "32 - R2 Shooter & Feeder", source: "team" }),
+    row("1.1", { isAssembly: true, name: "Custom Spacer Stack", source: "team" }),
+    row("2", { isAssembly: true, name: "42 - R2 Intake Assembly", source: "team" }),
+    row("2.1", { isAssembly: true, name: "Custom Spacer Stack", source: "team" })]);
+  assert.deepEqual(duplicateAssemblies(gen).duplicates, []);
 });
 
 test("parseMass, massSummary and appearanceSummary read the optional BOM columns", () => {
@@ -276,7 +288,9 @@ test("caveats skip off-robot instances and tell pinned versions from stale conte
       row("2", { isAssembly: true, name: "DTN3647", source: "team" }), row("3", { name: "CLM1010", source: "team", material: "6061", offRobot: true })],
     bomHeader: ["Item", "Name", "Material"],
   });
-  study.nestedInstances = [{ parent: "SHT0000 <1>", name: "What <1>", rigid: true }, { parent: "SHT0000 <1>", name: "Bracket <2>", hidden: true }];
+  // 2910 (2026) hides the Origin Cube in every subassembly: a layout reference the BOM leaves out, not a robot part.
+  study.nestedInstances = [{ parent: "SHT0000 <1>", name: "What <1>", rigid: true }, { parent: "SHT0000 <1>", name: "Bracket <2>", hidden: true },
+    { parent: "SHT0000 <1>", name: "Origin Cube <1>", hidden: true }];
   const nestedKinds = caveats(study).filter((c) => /inside/.test(c.kind)).map((c) => `${c.kind}: ${c.where}`);
   assert.deepEqual(nestedKinds, ["hidden inside a subassembly: SHT0000 › Bracket <2>", "hidden at top level, shown inside: SHT0000 › What <1>"]);
   study.linkedDocs = [{ instance: "4: Pivot <1>", accessible: true, title: "4: Pivot", partStudios: ["4A: Superstructure", "OLD - 4D: Camera Mount"] }];

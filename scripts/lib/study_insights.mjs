@@ -116,7 +116,7 @@ const MCMASTER_RE = /(^|[^a-z0-9])\d{4,5}[a-z]\d{1,4}(?![a-z0-9])/i;
 const VENDOR_SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^f?r\d+zz/i;
 const STANDARD_RE = /^[A-Z][a-z]+(?: [a-z&]+)* (?:cap )?(?:screw|bolt|nut|washer|pin|rivet|ring)\b/;
 const GENERATED_RE = /^\d+\s*T\s+(?:HTD|GT2|GT3|\d+M|\d+mm)\b.*\bbelt\b|^chain with \d+ links|^\d+L\s.*chain|^\d+ tooth x \d+mm .*belt|tooth custom pulley/i;
-const FILE_RE = /^[a-z0-9]+(-[a-z0-9]+){2,}$|\.(step|stp|sldprt|x_t)\b|_step\b/i;
+const FILE_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$|\.(step|stp|sldprt|x_t)\b|_step\b/i;
 
 /** Where a bought (cots) part's model most likely came from: "vendor-number" (FRCDesignLib or the vendor's own
  *  CAD: a vendor part number), "mcmaster", "onshape-standard" (Standard Content fasteners), "generated" (a
@@ -275,6 +275,7 @@ export function sameMotorSets(rows) {
 const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
+  ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
 ];
 
@@ -292,9 +293,10 @@ export function numberingScheme(rows) {
     const example = name !== (r.name ?? "").trim() && r.name ? `${name} (${r.name})` : r.name;
     if (out[i].examples.length < 5 && !out[i].examples.includes(example)) out[i].examples.push(example);
   }
-  const coded = out[0].count + out[1].count;
+  const generic = out.find((p) => p.pattern.startsWith("generic")).count;
+  const coded = out.reduce((t, p) => t + p.count, 0) - generic;
   return { patterns: out.filter((p) => p.count), coverage: team.length ? +(coded / team.length).toFixed(2) : 0,
-    generic: out[2].count, teamRows: team.length };
+    generic, teamRows: team.length };
 }
 
 const baseName = (n) => String(n ?? "").replace(/\s*<\d+>\s*$/, "").trim();
@@ -320,8 +322,10 @@ export function duplicateAssemblies(rows, { nested = [], instances = [] } = {}) 
     if (!ancestorsOf.has(n)) ancestorsOf.set(n, []);
     ancestorsOf.get(n).push(stack.slice(0, r.depth));
   }
-  const dupNames = new Set([...where].filter(([n, groups]) => groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))
-    .map(([n]) => n));
+  // Generic and generator names ("Assembly 2", 2910's "Custom Spacer Stack") repeat without being one design twice.
+  const generated = (n) => /^(part|assembly|part studio)\s*\d+$/i.test(n) || /\bcustom\b/i.test(n);
+  const dupNames = new Set([...where].filter(([n, groups]) => !generated(n) &&
+    (groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))).map(([n]) => n));
   // Where each copy is linked from (readNested captures it for repeated subassemblies; top-level instances carry
   // linkedUrl): one document element in every copy means one part inserted in several places.
   const srcOf = (url) => /\/documents\/([0-9a-f]{24})\/[wvm]\/[0-9a-f]{24}\/e\/([0-9a-f]{24})/.exec(url ?? "")?.slice(1, 3).join("/") ?? null;
@@ -643,7 +647,8 @@ export function caveats(study) {
   }
   const nested = (study.nestedInstances ?? []).filter((n) => !offNames.has(baseName(n.parent)) &&
     !offChildren.has(`${baseName(n.parent)}|${baseName(n.name)}`));
-  const hiddenInside = nested.filter((n) => n.hidden);
+  // Origin Cubes are layout references that teams hide and the BOM leaves out (2910-2026 hides one in each subassembly).
+  const hiddenInside = nested.filter((n) => n.hidden && !/^origin cube\b/i.test(baseName(n.name)));
   if (hiddenInside.length) {
     add("hidden inside a subassembly", hiddenInside.map((n) => `${baseName(n.parent)} › ${n.name}`).join(", "),
       study.hiddenOffRobot ? "left out of the counts with the rest of what the owner hid" : "the BOM still counts these; hidden usually means not on the robot",

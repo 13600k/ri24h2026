@@ -89,12 +89,13 @@ export function normalizeBomRows(rows, header) {
 // Vendor SKU shapes in the Part number column: WCP-0914, TTB-0263, REV-21-2805, am-3949_green, 217-5462 (REV/VEX),
 // 21-737785 (CTRE), 91251A355 (McMaster), FR8ZZ-HexHD / R4ZZ (bearings).
 // Teams often leave the vendor number in the Name instead (3005-2024: "REV-21-2062", "6926K51_Compression Lug").
-const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz/i;
+// Belt codes too: "410-5M-09" (2910-2026) is a 410 mm HTD 5M belt, 9 mm wide.
+const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$/i;
 // Words that only COTS parts carry in their name or description (FRCDesignLib fills these in).
 const COTS_RE = new RegExp([
   "bearing", "bushing", "hex shaft", "rounded hex", "hex adapter", "spur gear", "pulley", "sprocket", "\\bbelt\\b",
   "\\bchain\\b", "kraken", "falcon", "\\bneo\\b", "vortex", "minion", "planetary", "\\bmk\\d", "maxswerve",
-  "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "\\bbolt\\b", "\\bnut\\b", "washer", "\\brivets?\\b", "standoff",
+  "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "nyloc?k", "locknut", "\\bbolt\\b", "\\bnut\\b", "washer", "\\brivets?\\b", "standoff",
   "spacer", "collar", "compliant wheel", "stealth wheel", "colson", "omni wheel", "traction wheel", "roborio",
   "\\bpd[hp]\\b", "power distribution", "breaker", "\\bradio\\b", "battery", "cancoder", "canivore", "pigeon",
   "limelight", "candle", "encoder", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
@@ -107,8 +108,12 @@ const COTS_RE = new RegExp([
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
 // A team's part code before a colon: 3005-2024 numbers every part and assembly this way.
 const TEAM_CODE_RE = /^[0-9A-Z]{1,5}([-_][0-9A-Z]{1,5})?:\s/;
+// Digit groups as a part number in the Name (2910-2026: "21-01-04" subsystem-assembly-part, "32-17 Hood Assembly").
+// Thread sizes ("10-32 Thin Jam Nut", "12-24") are not part numbers.
+const TEAM_DIGITS_RE = /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(-\d{1,3}[A-Za-z]?)?(\s|$)/;
 // A vendor STEP import keeps its file-style name: lowercase words joined by hyphens (s18v20x-step-up-step-down-...).
-const FILE_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+){2,}$/;
+// It needs letters: "21-01-04" is a team's part number (2910-2026), not a file.
+const FILE_NAME_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$/;
 
 /** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
  *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
@@ -117,7 +122,8 @@ export function classifySource(row) {
   const words = [pn, row.description, row.name].filter(Boolean).join(" ");
   // "custom" and "3D printed" parts, and team-coded names ("3A35: Pivot Sprocket", "2-06: Short Shaft Pulley Roller") are the team's own,
   // whatever COTS words follow.
-  if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim())) return "team";
+  if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim()) ||
+    TEAM_DIGITS_RE.test((row.name ?? "").trim())) return "team";
   const name = (row.name ?? "").trim();
   if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
   if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";
