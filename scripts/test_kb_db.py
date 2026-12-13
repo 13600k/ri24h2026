@@ -5,6 +5,7 @@ psycopg) or with the database down, the whole module is skipped.
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -225,6 +226,40 @@ class StudyTests(DbTestCase):
         var = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%variables%%'").fetchone()[0]
         self.assertIn("chassisWidth = 29 in (module to module chassis width)", var)
 
+    def test_study_v2_ingest_adds_made_vs_bought_and_linked_flags(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9008-2026"
+            sdir.mkdir()
+            bom = [{"item": "1", "depth": 0, "isAssembly": True, "qty": 1, "partNumber": "", "description": "",
+                    "name": "Intake", "vendor": "", "material": "", "source": "team"},
+                   {"item": "1.1", "depth": 1, "isAssembly": False, "qty": 2, "partNumber": "", "description": "",
+                    "name": "Arm plate", "vendor": "", "material": "Polycarbonate", "source": "team"}]
+            (sdir / "study.json").write_text(json.dumps({
+                "version": 2, "key": "9008-2026", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "mainAssembly": "Robot",
+                "instances": [{"name": "Intake <1>", "linked": False}, {"name": "MK5n <1>", "linked": True}],
+                "bom": bom, "bomHeader": ["Item", "Quantity", "Name", "Material"],
+                "sourcing": {"materialColumn": True, "assemblies": {"cots": 0, "team": 1, "unknown": 0},
+                             "parts": {"cots": {"rows": 0, "qty": 0}, "team": {"rows": 1, "qty": 2},
+                                       "unknown": {"rows": 0, "qty": 0}},
+                             "materials": {"cots": {}, "team": {"Polycarbonate": 2}, "unknown": {}},
+                             "teamPartsWithoutMaterial": 0},
+                "features": {}, "variables": [], "shots": [], "errors": []}))
+            notes = ('<!-- kb: {"key": "9008-2026", "mechanisms": [{"kind": "intake-ground", "summary": "s"}]} -->\n'
+                     "## How it fits\n\nx\n")
+            (sdir / "notes.md").write_text(notes)
+            with self.assertRaises(ValueError):  # a version 2 study needs the Made vs bought section
+                kb_ingest.ingest_study(self.conn, self.cfg, "9008-2026", studies_dir=Path(tmp), captions=False)
+            (sdir / "notes.md").write_text(notes + "\n## Made vs bought\n\nPlates are team-made polycarbonate.\n")
+            kb_ingest.ingest_study(self.conn, self.cfg, "9008-2026", studies_dir=Path(tmp), captions=False)
+        made = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%› made vs bought (BOM)'").fetchone()[0]
+        self.assertIn("Arm plate [Polycarbonate]", made)
+        inst = self.conn.execute("SELECT body FROM chunk WHERE heading LIKE '%%top-level instances'").fetchone()[0]
+        self.assertIn("MK5n <1> (from another document)", inst)
+        self.assertNotIn("Intake <1> (from another document)", inst)
+
 
 class StudyNamedKeyTests(DbTestCase):
     def test_named_study_key_takes_team_and_year_from_the_header(self):
@@ -380,6 +415,30 @@ class StudyReingestTests(DbTestCase):
         self.assertIn("[team reference]", self.conn.execute("SELECT heading FROM image").fetchone()[0])
         self.assertIn("[team reference]",
                       self.conn.execute("SELECT heading FROM chunk WHERE ctype = 'caption'").fetchone()[0])
+
+    def test_restudy_prunes_images_the_new_study_no_longer_has(self):
+        import json, tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "9009-2025"
+            sdir.mkdir()
+            old, new = Path(tmp) / "old-iso.png", Path(tmp) / "new-iso.png"
+            old.write_bytes(b"\x89PNG\r\n\x1a\nold-shot")
+            new.write_bytes(b"\x89PNG\r\n\x1a\nnew-shot")
+            study = {"version": 1, "key": "9009-2025", "url": "https://cad.onshape.com/documents/0123456789abcdef01234567/v/"
+                     "89abcdef0123456789abcdef/e/fedcba9876543210fedcba98", "tabs": [], "instances": [], "bom": [],
+                     "features": {}, "variables": [], "errors": [], "shots": [{"file": str(old), "view": "iso", "subject": "main"}]}
+            (sdir / "study.json").write_text(json.dumps(study))
+            (sdir / "notes.md").write_text('<!-- kb: {"key": "9009-2025", "mechanisms": [{"kind": "elevator", '
+                                           '"summary": "s"}]} -->\n## How it fits\n\nx\n')
+            kb_ingest.ingest_study(self.conn, self.cfg, "9009-2025", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "m")
+            study["shots"] = [{"file": str(new), "view": "iso", "subject": "main"}]
+            (sdir / "study.json").write_text(json.dumps(study))
+            kb_ingest.ingest_study(self.conn, self.cfg, "9009-2025", studies_dir=Path(tmp), captions=False,
+                                   media_root=Path(tmp) / "m")
+        paths = [p for (p,) in self.conn.execute("SELECT path FROM image").fetchall()]
+        self.assertEqual(len(paths), 1, paths)
 
 
 class CuratedTests(DbTestCase):
@@ -574,6 +633,26 @@ class SpectrumIngestTests(DbTestCase):
         era = self.conn.execute("SELECT c.era FROM chunk c JOIN robot r ON r.id = c.robot_id WHERE r.team = 9002"
                                 ).fetchone()[0]
         self.assertEqual(era, "legacy")
+
+
+@unittest.skipUnless(psycopg is not None, "psycopg is not available")
+class VideoListTests(unittest.TestCase):
+    def test_record_video_keeps_keys_the_ingest_does_not_set(self):
+        import tempfile
+        import kb_ingest
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = kb_ingest.VIDEOS_FILE
+            kb_ingest.VIDEOS_FILE = Path(tmp) / "videos.json"
+            try:
+                kb_ingest.VIDEOS_FILE.write_text(json.dumps({"videos": [
+                    {"url": "https://www.youtube.com/shorts/apHuSv7LxyQ", "no_captions": True, "why": "469 pit stop"},
+                    "https://youtu.be/GBdY-TMNkeI"]}))
+                kb_ingest._record_video({"url": "https://www.youtube.com/watch?v=apHuSv7LxyQ", "crop": None, "threshold": None})
+                videos = json.loads(kb_ingest.VIDEOS_FILE.read_text())["videos"]
+            finally:
+                kb_ingest.VIDEOS_FILE = orig
+        self.assertEqual(len(videos), 2)
+        self.assertEqual(videos[-1], {"url": "https://www.youtube.com/watch?v=apHuSv7LxyQ", "no_captions": True, "why": "469 pit stop"})
 
 
 if __name__ == "__main__":

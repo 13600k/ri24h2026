@@ -27,12 +27,13 @@ Repeat step 3, so the ledger matches Onshape. Commit any changed `.fs` files and
 | Start a new robot design | Browser: open the "Claude FRC Robots" folder (URL in the registry), then Create → Document there. The dialog otherwise defaults to the team space, so check it says "Claude FRC Robots". Add a Feature Studio and a Part Studio per subsystem, then add `robots.<key>` (`status: active`) to the registry and create `onshape/featurescript/<key>/`. `npm test` checks that the registry and the directories agree. | 0 |
 | Reference before modelling a mechanism | `uv run scripts/kb.py brief <kind>`, open 2–4 of its images with Read, list them in `onshape/featurescript/<robot>/REFERENCES.md` ([knowledge base](references/knowledge-base.md)) | 0 |
 | How do humans build X (dimensions, parts, layout) | `uv run scripts/kb.py search "<question>"` | 0 |
-| Study a real robot's CAD | `node scripts/kb_study.mjs --url <version or view-only url> --key <team-year>`, then `notes.md` and `kb.py ingest study` (≤ 5 per session) | 0 |
+| Study a real robot's CAD (one sweep: BOM, materials, made vs bought, Show code per Part Studio, caveats) | `node scripts/kb_study.mjs --url <version, view-only or private-copy url> --key <team-year>`, answer the printed caveats in `notes.md`, then `kb.py ingest study` (≤ 5 per session; [knowledge base](references/knowledge-base.md)) | 0 (API only for untied custom features, ≤ 5 per study) |
 | Model or modify robot geometry | Edit `onshape/featurescript/<robot>/<subsystem>.fs`, then [push loop](references/push-loop.md) | 0 |
 | Standard FRC geometry: box tube, pocketed plate, motor bolt pattern, gear, pulleys and belt, chain, label, wire run | Catalogued premade feature: its import line, `node scripts/premade.mjs sync <file>`, then a one-line wrapper call ([premade features](references/premade-features.md)) | 0 |
 | Check compile and runtime errors | `onshape_push.mjs` output: notices pane plus Part Studio feature list | 0 |
 | Look at the model | `onshape_push.mjs --shots <dir>` (iso, front, top) | 0 |
 | Exact auto-fit render | `onshape_screenshot` | 1 per view |
+| Any COTS part (wheel, shaft, bearing, pulley, gear, gearbox, motor, spacer, electronics) | Search FRCDesignLib (formerly MKCAD) in the FRCDesignApp panel, then route 1 or 2 below. Never model it ([cots](references/cots.md)) | 0 |
 | COTS part that has a Part Studio (most of FRCDesignLib) | `import` + `addInstance` in code ([cots](references/cots.md)) | 0 |
 | COTS assembly-only, or a quick insert by hand | FRCDesignApp panel in the browser ([cots](references/cots.md)) | 0 |
 | Wire up a new premade feature | `onshape_add_features.mjs`, `onshape_show_code.mjs`, then `premade.mjs harvest` (or `precondition` when the dialog needs a selection) ([premade features](references/premade-features.md)) | 0 (1 with `getPartStudioFeatures` instead) |
@@ -49,7 +50,11 @@ Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API 
 
 ## Rules that bite
 
+- **Teams' CAD varies.** Before trusting a robot study's counts or writing its notes, read [Teams' CAD varies: infer, then ask](references/knowledge-base.md#teams-cad-varies-infer-then-ask). Settle what the CAD shows (hidden state, linked sources, context shots, motor sets) yourself. Ask the owner, in one short batch, only what only they know (what ran, which visible copy was built), and record each answer as a notes-header label.
 - **Reference before modelling.** Run `kb.py brief <kind>` and look at its reference images before writing a mechanism's FeatureScript; after each `--shots` push, compare against them and the fit checklist ([knowledge base](references/knowledge-base.md)).
+- **Import COTS, never model it.** Every wheel, shaft, bearing, pulley, sprocket, gear, gearbox, motor, spacer and electronic part comes from FRCDesignLib: in code if it has a Part Studio, else into the subsystem's Assembly. A stand-in is named "(placeholder)" and listed in `REFERENCES.md` ([cots](references/cots.md)). Don't pre-index the library.
+- **Every part you model gets a material** ([push loop › Materials](references/push-loop.md)). `npm test` checks active robots.
+- **Orient stock as the references do.** 2x1 drive rails stand on edge: 2" tall, 1" face up.
 - **Premade before hand-written.** Check `onshape/catalog/features.json` before writing geometry. If a premade feature does the job, call its wrapper; hand-write FeatureScript only for what none covers. Never edit a `// BEGIN premade` block: change the catalog and rerun `premade.mjs sync`.
 - Only the agent edits agent-owned Feature Studios. A push replaces the whole text.
 - Never send REST calls from the browser session to get around metering.

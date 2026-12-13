@@ -21,7 +21,15 @@
 ]} -->
 # 4946 The Alpha Dogs, 2026 ("Moto Moto")
 
-Houston finalist. Studied in the browser on 2026-12-11: top assembly `Moto Moto`, 6 top-level subassemblies, 518-row structured BOM (112 rows with vendor part numbers), 16 screenshots. Every count below comes from the BOM; every dimension marked *estimate* is read off screenshots or inferred from shaft lengths.
+Houston finalist. Re-studied in the browser on 2026-12-12 through the view-only link (study.json version 3, the one-sweep study).
+
+The sweep read:
+- the top assembly `Moto Moto` and its 6 top-level subassemblies, all inserted from other documents;
+- one level of the tree under each (126 instances);
+- a 518-row structured BOM with Name, Material, Mass and Appearance;
+- 20 screenshots, including drivetrain-framed `robot-*`.
+
+The view-only link opens none of the six subsystem documents, so no Part Studio or Show code was readable. Every count below comes from the BOM; every dimension marked *estimate* is read off screenshots or inferred from shaft lengths.
 
 ## Overview
 
@@ -48,6 +56,60 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 - **Electronics live in the gaps the rotor leaves.** The PDP 2.0 with its 24 breakers runs along one side under the disc (`main-top`, right), and the roboRIO 2, CANivore and Pigeon 2 sit on the bellypan. The radio, CANdle and RSL are on the upright, high and clear of balls.
 - **Wire management across rotation.** A slip ring at the rotor bearing, and a "cable roller" on the upright for the turret.
 
+## Made vs bought
+
+From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. All six subassemblies come from other documents (`linked`).
+
+- **Bought (COTS): 173 part rows, 477 pieces.** By origin:
+  - vendor part numbers, 349: SDS MK5n modules, Kraken X60/X44, FR8ZZ-HexHD bearings, WCP rounded-hex shafts, REV/WCP gears and HTD pulleys, AndyMark Stealth and compliant wheels, sushi rollers, CTRE electronics (Pigeon 2.0, CANivore), the PDP 2.0 and breakers;
+  - McMaster, 20;
+  - FeatureScript-generated belts, 15;
+  - other, 93: Limelights, the battery, rivets and hardware without vendor numbers.
+
+  The COTS models carry their vendors' materials (alloy steel hardware, 6061/7075/5052 aluminium, Viton belts). **Fasteners:** 84 screws, 42 blind rivets, 33 standoffs and spacers, 12 nuts. That is 23% of part pieces, the least of the three studied robots: the riveted GAv3 gearbox is the exception.
+- **Made by the team: 144 part rows, 271 pieces**, leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
+  - **By process:**
+    - router-cut plate, 173;
+    - printed, 15;
+    - machined, 14;
+    - soft goods, 11;
+    - cut tube, 5;
+    - unknown, 53.
+  - **By material family:**
+    - **6061 aluminium, 159:** intake inner/outer/motor plates, gearbox main/helper/drive plates, shooter side plates, hood plates, the turret's inner and outer races and internal 120T rack, upright brackets and tubes, the bellypan (6.4 lb) and the top pan (5.5 lb).
+    - **Polycarbonate, 18:** intake side panels, the feeder's "Ring Floor" and "Ring Ceiling", the 9 lb D-shaped "Hopper Walls" on the bumpers, and the top poly of the upright.
+    - **400-series stainless, 11:** the turret roller pinion's steel pins ("Steel Rod .55 Inch"). There is also a 300-series stainless worm and steel flywheels.
+    - **PLA, 7:** the printed "Hopper fins" on the upright.
+    - **Wood (Balsa), 11:** the bumper backing, modelled as Balsa in place of plywood.
+  - **Spelling:** one name per material (no drift).
+  - **Appearance:** 6061 keeps Onshape's light grey or Default; polycarbonate is translucent; PLA prints are dark grey. Colour doesn't carry meaning here.
+- **Team parts with no material: 47 rows (62 pieces):** the feeder's curved shrouds and ramps (thin rolled sheet with rivet lines; *estimate*: polycarbonate or aluminium sheet), the turret's 300T spine gears and lower/upper sleeves, the intake "Drop Hard Stop", "Intake bumper v2" and the drivetrain "Inner Wall" pieces.
+- **Naming:** no part-number scheme. Parts are named descriptively ("Intake outer plates") or left as "Part N" (59 of 162 team rows), and vendor numbers sit in the Part number column.
+- **Mass (BOM):** 150.7 lb in all, made up of:
+  - the battery, 12.9 lb;
+  - the Bumpers group, 21.6 lb, which also holds the 9 lb hopper walls and a 5.3 lb 6061 "Part 9";
+  - everything else, 116.2 lb.
+
+  By subsystem: drivetrain 36.1 kg, intake 10.0, bumpers 9.8, turret and shooter 5.6, feeder 4.2, upright 2.5. 65 rows have no mass.
+
+## Feature scripts
+
+Not readable. All six subassemblies are inserted from the team's subsystem documents, and the view-only link to the robot document does not open them ("Document failed to load for version", 2026-12-11). The robot document holds only the `Moto Moto` assembly, no Part Studios.
+
+The BOM still shows generated parts: 15 belt rows carry a belt generator's naming. Several plates have no material, which suggests they came from features the team didn't finish setting properties on. To read the code, ask 4946 for view links to the subsystem documents.
+
+## Caveats
+
+The sweep's caveats list (study.json `caveats`), answered:
+
+- **CAD errors (noted):** Intake v3, GAv3 and Drivetrain contain errors, and !V5.0 Assembly Main a mate error. It is a released document; this does not change what was built.
+- **Circuit board fragments (resolved):** the drivetrain's `new_MPM` board, 173 layer bodies, is counted as one board, not as parts.
+- **Cameras (noted):** 2 Limelight 4s in the drivetrain (one mirrored), with their field-of-view frustums modelled.
+- **Heavy team part (noted):** "Hopper Walls", 9 lb of polycarbonate: the large D-shaped wall around the hopper (`robot-iso`), on the bumpers. Plausible for its size.
+- **Team parts without material (noted):** 47 rows, listed above.
+- **Linked documents not readable (open):** four documents: Intake v3, GAv3, !V5.0 Assembly Main, and the drivetrain document, which also holds Upright Assembly and Bumpers.
+- **Nested instances (noted):** three suppressed inside subassemblies: GAv3 › "Bearing mount Slip ring", Upright Assembly › a second 14" bearing, and Bumpers › "Sheet Walls". Suppressed instances stay out of the BOM.
+
 ## Dimensions seen
 
 - Turret ring bearing: 14" (named in the BOM). Rotor bearing: 10" (BOM).
@@ -58,4 +120,4 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 
 ## Reference shots
 
-`main-iso`, `main-front`, `main-right`, `main-top`; isolated: `intake-v3-*`, `gav3-*`, `v5-0-assembly-main-*` (turret/shooter), `drivetrain-*`, `upright-assembly-*`, `bumpers-*`.
+`robot-iso`, `robot-front`, `robot-right`, `robot-top` (framed on the drivetrain); `main-iso`, `main-front`, `main-right`, `main-top`; isolated: `intake-v3-*`, `gav3-*`, `v5-0-assembly-main-*` (turret/shooter), `drivetrain-*`, `upright-assembly-*`, `bumpers-*`.

@@ -23,6 +23,7 @@ A full-width set of rollers that reaches over the bumper to the floor and pulls 
   - FR8ZZ-style 1.125" OD flanged hex bearings in both plates for every shaft;
   - shaft-end screws or collars;
   - bearing retention plates where a bearing can't be flanged in.
+- **What is COTS and what is made** (4946-2026 BOM): the compliant wheels, rounded-hex shafts, FR8ZZ bearings, HTD pulleys and belts, gears, planetary, motors, spacers and fasteners are all FRCDesignLib inserts. The team models only the plates, the drop bar, hard stops and brackets, and gives each a material.
 
 ## Dimensions seen
 
@@ -38,6 +39,7 @@ A full-width set of rollers that reaches over the bumper to the floor and pulls 
 - Every roller shaft is supported at both ends, in plates that are tied together by standoffs or dead axles.
 - Both arms are driven from one cross shaft, or a stiff connection ties them together.
 - The roller drive sits outboard of a side plate, clear of the game-piece path, with the belt tension set by stock belt sizes.
+- Wheels, shafts, bearings, pulleys and the planetary are FRCDesignLib inserts, not modelled cylinders; arm plates are polycarbonate and other plates 6061-T6, set as materials.
 - Hard stops exist for stowed and deployed positions; the motor and wiring path stays clear of the swing.
 - The game-piece path from roller contact to the indexer has no ledge or gap smaller than the piece.
 

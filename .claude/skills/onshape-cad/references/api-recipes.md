@@ -21,6 +21,7 @@ The status column means:
 | 9 | Render a view | `onshape_screenshot` tool | 1 | verified |
 | 10 | Who am I, and validate the keys | `sessionInfo` | 1 | verified |
 | 11 | Read or write Feature Studio text (push fallback) | `getFeatureStudioContents` / `updateFeatureStudioContents` | 1 each | guide |
+| 12 | Which parts each custom feature made or touched (robot studies) | `evalFeatureScript` | 1 per Part Studio | guide |
 
 ## 1. `getPartStudioFeatures`
 
@@ -46,6 +47,27 @@ The status column means:
 - Normally `onshape_push.mjs` shows all of this for free. Use this recipe only when the browser can't.
 - Verified 2026-12-11 for counting and measuring, e.g. `size(evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.MATE_CONNECTOR)))`, or each connector's origin via `evMateConnector(context, {"mateConnector" : mc}).origin`. Lengths come back as numbers in meters unless divided by a unit (`/ inch`). Mate connectors that a custom feature creates **don't get feature-list rows**, so count them this way.
 - The same endpoint can return deterministic IDs. For example, `transientQueriesToStrings(evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.MATE_CONNECTOR)))` gives the Part Studio's mate connectors.
+
+### 2a. Feature → part map for a robot study (recipe 12)
+
+Use it only for a Part Studio whose custom features the names can't tie to parts (the study's caveat "custom feature not tied to parts"), at most **5 calls per study** (the user's rule, 2026-12-11). The feature ids are the `fid`s in that studio's `code[].usage.features` in study.json. `wvm` is `v` for a linked document at its version.
+
+```json
+{"endpoint": "evalFeatureScript",
+ "path_params": {"did": "<did>", "wvm": "v", "wvmid": "<vid>", "eid": "<partStudioEid>"},
+ "body": {"script": "function(context is Context, queries is map) { var out = {}; for (var fid in [\"<fid1>\", \"<fid2>\"]) { var names = []; for (var b in evaluateQuery(context, qBodyType(qOwnerBody(qCreatedBy(makeId(fid))), BodyType.SOLID))) { names = append(names, getProperty(context, { \"entity\" : b, \"propertyType\" : PropertyType.NAME })); } out[fid] = names; } return out; }"}}
+```
+
+`qCreatedBy` returns the bodies a feature made and, through `qOwnerBody`, the bodies whose faces or edges it made (a lightening or hole feature).
+
+To record the result:
+1. Save the response as a file and run `node scripts/kb_featuremap.mjs <key> --apply "<studio>" <file>`. It accepts the typed `BTFSValueMap` reply as it comes, or a plain fid → names map.
+2. Re-derive with `kb_reclassify.mjs`, then re-ingest.
+
+How to spend fewer calls:
+- `node scripts/kb_featuremap.mjs <key>` lists the candidates with their requests and cost.
+- Pick studios that cover different unknown Feature Studios: a library tied in one studio counts as known in all of them. For 3005, two calls (4A and 3A, 2026-12-12) settled eight studios.
+- Trim the fid list to the untied features: the reply stays short and the cost is the same.
 
 ## 3. `getAssemblyDefinition`
 

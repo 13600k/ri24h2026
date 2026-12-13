@@ -34,6 +34,11 @@ GENERIC_FIT_CHECKLIST = [
     "No interference: nothing passes through another part.",
     "Each motor has a wire path to the bellypan.",
     "Proportions match the reference images.",
+    # user design review of Test Robot, 2026-12-11 (kb/curated/facts/cad-practice.json)
+    "Every COTS part (wheels, shafts, bearings, pulleys, sprockets, gears, gearboxes, motors, spacers) is inserted "
+    "from FRCDesignLib, not modelled; anything modelled in its place is named '(placeholder)' and listed in REFERENCES.md.",
+    "Every part you model has a material (6061-T6, polycarbonate, steel, or printed3d for printed parts).",
+    "Box tube is oriented as in the references: 2x1 drive rails stand 2\" tall with the 1\" face up.",
 ]
 
 EMBED_BATCH = 32
@@ -689,7 +694,7 @@ def parse_kb_header(text: str) -> Optional[dict]:
 
 # How a top-level subassembly in a study relates to the real robot: CAD often overlays versions that never coexisted.
 # "excluded": never on the real robot and to be ignored entirely (no shots, not listed).
-INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded")
+INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded", "duplicate")
 
 
 # "team-reference": studied for how a team works, not held up as best practice (not an exemplar).
@@ -701,8 +706,10 @@ def instance_base(name: str) -> str:
     return re.sub(r"\s*<\d+>\s*$", "", name or "").strip()
 
 
-def validate_study(text: str) -> List[str]:
-    """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section."""
+def validate_study(text: str, study_version: int = 1) -> List[str]:
+    """Problems with a study notes.md: kb header with known mechanism kinds, and a '## How it fits' section.
+    From study.json version 2 (BOM material and source captured) a '## Made vs bought' section is required too, and
+    from version 3 (Show code, caveats) '## Feature scripts' and '## Caveats', which answer the caveats list."""
     problems = []
     head = parse_kb_header(text)
     if head is None:
@@ -735,6 +742,11 @@ def validate_study(text: str) -> List[str]:
         problems.append("header: instances must map subassembly names to one of " + ", ".join(INSTANCE_STATUSES))
     if not re.search(r"^## How it fits\b", text, re.M):
         problems.append("a '## How it fits' section is required")
+    if (study_version or 1) >= 2 and not re.search(r"^## Made vs bought\b", text, re.M):
+        problems.append("a '## Made vs bought' section is required")
+    for section in ("Feature scripts", "Caveats"):
+        if (study_version or 1) >= 3 and not re.search(r"^## %s\b" % section, text, re.M):
+            problems.append("a '## %s' section is required" % section)
     return problems
 
 
@@ -845,6 +857,9 @@ def bom_summary(bom: Sequence[dict], instances: Optional[Sequence] = None,
     for row in bom:
         if row.get("depth") == 0:
             top_index += 1
+            if row.get("offRobot"):  # a hidden instance in a --hidden-off-robot study: never on the robot
+                current = None
+                continue
             label = row.get("name") or (live[top_index] if top_index < len(live) else "") \
                 or row.get("description") or "item %s" % row.get("item")
             current = None if statuses.get(instance_base(label)) == "excluded" else []
@@ -852,6 +867,143 @@ def bom_summary(bom: Sequence[dict], instances: Optional[Sequence] = None,
                 groups.append((instance_base(label), current))
             continue
         if current is not None and row.get("partNumber"):
-            current.append("%d × %s (%s)" % (row.get("qty") or 0, row.get("name") or row.get("description"),
-                                             row["partNumber"]))
+            current.append("%d × %s (%s)%s" % (row.get("pieces") or row.get("qty") or 0, row.get("name") or row.get("description"),
+                                               row["partNumber"],
+                                               " [%s]" % row["material"] if row.get("material") else ""))
     return [(g, lines) for g, lines in groups if lines]
+
+
+_SOURCE_LABELS = (("cots", "COTS"), ("team", "team-made"), ("unknown", "unknown"))
+
+
+def _counts(d: Optional[dict]) -> str:
+    return ", ".join("%s × %s" % (k, v) for k, v in sorted((d or {}).items(), key=lambda kv: -kv[1]))
+
+
+def made_vs_bought_lines(bom: Sequence[dict], sourcing: Optional[dict]) -> List[str]:
+    """Text for a study's 'made vs bought' chunk: counts by source, materials and their families, how team parts are
+    made, where bought parts came from, and the team-made parts with material, process and stock.
+
+    `sourcing` is study.json's summary (scripts/lib/study.mjs sourcingSummary); `source`, `process` and `origin` on
+    BOM rows are heuristics, so the notes confirm them against the shots."""
+    if not sourcing:
+        return []
+    unit = "pieces"  # quantity times the parents' quantities once a study is derived (finishStudy)
+    parts, asms = sourcing.get("parts") or {}, sourcing.get("assemblies") or {}
+    out = ["Parts: " + ", ".join("%d %s rows (%d %s)" % ((parts.get(k) or {}).get("rows", 0), label,
+                                                          (parts.get(k) or {}).get("qty", 0), unit)
+                                 for k, label in _SOURCE_LABELS) + ".",
+           "Assemblies: " + ", ".join("%d %s" % (asms.get(k, 0), label) for k, label in _SOURCE_LABELS) + "."]
+    if sourcing.get("materialColumn"):
+        for k, label in _SOURCE_LABELS:
+            mats = (sourcing.get("materials") or {}).get(k) or {}
+            if mats:
+                out.append("%s materials: %s." % (label[0].upper() + label[1:], _counts(mats)))
+        fams = (sourcing.get("families") or {}).get("team") or {}
+        if fams:
+            out.append("Team material families: %s." % _counts(fams))
+        out.append("Team-made parts with no material: %d rows." % sourcing.get("teamPartsWithoutMaterial", 0))
+        for fam, spellings in (sourcing.get("materialSpellings") or {}).items():
+            out.append("Material %s is spelled %d ways: %s." % (fam, len(spellings), " | ".join(spellings)))
+        if sourcing.get("nonMaterials"):
+            out.append("Material cells naming no material: %s." % ", ".join(sourcing["nonMaterials"]))
+    else:
+        out.append("Materials: not readable in this view (no Material column in the BOM).")
+    if sourcing.get("processes"):
+        out.append("How team parts are made (guessed from material, name and stock): %s." % _counts(sourcing["processes"]))
+    if sourcing.get("origins"):
+        out.append("Where bought parts came from: %s." % _counts(sourcing["origins"]))
+    if sourcing.get("offRobotRows"):
+        out.append("Left out: %d BOM rows under instances not on the robot (hidden or excluded)." % sourcing["offRobotRows"])
+    if sourcing.get("ecadRows"):
+        out.append("Left out: %d BOM rows that are layers of an exported circuit board." % sourcing["ecadRows"])
+    team, seen = [], set()
+    for row in bom:
+        if row.get("source") != "team" or row.get("isAssembly") or row.get("offRobot") or row.get("ecad"):
+            continue
+        label = row.get("name") or row.get("description") or row.get("partNumber")
+        if not label:
+            continue
+        tags = []
+        if sourcing.get("materialColumn"):
+            tags.append(row.get("material") or "no material")
+        if row.get("process") and row.get("process") != "unknown":
+            tags.append(row["process"])
+        stock = row.get("stock") or {}
+        if stock.get("size") or stock.get("od") or stock.get("thickness"):
+            tags.append("%s %s" % (stock.get("kind"), stock.get("size") or ("%s OD" % stock["od"] if stock.get("od") else "%s thick" % stock.get("thickness"))))
+        if tags:
+            label += " [%s]" % "; ".join(tags)
+        if label not in seen:
+            seen.add(label)
+            team.append(label)
+    if team:
+        out.append("Team-made parts: " + "; ".join(team) + ".")
+    return out
+
+
+def study_findings_lines(study: dict) -> List[str]:
+    """Text for a study's 'CAD habits and caveats' chunk (study.json from scripts/lib/study.mjs finishStudy):
+    part numbering, fastener detail, motors and cameras, mass, appearance, duplicate or doubled subassemblies, instance
+    badges and the caveats list."""
+    out = []
+    num = study.get("numbering") or {}
+    if num.get("teamRows"):
+        pats = "; ".join("%s: %d (e.g. %s)" % (p["pattern"], p["count"], ", ".join(p["examples"][:3])) for p in num.get("patterns", []))
+        out.append("Part numbering: %d%% of team rows carry a code. %s." % (round(100 * num.get("coverage", 0)), pats or "no codes"))
+    hw = study.get("hardware") or {}
+    if hw.get("partPieces"):
+        out.append("Fasteners modelled: %s (%d%% of part pieces)." % (_counts(hw.get("total")) or "none", round(100 * hw.get("share", 0))))
+    el = study.get("electrics") or {}
+    if el.get("motorPieces") or el.get("cameraPieces"):
+        out.append("Motors in the CAD: %s. Cameras: %s. By subsystem: %s." % (
+            _counts(el.get("motors")) or "none", _counts(el.get("cameras")) or "none",
+            "; ".join("%s %d motors, %d cameras" % (g, v.get("motors", 0), v.get("cameras", 0)) for g, v in (el.get("byGroup") or {}).items())))
+    for pair in el.get("sameMotorSets") or []:
+        out.append("Same motors (%s) in %s and %s: possibly two versions of one mechanism." % (pair["motors"], pair["a"], pair["b"]))
+    mass = study.get("mass")
+    if mass:
+        out.append("Mass from the BOM: %s lb in total; by subsystem (kg): %s." % (mass.get("totalLb"), _counts(mass.get("bySubsystemKg"))))
+    for fam, looks in (study.get("appearance") or {}).items():
+        out.append("Team %s parts look: %s." % (fam, _counts(looks)))
+    dup = study.get("duplicates") or {}
+    for d in dup.get("duplicates", []):
+        out.append("Duplicate subassembly %s in %s." % (d["name"], ", ".join(d["groups"])))
+    for v in dup.get("versions", []):
+        out.append("Two versions shown: %s beside %s." % (v["name"], ", ".join(v["alsoShown"])))
+    for c in study.get("caveats") or []:
+        out.append("Caveat (%s) %s: %s%s" % (c.get("kind"), c.get("where"), c.get("detail"),
+                                           (" Ask: " + c["ask"]) if c.get("ask") else ""))
+    return out
+
+
+def feature_lines(study: dict) -> List[str]:
+    """Text for a study's 'feature scripts' chunk: custom FeatureScripts and built-in feature counts per Part Studio
+    (from Show code when read, else the feature list), and which parts each feature made."""
+    out = []
+    for c in study.get("code") or []:
+        usage, match = c.get("usage"), c.get("match") or {}
+        bits = []
+        if usage:
+            if usage.get("custom"):
+                bits.append("custom: " + _counts(usage["custom"]))
+            if usage.get("builtin"):
+                bits.append("built-in: " + _counts(usage["builtin"]))
+        elif c.get("error"):
+            bits.append("code not read (%s)" % c["error"])
+        tied = ["%s ← %s%s" % (m["part"], m.get("feature") or m.get("library") or "?", " (API)" if m.get("how") == "API" else "")
+                for m in match.get("matched", [])]
+        if tied:
+            bits.append("parts by feature: " + "; ".join(tied))
+        if match.get("modifiers"):
+            bits.append("modifies parts: " + ", ".join(match["modifiers"]))
+        if match.get("knownElsewhere"):
+            bits.append("also uses (tied in another studio): " + ", ".join(match["knownElsewhere"]))
+        if match.get("customUnmatched"):
+            bits.append("not tied to parts: " + "; ".join(match["customUnmatched"]))
+        if match.get("folders"):
+            bits.append("feature folders: " + ", ".join(match["folders"][:12]))
+        if bits:
+            where = c.get("studio") + ((" (%s)" % c["doc"]) if c.get("doc") and c.get("doc") != "main" else "")
+            out.append("%s: %s." % (where, " | ".join(bits)))
+    return out

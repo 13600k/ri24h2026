@@ -40,7 +40,11 @@ class CuratedFilesTests(unittest.TestCase):
         self.check([(p, kblib.validate_pattern(p.read_text())) for p in sorted((KB / "curated" / "patterns").glob("*.md"))])
 
     def test_studies(self):
-        self.check([(p, kblib.validate_study(p.read_text())) for p in sorted((KB / "studies").glob("*/notes.md"))])
+        def version(notes):  # version 2 studies (BOM source and material) need a '## Made vs bought' section
+            study = notes.parent / "study.json"
+            return json.loads(study.read_text()).get("version", 1) if study.exists() else 1
+        self.check([(p, kblib.validate_study(p.read_text(), version(p)))
+                    for p in sorted((KB / "studies").glob("*/notes.md"))])
 
     def test_sources(self):
         out = []

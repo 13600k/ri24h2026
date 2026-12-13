@@ -35,7 +35,8 @@ REBUILD_STEPS: list = [
     ("spectrum", lambda conn, cfg: kb_ingest.ingest_spectrum(conn, cfg)),
     ("frcdesign", lambda conn, cfg: kb_ingest.ingest_frcdesign(conn, cfg)),
     ("youtube", lambda conn, cfg: {v["url"]: kb_ingest.ingest_youtube(conn, cfg, v["url"], crop=v.get("crop"),
-                                                                     threshold=v.get("threshold", 0.3))
+                                                                     threshold=v.get("threshold", 0.3),
+                                                                     slides=not v.get("no_captions", False))
                                    for v in kb_ingest.load_videos()}),
     ("chiefdelphi", lambda conn, cfg: kb_ingest.ingest_chiefdelphi(conn, cfg) if kb_ingest.CD_LIST.exists() else {}),
     ("studies", lambda conn, cfg: {k: kb_ingest.ingest_study(conn, cfg, k) for k in study_keys()}),

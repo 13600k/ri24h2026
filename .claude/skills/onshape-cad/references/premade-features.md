@@ -32,7 +32,8 @@ Reach for a premade feature before writing geometry by hand. Each premade featur
 | Origin cube plus FRC helper variables | `originCube` (origin-cube) | nothing; adds a part, so skip it in agent studios |
 
 Read the catalog entry's `gotchas` before using a feature for the first time. Some of them change the geometry:
-- Tube Converter names the part.
+- Tube Converter names the part. It drills the blank as given, so orient the blank as the tube really sits: a 2x1 drive rail
+  is a blank 1" wide and 2" tall (1" face up), never lying flat (user review, 2026-12-11; fact `cad-drive-rail-on-edge`).
 - Part Lighten defaults to a blind cut about 1 in deep.
 - Surface Text replaces the body it adds to.
 - Motor Mounting cuts nothing unless you pass `merge`.

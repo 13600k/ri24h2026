@@ -1,14 +1,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
-  parseInstanceTitle } from "./lib/study.mjs";
+  parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
+  parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
+  featureListIncomplete } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
-  assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]), { url: URL, key: "4946-2026", maxElements: 12 });
+  assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),
+    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null });
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "5", "--max-linked", "0"]).maxLinked, 0);
+  assert.throws(() => parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "x"]), /--max-code must be an integer/);
   assert.equal(parseStudyArgs(["--url", URL, "--key", "469-2026-intake", "--max-elements", "4"]).maxElements, 4);
   assert.equal(parseStudyArgs(["--url", URL.replace("cad.", "1678."), "--key", "kyle-dumper"]).key, "kyle-dumper");
+});
+
+test("parseStudyArgs: --copy-of names the original of a private copy; --hidden-off-robot is a switch", () => {
+  const copy = "https://cad.onshape.com/documents/204db6d4ca5f75a72d31062c/w/4ed8ca719ddc7f89ac7abffc/e/f87f7ef5dc983d61d518bb66";
+  const o = parseStudyArgs(["--url", copy, "--key", "469-2026", "--copy-of", URL, "--hidden-off-robot"]);
+  assert.equal(o.copyOf, URL);
+  assert.equal(o.hiddenOffRobot, true);
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "4946-2026"]).hiddenOffRobot, false);
+  assert.throws(() => parseStudyArgs(["--url", copy, "--key", "469-2026", "--copy-of", "https://evil.example/x"]), /--copy-of/);
+  assert.throws(() => parseStudyArgs(["--url", URL, "--key", "469-2026", "--copy-of", URL]), /--copy-of/);  // a copy is another doc
 });
 
 test("parseStudyArgs rejects bad keys, non-Onshape URLs and unknown flags", () => {
@@ -32,18 +47,131 @@ test("normalizeBomRows maps headers case-insensitively and reads structure from 
     ["1.1.3", "12", "FR8ZZ-HexHD", "FR8ZZ-HexHD", "1/2\" Hex Bore Bearing"],
     ["› 4.2", "2", "", "", "SDS MK5n"]];
   assert.deepEqual(normalizeBomRows(rows, header), [
-    { item: "1", depth: 0, isAssembly: true, qty: 1, partNumber: "", description: "", name: "Intake v3", vendor: "" },
+    { item: "1", depth: 0, isAssembly: true, qty: 1, partNumber: "", description: "", name: "Intake v3", vendor: "", material: "" },
     { item: "1.1.3", depth: 2, isAssembly: false, qty: 12, partNumber: "FR8ZZ-HexHD", description: "FR8ZZ-HexHD",
-      name: "1/2\" Hex Bore Bearing", vendor: "" },
-    { item: "4.2", depth: 1, isAssembly: true, qty: 2, partNumber: "", description: "", name: "SDS MK5n", vendor: "" }]);
+      name: "1/2\" Hex Bore Bearing", vendor: "", material: "" },
+    { item: "4.2", depth: 1, isAssembly: true, qty: 2, partNumber: "", description: "", name: "SDS MK5n", vendor: "", material: "" }]);
 });
 
-test("studyRecord stamps version and time; slug makes safe file names", () => {
-  const r = studyRecord({ url: URL, key: "4946-2026", tabs: [], instances: [], bom: [], features: {}, variables: [],
-    shots: [], errors: [] });
-  assert.equal(r.version, 1);
+test("normalizeBomRows reads a Material column when the view has one", () => {
+  const rows = normalizeBomRows([["1", "2", "", "Arm plate", "Polycarbonate"]], ["Item", "Quantity", "Part number", "Name", "Material"]);
+  assert.equal(rows[0].material, "Polycarbonate");
+  assert.equal(normalizeBomRows([["1", "1", "", "Shroud", "- None -"]], ["Item", "Quantity", "Part number", "Name", "Material"])[0].material, "");
+});
+
+const bomRow = (item, fields = {}) => ({ item, depth: (item.match(/\./g) || []).length, isAssembly: false, qty: 1,
+  partNumber: "", description: "", name: "", vendor: "", material: "", ...fields });
+
+test("classifySource: vendor SKUs and COTS words are cots, other named rows team, blank rows unknown", () => {
+  for (const r of [{ partNumber: "WCP-0914", description: "Hex Shaft (WCP)" }, { partNumber: "217-5462" },
+    { partNumber: "am-3949_green" }, { partNumber: "TTB-0263" }, { partNumber: "REV-21-2805" }, { partNumber: "91251A355" },
+    { partNumber: "21-737785", description: "Pigeon 2.0 IMU" }, { partNumber: "N/A", description: "SDS MK5n" },
+    { partNumber: "N/A", description: "Limelight 4 Camera" }, { name: "55T HTD Belt" }, { name: "1.61 Inch Standoff" },
+    { description: "Socket button head cap screw #10-32 x 3 Stainless Steel" }, { name: "Kraken X44 Brushless Motor" },
+    { description: "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)" },
+    { name: "s18v20x-step-up-step-down-voltage-regulator" }, { name: "d42v55fx-step-down-voltage-regulator" },
+    { name: "REV-21-2062" }, { name: "92395A515" }, { name: "6926K51_Compression Lug" }, { name: "ArduCam UC-844" },
+    { name: "TP-Link LS1005G" }, { name: "NucBox PC" }]) {
+    assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
+  }
+  for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
+    { name: "Drivetrain" }, { name: "Drivetrain Frame" }, { name: "3A11: Side Crossbar" }, { name: "1A16" }, { name: "7A26: Camera Mount" },
+    { name: "3A35: Pivot Sprocket" }, { name: "2-06: Short Shaft Pulley Roller" }, { name: "1-2: PDH assembly" },
+    { description: "3D Printed Pulley" },
+    { name: "36t Custom HTD 5mm Pulley (1.688\" Wide, 1/2\" Hex Bore w/ WCP Insert )" }, { name: "Tube 1\"x1\"x23\"" },
+    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" }]) {
+    assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
+  }
+  assert.equal(classifySource(bomRow("1.1")), "unknown");
+  assert.equal(classifySource(bomRow("1.1", { partNumber: "N/A" })), "unknown");
+});
+
+test("classifyBom: rows inside a COTS assembly are cots too; rows after it are classified on their own", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "Intake v3" }),
+    bomRow("1.1", { isAssembly: true, name: "Kraken X44 Brushless Motor" }), bomRow("1.1.1", { name: "Simplified MPM" }),
+    bomRow("1.1.2"), bomRow("1.2", { name: "Intake inner plates" })];
+  assert.deepEqual(classifyBom(bom).map((r) => r.source), ["team", "cots", "cots", "cots", "team"]);
+  assert.equal(bom[1].source, undefined, "classifyBom returns new rows");
+});
+
+test("markOffRobot also drops groups the notes label excluded, with or without hidden-off-robot", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "SHT0000" }), bomRow("1.1", { name: "Hood plate" }),
+    bomRow("2", { name: "CLM1010" }), bomRow("3", { isAssembly: true, name: "CLM5000" }), bomRow("3.1", { name: "Hook" })];
+  const instances = [{ name: "SHT0000 <1>" }, { name: "CLM1010 <1>" }, { name: "CLM5000 <1>", hidden: true }];
+  const off = (opts) => markOffRobot(bom, instances, opts).map((r) => Boolean(r.offRobot));
+  assert.deepEqual(off({ excluded: ["CLM1010"] }), [false, false, true, true, true]);
+  assert.deepEqual(off({ useHidden: false, excluded: ["CLM1010 <1>"] }), [false, false, true, false, false]);
+  assert.deepEqual(off({ useHidden: false }), [false, false, false, false, false]);
+});
+
+test("parseNotesHeader and excludedInstances read a study's kb header", () => {
+  const header = parseNotesHeader('<!-- kb: {"key": "469-2026",\n "instances": {"SHT0000": "as-built", "CLM1010": "excluded",' +
+    ' "Part 3": "unknown"}} -->\n# 469');
+  assert.equal(header.key, "469-2026");
+  assert.deepEqual(excludedInstances(header), ["CLM1010"]);
+  assert.equal(parseNotesHeader("# no header"), null);
+  assert.deepEqual(excludedInstances(null), []);
+});
+
+test("markOffRobot flags the rows of top-level groups whose instances are all hidden or suppressed", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "SHT0000" }), bomRow("1.1", { name: "Hood plate" }),
+    bomRow("2", { isAssembly: true, name: "CLM5000" }), bomRow("2.1", { name: "Hook" }),
+    bomRow("3", { qty: 2, name: "Part 2" }), bomRow("4", { name: "Loose" })];
+  const instances = [{ name: "SHT0000 <1>" }, { name: "CLM5000 <1>", hidden: true }, { name: "Part 2 <1>" },
+    { name: "Part 2 <2>", hidden: true }];
+  assert.deepEqual(markOffRobot(bom, instances).map((r) => Boolean(r.offRobot)), [false, false, true, true, false, false]);
+  const summary = sourcingSummary(classifyBom(markOffRobot(bom, instances)), { materialColumn: false });
+  assert.equal(summary.offRobotRows, 2);
+  assert.equal(summary.parts.team.rows, 3);  // Hood plate, Part 2, Loose; Hook is left out
+});
+
+test("sourcingSummary counts parts by source, materials by source, and team parts with no material", () => {
+  const bom = classifyBom([bomRow("1", { isAssembly: true, name: "Intake" }),
+    bomRow("1.1", { qty: 2, name: "Arm plate", material: "Polycarbonate" }), bomRow("1.2", { qty: 1, name: "Pivot plate" }),
+    bomRow("1.3", { qty: 12, partNumber: "FR8ZZ-HexHD", material: "Steel" }), bomRow("1.4")]);
+  const sum = sourcingSummary(bom, { materialColumn: true });
+  assert.equal(sum.countedAs, "qty");
+  assert.deepEqual(sum.assemblies, { cots: 0, team: 1, unknown: 0 });
+  assert.deepEqual(sum.parts, { cots: { rows: 1, qty: 12 }, team: { rows: 2, qty: 3 }, unknown: { rows: 1, qty: 1 } });
+  assert.deepEqual(sum.materials, { cots: { Steel: 12 }, team: { Polycarbonate: 2, "(none)": 1 }, unknown: { "(none)": 1 } });
+  assert.deepEqual(sum.families.team, { polycarbonate: 2, "(none)": 1 });
+  assert.equal(sum.teamPartsWithoutMaterial, 1);
+  assert.equal(sum.offRobotRows, 0);
+  assert.equal(sourcingSummary([], { materialColumn: false }).teamPartsWithoutMaterial, 0);
+});
+
+test("sourcingSummary counts pieces when rows carry them, and flags material spellings and non-materials", () => {
+  const rows = [
+    { depth: 0, isAssembly: true, qty: 2, source: "team", name: "Module" },
+    { depth: 1, isAssembly: false, qty: 3, pieces: 6, source: "team", name: "Plate", material: "Aluminum - 6061" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Rail", material: "6061-T6" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Gizmo", material: "SDS MK5 Components" },
+    { depth: 1, isAssembly: false, qty: 1, pieces: 2, source: "team", name: "Cap", material: "N/A" }];
+  const sum = sourcingSummary(rows, { materialColumn: true });
+  assert.equal(sum.countedAs, "pieces");
+  assert.deepEqual(sum.parts.team, { rows: 4, qty: 12 });
+  assert.deepEqual(sum.materialSpellings, { "6061 aluminium": ["Aluminum - 6061", "6061-T6"] });
+  assert.deepEqual(sum.nonMaterials, ["SDS MK5 Components"]);
+  assert.equal(sum.teamPartsWithoutMaterial, 1);  // "N/A"
+});
+
+test("studyRecord stamps version 2 and time, keeps sourcing; slug makes safe file names", () => {
+  const r = studyRecord({ url: URL, key: "4946-2026", tabs: [], instances: [], bom: [], bomHeader: ["Item"], sourcing: { x: 1 },
+    features: {}, variables: [], shots: [], errors: [] });
+  assert.equal(r.version, 2);
+  assert.deepEqual(r.sourcing, { x: 1 });
+  assert.deepEqual(r.bomHeader, ["Item"]);
   assert.match(r.takenAt, /^\d{4}-\d\d-\d\dT/);
   assert.equal(slug("!V5.0 Assembly Main <1>"), "v5-0-assembly-main-1");
+});
+
+test("uniqueSlug keeps one file name per subject and suffixes collisions", () => {
+  const used = new Map();
+  assert.equal(uniqueSlug("Part 3 <2>", used), "part-3");
+  assert.equal(uniqueSlug("Part 3 <3>", used), "part-3-2");
+  assert.equal(uniqueSlug("Part 3 <2>", used), "part-3");  // the same subject again keeps its name
+  assert.equal(uniqueSlug("tab Deflector Plate", used), "tab-deflector-plate");
+  assert.equal(uniqueSlug("tab Deflector Plate ", used), "tab-deflector-plate-2");
 });
 
 test("needsReconnect spots Onshape's session-timeout notice and nothing else", () => {
@@ -105,8 +233,76 @@ test("orderTabs puts layout and variables first, drops the main tab and anything
 
 test("parseInstanceTitle reads suppressed, hidden and rigid flags from the tree row tooltip", () => {
   assert.deepEqual(parseInstanceTitle("CLM0000 <1> (Suppressed)"), { name: "CLM0000 <1>", suppressed: true, hidden: false, rigid: false });
+  assert.deepEqual(parseInstanceTitle("Faaaa <1> has error: Failed to resolve instance."),
+    { name: "Faaaa <1>", suppressed: false, hidden: false, rigid: false });
   assert.deepEqual(parseInstanceTitle("INT0000 <1> (Hidden)"), { name: "INT0000 <1>", suppressed: false, hidden: true, rigid: false });
   assert.deepEqual(parseInstanceTitle("469_2026A_DTN_0000 <1> (Rigid)"),
     { name: "469_2026A_DTN_0000 <1>", suppressed: false, hidden: false, rigid: true });
   assert.deepEqual(parseInstanceTitle("SHT0000 <1>"), { name: "SHT0000 <1>", suppressed: false, hidden: false, rigid: false });
+});
+
+test("pickChassisInstance frames shots on the drivetrain, linkedTargets and contextTargets pick what to visit", () => {
+  const bom = [bomRow("1", { isAssembly: true, name: "SHT0000", source: "team" }), bomRow("1.1", { name: "Hood", source: "team" }),
+    bomRow("2", { isAssembly: true, name: "469_2026A_DTN_0000", source: "team" }), bomRow("2.1", { isAssembly: true, name: "SDS MK5n", source: "cots" }),
+    bomRow("2.2", { name: "MK5 Corner Block", source: "cots" }), bomRow("3", { isAssembly: true, name: "Limelight 4 Camera", source: "cots" }),
+    bomRow("4", { name: "Part 3", source: "team" }), bomRow("5", { name: "CLM1010", source: "team", offRobot: true })];
+  const L = (did) => `/documents/${did.repeat(24).slice(0, 24)}/v/${"b".repeat(24)}/e/${"c".repeat(24)}`;
+  const instances = [{ name: "SHT0000 <1>", linkedUrl: L("1") }, { name: "469_2026A_DTN_0000 <1>", linkedUrl: L("2") },
+    { name: "Limelight 4 Camera <1>", linkedUrl: L("3") }, { name: "Part 3 <2>" }, { name: "CLM1010 <1>", linkedUrl: L("4") },
+    { name: "Old <1>", hidden: true, linkedUrl: L("5") }, { name: "SHT0000 <2>", linkedUrl: L("1") }];
+  assert.equal(pickChassisInstance(instances, bom).name, "469_2026A_DTN_0000 <1>");
+  assert.equal(pickChassisInstance([{ name: "Shooter <1>" }], []), null);
+  assert.deepEqual(linkedTargets(instances, bom).map((i) => i.name), ["SHT0000 <1>", "469_2026A_DTN_0000 <1>"]);
+  assert.deepEqual(contextTargets(instances, bom).map((i) => i.name), ["Part 3 <2>"]);
+});
+
+test("finishStudy classifies, marks excluded rows, derives and lists caveats from a raw BOM", () => {
+  const study = { hiddenOffRobot: false, instances: [{ name: "SHT0000 <1>" }, { name: "CLM1010 <1>" }], bomHeader: ["Item", "Name", "Material"],
+    bom: [bomRow("1", { isAssembly: true, qty: 2, name: "SHT0000" }), bomRow("1.1", { qty: 3, name: "Hood plate", material: "- None -" }),
+      bomRow("1.2", { qty: 4, partNumber: "WCP-0914", name: "Hex Shaft" }), bomRow("2", { name: "CLM1010", material: "Aluminum - 6061" })] };
+  const done = finishStudy(study, { excluded: ["CLM1010"] });
+  assert.deepEqual(done.bom.map((r) => [r.source, r.pieces, Boolean(r.offRobot)]), [["team", 2, false], ["team", 6, false], ["cots", 8, false], ["team", 1, true]]);
+  assert.equal(done.bom[2].origin, "vendor-number");
+  assert.deepEqual(done.sourcing.parts.team, { rows: 1, qty: 6 });
+  assert.ok(done.caveats.some((c) => c.kind === "team parts without material"));
+  assert.ok(!done.caveats.some((c) => c.where === "CLM1010 <1>"), "excluded instances raise no loose-part caveat");
+});
+
+test("isOwnDocument accepts documents in our registry only", () => {
+  const reg = { robots: { "test-robot": { did: "885c29fec12d2f9c8cd0f9b3" } }, scratch: { did: "a".repeat(24) } };
+  assert.ok(isOwnDocument("https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/497cc439f630af5eb7bcc353", reg));
+  assert.ok(isOwnDocument(`https://cad.onshape.com/documents/${"a".repeat(24)}/w/${"b".repeat(24)}`, reg));
+  assert.ok(!isOwnDocument("https://cad.onshape.com/documents/538d11dfca97c80e4f1e1073/w/" + "c".repeat(24), reg));
+  assert.ok(!isOwnDocument("https://cad.onshape.com/documents/885c29fec12d2f9c8cd0f9b3/w/x", null));
+});
+
+test("featureListIncomplete finds empty and virtualised (cut short) feature lists", () => {
+  assert.equal(featureListIncomplete([]), true);
+  assert.equal(featureListIncomplete(["Sketch 1", "Extrude 1", "Parts (2)", "Plate", "Spacer"]), false);
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (45)", "1A01"]), true);
+  assert.equal(featureListIncomplete(["Sketch 1", "Extrude 1"]), false, "no parts folder: nothing to compare");
+  assert.equal(featureListIncomplete(["Parts (0)"]), true, "read before the studio regenerated");
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (1)", "Plate", "Extrude 9", "Extrude 10", "Sketch 11", "Fillet 12"]), true,
+    "feature rows after the parts folder");
+  assert.equal(featureListIncomplete(["Sketch 1", "Parts (4)", "Tube", "Plate", "Spacer"]), false, "a repeated part name reads once");
+});
+
+test("markOffRobot leaves out a child hidden inside a visible subassembly, with its subtree", () => {
+  const row = (item, name, depth) => ({ item, name, depth, qty: 1, isAssembly: false });
+  const rows = [row("1", "SHT0000", 0), row("1.1", "SHT1000 Shooter", 1), row("1.1.1", "Kraken X44", 2), row("1.2", "DTN4481", 1),
+    row("1.2.1", "Limelight 4 Camera", 2), row("2", "SHT1100", 0), row("2.1", "DTN4481", 1)];
+  const out = markOffRobot(rows, [{ name: "SHT0000 <1>" }, { name: "SHT1100 <1>" }], {
+    nested: [{ parent: "SHT0000 <1>", name: "DTN4481 <1>", hidden: true }, { parent: "SHT0000 <1>", name: "SHT1000 Shooter <1>" }] });
+  assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.2", "1.2.1"]);
+  assert.deepEqual(markOffRobot(rows, [], { useHidden: false, nested: [{ parent: "SHT0000 <1>", name: "DTN4481 <1>", hidden: true }] })
+    .filter((r) => r.offRobot), [], "only with --hidden-off-robot");
+});
+
+test("markOffRobot takes excluded BOM paths for parts inside visible subassemblies (469 answers, 2026-12-12)", () => {
+  const row = (item, name, depth) => ({ item, name, depth, qty: 1, isAssembly: false });
+  const rows = [row("1", "SHT0000", 0), row("1.1", "SHT1000 Shooter", 1), row("1.1.1", "Kraken X44", 2), row("1.2", "SHT2000 Turret", 1),
+    row("1.2.1", "DTN4004", 2), row("1.2.1.1", "Limelight 4 Camera", 3), row("1.2.2", "DTN4002", 2), row("2", "INT0000", 0), row("2.1", "INT3000", 1)];
+  const out = markOffRobot(rows, [], { useHidden: false, excluded: ["INT0000", "SHT0000 › SHT1000 Shooter", "SHT0000 › SHT2000 Turret › DTN4004"] });
+  assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.1", "1.1.1", "1.2.1", "1.2.1.1", "2", "2.1"]);
+  assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded", E: "duplicate" } }), ["B", "C › D", "E"]);
 });
