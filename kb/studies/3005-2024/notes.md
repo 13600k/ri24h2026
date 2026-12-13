@@ -88,7 +88,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
 
     So colour tells a print from metal at a glance in their CAD.
 - **Team parts with no material: 48 rows.** These are mostly electronics mounts and placeholders (1G04, 1D99, the "Reggy" regulator mount, the NUC mount, LED strips) and leftover "Part N" bodies.
-- **Mass (BOM):** 105.7 lb counted, 47.9 kg: drivetrain 14.5 kg, launcher 9.0, pivot 6.9, climber 5.3, intake 5.2, bumpers 4.7, diverter 2.3. 86 rows have no mass, so the real robot is heavier.
+- **Mass (BOM):** 105.7 lb counted, 47.9 kg: drivetrain 14.5 kg, launcher 9.0, pivot 6.9, climber 5.3, intake 5.2, bumpers 4.7, diverter 2.3. Without the battery (modelled at 15 lb) and the bumpers (10.4 lb), that is about 80 lb. 86 rows have no mass, so the real robot is heavier.
 - **Lesson:** 3005 assigns a material to essentially every machined, bent and printed part, and its CAD colour follows the material. Their thin-wall structure is polypropylene, not aluminium.
 
 ## Feature scripts

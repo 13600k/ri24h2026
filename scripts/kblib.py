@@ -694,7 +694,7 @@ def parse_kb_header(text: str) -> Optional[dict]:
 
 # How a top-level subassembly in a study relates to the real robot: CAD often overlays versions that never coexisted.
 # "excluded": never on the real robot and to be ignored entirely (no shots, not listed).
-INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded")
+INSTANCE_STATUSES = ("as-built", "superseded", "alternative", "unknown", "excluded", "duplicate")
 
 
 # "team-reference": studied for how a team works, not held up as best practice (not an exemplar).

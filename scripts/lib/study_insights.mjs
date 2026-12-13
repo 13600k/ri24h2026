@@ -279,18 +279,43 @@ const codeOf = (n) => /^([A-Z]{2,5})[_-]?(?:MK\d+_)?(\d{3,4})/.exec(baseName(n))
  *  another group (469: "SHT2000 Turret" in SHT0000 and SHT4000_V2; INT_1000 at the top and inside INT0000). Counts
  *  then include the duplicate. Also top-level instances whose code matches a nested assembly elsewhere with a
  *  version suffix ("SHT4000_V2" beside "SHT4000 Indexer"): likely two versions of one subsystem shown together. */
-export function duplicateAssemblies(rows) {
+export function duplicateAssemblies(rows, { nested = [], instances = [] } = {}) {
   const where = new Map();
   const tops = new Set();
+  const ancestorsOf = new Map();  // name -> [ancestor names of each occurrence]
+  const stack = [];
   for (const r of rows) {
-    if (r.offRobot || !r.isAssembly || r.source === "cots") continue;
     const n = baseName(r.name || r.description);
+    stack.length = r.depth;
+    stack[r.depth] = n;
+    if (r.offRobot || !r.isAssembly || r.source === "cots") continue;
     if (r.depth === 0) tops.add(n);
     if (!where.has(n)) where.set(n, new Set());
     where.get(n).add(r.depth === 0 ? "(top level)" : r.group);
+    if (!ancestorsOf.has(n)) ancestorsOf.set(n, []);
+    ancestorsOf.get(n).push(stack.slice(0, r.depth));
   }
-  const duplicates = [...where].filter(([n, groups]) => groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))
-    .map(([name, groups]) => ({ name, groups: [...groups] }));
+  const dupNames = new Set([...where].filter(([n, groups]) => groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))
+    .map(([n]) => n));
+  // Where each copy is linked from (readNested captures it for repeated subassemblies; top-level instances carry
+  // linkedUrl): one document element in every copy means one part inserted in several places.
+  const srcOf = (url) => /\/documents\/([0-9a-f]{24})\/[wvm]\/[0-9a-f]{24}\/e\/([0-9a-f]{24})/.exec(url ?? "")?.slice(1, 3).join("/") ?? null;
+  const duplicates = [...dupNames].map((name) => {
+    const d = { name, groups: [...where.get(name)] };
+    // A duplicate whose every occurrence sits inside another duplicate follows from it (469: DTN4002 inside the
+    // duplicated SHT2000 Turret); its caveat folds into the outer one.
+    const within = (ancestorsOf.get(name) ?? []).every((anc) => anc.some((a) => a !== name && dupNames.has(a)));
+    if (within) d.inside = (ancestorsOf.get(name)[0] ?? []).filter((a) => dupNames.has(a)).at(-1);
+    const sources = [
+      ...nested.filter((x) => baseName(x.name) === name && x.linkedUrl).map((x) => ({ where: baseName(x.parent), source: srcOf(x.linkedUrl) })),
+      ...instances.filter((x) => baseName(x.name) === name && x.linkedUrl).map((x) => ({ where: "(top level)", source: srcOf(x.linkedUrl) })),
+    ].filter((x) => x.source);
+    if (sources.length) {
+      d.sources = sources;
+      if (sources.length > 1) d.sameSource = sources.every((x) => x.source === sources[0].source);
+    }
+    return d;
+  });
   const versions = [];
   for (const top of tops) {
     if (!/(_v\d+|\bv\d+|_mk\d+|\bmk\d+|_new|_old)\b/i.test(top)) continue;
@@ -317,13 +342,17 @@ export function massSummary(rows, header = []) {
   if (!header.some((h) => /^mass$/i.test(h))) return null;
   const bySubsystem = {}, team = [];
   let total = 0, missing = 0, battery = 0, bumpers = 0;
+  const path = [];
   for (const r of rows) {
+    path.length = r.depth ?? 0;
+    path[r.depth ?? 0] = r.name ?? "";
     if (r.offRobot || r.isAssembly || r.ecad) continue;
     const kg = parseMass(r.mass);
     if (kg === null) { missing += 1; continue; }
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
-    if (/\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate/i.test(r.name)) battery += kg * (r.pieces ?? r.qty ?? 1);
-    else if (/bumper|\bbmp\d/i.test(`${r.group ?? ""} ${r.name}`)) bumpers += kg * (r.pieces ?? r.qty ?? 1);
+    // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
+    if (/\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name)) battery += kg * (r.pieces ?? r.qty ?? 1);
+    else if (/bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`)) bumpers += kg * (r.pieces ?? r.qty ?? 1);
     if (r.source === "team") team.push({ name: r.name, material: r.material ?? "", lb: +(kg / MASS_UNITS.lb).toFixed(2), group: r.group ?? "" });
     const m = kg * (r.pieces ?? r.qty ?? 1);
     total += m;
@@ -547,9 +576,13 @@ export function caveats(study) {
   const offNames = new Set(rows.filter((r) => r.depth === 0 && r.offRobot).map((r) => baseName(r.name || r.description)));
   const onRobot = inst.filter((i) => !i.hidden && !i.suppressed && !offNames.has(baseName(i.name)));
 
-  for (const d of study.duplicates?.duplicates ?? []) {
-    add("duplicate subassembly", d.name, `appears in ${d.groups.join(", ")}; BOM counts include every copy`,
-      `Which copy of ${d.name} is the real one?`);
+  const dups = study.duplicates?.duplicates ?? [];
+  for (const d of dups.filter((x) => !x.inside)) {
+    const inner = dups.filter((x) => x.inside === d.name).map((x) => x.name);
+    const src = d.sameSource === true ? `; every copy links to the same element (${d.sources[0].source}), so it is one part inserted ${d.sources.length} times`
+      : d.sameSource === false ? "; the copies link to different elements, so they are different designs under one name" : "";
+    add("duplicate subassembly", d.name, `appears in ${d.groups.join(", ")}${inner.length ? `, with ${inner.join(", ")} inside it` : ""}; BOM counts include every copy${src}`,
+      d.sameSource === true ? `Is ${d.name} placed once on the robot (count one copy)?` : `Which copy of ${d.name} is the real one?`);
   }
   for (const v of study.duplicates?.versions ?? []) {
     add("two versions shown", v.name, `shown beside ${v.alsoShown.join(", ")}`, `Was ${v.name} built instead of ${v.alsoShown[0]}, or both?`);
@@ -788,7 +821,7 @@ export function deriveStudy(study, { catalog = {} } = {}) {
   }
   const derived = {
     ...study, bom: rows, code,
-    duplicates: duplicateAssemblies(rows),
+    duplicates: duplicateAssemblies(rows, { nested: study.nestedInstances ?? [], instances: study.instances ?? [] }),
     hardware: hardwareSummary(rows),
     electrics: { ...electricsInventory(rows), sameMotorSets: sameMotorSets(rows) },
     numbering: numberingScheme(rows),

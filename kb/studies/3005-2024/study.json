@@ -27718,9 +27718,9 @@
   "totalKg": 47.94,
   "totalLb": 105.7,
   "rowsWithoutMass": 86,
-  "batteryLb": 15.2,
+  "batteryLb": 15,
   "bumpersLb": 10.45,
-  "robotLb": 80.05,
+  "robotLb": 80.25,
   "bySubsystemKg": {
    "1: Drivetrain": 14.52,
    "3: Launcher": 9.02,

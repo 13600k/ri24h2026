@@ -304,5 +304,5 @@ test("markOffRobot takes excluded BOM paths for parts inside visible subassembli
     row("1.2.1", "DTN4004", 2), row("1.2.1.1", "Limelight 4 Camera", 3), row("1.2.2", "DTN4002", 2), row("2", "INT0000", 0), row("2.1", "INT3000", 1)];
   const out = markOffRobot(rows, [], { useHidden: false, excluded: ["INT0000", "SHT0000 › SHT1000 Shooter", "SHT0000 › SHT2000 Turret › DTN4004"] });
   assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.1", "1.1.1", "1.2.1", "1.2.1.1", "2", "2.1"]);
-  assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded" } }), ["B", "C › D"]);
+  assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded", E: "duplicate" } }), ["B", "C › D", "E"]);
 });

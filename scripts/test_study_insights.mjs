@@ -339,3 +339,29 @@ test("deriveStudy treats a library tied in one studio as known in the others (30
   assert.deepEqual(d.code[1].match.customUnmatched, []);
   assert.deepEqual(d.code[1].match.knownElsewhere, ["myFeature [e8db1f4]"]);
 });
+
+test("duplicateAssemblies folds duplicates inside a duplicate and compares linked sources (469 turret)", () => {
+  const a = (item, name) => row(item, { isAssembly: true, name, source: "team" });
+  const rows = withGroup(withPieces([a("1", "SHT0000"), a("1.1", "SHT2000 Turret"), a("1.1.1", "DTN4002"), a("1.1.2", "DTN3339"),
+    a("2", "SHT4000_V2"), a("2.1", "SHT2000 Turret"), a("2.1.1", "DTN4002"), a("2.1.2", "DTN3339"), a("3", "DTN3339")]));
+  const turret = "https://cad.onshape.com/documents/" + "a".repeat(24) + "/v/" + "b".repeat(24) + "/e/" + "c".repeat(24);
+  const d = duplicateAssemblies(rows, { nested: [{ parent: "SHT0000 <1>", name: "SHT2000 Turret <1>", linkedUrl: turret },
+    { parent: "SHT4000_V2 <1>", name: "SHT2000 Turret <1>", linkedUrl: turret.replace("b".repeat(24), "d".repeat(24)) }] });
+  const by = Object.fromEntries(d.duplicates.map((x) => [x.name, x]));
+  assert.equal(by["SHT2000 Turret"].sameSource, true, "same document and element, versions aside");
+  assert.equal(by.DTN4002.inside, "SHT2000 Turret");
+  assert.equal(by.DTN3339.inside, undefined, "also placed on its own at the top level");
+  const kinds = caveats({ instances: [], bom: rows, duplicates: d }).filter((c) => c.kind === "duplicate subassembly");
+  assert.deepEqual(kinds.map((c) => c.where), ["SHT2000 Turret", "DTN3339"]);
+  assert.match(kinds[0].detail, /with DTN4002 inside it; .*one part inserted 2 times/);
+});
+
+test("massSummary finds bumpers nested inside the drivetrain (469's BMP0000)", () => {
+  const rows = withGroup(withPieces([row("1", { isAssembly: true, name: "469_2026A_DTN_0000" }), row("1.1", { isAssembly: true, name: "BMP0000" }),
+    row("1.1.1", { name: "Part 4", material: "Birch", mass: "2.595 lb" }), row("1.1.2", { name: "Part 7", material: "Foam Factory XPE", mass: "2.669 lb" }),
+    row("1.2", { name: "Battery", mass: "12.89 lb" }), row("1.3", { name: "Frame rail", mass: "3 lb" })]));
+  const m = massSummary(rows, ["Item", "Name", "Mass"]);
+  assert.equal(m.bumpersLb, 5.26);
+  assert.equal(m.batteryLb, 12.89);
+  assert.equal(m.robotLb, 3);
+});

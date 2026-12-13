@@ -2,7 +2,7 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|robot|features]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
 /** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked}: maxCode caps Part Studios whose Show code is
@@ -28,8 +28,8 @@ export function parseStudyArgs(argv) {
     throw new Error(`--url must be an Onshape document URL\n${USAGE}`);
   }
   if (!out.key || !KEY_RE.test(out.key)) throw new Error(`--key must look like 4946-2026 or 469-2026-intake\n${USAGE}`);
-  if (out.only !== null && !["bom", "robot", "features"].includes(out.only)) {
-    throw new Error(`--only takes "bom" (re-read instances and BOM), "robot" (re-take the framed robot shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
+  if (out.only !== null && !["bom", "robot", "features", "nested"].includes(out.only)) {
+    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
   }
   if (out.copyOf !== null) {
     const doc = (u) => u.match(/\/documents\/([0-9a-f]{24})/)?.[1];
@@ -135,7 +135,7 @@ export function classifyBom(rows) {
  *  - groups named in `excluded`: instances the study notes label "excluded" (e.g. one the owner forgot to hide).
  *  Groups are matched on the BOM row's name, without the "<n>" instance suffix. */
 export function markOffRobot(rows, instances, { useHidden = true, excluded = [], nested = [] } = {}) {
-  // `excluded`: top-level names, or BOM paths "A › B", that the notes header labels excluded or superseded.
+  // `excluded`: top-level names, or BOM paths "A › B", that the notes header labels excluded, superseded or duplicate.
   const base = (n) => String(n ?? "").replace(/\s*<\d+>\s*$/, "").trim();
   const groups = new Map();
   for (const i of instances) {
@@ -179,7 +179,7 @@ export function parseNotesHeader(text) {
 
 /** Instance names a study's notes label "excluded" (not on the real robot). */
 export function excludedInstances(header) {
-  return Object.entries(header?.instances ?? {}).filter(([, label]) => label === "excluded" || label === "superseded").map(([name]) => name);
+  return Object.entries(header?.instances ?? {}).filter(([, label]) => ["excluded", "superseded", "duplicate"].includes(label)).map(([name]) => name);
 }
 
 /** Made-vs-bought and material counts for a classified BOM. Rows marked offRobot are left out and counted.

@@ -6,7 +6,7 @@
  "instances": {"SHT0000": "as-built", "SHT1100": "as-built", "SHT4000_V2": "as-built", "Hopper": "as-built",
                "INT0000": "superseded", "INT_1000": "as-built", "469_2026A_DTN_0000": "as-built",
                "SHT0000 › SHT1000 Shooter": "superseded", "SHT0000 › SHT4000 Indexer": "superseded", "SHT0000 › DTN4481": "superseded",
-               "SHT0000 › SHT2000 Turret › DTN4004": "superseded", "SHT4000_V2 › SHT2000 Turret › DTN4004": "superseded",
+               "SHT0000 › SHT2000 Turret › DTN4004": "superseded", "SHT0000 › SHT2000 Turret › DTN3339": "duplicate",
                "DTN3339": "as-built", "DTN3647": "as-built", "kevin shi": "as-built",
                "Part 2 <1>": "as-built", "Part 3": "as-built", "Part 4": "as-built", "CLM1010": "excluded",
                "CLM0000": "excluded", "CLM5000": "excluded", "DTN4481": "excluded", "what": "excluded", "whit": "excluded",
@@ -40,11 +40,14 @@ The sweep read:
 - the Show code of 30 Part Studios: 13 in this document, and 17 in five linked team documents (469_2026_SHT, _DTN, _INT, _SHT_MK2, _INT_MK2);
 - 62 shots, among them drivetrain-framed `robot-*` and context shots of the loose parts.
 
-Off the robot, and left out of every count (328 BOM rows):
-- the instances the user hid;
+Off the robot, and left out of every count (446 BOM rows):
+- the instances the user hid, at the top level and inside subassemblies;
 - CLM1010, which the user forgot to hide;
-- the old versions the user identified on 2026-12-12 (INT0000, and inside SHT0000 the SHT1000 Shooter, the SHT4000 Indexer and DTN4481);
-- DTN4004.
+- INT0000, the old intake;
+- DTN4004's camera mount;
+- the turret's copy of DTN3339, which is fixed to the chassis (the top-level DTN3339).
+
+Inside SHT0000, the user had already hidden the old SHT1000 Shooter, the SHT4000 Indexer and DTN4481, and inside SHT4000_V2 a second copy of the turret. The first sweep missed those flags because the instance tree only renders about 45 rows at a time. The fix-up run `--only nested` (2026-12-12) scrolls the whole tree and found them. The header also labels them, recording the user's answers.
 
 The CAD keeps several robot versions at once. DTN4481, for example, was on the post-Troy robot only.
 
@@ -111,50 +114,50 @@ Top-level instances and how they relate to the real robot:
 
 ## Made vs bought
 
-From the BOM. Counts are **pieces**: each row's quantity times its parents' (a structured BOM gives quantities per parent). The `source`, `process` and `origin` tags were checked against the shots. Rows off the robot are left out. The SHT2000 Turret is still counted twice (see Caveats), so these totals run a little high.
+From the BOM. Counts are **pieces**: each row's quantity times its parents' (a structured BOM gives quantities per parent). The `source`, `process` and `origin` tags were checked against the shots. Rows off the robot are left out. After the user's answers, no subassembly is counted twice.
 
-- **Bought (COTS): 291 part rows, 756 pieces.** By origin:
-  - vendor part numbers, 411: FRCDesignLib or vendor CAD (WCP shafts, bearings, gears, pulleys, stub rollers and tube plugs; SDS MK5n; Kraken X60/X44; CTRE and REV electronics);
-  - Onshape Standard Content fasteners, 152;
-  - McMaster, 50;
-  - FeatureScript-generated belts, 27;
+- **Bought (COTS): 234 part rows, 596 pieces.** By origin:
+  - vendor part numbers, 330: FRCDesignLib or vendor CAD (WCP shafts, bearings, gears, pulleys, stub rollers and tube plugs; SDS MK5n; Kraken X60/X44; CTRE and REV electronics);
+  - Onshape Standard Content fasteners, 92;
+  - McMaster, 46;
+  - FeatureScript-generated belts, 24;
   - vendor STEP files, 6: the Pololu regulators, COTS though not from FRCDesignLib (the user, 2026-12-11);
-  - other, 110: Limelights, SDS assemblies without part numbers.
+  - other, 98: Limelights, SDS assemblies without part numbers.
 
-  **Fasteners are modelled thoroughly:** 228 screws, 125 standoffs and spacers, 27 nuts, 14 retainers and 3 washers, a third of all pieces.
-- **Made by the team: 322 part rows, 403 pieces.** 65% of team rows carry a subsystem code: SHT1101A, INT_MK2_1100-C, RLF0201, DTN1001. 65 rows keep generic "Part N" names.
+  **Fasteners are modelled thoroughly:** 158 screws, 111 standoffs and spacers, 17 nuts, 14 retainers and 3 washers, a third of all pieces.
+- **Made by the team: 266 part rows, 331 pieces.** 61% of team rows carry a subsystem code: SHT1101A, INT_MK2_1100-C, RLF0201, DTN1001. 61 rows keep generic "Part N" names, among them the birch and foam pieces of the bumpers (BMP0000).
   - **By process (guessed from material, name and stock):**
-    - router-cut plate, 187: 6061 plates and gussets, polycarbonate floor plates and hopper walls;
-    - printed, 123;
+    - router-cut plate, 144: 6061 plates and gussets, polycarbonate floor plates and hopper walls;
+    - printed, 104;
     - cut tube, 5: `Tube 1"x1"x23"`, `Tube 2"x1"x11.688"` and 1 in OD carbon-fibre tubes;
     - bent 5052 sheet, 4;
     - soft goods, 6;
-    - unknown, 77, mostly parts without a material.
+    - unknown, 67, mostly parts without a material.
   - **By material family:**
-    - 6061 aluminium, 139;
-    - PETG, 73;
-    - generic "3D Printed", 41;
-    - polycarbonate, 29;
-    - PLA, 9;
+    - 6061 aluminium, 100;
+    - PETG, 57;
+    - generic "3D Printed", 39;
+    - polycarbonate, 26;
+    - PLA, 8;
     - acetal, 8;
-    - 7075, 6;
+    - 7075, 5;
     - birch bumper backing, 5;
     - 5052, 4;
     - carbon fibre, 4;
     - nylon, 4;
     - glass-filled nylon, 3;
-    - none, 68.
-  - **Spelling drift:** PETG is also "3D Printed PETG", 6061 is also "6061-T6", 7075 is also "7075 Aluminum", and 41 printed pieces name no plastic. A design should use one name per material (see the Materials table in the skill's push-loop reference).
+    - none, 60.
+  - **Spelling drift:** PETG is also "3D Printed PETG", 6061 is also "6061-T6", 7075 is also "7075 Aluminum", and 39 printed pieces name no plastic. A design should use one name per material (see the Materials table in the skill's push-loop reference).
   - **Appearance:**
     - printed PETG parts are dark grey (`rgb(77, 74, 67)`);
     - 6061 parts mostly keep Onshape's light-grey aluminium look;
     - polycarbonate is translucent grey.
 
     So 469 colours prints, and leaves metal at the default.
-- **Mass (BOM):** 146.7 lb, of which the battery is 12.9 lb, so 133.8 lb without it. The bumpers sit inside the drivetrain group, so they couldn't be separated out.
-  - By subsystem: drivetrain 27.2 kg, SHT4000_V2 16.2, SHT0000 8.8, SHT1100 5.6, INT_1000 5.2, Hopper 2.6.
-  - The duplicated turret is still in there, and 77 rows have no mass.
-- **Motors and cameras:** 22 motors (12 Kraken X44, 10 Kraken X60), within the PDP 2.0's 24 channels. 9 Limelights against the 6 that ran; see Caveats.
+- **Mass (BOM):** 127.1 lb in total. Without the battery (12.9 lb) and the bumpers (12.6 lb, BMP0000 inside the drivetrain: birch backing and XPE foam), that is **101.6 lb**.
+  - By subsystem: drivetrain 27.2 kg (with the battery and bumpers), SHT4000_V2 10.2, SHT0000 5.9, SHT1100 5.6, INT_1000 5.2, Hopper 2.6.
+  - 69 rows have no mass, so the real robot is heavier.
+- **Motors and cameras:** 20 motors (11 Kraken X44, 9 Kraken X60), within the PDP 2.0's 24 channels: drivetrain 8, shooter SHT1100 5, roller floor SHT4000_V2 4, intake 2, turret 1. 6 Limelights (4 Limelight 4, 2 Limelight 3G), the 6 that ran.
 
 ## Feature scripts
 
@@ -184,15 +187,14 @@ From Show code in 30 Part Studios, plus every studio's full feature and part lis
 
 The sweep's caveats list (study.json `caveats`), answered. The user's answers of 2026-12-12 resolved most of the first sweep's questions.
 
-- **Old and new versions shown together (resolved, the user):** the motor inventory found SHT0000 › SHT1000 Shooter beside SHT1100 (5 Kraken X44 each), and INT0000 beside INT_1000 (2 Kraken X60 each). The user confirmed these are old and new versions; SHT1100 and INT_1000 are the new ones. The SHT4000 Indexer inside SHT0000 is the old SHT4000_V2 (same pattern). All three old ones are labelled superseded, which also settles INT_1000's duplicate inside INT0000.
-- **Duplicate subassembly (open):** the SHT2000 Turret, with its camera mounts DTN4002 and DTN3339, is inside both SHT0000 and SHT4000_V2, and DTN3339 is also top-level. One turret copy and one DTN3339 are counted twice.
-- **Cameras (resolved, the user):** six ran: three in DTN3647, one in kevin shi, and one each in DTN4002 and DTN3339. Not on the robot:
-  - the SHT1000 Shooter's Limelight (old shooter);
+- **Old and new versions shown together (resolved, the user):** the motor inventory found SHT0000 › SHT1000 Shooter beside SHT1100 (5 Kraken X44 each), and INT0000 beside INT_1000 (2 Kraken X60 each). The user confirmed these are old and new versions; SHT1100 and INT_1000 are the new ones. The SHT4000 Indexer inside SHT0000 is the old SHT4000_V2. The old ones inside SHT0000 turned out to be hidden there already (see the intro). INT0000 is labelled superseded, which also settles INT_1000's copy inside it. Tracing the sources showed that copy links to the old intake document, while the top-level INT_1000 links to the MK2 one.
+- **Duplicate turret (resolved, traced and the user):** SHT2000 Turret is inside both SHT0000 and SHT4000_V2. The study traced each copy's linked source: both are element `723ea151…` of document `f5c8080d…`, at two different versions, so it is one turret inserted twice. The user agreed ("the same turret just duplicated in both places"). The SHT4000_V2 copy is hidden, so only the SHT0000 copy counts.
+- **DTN3339 (resolved, the user):** the camera mount is fixed to the chassis, not on the turret. The top-level DTN3339 is the real one, and the copy inside the turret is labelled duplicate.
+- **Cameras (resolved, the user):** six ran: three in DTN3647, one in kevin shi, one in DTN4002 on the turret, and DTN3339 on the chassis. The study now counts exactly these 6. Not on the robot:
+  - the old SHT1000 Shooter's Limelight;
   - DTN4481's (post-Troy version only);
   - the intake camera in INT0000;
   - DTN4004's, which moved into DTN3647 at the implied mount spot facing out the right plane.
-
-  The study counts 9 after those exclusions. The extra 3 are the turret duplicate (DTN4002 and DTN3339) and the second DTN3339.
 - **Generic names and loose parts (resolved from context shots):**
   - Part 2 <1>: a stepped side plate beside the shooter feed rollers, inserted from another document;
   - Part 3 <2>: a holed L-gusset at a superstructure tube corner;
@@ -210,7 +212,9 @@ The sweep's caveats list (study.json `caveats`), answered. The user's answers of
   - containing instances that are: SHT4000_V2, DTN3647, INT_1000 and kevin shi.
 
   So the robot assembly may lag what was built.
-- **Nested instances (noted):** one level of the tree under each subassembly (53 instances); nothing inside is hidden. SHT3000 Feeder (in SHT0000) and two RLF02xx parts (in SHT4000_V2) are suppressed.
+- **Nested instances (noted):** one level of the tree under each subassembly, 92 instances.
+  - Hidden inside: in SHT0000, SHT1000 Shooter, SHT4000 Indexer, DTN4481, SHT3200 and Part 1; in SHT4000_V2, the turret copy and RFLO297.
+  - Suppressed: SHT3000 Feeder (in SHT0000), and RLF0259 and RLF0268 (in SHT4000_V2).
 - **Suppressed:** CLM0000, the climber (never on the robot).
 - **Materials (noted):** 63 team part rows have none, mostly "Part N" leftovers, hopper parts and camera-mount pieces. The spelling drift is above.
 - **Vendor-style team part:** `4" Brass Flywheel (1/2" Triangle Bore)` is probably bought (the user can confirm).

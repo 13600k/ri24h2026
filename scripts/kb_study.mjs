@@ -195,51 +195,138 @@ async function readInstances() {
 }
 
 /** One level of the instance tree under each visible top-level subassembly: [{parent, name, hidden, suppressed,
- *  rigid}]. Owners hide parts inside subassemblies too, and a part hidden at the top level can still be shown inside
- *  another (469: DTN4481 inside SHT0000). Each row is expanded with its node-expander, read, and collapsed again. */
+ *  rigid, linkedUrl}]. Owners hide parts inside subassemblies too, and a part hidden at the top level can still be
+ *  shown inside another (469: DTN4481 inside SHT0000). A subassembly found under two parents (or also at the top
+ *  level) gets its linked source, so a duplicate can be told from two designs sharing a name: the same element in
+ *  every copy is one part inserted twice (469's SHT2000 Turret, the user, 2026-12-12). */
 async function readNested(instances) {
   const out = [];
   const visible = new Set(instances.filter((i) => !i.hidden && !i.suppressed).map((i) => i.name));
-  const roots = page.locator(".ns-assembly-instance-row.is-on-root");
-  const count = await roots.count();
-  for (let i = 0; i < count && i < 60; i++) {
-    const row = roots.nth(i);
-    const info = await row.evaluate((el) => {
-      const tips = [...el.querySelectorAll("[title], [data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "");
-      const exp = el.querySelector(".node-expander");
-      return { id: el.getAttribute("data-id"), title: tips.find((t) => /<\d+>/.test(t)) ?? "", leaf: !exp || exp.classList.contains("is-leaf"),
-        open: el.classList.contains("ns-assembly-expanded") };
-    }).catch(() => null);
-    if (!info || info.leaf) continue;
-    const parent = parseInstanceTitle(info.title).name;
-    if (!visible.has(parent)) continue;
-    try {
-      // The expander answers a full pointer and mouse sequence, not a bare DOM click (2026-12-12); events are sent to
-      // the element itself, since the virtualised tree may have scrolled the row out of view.
-      const toggle = () => page.evaluate((id) => {
-        const e = document.querySelector(`.ns-assembly-instance-row[data-id="${id}"] .node-expander`);
-        for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) e?.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }));
-      }, info.id);
-      // Expansion persists between visits: only toggle a closed row, and close it again after.
-      if (!info.open) { await toggle(); await page.waitForTimeout(1200); }
-      const kids = await page.evaluate((id) => {
-        const rows = [...document.querySelectorAll(".ns-assembly-instance-row")];
-        const at = rows.findIndex((r) => r.getAttribute("data-id") === id);
-        const titles = [];
-        for (const r of rows.slice(at + 1)) {
-          if (r.classList.contains("is-on-root")) break;
-          const tips = [...r.querySelectorAll("[title], [data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "");
-          const t = tips.find((x) => /<\d+>/.test(x));
-          if (t) titles.push(t);
-        }
-        return titles;
-      }, info.id);
-      for (const t of kids) {
-        const k = parseInstanceTitle(t);
-        out.push({ parent, name: k.name, ...(k.hidden ? { hidden: true } : {}), ...(k.suppressed ? { suppressed: true } : {}), ...(k.rigid ? { rigid: true } : {}) });
+  // The expander answers a full pointer and mouse sequence, not a bare DOM click (2026-12-12); events are sent to the
+  // element itself, since the virtualised tree may have scrolled the row out of view. Expansion persists between
+  // visits: only a closed row is opened, and closed again after.
+  // The tree is virtualised (about 45 rows exist at a time), so a big subassembly's children are read by scrolling
+  // through and merging the windows in order (469: SHT4000_V2 has 140+ children; the turret is near the end).
+  const windowOf = (scroll) => page.evaluate((scroll) => {
+    const all = [...document.querySelectorAll(".ns-assembly-instance-row")];
+    let box = all[0]?.parentElement;
+    while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+    if (box && scroll === "top") box.scrollTop = 0;
+    if (box && scroll === "down") box.scrollTop += box.clientHeight * 0.7;
+    const rows = all.map((r) => {
+      const tips = [...r.querySelectorAll("[title], [data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title") || e.getAttribute("title") || "");
+      const exp = r.querySelector(".node-expander");
+      return { id: r.getAttribute("data-id"), title: tips.find((x) => /<\d+>/.test(x)) ?? "", root: r.classList.contains("is-on-root"),
+        leaf: !exp || exp.classList.contains("is-leaf") };
+    });
+    return { rows, atEnd: !box || box.scrollTop + box.clientHeight >= box.scrollHeight - 2 };
+  }, scroll);
+  const treeRows = async () => {
+    const order = [], seen = new Set();
+    await windowOf("top");
+    await page.waitForTimeout(300);
+    for (let i = 0; i < 60; i++) {
+      const w = await windowOf(null);
+      for (const r of w.rows) if (r.id && !seen.has(r.id)) { seen.add(r.id); order.push(r); }
+      if (w.atEnd) break;
+      await windowOf("down");
+      await page.waitForTimeout(400);
+    }
+    return order;
+  };
+  // Row ids are instance paths ("ME5j…" and its child "ME5j….MRz2…"), so a parent's children are the rows one segment
+  // below its id, wherever the scrolled windows put them.
+  const kidsOf = async (id) => (await treeRows()).filter((r) => r.id.startsWith(`${id}.`) && !r.id.slice(id.length + 1).includes(".") &&
+    /<\d+>/.test(r.title));
+  // Scrolls until the row with this data-id is rendered (for a right-click on it).
+  const showRow = async (id) => {
+    await windowOf("top");
+    await page.waitForTimeout(300);
+    for (let i = 0; i < 60; i++) {
+      const w = await windowOf(null);
+      if (w.rows.some((r) => r.id === id)) return true;
+      if (w.atEnd) return false;
+      await windowOf("down");
+      await page.waitForTimeout(400);
+    }
+    return false;
+  };
+  // A row scrolled out of the virtualised tree does not exist, so it is brought into view before its expander gets
+  // the events (2026-12-12: toggles after a scrolled read went nowhere and parents were read as empty).
+  const isOpen = (id) => page.evaluate((id) => document.querySelector(`.ns-assembly-instance-row[data-id="${id}"]`)?.classList.contains("ns-assembly-expanded") ?? null, id);
+  const toggle = async (id) => {
+    await showRow(id);
+    await page.evaluate((id) => {
+      const e = document.querySelector(`.ns-assembly-instance-row[data-id="${id}"] .node-expander`);
+      for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) e?.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }));
+    }, id);
+  };
+  const trace = process.env.KB_TRACE ? (...a) => console.error("[nested]", ...a) : () => {};
+  const expanded = async (p, fn) => {
+    await showRow(p.id);
+    const wasOpen = await isOpen(p.id);
+    if (!wasOpen) {
+      await toggle(p.id);
+      await waitUntil(isOpen, p.id, { timeout: 5000 });
+      await waitUntil((id) => document.querySelector(`.ns-assembly-instance-row[data-id^="${id}."]`) !== null, p.id, { timeout: 5000 });
+      await page.waitForTimeout(400);
+    }
+    try { return await fn(); } finally {
+      if (!wasOpen) {
+        for (let k = 0; k < 2 && (await showRow(p.id), await isOpen(p.id)); k++) { await toggle(p.id); await page.waitForTimeout(600); }
+        if (await isOpen(p.id)) note(`nested ${p.name}`, new Error("left expanded"));
       }
-      if (!info.open) { await toggle(); await page.waitForTimeout(500); }
-    } catch (e) { note(`nested ${parent}`, e); }
+      trace(p.name, { wasOpen, nowOpen: await isOpen(p.id) });
+      await windowOf("top");
+    }
+  };
+  // Parents come from a scrolled read too: one expanded subassembly pushes the later top-level rows out of the
+  // rendered window (469, 2026-12-12: an open SHT1100 hid Hopper, DTN3339, DTN3647, kevin shi and INT_1000).
+  const parents = (await treeRows()).filter((r) => r.root && !r.leaf && /<\d+>/.test(r.title))
+    .map((r) => ({ ...r, name: parseInstanceTitle(r.title).name })).filter((r) => visible.has(r.name)).slice(0, 60);
+  const leafOf = new Map();
+  for (const p of parents) {
+    try {
+      const kids = await expanded(p, () => kidsOf(p.id));
+      trace(p.name, "children", kids.length);
+      for (const k of kids) {
+        const t = parseInstanceTitle(k.title);
+        leafOf.set(`${p.name}|${t.name}`, k.leaf);
+        out.push({ parent: p.name, name: t.name, ...(t.hidden ? { hidden: true } : {}), ...(t.suppressed ? { suppressed: true } : {}), ...(t.rigid ? { rigid: true } : {}) });
+      }
+    } catch (e) { note(`nested ${p.name}`, e); }
+  }
+  // Second pass: linked sources of subassemblies repeated under several parents, or also placed at the top level.
+  const base = (n) => n.replace(/\s*<\d+>\s*$/, "");
+  const tops = new Set(instances.map((i) => base(i.name)));
+  const under = new Map();
+  for (const n of out) if (!leafOf.get(`${n.parent}|${n.name}`) && !n.suppressed) {
+    if (!under.has(base(n.name))) under.set(base(n.name), new Set());
+    under.get(base(n.name)).add(n.parent);
+  }
+  const repeated = new Set([...under].filter(([n, ps]) => ps.size > 1 || tops.has(n)).map(([n]) => n));
+  let looked = 0;
+  for (const p of parents.filter((x) => out.some((n) => n.parent === x.name && repeated.has(base(n.name))))) {
+    // (expanded() reads the open state itself; p.open from the scan is not used.)
+    if (looked >= 12) break;
+    try {
+      await expanded(p, async () => {
+        for (const k of await kidsOf(p.id)) {
+          const t = parseInstanceTitle(k.title);
+          const entry = out.find((n) => n.parent === p.name && n.name === t.name);
+          if (!entry || !repeated.has(base(t.name)) || looked >= 12) continue;
+          looked += 1;
+          if (!(await showRow(k.id))) continue;
+          await page.locator(`.ns-assembly-instance-row[data-id="${k.id}"]`).first().scrollIntoViewIfNeeded().catch(() => {});
+          await page.evaluate(() => { window.__kbOpened = []; window.open = (u) => { window.__kbOpened.push(String(u)); return null; }; });
+          const row = page.locator(`.ns-assembly-instance-row[data-id="${k.id}"] .assemblyTreeName`).first();
+          if (await contextMenu(() => row.click({ button: "right" }), "Open linked document")) {
+            const url = await page.evaluate(() => window.__kbOpened.at(-1) ?? null);
+            if (url) entry.linkedUrl = url;
+          }
+        }
+      });
+    } catch (e) { note(`nested source ${p.name}`, e); }
   }
   return out;
 }
@@ -542,6 +629,12 @@ try {
         features[entry.studio] = await featureListOf();
       } catch (e) { note(`features ${entry.studio}`, e); }
     }
+  } else if (main && opts.only === "nested") {
+    // Fix-up: re-read instances and one level of the tree (with linked sources of repeated subassemblies) only.
+    mainAssembly = main.name;
+    await openElement(main.eid);
+    instances = await readInstances();
+    try { nestedInstances = await readNested(instances); } catch (e) { note("nested instances", e); }
   } else if (main && opts.only === "bom") {
     // Fix-up: re-read instances and the BOM only, and merge them into the saved study below.
     mainAssembly = main.name;
@@ -636,7 +729,9 @@ if (opts.only) {
   const before = new Map((saved?.instances ?? []).map((i) => [i.name, i]));
   instances = instances.map((i) => ({ ...before.get(i.name), ...i, linkedUrl: before.get(i.name)?.linkedUrl ?? i.linkedUrl }));
 }
-const raw = saved && opts.only === "features"
+const raw = saved && opts.only === "nested"
+  ? { ...saved, instances, nestedInstances, errors: [...(saved.errors ?? []), ...errors] }
+  : saved && opts.only === "features"
   ? { ...saved, features: { ...saved.features, ...features }, errors: [...(saved.errors ?? []), ...errors] }
   : saved && opts.only === "robot"
   ? { ...saved, shots: [...(saved.shots ?? []).filter((x) => x.subject !== "robot"), ...shots], errors: [...(saved.errors ?? []), ...errors] }
