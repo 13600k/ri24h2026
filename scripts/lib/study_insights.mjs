@@ -169,6 +169,13 @@ const CAMERAS = [
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
 const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+/** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
+ *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
+function notDevice(r) {
+  if (NOT_DEVICE_RE.test(r.name ?? "")) return true;
+  const named = [...MOTORS, ...CAMERAS].some(([, re]) => re.test(r.name ?? ""));
+  return !named && NOT_DEVICE_RE.test(r.description ?? "");
+}
 
 /** Motors and cameras by model, in pieces, per top-level group. A motor modelled as an assembly with its own parts
  *  (4946's "Kraken X44 Brushless Motor" inside itself; 3005's "Neo Vortex and Spark Flex") counts once: rows inside a
@@ -181,7 +188,7 @@ export function electricsInventory(rows) {
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
-    if (NOT_DEVICE_RE.test(r.name ?? "")) continue;
+    if (notDevice(r)) continue;
     const motor = MOTORS.find(([, re]) => re.test(text))?.[0];
     const camera = motor ? null : CAMERAS.find(([, re]) => re.test(text))?.[0];
     const kind = motor ? "motors" : camera ? "cameras" : null;
@@ -219,7 +226,7 @@ export function sameMotorSets(rows) {
   const motorRows = [];
   for (const r of live) {
     const item = String(r.item);
-    if (motorRows.some((m) => item.startsWith(`${m.item}.`)) || NOT_DEVICE_RE.test(r.name ?? "")) continue;
+    if (motorRows.some((m) => item.startsWith(`${m.item}.`)) || notDevice(r)) continue;
     const model = MOTORS.find(([, re]) => re.test(`${r.name ?? ""} ${r.description ?? ""}`))?.[0];
     if (model) motorRows.push({ item, model, n: r.qty ?? 1 });
   }

@@ -330,6 +330,8 @@ test("electricsInventory counts motors and cameras once each, per group (469, 30
     row("1.1", { isAssembly: true, name: "Kraken X44 Brushless Motor" }), row("1.1.1", { name: "Kraken X44 Brushless Motor" }),
     row("1.2", { name: "Kraken X60 Back Cap (WCP)" }), row("1.3", { name: "Limelight 4 Camera", qty: 2 }),
     row("1.4", { name: "Limelight mount", qty: 2 }),
+    // 2910 (2026): a numbered part whose words are in Description is a mount, not a camera.
+    row("1.5", { name: "32-01-38", description: "Limelight Mount" }), row("1.6", { name: "32-16-02", description: "Limelight Cover" }),
     row("2", { isAssembly: true, name: "Launcher", qty: 1 }),
     row("2.1", { isAssembly: true, name: "Neo Vortex and Spark Flex (REV-21-1652 & REV-11-2159)", qty: 2 }),
     row("2.1.1", { name: "NEO Vortex Brushless Motor (REV-21-1652)" }), row("2.1.2", { name: "SPARK Flex Motor Controller (REV-11-2159)" }),
