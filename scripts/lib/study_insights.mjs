@@ -47,7 +47,7 @@ const FAMILIES = [
   [/(400 series|4[0-9]{2}\b).*stainless|stainless.*\b4[0-9]{2}\b/i, "stainless steel (400 series)"],
   [/stainless/i, "stainless steel"], [/steel/i, "steel"], [/brass/i, "brass"], [/bronze/i, "bronze"],
   [/neoprene/i, "neoprene"], [/viton/i, "Viton"], [/silicone/i, "silicone"], [/urethane/i, "urethane"], [/rubber/i, "rubber"], [/balsa|birch|plywood|\bwood\b|maple|\boak\b|walnut|\bpine\b|poplar|cherry|mahogany|spruce|cedar|beech|\bmdf\b|hardboard/i, "wood"],
-  [/foam|\bxpe\b/i, "foam"], [/neodymium|magnet/i, "magnet"], [/\baluminum|\baluminium/i, "aluminium (alloy not given)"],
+  [/foam|\bxpe\b|pool noodle/i, "foam"], [/neodymium|magnet/i, "magnet"], [/\baluminum|\baluminium/i, "aluminium (alloy not given)"],
 ];
 
 /** {family, printed} for a BOM Material cell; null when there is none ("", "N/A"). A cell that names no material

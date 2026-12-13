@@ -41,6 +41,7 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   assert.equal(fam("CF Foam Sandwhich Board"), "carbon fibre");
   assert.equal(fam("Carbon Fiber Nylon"), "filled nylon");
   assert.equal(fam("WCP Bumper Foam"), "foam");
+  assert.equal(fam("Pool Noodle"), "foam", "359 (2026) names its bumper noodles' material");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
