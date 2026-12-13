@@ -1178,7 +1178,7 @@
    "source": "team",
    "pieces": 1,
    "group": "MA Intake",
-   "family": "nylon",
+   "family": "filled nylon",
    "process": "unknown"
   },
   {
@@ -1328,7 +1328,7 @@
    "source": "team",
    "pieces": 2,
    "group": "MA Intake",
-   "family": "nylon",
+   "family": "filled nylon",
    "process": "printed"
   },
   {
@@ -1488,7 +1488,7 @@
    "source": "team",
    "pieces": 1,
    "group": "MA Intake",
-   "family": "nylon",
+   "family": "filled nylon",
    "process": "printed"
   },
   {
@@ -4930,7 +4930,7 @@
     "2024 aluminium": 1,
     "PLA": 28,
     "printed (plastic not given)": 43,
-    "nylon": 4,
+    "filled nylon": 4,
     "7075 aluminium": 15
    },
    "unknown": {}
@@ -6742,7 +6742,7 @@
   "printed (plastic not given)": {
    "dark grey": 43
   },
-  "nylon": {
+  "filled nylon": {
    "dark grey": 4
   },
   "7075 aluminium": {

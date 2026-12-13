@@ -32,6 +32,10 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   assert.equal(fam("Walnut, Black"), "wood");
   assert.equal(fam("Pine"), "wood");
   assert.equal(fam("1018 Steel"), "steel");
+  // 2910 (2026): a carbon-fibre foam-core panel is carbon fibre, not foam; 316's printed "Carbon Fiber Nylon" is filled nylon.
+  assert.equal(fam("CF Foam Sandwhich Board"), "carbon fibre");
+  assert.equal(fam("Carbon Fiber Nylon"), "filled nylon");
+  assert.equal(fam("WCP Bumper Foam"), "foam");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
