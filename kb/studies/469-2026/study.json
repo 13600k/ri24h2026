@@ -28976,13 +28976,15 @@
     "name": "Part 7",
     "material": "Foam Factory XPE",
     "lb": 2.67,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "Part 4",
     "material": "Birch",
     "lb": 2.6,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "DTN1005",
@@ -28994,13 +28996,15 @@
     "name": "Part 6",
     "material": "Birch",
     "lb": 2.26,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "Part 5",
     "material": "Birch",
     "lb": 2.25,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    }
   ]
  },

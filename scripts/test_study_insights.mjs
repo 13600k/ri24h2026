@@ -24,6 +24,9 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   for (const m of ["Aluminum - 6061", "6061-T6", "6061-T6 Aluminum"]) assert.equal(fam(m), "6061 aluminium");
   for (const m of ["Aluminum - 7075", "7075 Aluminum", "Aluminum 7075"]) assert.equal(fam(m), "7075 aluminium");
   assert.equal(fam("Aluminum"), "aluminium (alloy not given)");
+  // 316 (2026) set a bumper backing to Onshape's "Aluminum - 2024": an alloy, not a spelling of plain aluminium.
+  assert.equal(fam("Aluminum - 2024"), "2024 aluminium");
+  assert.equal(fam("Aluminum - 6063"), "6063 aluminium");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
@@ -148,6 +151,14 @@ test("parseMass, massSummary and appearanceSummary read the optional BOM columns
   assert.deepEqual([withBattery.totalLb, withBattery.batteryLb, withBattery.bumpersLb, withBattery.robotLb], [134, 13, 20, 101]);
   const block = massSummary([row("1", { name: "Block", mass: "12 lb", material: "Steel", source: "team" })], ["Mass"]);
   assert.deepEqual(caveats({ instances: [], bom: [], mass: block }).filter((c) => c.kind === "heavy team part").map((c) => c.where), ["Block"]);
+  // 316 (2026): 29 lb of "Foamcore" and 9 lb of "Aluminum - 2024" are bumper parts (Drivetain Assembly › Bumpers),
+  // already left out of the robot mass: the caveat says so instead of pointing at the drivetrain.
+  const bump = massSummary(withGroup([row("1", { isAssembly: true, name: "Drivetain Assembly", source: "team" }),
+    row("1.1", { isAssembly: true, name: "Bumpers", source: "team" }),
+    row("1.1.1", { name: "Part 1", mass: "29 lb", material: "Foamcore", source: "team" })]), ["Mass"]);
+  assert.deepEqual(bump.heaviestTeamParts, [{ name: "Part 1", material: "Foamcore", lb: 29, group: "Drivetain Assembly", bumper: true }]);
+  const heavy = caveats({ instances: [], bom: [], mass: bump }).find((c) => c.kind === "heavy team part");
+  assert.match(heavy.detail, /bumper part, left out of the robot mass/);
   assert.deepEqual(appearanceSummary(rows, ["Appearance"]), { PLA: { Blue: 4 } });
   assert.equal(colorName("rgb(77, 74, 67)"), "dark grey");
   assert.equal(colorName("rgb(207, 219, 229)"), "light grey");
@@ -225,6 +236,14 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     "material spelled several ways: 6061 aluminium", "team part with a vendor-style name: BOM", "linked document not readable: SHT0000 <1>"]) {
     assert.ok(kinds.includes(k), `missing ${k} in ${JSON.stringify(kinds)}`);
   }
+  assert.match(caveats(study).find((c) => c.where === "Part 3 <2>").detail, /a part placed straight/);
+  // 316 (2026): its shooter is a subassembly left as "Assembly 1", not a loose part.
+  const sub = deriveStudy({ instances: [{ name: "Assembly 1 <1>" }],
+    bom: [row("1", { isAssembly: true, name: "Assembly 1", source: "team" }), row("1.1", { name: "Plate", source: "team", material: "6061" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const generic = caveats(sub).find((c) => c.kind === "generic name");
+  assert.equal(generic.where, "Assembly 1 <1>");
+  assert.match(generic.detail, /a subassembly with a generic name/);
 });
 
 test("caveats skip off-robot instances and tell pinned versions from stale contents", () => {

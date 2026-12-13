@@ -29,7 +29,8 @@ export function withGroup(rows) {
 // ---------- materials ----------
 
 const FAMILIES = [
-  [/6061/, "6061 aluminium"], [/7075/, "7075 aluminium"], [/5052/, "5052 aluminium"],
+  [/6061/, "6061 aluminium"], [/7075/, "7075 aluminium"], [/5052/, "5052 aluminium"], [/\b2024\b/, "2024 aluminium"],
+  [/\b6063\b/, "6063 aluminium"],
   [/^alumin(i)?um$/i, "aluminium (alloy not given)"],
   [/\bpla\b/i, "PLA", true], [/\bpetg\b/i, "PETG", true], [/\babs\b/i, "ABS", true], [/\bonyx\b/i, "Onyx", true],
   [/\btpu\b/i, "TPU", true], [/3d[- ]?print|\bprinted\b/i, "printed (plastic not given)", true],
@@ -351,9 +352,13 @@ export function massSummary(rows, header = []) {
     if (kg === null) { missing += 1; continue; }
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
-    if (/\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name)) battery += kg * (r.pieces ?? r.qty ?? 1);
-    else if (/bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`)) bumpers += kg * (r.pieces ?? r.qty ?? 1);
-    if (r.source === "team") team.push({ name: r.name, material: r.material ?? "", lb: +(kg / MASS_UNITS.lb).toFixed(2), group: r.group ?? "" });
+    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
+    const isBumper = !isBattery && /bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`);
+    if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
+    else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
+    if (r.source === "team") {
+      team.push({ name: r.name, material: r.material ?? "", lb: +(kg / MASS_UNITS.lb).toFixed(2), group: r.group ?? "", ...(isBumper ? { bumper: true } : {}) });
+    }
     const m = kg * (r.pieces ?? r.qty ?? 1);
     total += m;
     bySubsystem[r.group || "(top level)"] = (bySubsystem[r.group || "(top level)"] ?? 0) + m;
@@ -591,7 +596,9 @@ export function caveats(study) {
   const loose = onRobot.filter((i) => topParts.has(baseName(i.name)) || GENERIC_RE.test(baseName(i.name)));
   for (const i of loose) {
     add(GENERIC_RE.test(baseName(i.name)) ? "generic name" : "loose part at top level", i.name,
-      "a part placed straight into the robot assembly; see its context shot", `What does ${i.name} do, and is it on the robot?`);
+      topParts.has(baseName(i.name)) ? "a part placed straight into the robot assembly; see its context shot"
+        : "a subassembly with a generic name; its isolated shots and contents say what it is",
+      `What does ${i.name} do, and is it on the robot?`);
   }
   for (const i of onRobot.filter((x) => UNUSED_RE.test(x.name))) {
     add("name suggests unused", i.name, "visible, but its name suggests it is not on the robot", `Is ${i.name} on the robot?`);
@@ -675,7 +682,8 @@ export function caveats(study) {
       el.cameraPieces > 2 ? `Did all ${el.cameraPieces} cameras run at competition?` : null);
   }
   for (const part of (study.mass?.heaviestTeamParts ?? []).filter((x) => x.lb > 8)) {
-    add("heavy team part", part.name, `${part.lb} lb each (${part.material || "no material"}, in ${part.group || "top level"}): a solid placeholder, or a material set too dense?`,
+    add("heavy team part", part.name, `${part.lb} lb each (${part.material || "no material"}, in ${part.group || "top level"}` +
+      `${part.bumper ? "; a bumper part, left out of the robot mass" : ""}): a solid placeholder, or a material set too dense?`,
       null);
   }
   const robotLb = study.mass?.robotLb ?? study.mass?.totalLb;

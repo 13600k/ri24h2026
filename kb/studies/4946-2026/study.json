@@ -10222,7 +10222,8 @@
     "name": "Hopper Walls",
     "material": "Polycarbonate",
     "lb": 9.01,
-    "group": "Bumpers"
+    "group": "Bumpers",
+    "bumper": true
    },
    {
     "name": "Bellypan",
@@ -10240,7 +10241,8 @@
     "name": "Part 9",
     "material": "Aluminum - 6061",
     "lb": 5.33,
-    "group": "Bumpers"
+    "group": "Bumpers",
+    "bumper": true
    },
    {
     "name": "Inner Wall 3",
@@ -10334,7 +10336,7 @@
   {
    "kind": "heavy team part",
    "where": "Hopper Walls",
-   "detail": "9.01 lb each (Polycarbonate, in Bumpers): a solid placeholder, or a material set too dense?",
+   "detail": "9.01 lb each (Polycarbonate, in Bumpers; a bumper part, left out of the robot mass): a solid placeholder, or a material set too dense?",
    "ask": null
   },
   {

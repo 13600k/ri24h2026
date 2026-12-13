@@ -27735,13 +27735,15 @@
     "name": "LIFTED BACKING",
     "material": "Birch",
     "lb": 2.43,
-    "group": "9: Bumpers"
+    "group": "9: Bumpers",
+    "bumper": true
    },
    {
     "name": "STRAIGHT BACKING",
     "material": "Birch",
     "lb": 2.22,
-    "group": "9: Bumpers"
+    "group": "9: Bumpers",
+    "bumper": true
    },
    {
     "name": "3A02: Bottom Panel",
