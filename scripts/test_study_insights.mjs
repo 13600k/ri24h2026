@@ -154,6 +154,10 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   assert.deepEqual(digits.patterns.map((p) => [p.pattern, p.count]), [["digit groups (21-01-04, 32-17 …)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
   assert.equal(digits.coverage, 0.6);
   assert.equal(digits.generic, 1);
+  // 1678 (2025): team, year, kind letter and number ("1678-25-P-0701" parts, "1678-2025-B-0101" assemblies).
+  const team = numberingScheme(["1678-25-P-0701", "1678-2025-B-0101", "1678-25-P-124", "1678-25-1128", "Part 31"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(team.patterns.map((p) => [p.pattern, p.count]), [["team-year-kind-number (1678-25-P-0701)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
+  assert.equal(team.coverage, 0.8);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -287,6 +291,12 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     bomHeader: ["Item", "Name", "Material"] });
   const split = deriveStudy({ ...simple, bom: [...simple.bom, ...Array.from({ length: 20 }, (_, i) => row(`1.${9 + i}`, { name: "REV-21-2120", source: "cots" }))] });
   assert.equal(caveats(split).find((c) => c.kind === "one model on many rows")?.where, "Drive Train Assembly › REV-21-2120");
+  // 1678 (2025): two gearboxes in one group, each splitting "REV-21-2101" into 22 rows, gave the same caveat twice.
+  const twice = deriveStudy({ ...simple, bom: [...simple.bom, row("1.5", { isAssembly: true, name: "MAX Planetary", source: "cots" }),
+    ...Array.from({ length: 20 }, (_, i) => row(`1.5.${i + 1}`, { name: "REV-21-2101", source: "cots" })),
+    row("1.6", { isAssembly: true, name: "MAX Planetary", source: "cots" }),
+    ...Array.from({ length: 20 }, (_, i) => row(`1.6.${i + 1}`, { name: "REV-21-2101", source: "cots" }))] });
+  assert.equal(caveats(twice).filter((c) => c.kind === "one model on many rows").length, 1);
   simple.bom.push(row("1.3", { name: "Fuel", source: "team" }));
   assert.equal(caveats(deriveStudy(simple)).find((c) => c.kind === "game piece in the BOM")?.where, "Drive Train Assembly › Fuel");
   simple.bom.pop();

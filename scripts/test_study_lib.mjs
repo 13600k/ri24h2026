@@ -112,7 +112,10 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     // 2910 (2026): an HTD belt named by its code (410 mm, 5M, 9 mm wide).
     { name: "410-5M-09" }, { name: "CANrange", description: "CANrange" }, { name: "Robot Signal Light (RSL) (Allen Bradley)" },
     // 359 (2026): AndyMark's kit, its SKU in the middle of the team's name for it.
-    { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
+    { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" },
+    // 1678 (2025): network and power connectors, a Limelight's fan, an e-chain and vendor CAD files with numeric names.
+    { name: "Straight RJ45 Connector" }, { name: "terminal with cover_1" }, { name: "LL fan model" }, { name: "echain" },
+    { name: "139700_EP01" }, { name: "141138_SW" }, { name: "VH-109" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -126,7 +129,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "spring guide" }, { name: "Pigeon Mount" },
     // 2910 (2026) names parts by number (subsystem-assembly-part), with the words in Description: not STEP file names.
     { name: "21-01-04", description: "Inner Frame Rails", material: "Aluminum - 7050" }, { name: "32-10-1", description: "Hood Idler Pulley" },
-    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" }]) {
+    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" },
+    // 1678 (2025): team, year, kind and number; a fan duct is the team's.
+    { name: "1678-25-P-0701" }, { name: "1678-2025-B-0101" }, { name: "Fan Shroud" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");

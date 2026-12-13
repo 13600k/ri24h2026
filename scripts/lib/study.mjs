@@ -104,6 +104,8 @@ const COTS_RE = new RegExp([
   "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}",
   // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
   "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
+  // 1678 (2025): connectors, a Limelight's fan model, an e-chain, the Vivid Hosting VH-109 radio (FRC's radio from 2025).
+  "\\bvh-?109\\b", "\\brj45\\b", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
   "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
 // A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
@@ -115,6 +117,8 @@ const TEAM_DIGITS_RE = /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(-\d{1,
 // A vendor STEP import keeps its file-style name: lowercase words joined by hyphens (s18v20x-step-up-step-down-...).
 // It needs letters: "21-01-04" is a team's part number (2910-2026), not a file.
 const FILE_NAME_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$/;
+// A vendor's CAD file named by its catalogue number and a suffix (1678-2025: "139700_EP01", "141138_SW").
+const VENDOR_FILE_RE = /^\d{5,}_[A-Za-z]{1,4}\d{0,3}$/;
 
 /** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
  *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
@@ -139,7 +143,7 @@ export function classifySource(row) {
   if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim()) ||
     TEAM_DIGITS_RE.test((row.name ?? "").trim())) return "team";
   const name = (row.name ?? "").trim();
-  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || VENDOR_FILE_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
   if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";
   return [row.description, row.name].some((t) => (t ?? "").trim()) || (pn && !/^(n\/?a|-+)$/i.test(pn)) ? "team" : "unknown";
 }

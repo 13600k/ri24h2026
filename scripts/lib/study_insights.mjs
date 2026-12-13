@@ -300,6 +300,7 @@ export function sameMotorSets(rows) {
 const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
+  ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
 ];
@@ -668,7 +669,10 @@ const VENDOR_STYLE_RE = /\((?:[^)]*\b(bore|od|id|wd|wide|dp|durometer|\d+a)\b[^)
  *  for the notes, for a public robot). Built from the derived study (see deriveStudy). */
 export function caveats(study) {
   const out = [];
-  const add = (kind, where, detail, ask = null) => out.push({ kind, where, detail, ask });
+  // The same finding twice says nothing new (1678-2025: two gearboxes in one group split into the same bodies).
+  const add = (kind, where, detail, ask = null) => {
+    if (!out.some((c) => c.kind === kind && c.where === where && c.detail === detail)) out.push({ kind, where, detail, ask });
+  };
   const rows = study.bom ?? [];
   const inst = study.instances ?? [];
   const offNames = new Set(rows.filter((r) => r.depth === 0 && r.offRobot).map((r) => baseName(r.name || r.description)));

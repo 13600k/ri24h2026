@@ -349,7 +349,8 @@ async function readBom() {
   const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"], ' +
     '[data-automation="content-pane-toggle-bom-table-button"]').first();
   if (!(await tool.count())) throw new Error("no BOM in this view (public documents offer none)");
-  await tool.click();
+  // The button toggles the panel, and the panel can still be open from an earlier visit (1678-2025, 2026-12-13).
+  if (!(await page.locator("os-table.os-bom-table").filter({ visible: true }).count())) await tool.click();
   await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
   await page.waitForTimeout(3000);
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
@@ -406,9 +407,20 @@ async function readBom() {
     // The table's scroll container overlaps this header button, so a pointer click never lands: use a DOM click.
     const rowCount = () => page.evaluate(() => document.querySelectorAll("os-table.os-bom-table .os-tr").length);
     const before = await rowCount();
-    await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
-    await page.waitForTimeout(700);
-    await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click({ timeout: 5000 });
+    // Open the more-menu only when it is closed: clicking its button on an open menu closes it, and the click on
+    // "Expand all" then timed out (1678-2025, 2026-12-13). Click the visible item, and try once more.
+    const menuOpen = () => page.evaluate(() => [...document.querySelectorAll(".dropdown-menu")]
+      .some((m) => /Expand\s+all/.test(m.textContent) && m.offsetWidth));
+    for (let attempt = 0; ; attempt++) {
+      if (!(await menuOpen())) {
+        await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
+        await page.waitForTimeout(700);
+      }
+      try {
+        await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).filter({ visible: true }).first().click({ timeout: 5000 });
+        break;
+      } catch (e) { if (attempt) throw e; }
+    }
     // Expansion can take many seconds (with Mass and Appearance columns, 469's took over 5 s): wait until rows are
     // added. (A test on item numbers in the cells never matched in practice, though the rows were there.)
     // A BOM with no subassemblies never grows; the caveat "BOM not expanded" catches one that should have.
