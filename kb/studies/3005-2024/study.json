@@ -27863,6 +27863,12 @@
    "ask": "Which version was on the robot?"
   },
   {
+   "kind": "one model on many rows",
+   "where": "1: Drivetrain › REV-11-1956",
+   "detail": "100 part rows named \"REV-11-1956\" under one parent: one model split into bodies, so row counts overstate it",
+   "ask": null
+  },
+  {
    "kind": "cameras in the CAD",
    "where": "3: Launcher 1, 4: Pivot 3, 7: Telescoping Climber 2",
    "detail": "6 cameras (5 Arducam, 1 Limelight 2); CAD often keeps cameras that never ran, or mounts them twice",

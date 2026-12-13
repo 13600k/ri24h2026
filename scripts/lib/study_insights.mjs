@@ -733,6 +733,19 @@ export function caveats(study) {
     add("game piece in the BOM", [...new Set(pieces.map((x) => `${x.group} › ${x.name}`))].join(", "),
       `${pieces.reduce((t, x) => t + (x.pieces ?? x.qty ?? 1), 0)} game-piece models counted as parts; label them excluded by BOM path`, null);
   }
+  // One model split into many same-name part rows under one parent: an imported STEP's bodies or a board's layers
+  // (359-2026: 96 "REV-21-2120" in a climber kit; 3005-2024: 100 "REV-11-1956"; 4946-2026: 157 "new_MPM_silkscreen").
+  const siblings = new Map();
+  for (const x of rows.filter((r) => !r.isAssembly && !r.offRobot)) {
+    const k = `${String(x.item).split(".").slice(0, -1).join(".")}|${(x.name ?? "").trim()}`;
+    if (!siblings.has(k)) siblings.set(k, { first: x, n: 0 });
+    siblings.get(k).n++;
+  }
+  for (const { first, n } of siblings.values()) {
+    if (n < 20) continue;
+    add("one model on many rows", `${first.group} › ${first.name}`,
+      `${n} part rows named "${first.name}" under one parent: one model split into bodies, so row counts overstate it`, null);
+  }
   const suppressed = inst.filter((x) => x.suppressed).map((x) => x.name);
   if (suppressed.length) add("suppressed instances", suppressed.join(", "), "suppressed, so left out of the BOM");
 

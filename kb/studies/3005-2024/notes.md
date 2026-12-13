@@ -120,6 +120,7 @@ From Show code in all 28 Part Studios of the seven linked subsystem documents, p
 
 The sweep's caveats list (study.json `caveats`), answered:
 
+- **One model on many rows, 1: Drivetrain › REV-11-1956 (resolved from context):** REV's Mini Power Module ("Mini Power Module (REV-11-1956)" in the PDH assembly) is imported as 100 one-body rows. It is one bought part: the COTS row count is 99 too high, and the ABS family count comes mostly from it. Raised since 2026-12-12.
 - **CAD errors (noted):**
   - 4: Pivot contains a mate error;
   - 2: Intake contains an error;

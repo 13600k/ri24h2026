@@ -285,6 +285,8 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     bom: [row("1", { isAssembly: true, name: "Drive Train Assembly", source: "team" }),
       row("1.1", { name: "Simplified Swerve X2", qty: 4, material: "X2 Module" })],
     bomHeader: ["Item", "Name", "Material"] });
+  const split = deriveStudy({ ...simple, bom: [...simple.bom, ...Array.from({ length: 20 }, (_, i) => row(`1.${9 + i}`, { name: "REV-21-2120", source: "cots" }))] });
+  assert.equal(caveats(split).find((c) => c.kind === "one model on many rows")?.where, "Drive Train Assembly › REV-21-2120");
   simple.bom.push(row("1.3", { name: "Fuel", source: "team" }));
   assert.equal(caveats(deriveStudy(simple)).find((c) => c.kind === "game piece in the BOM")?.where, "Drive Train Assembly › Fuel");
   simple.bom.pop();

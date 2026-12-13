@@ -103,6 +103,7 @@ The BOM still shows generated parts: 15 belt rows carry a belt generator's namin
 
 The sweep's caveats list (study.json `caveats`), answered:
 
+- **One model on many rows, Drivetrain › new_MPM_silkscreen (resolved from context):** the KiCad-exported circuit board above, 157 of its silkscreen bodies. It is left out of the team counts. Raised since 2026-12-12.
 - **CAD errors (noted):** Intake v3, GAv3 and Drivetrain contain errors, and !V5.0 Assembly Main a mate error. It is a released document; this does not change what was built.
 - **Circuit board fragments (resolved):** the drivetrain's `new_MPM` board, 173 layer bodies, is counted as one board, not as parts.
 - **Cameras (noted):** 2 Limelight 4s in the drivetrain (one mirrored), with their field-of-view frustums modelled.

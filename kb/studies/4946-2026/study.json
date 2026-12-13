@@ -10337,6 +10337,12 @@
    "ask": null
   },
   {
+   "kind": "one model on many rows",
+   "where": "Drivetrain › new_MPM_silkscreen",
+   "detail": "157 part rows named \"new_MPM_silkscreen\" under one parent: one model split into bodies, so row counts overstate it",
+   "ask": null
+  },
+  {
    "kind": "circuit board fragments",
    "where": "Drivetrain",
    "detail": "173 BOM rows are layers of an exported PCB; counted as one board, not as parts",
