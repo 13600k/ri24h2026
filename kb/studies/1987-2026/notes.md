@@ -84,7 +84,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - cut tube, 7;
     - machined, 3: the steel kicker bars.
   - **By material family:**
-    - **6061 aluminium, 63 rows:** plates such as arm, coax, motor, hood, side and crossbar plates, plus the billet side rail.
+    - **6061 aluminium, 63 pieces:** plates such as arm, coax, motor, hood, side and crossbar plates, plus the billet side rail.
     - **Polycarbonate, 18:** hopper walls, the underplate (2.88 lb), the intake racks, ramps and the roller tube.
     - **PLA, 26:** the tube, ramp, swerve corners, the Eye of Souron, and spring holders. Another 18 say only "3D Printed": the custom spacers.
     - **7075, 12:** ThunderHex shafts.

@@ -59,6 +59,10 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
 
 test("stockOf reads tube and plate stock from names (469 Roller Floor, 3005 climber, WCP tube)", () => {
   assert.deepEqual(stockOf({ name: 'Tube 1"x1"x23"' }), { kind: "box tube", size: "1x1", length: 23 });
+  // 2910 (2026) gives stock as OD, ID and length in Description: a thin wall is tube, a thick one a turned spacer.
+  assert.deepEqual(stockOf({ name: "32-01-05", description: '4"OD 3.875" ID (23"L)' }), { kind: "round tube", od: 4, id: 3.875, length: 23 });
+  assert.deepEqual(stockOf({ name: "32-01-11", description: '0.375"OD 0.196"ID (0.625"L)' }), { kind: "spacer", od: 0.375, id: 0.196, length: 0.625 });
+  assert.deepEqual(stockOf({ name: "32-01-12", description: '3/8" Round Stock (26"L)' }), { kind: "rod", diameter: 0.375, length: 26 });
   assert.deepEqual(stockOf({ name: 'Tube 2"x1"x11.688"' }), { kind: "box tube", size: "2x1", length: 11.688 });
   assert.deepEqual(stockOf({ name: "7A02: 1.5x1.5 Tube" }), { kind: "box tube", size: "1.5x1.5" });
   assert.deepEqual(stockOf({ name: '2" x 1" x 0.0625" Aluminum Box Tube (3" L, Full' }), { kind: "box tube", size: "2x1", wall: 0.0625, length: 3 });
@@ -77,6 +81,10 @@ test("processOf guesses how a team part is made", () => {
   assert.equal(p('Tube 1"x1"x23"', "Aluminum - 6061"), "cut tube");
   assert.equal(p("Custom hex shaft", "Aluminum - 7075"), "turned");
   assert.equal(p('3/8" ThunderHex (1.875 in)', "7075 Aluminum"), "turned", "1987 cuts its hex stock to length");
+  const pd = (description, material) => processOf({ name: "32-01-05", description, material });
+  assert.equal(pd('4"OD 3.875" ID (23"L)', "Aluminum - 6061"), "cut tube");
+  assert.equal(pd('0.375"OD 0.196"ID (0.625"L)', "Aluminum - 6061"), "turned");
+  assert.equal(pd('3/8" Round Rod (24.5"L)', "Aluminum - 6061"), "turned");
   assert.equal(p("Intake inner plates", "Aluminum - 6061"), "router-cut plate");
   assert.equal(p("Roller floor plate", "Polycarbonate"), "router-cut plate");
   assert.equal(p("Bumper backing", "Birch"), "soft goods");

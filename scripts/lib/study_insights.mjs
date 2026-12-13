@@ -80,6 +80,14 @@ export function stockOf(row) {
     }
     return { kind: "tube" };
   }
+  // OD and ID with a length (2910-2026 Descriptions): a thin wall is round tube, a thick one a turned spacer.
+  const odId = new RegExp(`${NUM}"?\\s*od\\b\\s*${NUM}"?\\s*id\\b`, "i").exec(t);
+  if (odId) {
+    const [od, id] = [num(odId[1]), num(odId[2])];
+    return { kind: id / od >= 0.8 ? "round tube" : "spacer", od, id, ...lengthOf(t) };
+  }
+  const rod = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:od\\s*)?round\\s*(?:stock|rod|bar)\\b`, "i").exec(t);
+  if (rod) return { kind: "rod", diameter: num(rod[1]), ...lengthOf(t) };
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
   if (thick) return { kind: "plate", thickness: num(thick[1]) };
   if (/\b(plate|gusset|panel|sheet|bellypan|belly pan)\b/i.test(t)) return { kind: "plate" };
@@ -98,6 +106,7 @@ export function processOf(row, family = materialFamily(row.material), stock = st
   if (family?.printed || /3d[- ]?print|\bprinted\b/i.test(t)) return "printed";
   const f = family?.family ?? "";
   if (stock?.kind?.includes("tube")) return "cut tube";
+  if ((stock?.kind === "rod" || stock?.kind === "spacer") && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) return "turned";
   if (/\b(shaft|axle|spacer|standoff|hub|bushing|pin|insert|collar|sleeve|hex)\b|thunderhex/i.test(t) && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) {
     return "turned";
   }

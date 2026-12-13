@@ -72,10 +72,10 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - soft goods, 1;
     - unknown, 58: mostly generic "Part N" rows with no material.
   - **By material family:**
-    - **6061 aluminium, 19 rows:** perimeter rails D01-D04 (6061-T6, 1.13 lb each), shooter side plates, intake and feeder plates. Another 6 rows say only "Aluminum" (D06, D09, D10, R01).
-    - **7075 aluminium, 15 rows:** the turned shafts.
-    - **Polycarbonate, 16 rows:** hopper walls (R02, R03, Parts 5, 9, 10), the D07 electronics cover, the NI03 intake cover and shooter guards.
-    - **Printed, 71 rows:** 28 PLA ("3D Printed PLA" and "PLA"), 4 carbon-fibre nylon, and 43 that say only "3D Printed".
+    - **6061 aluminium, 19 pieces:** perimeter rails D01-D04 (6061-T6, 1.13 lb each), shooter side plates, intake and feeder plates. Another 6 pieces say only "Aluminum" (D06, D09, D10, R01).
+    - **7075 aluminium, 15 pieces:** the turned shafts.
+    - **Polycarbonate, 16 pieces:** hopper walls (R02, R03, Parts 5, 9, 10), the D07 electronics cover, the NI03 intake cover and shooter guards.
+    - **Printed, 75 pieces:** 28 PLA ("3D Printed PLA" and "PLA"), 4 carbon-fibre nylon, and 43 that say only "3D Printed".
     - **Bumpers:** "Foamcore" and "Aluminum - 2024" (see Caveats).
 - **Team parts with no material: 43 rows.** Mostly generic `Part N` plates in the shooter and feeder: belt guards, ramps and brackets. D12 and Parts 31/48/49 in the drivetrain (*estimate*: small brackets).
 - **Naming:**
@@ -95,7 +95,7 @@ Not readable. All four subassemblies are inserted from the team's subsystem docu
 What the BOM shows of the team's tools:
 - **Configurable "Custom" parts:** HTD pulleys ("24t Custom HTD 5mm Pulley (0.375" Wide, *0.6" Circular Bore)") and spacers ("0.196" ID Custom Spacer (0.375" OD,1.25" L)"). The names match FRCDesignLib's configurable parts (*likely*). The team set their material to printed.
 - **A tube generator's names:** `Tube 2"x1"x22.5"` and `Tube 2"x1"x24"`.
-- **Belt names "Nt 5mm Belt":** generated belts, 29 rows.
+- **Belt names "Nt 5mm Belt":** generated belts, 29 pieces.
 - **Origin Cube** instances in every subassembly: the FRCDesignLib Origin Cube feature (catalogued in `onshape/catalog/features.json`).
 
 ## Caveats
