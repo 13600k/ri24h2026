@@ -63,6 +63,9 @@ class PureTests(unittest.TestCase):
 
     def test_guess_kinds(self):
         self.assertEqual(kblib.guess_kinds("two-stage cascade elevator with MAXSwerve"), ["swerve", "elevator"])
+        # A dye rotor (paintball-loader style spinning hopper, 1987 and 4946 in 2026) is an indexer.
+        self.assertEqual(kblib.guess_kinds("our dye rotor prototype"), ["indexer"])
+        self.assertEqual(kblib.guess_kinds("Spindexer"), ["indexer"])
 
     def test_content_hash_ignores_whitespace(self):
         self.assertEqual(kblib.content_hash("a  b\n c"), kblib.content_hash("a b c"))

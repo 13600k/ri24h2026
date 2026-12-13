@@ -35,6 +35,7 @@ Hits include absolute image paths; open them with Read.
 - **YouTube talks:** `kb/sources/videos.json` (transcripts plus captioned slides).
 - **Browser robot studies.** They cost 0 API calls. Every team's CAD follows its own conventions: see [Teams' CAD varies](#teams-cad-varies-infer-then-ask) before writing the notes.
   - Run `node scripts/kb_study.mjs --url <url> --key <team-year[-suffix]>`. Then write `kb/studies/<key>/notes.md` and run `kb.py ingest study <key>`.
+  - **Read the team's own write-up before the notes.** Find its Chief Delphi release or reveal thread with a web search (not CD's `/search`), add it to `chiefdelphi-threads.json`, run `kb.py ingest chiefdelphi`, and read its posts and tech book in the KB. 1987's tech book corrected two BOM readings: which motor drove the dye rotor, and where the cycloidal was. Teams' names for mechanisms can be type names ("dye rotor"), so search the KB for them, and give one type the same `type` param across robots.
   - **Limits:** at most 5 robots per session, one run each, never in a loop. Pick exemplars from `kb/sources/exemplars.json`, or a robot a current design needs.
   - **Never study someone else's live editable workspace.** The study hides and shows instances and adds BOM columns, and in a `/w/` those changes persist for its owners. It would undo the hiding an owner did to mark what is on the robot. The script refuses. View-only link shares are fine: their column changes are local. Our own documents (any `did` in `onshape/registry.json`) are allowed, so a design of ours can be swept the same way.
   - **Study a private copy when a version or view can't show the BOM columns** (versions refuse new columns, and public views have no BOM). Use hamburger menu → "Copy workspace…" (public documents: "Make a copy to edit"), go to Owned by me → Claude FRC Robots → "Copy here", and name the copy "STUDY COPY … (delete after study)". Then run:
@@ -58,7 +59,7 @@ Hits include absolute image paths; open them with Read.
     - **Whole-robot shots, twice.** `main-*` are zoom-to-fit. `robot-*` are framed on the drivetrain (`pickChassisInstance`: Zoom to selection, then five wheel steps out; a positive wheel delta zooms out in Onshape), because a camera's field-of-view body can be many times the robot (469's intake Limelight). Read `main-*` for geometry far outside the robot, such as a stray plate floating below 469's frame.
     - **The structured BOM** with Name, Material and, when offered, Mass and Appearance (an empty assembly's BOM offers no Appearance). `bomColumnsOffered` records the Add-column list. The dropdown stays open after use and blocks the next menu, so the script closes it with its own button. "Expand all" can take well over 3 s with Mass and Appearance on a big robot (469: 976 rows); the script waits up to 60 s for a child row, and the caveat "BOM not expanded" catches a BOM that stayed top-level.
     - **Isolated shots** of each top-level instance. **Context shots** (`context-*`) of loose parts and generic names ("Part 3 <2>"), highlighted where they sit, close up and from the top, so the notes can say what they do.
-    - **Fix-up runs.** When one step failed, `--only bom` re-reads instances and the BOM, `--only nested` re-reads instances and the nested tree with its linked sources, `--only robot` re-takes the framed `robot-*` shots, and `--only features` re-reads the feature and part lists of saved Part Studios whose list came back empty. Each merges into the saved `study.json` and keeps the rest, so a bug costs one short run, not a full restudy.
+    - **Fix-up runs.** When one step failed, `--only bom` re-reads instances and the BOM, `--only nested` re-reads instances and the nested tree with its linked sources, `--only robot` re-takes the framed `robot-*` shots, `--only shots` re-takes those and the isolated shots (a wrapper's children too), and `--only features` re-reads the feature and part lists of saved Part Studios whose list came back empty. Each merges into the saved `study.json` and keeps the rest, so a bug costs one short run, not a full restudy.
     - **Browser waits in a background window.** The automation window sits behind other apps, where `requestAnimationFrame` doesn't fire. So in-page polling (`page.waitForFunction`, rAF or throttled timers) stalls and only times out (3005, 2026-12-12). The script polls from Node instead (`waitUntil`). A Part Studio's feature list renders seconds after the page, and again after Show code reloads it, and "Parts (0)" can show before the studio regenerates: `featureListOf` waits until the list holds a parts folder and stops growing. The feature tree and the parts list are separate panes, each virtualised to about 45 rows, so each is scrolled and read on its own. The caveat "feature list incomplete" names lists that are still empty or whose part count differs from "Parts (n)".
     - **Feature folders hide features.** Teams file features in folders ("Top & Bottom Panels (8)"; 3005 files all of them), and the UI list shows only the folder. Matching therefore also uses the feature names from Show code, and `match.folders` records the folders.
     - **Feature lists and Show code** for every Part Studio in the document and, within the caps, in each linked team document (`--max-code`, default 40 studios; `--max-linked`, default 12 documents, 5 studios each). Show code works in versions once the Part Studio is the active tab (`scripts/lib/showcode.mjs`). A view-only link share does not open the documents it links to (4946, 2026-12-11): those are recorded in `linkedDocs` as not readable.
@@ -96,11 +97,13 @@ Hits include absolute image paths; open them with Read.
 
 ## Teams' CAD varies: infer, then ask
 
-No CAD convention is universal. The study's rules were tuned on three robots (469, 3005 and 4946, 2026-12-12), and every new team will break some of them. Treat each caveat as a question about *this* team's practice, not as a fact about the robot. For each caveat, decide whether the CAD itself settles it or only the owner knows. In the notes' `## Caveats`, record how each was settled: "resolved from context", "resolved, traced", "resolved, the user" (quoted, with the date) or "open".
+No CAD convention is universal. The study's rules were tuned on seven robots (469, 3005, 4946, 316, 1987, 2910 and 359, by 2026-12-12), and every new team will break some of them. Treat each caveat as a question about *this* team's practice, not as a fact about the robot. For each caveat, decide whether the CAD itself settles it or only the owner knows. In the notes' `## Caveats`, record how each was settled: "resolved from context", "resolved, traced", "resolved, the user" (quoted, with the date) or "open".
 
 **Where teams differ (seen so far):**
 - **Naming.**
   - Some use subsystem codes (469: `SHT1101A`, `INT_MK2_1100-C`), some part-number prefixes (3005: `3A09:`).
+  - Some number every part in digit groups and put the words in Description (2910: Name `21-01-04`, Description "Inner Frame Rails"), which look like vendor STEP names. Others use a Part number column (1987: `PRT-077`, `ASM-012`), or plain words with no codes at all (359).
+  - Stock can sit in Description instead of the name (2910: `4"OD 3.875"ID, 23"L`).
   - Many leave generic "Part N" names: 469's loose gussets and its bumper pieces.
   - Some rename feature instances after parts (3005's Surface Text named "3A09").
 
@@ -118,14 +121,24 @@ No CAD convention is universal. The study's rules were tuned on three robots (46
   - One document per subsystem with linked documents (469: five), or a few documents (3005's "(PUBLIC)" ones).
   - A view-only link share hides the linked documents (4946).
   - Bumpers and the battery sit at the top level (3005's "9: Bumpers") or deep in the drivetrain (469's BMP0000).
+  - The whole robot can sit inside one wrapper subassembly (359: "Main", a version from another document). The study then groups by, and isolates, the wrapper's children.
+  - Subassemblies can keep generator names (316: the shooter is "Assembly 1"); their isolated shots say what they are.
+  - Hopper walls can live in the intake or the bumper assembly (359), not in a hopper subsystem.
 - **Materials and mass.**
   - Materials can be complete or missing (469: 55 team rows without one), and spellings drift.
   - Colour can encode material (3005: blue = PLA) or be left at the default.
   - Modelled masses are approximations (3005's battery is 15 lb) and rows go missing, so treat BOM totals as estimates.
+  - Bumpers can be placeholder bodies with a large mass (316: 38 lb); the study leaves bumper parts out of the robot mass.
+  - Material names carry alloys (316: "Aluminum - 2024"), woods (1987: "Walnut, Black"), foams (359: "Pool Noodle") and composites (2910: "CF Foam Sandwhich Board").
 - **Bought parts.**
   - Teams use FRCDesignLib, vendor STEP files, McMaster, or their own generators for bought stock (3005's shaft generator models REV hex shafts).
   - Made vs bought follows what the part is, not the tool that drew it.
-  - Fasteners may be fully modelled (469: a third of all pieces) or absent.
+  - Fasteners may be fully modelled (469: a third of all pieces; 2910: 59%) or absent.
+  - Bought modules can be single simplified bodies with no motors inside (1987: "Simplified Swerve X2"), so motor counts run low.
+  - Mounts named after the bought part they hold (1987: "Limelight Plate", "X2I + CANnect Mount") are the team's.
+  - Teams print parts from vendor designs and give them COTS names (359: motor spacers; 1987: "PDH Strain Reliever"); a print material means made. A bought kit can hold team parts (359's climber kit).
+  - One bought model can come in as many same-name bodies (359: 96 "REV-21-2120"; 3005: REV's Mini Power Module in 100), inflating row counts.
+  - A game piece can be modelled in the BOM (2910: "Fuel" in the shooter); label it `excluded`.
 - **FeatureScripts:** public libraries or in-house ones, generic `myFeature` names, and folders that hide features (3005).
 - **The CAD versus the robot.**
   - Cameras and motors that never ran stay in the CAD (469: 14 Limelights for 6 that ran).

@@ -6671,7 +6671,7 @@
    "pieces": 1,
    "group": "469_2026A_DTN_0000",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.2",
@@ -6689,7 +6689,7 @@
    "pieces": 1,
    "group": "469_2026A_DTN_0000",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.3",
@@ -6707,7 +6707,7 @@
    "pieces": 1,
    "group": "469_2026A_DTN_0000",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.4",
@@ -6725,7 +6725,7 @@
    "pieces": 1,
    "group": "469_2026A_DTN_0000",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.5",
@@ -6743,7 +6743,7 @@
    "pieces": 1,
    "group": "469_2026A_DTN_0000",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "2.4.6",
@@ -18291,10 +18291,10 @@
   },
   "nonMaterials": [],
   "processes": {
-   "router-cut plate": 144,
+   "router-cut plate": 149,
    "printed": 104,
    "unknown": 67,
-   "soft goods": 6,
+   "soft goods": 1,
    "bent sheet": 4,
    "cut tube": 5,
    "machined": 1
@@ -28976,13 +28976,15 @@
     "name": "Part 7",
     "material": "Foam Factory XPE",
     "lb": 2.67,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "Part 4",
     "material": "Birch",
     "lb": 2.6,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "DTN1005",
@@ -28994,13 +28996,15 @@
     "name": "Part 6",
     "material": "Birch",
     "lb": 2.26,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    },
    {
     "name": "Part 5",
     "material": "Birch",
     "lb": 2.25,
-    "group": "469_2026A_DTN_0000"
+    "group": "469_2026A_DTN_0000",
+    "bumper": true
    }
   ]
  },

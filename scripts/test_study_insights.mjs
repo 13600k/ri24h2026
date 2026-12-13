@@ -17,6 +17,11 @@ test("withPieces multiplies quantities down the tree (a structured BOM counts pe
     row("1.2", { isAssembly: true, qty: 3, name: "Wheel set" }), row("1.2.1", { qty: 4, name: "Bolt" }), row("2", { qty: 5, name: "Plate" })]);
   assert.deepEqual(rows.map((r) => r.pieces), [2, 2, 6, 24, 5]);
   assert.deepEqual(withGroup(rows).map((r) => r.group), ["MAXSwerve", "MAXSwerve", "MAXSwerve", "MAXSwerve", "Plate"]);
+  // 359 (2026) wraps the robot in one assembly, "Main": its subassemblies are the groups.
+  const wrapped = withGroup([row("1", { isAssembly: true, name: "Main" }), row("1.1", { isAssembly: true, name: "Drivebase Assembly" }),
+    row("1.1.1", { name: "Kraken X60" }), row("1.2", { isAssembly: true, name: "Turret Assembly" }), row("1.2.1", { name: "Ring" }),
+    row("1.3", { name: "Loose plate" })]);
+  assert.deepEqual(wrapped.map((r) => r.group), ["Main", "Drivebase Assembly", "Drivebase Assembly", "Turret Assembly", "Turret Assembly", "Main"]);
 });
 
 test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () => {
@@ -24,6 +29,23 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   for (const m of ["Aluminum - 6061", "6061-T6", "6061-T6 Aluminum"]) assert.equal(fam(m), "6061 aluminium");
   for (const m of ["Aluminum - 7075", "7075 Aluminum", "Aluminum 7075"]) assert.equal(fam(m), "7075 aluminium");
   assert.equal(fam("Aluminum"), "aluminium (alloy not given)");
+  // 316 (2026) set a bumper backing to Onshape's "Aluminum - 2024": an alloy, not a spelling of plain aluminium.
+  assert.equal(fam("Aluminum - 2024"), "2024 aluminium");
+  assert.equal(fam("Aluminum - 6063"), "6063 aluminium");
+  // 1987 (2026): drivetrain tube set to Onshape's "Aluminum - 1060", bumper boards to "Walnut, Black".
+  assert.equal(fam("Aluminum - 1060"), "1060 aluminium");
+  assert.equal(fam("Walnut, Black"), "wood");
+  assert.equal(fam("Pine"), "wood");
+  assert.equal(fam("1018 Steel"), "steel");
+  // 2910 (2026): a carbon-fibre foam-core panel is carbon fibre, not foam; 316's printed "Carbon Fiber Nylon" is filled nylon.
+  assert.equal(fam("CF Foam Sandwhich Board"), "carbon fibre");
+  assert.equal(fam("Carbon Fiber Nylon"), "filled nylon");
+  assert.equal(fam("WCP Bumper Foam"), "foam");
+  assert.equal(fam("Pool Noodle"), "foam", "359 (2026) names its bumper noodles' material");
+  // 359 (2026): polycarbonate roller tubes named by length; birch bumper plywood.
+  assert.equal(processOf({ name: "Deadaxle Tube_24.75_in", material: "Polycarbonate" }), "cut tube");
+  assert.notEqual(processOf({ name: "Tube Plug", material: "Aluminum - 6061" }), "cut tube");
+  assert.equal(processOf({ name: "bumperwood front-sides", material: "Birch" }), "router-cut plate");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
@@ -47,6 +69,10 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
 
 test("stockOf reads tube and plate stock from names (469 Roller Floor, 3005 climber, WCP tube)", () => {
   assert.deepEqual(stockOf({ name: 'Tube 1"x1"x23"' }), { kind: "box tube", size: "1x1", length: 23 });
+  // 2910 (2026) gives stock as OD, ID and length in Description: a thin wall is tube, a thick one a turned spacer.
+  assert.deepEqual(stockOf({ name: "32-01-05", description: '4"OD 3.875" ID (23"L)' }), { kind: "round tube", od: 4, id: 3.875, length: 23 });
+  assert.deepEqual(stockOf({ name: "32-01-11", description: '0.375"OD 0.196"ID (0.625"L)' }), { kind: "spacer", od: 0.375, id: 0.196, length: 0.625 });
+  assert.deepEqual(stockOf({ name: "32-01-12", description: '3/8" Round Stock (26"L)' }), { kind: "rod", diameter: 0.375, length: 26 });
   assert.deepEqual(stockOf({ name: 'Tube 2"x1"x11.688"' }), { kind: "box tube", size: "2x1", length: 11.688 });
   assert.deepEqual(stockOf({ name: "7A02: 1.5x1.5 Tube" }), { kind: "box tube", size: "1.5x1.5" });
   assert.deepEqual(stockOf({ name: '2" x 1" x 0.0625" Aluminum Box Tube (3" L, Full' }), { kind: "box tube", size: "2x1", wall: 0.0625, length: 3 });
@@ -64,15 +90,21 @@ test("processOf guesses how a team part is made", () => {
   assert.equal(p("7A04: Hook side plate", "Aluminum - 5052"), "bent sheet");
   assert.equal(p('Tube 1"x1"x23"', "Aluminum - 6061"), "cut tube");
   assert.equal(p("Custom hex shaft", "Aluminum - 7075"), "turned");
+  assert.equal(p('3/8" ThunderHex (1.875 in)', "7075 Aluminum"), "turned", "1987 cuts its hex stock to length");
+  const pd = (description, material) => processOf({ name: "32-01-05", description, material });
+  assert.equal(pd('4"OD 3.875" ID (23"L)', "Aluminum - 6061"), "cut tube");
+  assert.equal(pd('0.375"OD 0.196"ID (0.625"L)', "Aluminum - 6061"), "turned");
+  assert.equal(pd('3/8" Round Rod (24.5"L)', "Aluminum - 6061"), "turned");
   assert.equal(p("Intake inner plates", "Aluminum - 6061"), "router-cut plate");
   assert.equal(p("Roller floor plate", "Polycarbonate"), "router-cut plate");
-  assert.equal(p("Bumper backing", "Birch"), "soft goods");
+  assert.equal(p("Bumper backing", "Birch"), "router-cut plate");
   assert.equal(p("Mystery", ""), "unknown");
 });
 
 test("cotsOrigin tells vendor numbers, McMaster, Standard Content, generated and STEP imports apart", () => {
   assert.equal(cotsOrigin({ partNumber: "WCP-0914", name: '1/2" Rounded Hex (0.963" L, 13.75mm OD)' }), "vendor-number");
   assert.equal(cotsOrigin({ name: "REV-11-1956" }), "vendor-number");
+  assert.notEqual(cotsOrigin({ name: "21-01-04" }), "vendor-step", "2910's part numbers are not file names");
   assert.equal(cotsOrigin({ name: "3in MAXSwerve Module (REV-21-3005)", partNumber: "REV-21-3005" }), "vendor-number");
   assert.equal(cotsOrigin({ partNumber: "90631A411", name: "#10-32 Nylon-Insert Locknut" }), "mcmaster");
   assert.equal(cotsOrigin({ name: "6138K24_Stainless Steel Ball Bearing" }), "mcmaster");
@@ -114,6 +146,14 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   assert.equal(n.patterns[1].count, 2);
   assert.equal(n.generic, 1);
   assert.equal(n.coverage, 0.71);
+  // 1987 (2026) numbers parts in the Part number column ("PRT-077"): the examples show the codes, not the names.
+  const pn = numberingScheme([{ name: "arm plate", partNumber: "PRT-077", source: "team" }, { name: "Hopper", partNumber: "ASM-070", source: "team" }]);
+  assert.deepEqual(pn.patterns[0].examples, ["PRT-077 (arm plate)", "ASM-070 (Hopper)"]);
+  // 2910 (2026): "21-01-04" (subsystem, assembly, part) in the Name, "32-17 Hood Assembly" for assemblies.
+  const digits = numberingScheme(["21-01-04", "32-10-1", "32-17 Hood Assembly", "Part 2", "Bumper Assembly"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(digits.patterns.map((p) => [p.pattern, p.count]), [["digit groups (21-01-04, 32-17 …)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
+  assert.equal(digits.coverage, 0.6);
+  assert.equal(digits.generic, 1);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -131,6 +171,12 @@ test("duplicateAssemblies flags 469's repeated turret, the top-level intake gear
   const d = duplicateAssemblies(rows);
   assert.deepEqual(d.duplicates.map((x) => x.name).sort(), ["INT_1000", "SHT2000 Turret"]);
   assert.deepEqual(d.versions, [{ name: "SHT4000_V2", alsoShown: ["SHT4000 Indexer"] }]);
+  // 2910 (2026): "Custom Spacer Stack" is a generator's generic name, in the shooter and the intake: not one design twice.
+  const gen = withGroup([row("1", { isAssembly: true, name: "32 - R2 Shooter & Feeder", source: "team" }),
+    row("1.1", { isAssembly: true, name: "Custom Spacer Stack", source: "team" }),
+    row("2", { isAssembly: true, name: "42 - R2 Intake Assembly", source: "team" }),
+    row("2.1", { isAssembly: true, name: "Custom Spacer Stack", source: "team" })]);
+  assert.deepEqual(duplicateAssemblies(gen).duplicates, []);
 });
 
 test("parseMass, massSummary and appearanceSummary read the optional BOM columns", () => {
@@ -148,6 +194,14 @@ test("parseMass, massSummary and appearanceSummary read the optional BOM columns
   assert.deepEqual([withBattery.totalLb, withBattery.batteryLb, withBattery.bumpersLb, withBattery.robotLb], [134, 13, 20, 101]);
   const block = massSummary([row("1", { name: "Block", mass: "12 lb", material: "Steel", source: "team" })], ["Mass"]);
   assert.deepEqual(caveats({ instances: [], bom: [], mass: block }).filter((c) => c.kind === "heavy team part").map((c) => c.where), ["Block"]);
+  // 316 (2026): 29 lb of "Foamcore" and 9 lb of "Aluminum - 2024" are bumper parts (Drivetain Assembly › Bumpers),
+  // already left out of the robot mass: the caveat says so instead of pointing at the drivetrain.
+  const bump = massSummary(withGroup([row("1", { isAssembly: true, name: "Drivetain Assembly", source: "team" }),
+    row("1.1", { isAssembly: true, name: "Bumpers", source: "team" }),
+    row("1.1.1", { name: "Part 1", mass: "29 lb", material: "Foamcore", source: "team" })]), ["Mass"]);
+  assert.deepEqual(bump.heaviestTeamParts, [{ name: "Part 1", material: "Foamcore", lb: 29, group: "Drivetain Assembly", bumper: true }]);
+  const heavy = caveats({ instances: [], bom: [], mass: bump }).find((c) => c.kind === "heavy team part");
+  assert.match(heavy.detail, /bumper part, left out of the robot mass/);
   assert.deepEqual(appearanceSummary(rows, ["Appearance"]), { PLA: { Blue: 4 } });
   assert.equal(colorName("rgb(77, 74, 67)"), "dark grey");
   assert.equal(colorName("rgb(207, 219, 229)"), "light grey");
@@ -225,6 +279,29 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     "material spelled several ways: 6061 aluminium", "team part with a vendor-style name: BOM", "linked document not readable: SHT0000 <1>"]) {
     assert.ok(kinds.includes(k), `missing ${k} in ${JSON.stringify(kinds)}`);
   }
+  assert.match(caveats(study).find((c) => c.where === "Part 3 <2>").detail, /a part placed straight/);
+  // 1987 (2026): four "Simplified Swerve X2" bodies stand in for the modules, so their 8 motors are not in the BOM.
+  const simple = deriveStudy({ instances: [{ name: "Drive Train Assembly <1>" }],
+    bom: [row("1", { isAssembly: true, name: "Drive Train Assembly", source: "team" }),
+      row("1.1", { name: "Simplified Swerve X2", qty: 4, material: "X2 Module" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const split = deriveStudy({ ...simple, bom: [...simple.bom, ...Array.from({ length: 20 }, (_, i) => row(`1.${9 + i}`, { name: "REV-21-2120", source: "cots" }))] });
+  assert.equal(caveats(split).find((c) => c.kind === "one model on many rows")?.where, "Drive Train Assembly › REV-21-2120");
+  simple.bom.push(row("1.3", { name: "Fuel", source: "team" }));
+  assert.equal(caveats(deriveStudy(simple)).find((c) => c.kind === "game piece in the BOM")?.where, "Drive Train Assembly › Fuel");
+  simple.bom.pop();
+  const sc = caveats(simple).find((c) => c.kind === "simplified COTS model");
+  assert.equal(sc?.where, "Simplified Swerve X2");
+  assert.match(sc.detail, /4 pieces/);
+  simple.bom.push(row("1.2", { name: "Simplified MPM" }));
+  assert.deepEqual(caveats(simple).filter((c) => c.kind === "simplified COTS model").map((c) => c.where), ["Simplified Swerve X2"]);
+  // 316 (2026): its shooter is a subassembly left as "Assembly 1", not a loose part.
+  const sub = deriveStudy({ instances: [{ name: "Assembly 1 <1>" }],
+    bom: [row("1", { isAssembly: true, name: "Assembly 1", source: "team" }), row("1.1", { name: "Plate", source: "team", material: "6061" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const generic = caveats(sub).find((c) => c.kind === "generic name");
+  assert.equal(generic.where, "Assembly 1 <1>");
+  assert.match(generic.detail, /a subassembly with a generic name/);
 });
 
 test("caveats skip off-robot instances and tell pinned versions from stale contents", () => {
@@ -238,7 +315,9 @@ test("caveats skip off-robot instances and tell pinned versions from stale conte
       row("2", { isAssembly: true, name: "DTN3647", source: "team" }), row("3", { name: "CLM1010", source: "team", material: "6061", offRobot: true })],
     bomHeader: ["Item", "Name", "Material"],
   });
-  study.nestedInstances = [{ parent: "SHT0000 <1>", name: "What <1>", rigid: true }, { parent: "SHT0000 <1>", name: "Bracket <2>", hidden: true }];
+  // 2910 (2026) hides the Origin Cube in every subassembly: a layout reference the BOM leaves out, not a robot part.
+  study.nestedInstances = [{ parent: "SHT0000 <1>", name: "What <1>", rigid: true }, { parent: "SHT0000 <1>", name: "Bracket <2>", hidden: true },
+    { parent: "SHT0000 <1>", name: "Origin Cube <1>", hidden: true }];
   const nestedKinds = caveats(study).filter((c) => /inside/.test(c.kind)).map((c) => `${c.kind}: ${c.where}`);
   assert.deepEqual(nestedKinds, ["hidden inside a subassembly: SHT0000 › Bracket <2>", "hidden at top level, shown inside: SHT0000 › What <1>"]);
   study.linkedDocs = [{ instance: "4: Pivot <1>", accessible: true, title: "4: Pivot", partStudios: ["4A: Superstructure", "OLD - 4D: Camera Mount"] }];
@@ -274,6 +353,8 @@ test("electricsInventory counts motors and cameras once each, per group (469, 30
     row("1.1", { isAssembly: true, name: "Kraken X44 Brushless Motor" }), row("1.1.1", { name: "Kraken X44 Brushless Motor" }),
     row("1.2", { name: "Kraken X60 Back Cap (WCP)" }), row("1.3", { name: "Limelight 4 Camera", qty: 2 }),
     row("1.4", { name: "Limelight mount", qty: 2 }),
+    // 2910 (2026): a numbered part whose words are in Description is a mount, not a camera.
+    row("1.5", { name: "32-01-38", description: "Limelight Mount" }), row("1.6", { name: "32-16-02", description: "Limelight Cover" }),
     row("2", { isAssembly: true, name: "Launcher", qty: 1 }),
     row("2.1", { isAssembly: true, name: "Neo Vortex and Spark Flex (REV-21-1652 & REV-11-2159)", qty: 2 }),
     row("2.1.1", { name: "NEO Vortex Brushless Motor (REV-21-1652)" }), row("2.1.2", { name: "SPARK Flex Motor Controller (REV-11-2159)" }),
@@ -303,6 +384,12 @@ test("sameMotorSets finds two versions of a mechanism by their motors (469 shoot
     row("2", { isAssembly: true, name: b }), row("2.1", { name: "Kraken X60 Brushless Motor", qty: 2 })];
   assert.equal(sameMotorSets(two("INT0000", "INT_1000")).length, 1, "two motors and a shared code");
   assert.equal(sameMotorSets(two("Intake v3", "GAv3")).length, 0, "two motors by chance (4946)");
+  // 1987 (2026): the drivetrain (its rotor hopper) and the intake hold 3 Kraken X60 each: different mechanisms by name.
+  const three = (a, b) => [row("1", { isAssembly: true, name: a }), row("1.1", { name: "Kraken X60 Brushless Motor", qty: 3 }),
+    row("2", { isAssembly: true, name: b }), row("2.1", { name: "Kraken X60 Brushless Motor", qty: 3 })];
+  assert.equal(sameMotorSets(three("Drive Train Assembly", "V5 intake")).length, 0, "named for different mechanisms");
+  assert.equal(sameMotorSets(three("V3 shooter", "Shooter MK2")).length, 1, "both shooters");
+  assert.equal(sameMotorSets(three("SHT1000", "V5 intake")).length, 1, "a code alone says nothing about the mechanism");
 });
 
 test("featureUsage names an uncatalogued Feature Studio by its commonest descriptive name (3005 Surface Text)", () => {

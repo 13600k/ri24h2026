@@ -1,0 +1,87 @@
+{
+ "facts": [
+  {
+   "id": "dye-rotor-archetype",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "A dye rotor (named after the Dye Rotor paintball loader; also called a spindexer) indexes many balls by spinning a ring or disc inside a fixed round hopper wall; a hook or spinner on it pushes balls into a centre column that feeds a turret on the robot's axis. Balls queue in parallel around the ring, so it outruns single-file feeders at the cost of complexity (4946-2026, 1987-2026, after 125's 2017 robot).",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/uploads/short-url/nWiDkvSQfQe6ZgjU9INeJJjfAMB.pdf",
+     "where": "4946 binder p.7: Hopper/Spindexer",
+     "robot": "4946-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/1987-broncobots-2026-cad-code-resources-release/524348/10",
+     "where": "post 10: why dye rotor; 125 and 971 2017 inspiration",
+     "robot": "1987-2026"
+    }
+   ]
+  },
+  {
+   "id": "dye-rotor-1987-feed-rate",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "1987's 22 in dye rotor turns at 2.5 rps with 8 fuel in its ring and feed wheels at 95 rps, rated at 18 fuel per second from a 50-fuel hopper; one Kraken X60 turns it at 20.67:1 and another drives the feed wheels 1:1, coaxially through #25 chain.",
+   "value": {
+    "typical": 18,
+    "unit": "fuel/s"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://teambroncobots.com/robots/Technical%20Books/Technical%20Book%202026.pdf",
+     "where": "Technical Book 2026 p.10: Hopper & Dye Rotor",
+     "robot": "1987-2026"
+    }
+   ]
+  },
+  {
+   "id": "dye-rotor-4946-sizing",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "Size a dye rotor from the ball: 4946 took a 35 in hopper, allowed 24 in for four fuel widths, and got an 11 in turret, leaving room for two balls between hopper wall and turret wall so they index without jamming.",
+   "value": {
+    "typical": 11,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/uploads/short-url/nWiDkvSQfQe6ZgjU9INeJJjfAMB.pdf",
+     "where": "4946 binder p.8-9: Turret",
+     "robot": "4946-2026"
+    }
+   ]
+  },
+  {
+   "id": "dye-rotor-throughput-reasoning",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "A ball falls about 6 in in 0.2 s, so a single-file feeder tops out near 5 balls per second; a dye rotor with about 8 slots refilling in parallel reaches a theoretical 40 per second with a full hopper (4946). Measured rates are far lower: 1987 saw an effective 8-13 per second early in the season.",
+   "value": {
+    "typical": 5,
+    "unit": "balls/s (single file)"
+   },
+   "era": "modern",
+   "confidence": "low",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/uploads/short-url/nWiDkvSQfQe6ZgjU9INeJJjfAMB.pdf",
+     "where": "4946 binder p.8",
+     "robot": "4946-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/team-1987-broncobots-2026-robot-cyclone/517100/12",
+     "where": "post 12: 8-13 BPS at Heartland",
+     "robot": "1987-2026"
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features|shots]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
 /** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked}: maxCode caps Part Studios whose Show code is
@@ -28,8 +28,8 @@ export function parseStudyArgs(argv) {
     throw new Error(`--url must be an Onshape document URL\n${USAGE}`);
   }
   if (!out.key || !KEY_RE.test(out.key)) throw new Error(`--key must look like 4946-2026 or 469-2026-intake\n${USAGE}`);
-  if (out.only !== null && !["bom", "robot", "features", "nested"].includes(out.only)) {
-    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
+  if (out.only !== null && !["bom", "robot", "features", "nested", "shots"].includes(out.only)) {
+    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
   }
   if (out.copyOf !== null) {
     const doc = (u) => u.match(/\/documents\/([0-9a-f]{24})/)?.[1];
@@ -89,32 +89,57 @@ export function normalizeBomRows(rows, header) {
 // Vendor SKU shapes in the Part number column: WCP-0914, TTB-0263, REV-21-2805, am-3949_green, 217-5462 (REV/VEX),
 // 21-737785 (CTRE), 91251A355 (McMaster), FR8ZZ-HexHD / R4ZZ (bearings).
 // Teams often leave the vendor number in the Name instead (3005-2024: "REV-21-2062", "6926K51_Compression Lug").
-const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz/i;
+// Belt codes too: "410-5M-09" (2910-2026) is a 410 mm HTD 5M belt, 9 mm wide.
+const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$/i;
 // Words that only COTS parts carry in their name or description (FRCDesignLib fills these in).
 const COTS_RE = new RegExp([
   "bearing", "bushing", "hex shaft", "rounded hex", "hex adapter", "spur gear", "pulley", "sprocket", "\\bbelt\\b",
   "\\bchain\\b", "kraken", "falcon", "\\bneo\\b", "vortex", "minion", "planetary", "\\bmk\\d", "maxswerve",
-  "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "\\bbolt\\b", "\\bnut\\b", "washer", "\\brivets?\\b", "standoff",
+  "swerve module", "\\b(bhcs|shcs|fhcs)\\b", "screw", "nyloc?k", "locknut", "\\bbolt\\b", "\\bnut\\b", "washer", "\\brivets?\\b", "standoff",
   "spacer", "collar", "compliant wheel", "stealth wheel", "colson", "omni wheel", "traction wheel", "roborio",
   "\\bpd[hp]\\b", "power distribution", "breaker", "\\bradio\\b", "battery", "cancoder", "canivore", "pigeon",
-  "limelight", "candle", "encoder", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
+  "limelight", "candle", "signal light", "climber in a box", "\\b(am|wcp|ttb)-\\d{4}\\b", "\\brsl\\b", "encoder", "canrange", "\\bcandi\\b", "canand(color|mag|gyro)", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
   "brushless motor", "servo", "limit switch", "beam break", "solenoid", "\\bsds\\b", "\\bwcp\\b", "thrifty",
-  "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}"].join("|"), "i");
+  "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}",
+  // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
+  "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
+  "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
+// A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
+const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
 // A team's part code before a colon: 3005-2024 numbers every part and assembly this way.
 const TEAM_CODE_RE = /^[0-9A-Z]{1,5}([-_][0-9A-Z]{1,5})?:\s/;
+// Digit groups as a part number in the Name (2910-2026: "21-01-04" subsystem-assembly-part, "32-17 Hood Assembly").
+// Thread sizes ("10-32 Thin Jam Nut", "12-24") are not part numbers.
+const TEAM_DIGITS_RE = /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(-\d{1,3}[A-Za-z]?)?(\s|$)/;
 // A vendor STEP import keeps its file-style name: lowercase words joined by hyphens (s18v20x-step-up-step-down-...).
-const FILE_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+){2,}$/;
+// It needs letters: "21-01-04" is a team's part number (2910-2026), not a file.
+const FILE_NAME_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$/;
 
 /** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
  *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
+// A print material says the team printed the part, from a vendor's design or not: vendors ship machined or molded
+// parts. ABS is left out, as REV's molded parts carry it (3005-2024's REV-11-1956).
+const PRINT_MATERIAL_RE = /3d[- ]?print|\bpla\b|\bpetg\b|\bonyx\b|\btpu\b|\basa\b|\bpa-?12\b/i;
+
+/** A part (not an assembly) whose Material is a print plastic and whose name or part number is not a vendor SKU:
+ *  printed by the team, even inside a bought kit (359-2026's 3DP Climber Clamp Block in AndyMark's climber; team-printed
+ *  motor spacers, strain reliefs and encoder housings). */
+export function printedByTeam(row) {
+  const pn = (row.partNumber ?? "").trim(), name = (row.name ?? "").trim();
+  return !row.isAssembly && PRINT_MATERIAL_RE.test(row.material ?? "") && !SKU_RE.test(pn) && !SKU_RE.test(name);
+}
+
 export function classifySource(row) {
   const pn = (row.partNumber ?? "").trim();
+  if (printedByTeam(row)) return "team";
   const words = [pn, row.description, row.name].filter(Boolean).join(" ");
   // "custom" and "3D printed" parts, and team-coded names ("3A35: Pivot Sprocket", "2-06: Short Shaft Pulley Roller") are the team's own,
   // whatever COTS words follow.
-  if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim())) return "team";
+  if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim()) ||
+    TEAM_DIGITS_RE.test((row.name ?? "").trim())) return "team";
   const name = (row.name ?? "").trim();
-  if (SKU_RE.test(pn) || SKU_RE.test(name) || COTS_RE.test(words) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";
   return [row.description, row.name].some((t) => (t ?? "").trim()) || (pn && !/^(n\/?a|-+)$/i.test(pn)) ? "team" : "unknown";
 }
 
@@ -123,7 +148,7 @@ export function classifyBom(rows) {
   const cotsAt = [];  // cotsAt[d]: the ancestor at depth d is a COTS assembly
   return rows.map((row) => {
     cotsAt.length = row.depth;
-    const source = cotsAt.some(Boolean) ? "cots" : classifySource(row);
+    const source = printedByTeam(row) ? "team" : cotsAt.some(Boolean) ? "cots" : classifySource(row);
     if (row.isAssembly) cotsAt[row.depth] = source === "cots";
     return { ...row, source };
   });
@@ -354,14 +379,33 @@ const DRIVE_RE = /swerve|\bmk\d|maxswerve|\bmodule\b|drive ?train|\bdrive\b|chas
 export function pickChassisInstance(instances, bom) {
   const score = new Map();
   let group = null;
+  // Under a wrapper (one top-level assembly holding the robot, 359-2026), the groups are its children.
+  const depth = wrappedBom(bom) ? 1 : 0;
   for (const r of bom) {
-    if (r.depth === 0) group = base(r.name || r.description);
+    if (r.depth < depth) continue;
+    if (r.depth === depth) group = base(r.name || r.description);
     if (group && DRIVE_RE.test(`${r.name} ${r.description}`)) score.set(group, (score.get(group) ?? 0) + 1);
   }
   const visible = instances.filter((i) => !i.hidden && !i.suppressed);
   const ranked = visible.map((i) => ({ i, s: (score.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
   return ranked[0]?.i ?? null;
+}
+
+/** True when the BOM's only top-level row is an assembly holding two or more subassemblies: a wrapper around the whole
+ *  robot (359-2026: "Main" holds Drivebase, Turret, Climber and Bumper). Its children then act as the top level. */
+export function wrappedBom(bom) {
+  const tops = bom.filter((r) => r.depth === 0);
+  return tops.length === 1 && Boolean(tops[0].isAssembly) && bom.filter((r) => r.depth === 1 && r.isAssembly).length >= 2;
+}
+
+/** The one visible top-level instance that wraps the robot, with its visible children ({name, children: [{name}]}),
+ *  or null. Isolated shots and drivetrain framing then use the children (359-2026's "Main <1>"). */
+export function wrapperOf(instances, nested = []) {
+  const visible = instances.filter((i) => !i.hidden && !i.suppressed);
+  if (visible.length !== 1) return null;
+  const kids = nested.filter((n) => n.parent === visible[0].name && !n.hidden && !n.suppressed);
+  return kids.length >= 2 ? { name: visible[0].name, children: kids.map((k) => ({ name: k.name })) } : null;
 }
 
 /** Linked top-level instances worth opening for their Part Studios' code: from another document, on the robot, and

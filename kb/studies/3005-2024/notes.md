@@ -63,14 +63,13 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   - other, 134: ArduCam UC-844 cameras, a TP-Link LS1005G switch, a NucBox PC, a Limelight 2.
 
   The REV models carry REV's materials (hardened alloy steel hardware, aluminium, ABS housings). **Fasteners are modelled in full**: 523 screws, 252 rivets, 110 nuts, 77 standoffs and spacers, 11 washers. That is 54% of all part pieces, the most of the three studied robots.
-- **Made by the team: 269 part rows, 433 pieces.** 108 rows carry a code, and 12 are left as "Part N".
+- **Made by the team: 269 part rows, 433 pieces.** Two rules changed these counts on 2026-12-12. The "OMAP Radio Mount (2337)", team 2337's public printed design, counts as made. The Robot Signal Light counts as bought. 108 rows carry a code, and 12 are left as "Part N".
   - **By process (guessed from material, name and stock):**
     - printed, 183;
-    - router-cut plate, 123;
+    - router-cut plate, 127 (with the wooden bumper backing);
     - bent 5052 sheet, 38;
     - turned 7075 shafts, 11;
     - cut tube, 5;
-    - soft goods, 4;
     - unknown, 69 (mostly parts without a material).
   - **By material family:**
     - **PLA, 172 pieces, the largest:** anti-crush tube inserts, standoff spacers, wheel hubs, end plugs and caps, braces, cable covers. A few prints are Onyx (11), nylon (4) or glass-filled nylon (1, the climber winch drum).
@@ -80,14 +79,14 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - **Polypropylene, 23:** all the launcher panels, the sprocket stiffeners, the intake side plates and the radio plate.
     - **Polycarbonate, 15:** feed rollers (tubes), mounting strips and covers.
     - Birch bumper backing (4), silicone (3) and neoprene (1) pads.
-  - **Spelling drift:** 6061 is "Aluminum - 6061" and "6061-T6"; PLA is "PLA" and "3D Printed PLA"; 7075 is "7075 Aluminum" and "Aluminum - 7075". One part's Material field says "RSL", a part name rather than a material.
+  - **Spelling drift:** 6061 is "Aluminum - 6061" and "6061-T6"; PLA is "PLA" and "3D Printed PLA"; 7075 is "7075 Aluminum" and "Aluminum - 7075". The bought Robot Signal Light's Material field says "RSL", a part name rather than a material.
   - **Appearance follows material:**
     - PLA prints are **blue** (162 of 172 pieces);
     - 6061, 5052 and polypropylene are dark grey (anodised or black);
     - parts with no material are mostly "Default" or blue.
 
     So colour tells a print from metal at a glance in their CAD.
-- **Team parts with no material: 48 rows.** These are mostly electronics mounts and placeholders (1G04, 1D99, the "Reggy" regulator mount, the NUC mount, LED strips) and leftover "Part N" bodies.
+- **Team parts with no material: 49 rows.** These are mostly electronics mounts and placeholders (1G04, 1D99, the "Reggy" regulator mount, the NUC mount, LED strips) and leftover "Part N" bodies.
 - **Mass (BOM):** 105.7 lb counted, 47.9 kg: drivetrain 14.5 kg, launcher 9.0, pivot 6.9, climber 5.3, intake 5.2, bumpers 4.7, diverter 2.3. Without the battery (modelled at 15 lb) and the bumpers (10.4 lb), that is about 80 lb. 86 rows have no mass, so the real robot is heavier.
 - **Lesson:** 3005 assigns a material to essentially every machined, bent and printed part, and its CAD colour follows the material. Their thin-wall structure is polypropylene, not aluminium.
 
@@ -121,6 +120,7 @@ From Show code in all 28 Part Studios of the seven linked subsystem documents, p
 
 The sweep's caveats list (study.json `caveats`), answered:
 
+- **One model on many rows, 1: Drivetrain › REV-11-1956 (resolved from context):** REV's Mini Power Module ("Mini Power Module (REV-11-1956)" in the PDH assembly) is imported as 100 one-body rows. It is one bought part: the COTS row count is 99 too high, and 100 of the 101 bought ABS pieces are its bodies. Raised since 2026-12-12.
 - **CAD errors (noted):**
   - 4: Pivot contains a mate error;
   - 2: Intake contains an error;
@@ -137,7 +137,7 @@ The sweep's caveats list (study.json `caveats`), answered:
 - **Part Studios named as old (noted):** "OLD - 4D: Camera Mount" and "OLD - 4G: LL Mount" in 4: Pivot.
 - **Feature list incomplete (noted):** the climber document's LIMELIGHT3GCAD_STEP studio, a Limelight 3G imported as STEP whose 35 bodies repeat names. Its parts are not in the robot's BOM; the climber's BOM carries 2 ArduCams and a 7A30 Limelight 3G Mount.
 - **Custom feature not tied (noted):** `myFeature [edbfe26]` in 4B Pivot Drive, one use; probably a gear or pulley generator (see Feature scripts). No API call was spent on a single use.
-- **Materials (noted):** 48 team rows have none. The spelling drift and the "RSL" Material cell are above.
+- **Materials (noted):** 49 team rows have none. The spelling drift and the "RSL" Material cell are above.
 - **Nested instances (noted):** one level under each subassembly (97 instances), nothing is hidden. The suppressed ones are:
   - in 2: Intake, a 2F01 plate, two screws and a "Part 3";
   - in 9: Bumpers, whole copies of DRIVETRAIN and PIVOT STRUCTURE and the frame plates 1A01 and 1A08. These are reference geometry for designing the bumpers in context, kept suppressed so they stay out of the BOM. That is a habit worth copying.

@@ -123,7 +123,7 @@ _KIND_PATTERNS = {
     "shooter": r"shooter|flywheel|launcher",
     "hood": r"\bhood\b",
     "turret": r"turret",
-    "indexer": r"indexer|hopper|serializer|\bfeeder|conveyor",
+    "indexer": r"indexer|hopper|serializer|\bfeeder|conveyor|dye.?rotor|spindexer",
     "end-effector": r"end[- ]effector|\bclaw\b|gripper|manipulator",
     "climber": r"\bclimb|\bhang(er|ing)?\b|\bwinch",
     "dumper": r"dumper|\bdump\b",

@@ -1,11 +1,39 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
+import { wrapperOf, wrappedBom, parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
   parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
   parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
   featureListIncomplete } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
+
+test("a printed part is the team's, even inside a bought kit; molded ABS and SKUs are not (359, 1987, 3005)", () => {
+  const rows = classifyBom([
+    bomRow("1", { isAssembly: true, name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }),
+    bomRow("1.1", { name: "3DP Climber Clamp Block", material: "3D Printed PLA" }),
+    bomRow("1.2", { name: "am-4646 Climber In A Box Winch Plate", material: "Aluminum - 6061" }),
+    bomRow("2", { name: "PDH Strain Reliever", material: "PLA" }),
+    bomRow("3", { name: "REV-11-1956", material: "ABS" }),
+    bomRow("4", { name: "WCP-0419-006", material: "Onyx" }),
+  ]);
+  assert.deepEqual(rows.map((r) => r.source), ["cots", "team", "cots", "team", "cots", "cots"]);
+});
+
+test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (359 Main)", () => {
+  const nested = [{ parent: "Main <1>", name: "Drivebase Assembly <1>" }, { parent: "Main <1>", name: "Turret Assembly <1>" },
+    { parent: "Main <1>", name: "Old turret <1>", hidden: true }];
+  assert.deepEqual(wrapperOf([{ name: "Main <1>" }, { name: "Fuel <1>", suppressed: true }], nested),
+    { name: "Main <1>", children: [{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }] });
+  assert.equal(wrapperOf([{ name: "Main <1>" }, { name: "Intake <1>" }], nested), null, "two visible top-level instances");
+  assert.equal(wrapperOf([{ name: "Main <1>" }], nested.slice(0, 1)), null, "one child is not a wrapper");
+  const bom = [bomRow("1", { isAssembly: true, name: "Main" }), bomRow("1.1", { isAssembly: true, name: "Drivebase Assembly" }),
+    bomRow("1.1.1", { name: "SDS MK5n" }), bomRow("1.1.2", { name: "Bellypan" }), bomRow("1.2", { isAssembly: true, name: "Turret Assembly" }),
+    bomRow("1.2.1", { name: "Ring" })];
+  assert.equal(wrappedBom(bom), true);
+  assert.equal(wrappedBom(bom.slice(0, 4)), false);
+  assert.equal(pickChassisInstance([{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }], bom).name, "Drivebase Assembly <1>");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "359-2026", "--only", "shots"]).only, "shots");
+});
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
   assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),
@@ -71,7 +99,15 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { description: "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)" },
     { name: "s18v20x-step-up-step-down-voltage-regulator" }, { name: "d42v55fx-step-down-voltage-regulator" },
     { name: "REV-21-2062" }, { name: "92395A515" }, { name: "6926K51_Compression Lug" }, { name: "ArduCam UC-844" },
-    { name: "TP-Link LS1005G" }, { name: "NucBox PC" }]) {
+    { name: "TP-Link LS1005G" }, { name: "NucBox PC" },
+    // 1987 (2026): WCP Swerve X2 modules, simplified; a bought spring, a network switch and a constant-force spring.
+    { name: "Simplified Swerve X2", partNumber: "N/A", material: "X2 Module" }, { name: "X2I + CANnect" }, { name: "10.6lb spring" },
+    { name: "Brainboxes SW-005 Network Switch", partNumber: "SW-005" },
+    { name: "Constant Force Spring (50\" Travel, 16.5 lbs)", partNumber: "ELEV-SPRING-002" },
+    // 2910 (2026): an HTD belt named by its code (410 mm, 5M, 9 mm wide).
+    { name: "410-5M-09" }, { name: "CANrange", description: "CANrange" }, { name: "Robot Signal Light (RSL) (Allen Bradley)" },
+    // 359 (2026): AndyMark's kit, its SKU in the middle of the team's name for it.
+    { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -79,7 +115,13 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "3A35: Pivot Sprocket" }, { name: "2-06: Short Shaft Pulley Roller" }, { name: "1-2: PDH assembly" },
     { description: "3D Printed Pulley" },
     { name: "36t Custom HTD 5mm Pulley (1.688\" Wide, 1/2\" Hex Bore w/ WCP Insert )" }, { name: "Tube 1\"x1\"x23\"" },
-    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" }]) {
+    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" },
+    // A team's mount for a bought part carries the part's name (1987: "Limelight Plate"; "toob bearing plate").
+    { name: "Limelight Plate" }, { name: "toob bearing plate" }, { name: "Battery Bracket" }, { name: "Spring Holder" },
+    { name: "spring guide" }, { name: "Pigeon Mount" },
+    // 2910 (2026) names parts by number (subsystem-assembly-part), with the words in Description: not STEP file names.
+    { name: "21-01-04", description: "Inner Frame Rails", material: "Aluminum - 7050" }, { name: "32-10-1", description: "Hood Idler Pulley" },
+    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");

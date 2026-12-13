@@ -3913,9 +3913,6 @@
    "pieces": 16,
    "group": "3: Launcher",
    "family": "PLA",
-   "stock": {
-    "kind": "tube"
-   },
    "process": "printed"
   },
   {
@@ -5976,11 +5973,11 @@
    "material": "RSL",
    "mass": "0.13 lb",
    "appearance": "rgb(54, 54, 54)",
-   "source": "team",
+   "source": "cots",
    "pieces": 1,
    "group": "4: Pivot",
    "family": "not a material",
-   "process": "unknown"
+   "origin": "other"
   },
   {
    "item": "3.42",
@@ -6032,10 +6029,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(0, 0, 255)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "4: Pivot",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "3.45",
@@ -9823,7 +9820,7 @@
    "pieces": 2,
    "group": "9: Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.2",
@@ -9841,7 +9838,7 @@
    "pieces": 2,
    "group": "9: Bumpers",
    "family": "wood",
-   "process": "soft goods"
+   "process": "router-cut plate"
   },
   {
    "item": "6.3",
@@ -11123,7 +11120,7 @@
    "cots": {
     "Aluminum - 6061": 78,
     "N/A": 20,
-    "(none)": 169,
+    "(none)": 168,
     "Aluminum": 204,
     "Hardened Alloy Steel": 398,
     "Steel": 49,
@@ -11138,6 +11135,7 @@
     "Brass": 36,
     "Carbon Steel": 7,
     "Radio": 1,
+    "RSL": 1,
     "Acetal (Delrin)": 2,
     "300 Series Stainless Steel": 16,
     "Viton Rubber": 10,
@@ -11146,7 +11144,7 @@
     "Steel Grade 2": 1
    },
    "team": {
-    "(none)": 56,
+    "(none)": 57,
     "Aluminum - 6061": 57,
     "6061-T6": 11,
     "PLA": 171,
@@ -11157,7 +11155,6 @@
     "Polypropylene": 23,
     "7075 Aluminum": 23,
     "Polycarbonate": 15,
-    "RSL": 1,
     "Aluminum - 7075": 4,
     "Silicone Rubber": 3,
     "Nylon": 4,
@@ -11171,11 +11168,11 @@
   "families": {
    "cots": {
     "6061 aluminium": 78,
-    "(none)": 189,
+    "(none)": 188,
     "aluminium (alloy not given)": 204,
     "steel": 457,
     "7075 aluminium": 103,
-    "not a material": 65,
+    "not a material": 66,
     "stainless steel": 121,
     "neoprene": 1,
     "ABS": 101,
@@ -11185,7 +11182,7 @@
     "Viton": 10
    },
    "team": {
-    "(none)": 59,
+    "(none)": 60,
     "6061 aluminium": 68,
     "PLA": 172,
     "aluminium (alloy not given)": 2,
@@ -11194,7 +11191,6 @@
     "polypropylene": 23,
     "7075 aluminium": 27,
     "polycarbonate": 15,
-    "not a material": 1,
     "silicone": 3,
     "nylon": 4,
     "Onyx": 11,
@@ -11203,7 +11199,7 @@
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 48,
+  "teamPartsWithoutMaterial": 49,
   "offRobotRows": 0,
   "materialSpellings": {
    "6061 aluminium": [
@@ -11219,16 +11215,13 @@
     "Aluminum - 7075"
    ]
   },
-  "nonMaterials": [
-   "RSL"
-  ],
+  "nonMaterials": [],
   "processes": {
    "unknown": 69,
-   "router-cut plate": 123,
+   "router-cut plate": 127,
    "printed": 183,
    "bent sheet": 38,
    "turned": 11,
-   "soft goods": 4,
    "cut tube": 5
   },
   "origins": {
@@ -27735,13 +27728,15 @@
     "name": "LIFTED BACKING",
     "material": "Birch",
     "lb": 2.43,
-    "group": "9: Bumpers"
+    "group": "9: Bumpers",
+    "bumper": true
    },
    {
     "name": "STRAIGHT BACKING",
     "material": "Birch",
     "lb": 2.22,
-    "group": "9: Bumpers"
+    "group": "9: Bumpers",
+    "bumper": true
    },
    {
     "name": "3A02: Bottom Panel",
@@ -27766,7 +27761,7 @@
  "appearance": {
   "(no material)": {
    "translucent magenta": 1,
-   "blue": 19,
+   "blue": 20,
    "Default": 20,
    "red": 4,
    "black": 2,
@@ -27809,9 +27804,6 @@
    "dark grey": 5,
    "translucent light grey": 3,
    "translucent dark grey": 7
-  },
-  "not a material": {
-   "dark grey": 1
   },
   "silicone": {
    "dark grey": 3
@@ -27871,6 +27863,12 @@
    "ask": "Which version was on the robot?"
   },
   {
+   "kind": "one model on many rows",
+   "where": "1: Drivetrain › REV-11-1956",
+   "detail": "100 part rows named \"REV-11-1956\" under one parent: one model split into bodies, so row counts overstate it",
+   "ask": null
+  },
+  {
    "kind": "cameras in the CAD",
    "where": "3: Launcher 1, 4: Pivot 3, 7: Telescoping Climber 2",
    "detail": "6 cameras (5 Arducam, 1 Limelight 2); CAD often keeps cameras that never ran, or mounts them twice",
@@ -27879,7 +27877,7 @@
   {
    "kind": "team parts without material",
    "where": "BOM",
-   "detail": "48 team part rows have no material",
+   "detail": "49 team part rows have no material",
    "ask": null
   },
   {
@@ -27898,12 +27896,6 @@
    "kind": "material spelled several ways",
    "where": "7075 aluminium",
    "detail": "7075 Aluminum | Aluminum - 7075",
-   "ask": null
-  },
-  {
-   "kind": "material field misused",
-   "where": "BOM",
-   "detail": "team parts with a non-material: RSL",
    "ask": null
   },
   {

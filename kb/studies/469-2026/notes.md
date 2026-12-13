@@ -127,11 +127,11 @@ From the BOM. Counts are **pieces**: each row's quantity times its parents' (a s
   **Fasteners are modelled thoroughly:** 158 screws, 111 standoffs and spacers, 17 nuts, 14 retainers and 3 washers, a third of all pieces.
 - **Made by the team: 266 part rows, 331 pieces.** 61% of team rows carry a subsystem code: SHT1101A, INT_MK2_1100-C, RLF0201, DTN1001. 61 rows keep generic "Part N" names, among them the birch and foam pieces of the bumpers (BMP0000).
   - **By process (guessed from material, name and stock):**
-    - router-cut plate, 144: 6061 plates and gussets, polycarbonate floor plates and hopper walls;
+    - router-cut plate, 149: 6061 plates and gussets, polycarbonate floor plates and hopper walls, birch bumper backing;
     - printed, 104;
     - cut tube, 5: `Tube 1"x1"x23"`, `Tube 2"x1"x11.688"` and 1 in OD carbon-fibre tubes;
     - bent 5052 sheet, 4;
-    - soft goods, 6;
+    - soft goods, 1;
     - unknown, 67, mostly parts without a material.
   - **By material family:**
     - 6061 aluminium, 100;

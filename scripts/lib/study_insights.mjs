@@ -17,11 +17,17 @@ export function withPieces(rows) {
   });
 }
 
-/** The depth-0 row name above each row ("SHT0000"), for grouping by top-level subsystem. */
+/** The depth-0 row name above each row ("SHT0000"), for grouping by top-level subsystem. A robot wrapped in one
+ *  top-level assembly (359-2026: "Main" holds Drivebase, Turret, Climber and Bumper) is grouped by the wrapper's
+ *  subassemblies instead; parts placed straight in the wrapper keep the wrapper's name. */
 export function withGroup(rows) {
-  let group = "";
+  const tops = rows.filter((r) => r.depth === 0);
+  const wrapped = tops.length === 1 && Boolean(tops[0].isAssembly) && rows.filter((r) => r.depth === 1 && r.isAssembly).length >= 2;
+  let group = "", top = "";
   return rows.map((row) => {
-    if (row.depth === 0) group = (row.name || row.description || "").trim();
+    const name = (row.name || row.description || "").trim();
+    if (row.depth === 0) group = top = name;
+    else if (wrapped && row.depth === 1) group = row.isAssembly ? name : top;
     return { ...row, group };
   });
 }
@@ -29,18 +35,19 @@ export function withGroup(rows) {
 // ---------- materials ----------
 
 const FAMILIES = [
-  [/6061/, "6061 aluminium"], [/7075/, "7075 aluminium"], [/5052/, "5052 aluminium"],
+  [/6061/, "6061 aluminium"], [/7075/, "7075 aluminium"], [/5052/, "5052 aluminium"], [/\b2024\b/, "2024 aluminium"],
+  [/\b6063\b/, "6063 aluminium"],
   [/^alumin(i)?um$/i, "aluminium (alloy not given)"],
   [/\bpla\b/i, "PLA", true], [/\bpetg\b/i, "PETG", true], [/\babs\b/i, "ABS", true], [/\bonyx\b/i, "Onyx", true],
   [/\btpu\b/i, "TPU", true], [/3d[- ]?print|\bprinted\b/i, "printed (plastic not given)", true],
-  [/glass.?filled nylon|nylon.*(gf|glass|cf|carbon)/i, "filled nylon"], [/\bnylon\b/i, "nylon"],
+  [/glass.?filled nylon|nylon.*(gf|glass|cf|carbon)|(glass|carbon|\bcf|\bgf)\b.*nylon/i, "filled nylon"], [/\bnylon\b/i, "nylon"],
   [/polycarb/i, "polycarbonate"], [/polyprop|\bsrpp\b/i, "polypropylene"], [/acetal|delrin|\bpom\b/i, "acetal (Delrin)"],
-  [/\bhdpe\b|uhmw|polyethylene/i, "polyethylene (HDPE/UHMW)"], [/carbon fi/i, "carbon fibre"],
+  [/\bhdpe\b|uhmw|polyethylene/i, "polyethylene (HDPE/UHMW)"], [/carbon fi|\bcf\b|sandwi?ch board/i, "carbon fibre"],
   [/(300 series|30[0-9]\b).*stainless|stainless.*\b30[0-9]\b/i, "stainless steel (300 series)"],
   [/(400 series|4[0-9]{2}\b).*stainless|stainless.*\b4[0-9]{2}\b/i, "stainless steel (400 series)"],
   [/stainless/i, "stainless steel"], [/steel/i, "steel"], [/brass/i, "brass"], [/bronze/i, "bronze"],
-  [/neoprene/i, "neoprene"], [/viton/i, "Viton"], [/silicone/i, "silicone"], [/urethane/i, "urethane"], [/rubber/i, "rubber"], [/balsa|birch|plywood|\bwood\b|maple|oak/i, "wood"],
-  [/foam|\bxpe\b/i, "foam"], [/neodymium|magnet/i, "magnet"], [/\baluminum|\baluminium/i, "aluminium (alloy not given)"],
+  [/neoprene/i, "neoprene"], [/viton/i, "Viton"], [/silicone/i, "silicone"], [/urethane/i, "urethane"], [/rubber/i, "rubber"], [/balsa|birch|plywood|\bwood\b|maple|\boak\b|walnut|\bpine\b|poplar|cherry|mahogany|spruce|cedar|beech|\bmdf\b|hardboard/i, "wood"],
+  [/foam|\bxpe\b|pool noodle/i, "foam"], [/neodymium|magnet/i, "magnet"], [/\baluminum|\baluminium/i, "aluminium (alloy not given)"],
 ];
 
 /** {family, printed} for a BOM Material cell; null when there is none ("", "N/A"). A cell that names no material
@@ -48,7 +55,12 @@ const FAMILIES = [
 export function materialFamily(raw) {
   const t = String(raw ?? "").trim();
   if (!t || /^(n\/?a|none|-+\s*none\s*-+)$/i.test(t)) return null;
-  for (const [re, family, printed] of FAMILIES) if (re.test(t)) return { family, printed: Boolean(printed) };
+  for (const [re, family, printed] of FAMILIES) {
+    if (!re.test(t)) continue;
+    // Any numbered alloy is its own family (1987's "Aluminum - 1060", 316's "Aluminum - 2024"), not "alloy not given".
+    const alloy = family === "aluminium (alloy not given)" && /\b([1-7]\d{3})\b/.exec(t);
+    return { family: alloy ? `${alloy[1]} aluminium` : family, printed: Boolean(printed) };
+  }
   return { family: "not a material", printed: false };
 }
 
@@ -60,9 +72,11 @@ const num = (s) => (s.includes("/") ? Number(s.split("/")[0]) / Number(s.split("
 /** Stock read from a team part's name and description: {kind: "box tube"|"round tube"|"plate"|"tube", size, wall,
  *  length, thickness} (only what the text gives), or null. */
 export function stockOf(row) {
-  const t = [row.name, row.description].filter(Boolean).join(" ");
+  // Underscores separate words in generated names ("Deadaxle Tube_24.75_in", 359-2026).
+  const t = [row.name, row.description].filter(Boolean).join(" ").replace(/_/g, " ");
   const box = new RegExp(`${NUM}"?\\s*x\\s*${NUM}"?(?:\\s*x\\s*${NUM}"?)?`, "i").exec(t);
-  if (/\btube\b/i.test(t)) {
+  // Tube plugs, caps, inserts and clamps go on tube; they are not tube stock.
+  if (/\btube\b/i.test(t) && !/\btubes?\s*(plugs?|caps?|inserts?|clamps?|end\s*caps?|nuts?)\b/i.test(t)) {
     const od = new RegExp(`${NUM}"?\\s*(?:in\\s*)?od\\b[^,)]*\\btube`, "i").exec(t);
     if (od) return { kind: "round tube", od: num(od[1]), ...lengthOf(t) };
     if (box) {
@@ -74,6 +88,14 @@ export function stockOf(row) {
     }
     return { kind: "tube" };
   }
+  // OD and ID with a length (2910-2026 Descriptions): a thin wall is round tube, a thick one a turned spacer.
+  const odId = new RegExp(`${NUM}"?\\s*od\\b\\s*${NUM}"?\\s*id\\b`, "i").exec(t);
+  if (odId) {
+    const [od, id] = [num(odId[1]), num(odId[2])];
+    return { kind: id / od >= 0.8 ? "round tube" : "spacer", od, id, ...lengthOf(t) };
+  }
+  const rod = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:od\\s*)?round\\s*(?:stock|rod|bar)\\b`, "i").exec(t);
+  if (rod) return { kind: "rod", diameter: num(rod[1]), ...lengthOf(t) };
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
   if (thick) return { kind: "plate", thickness: num(thick[1]) };
   if (/\b(plate|gusset|panel|sheet|bellypan|belly pan)\b/i.test(t)) return { kind: "plate" };
@@ -92,11 +114,13 @@ export function processOf(row, family = materialFamily(row.material), stock = st
   if (family?.printed || /3d[- ]?print|\bprinted\b/i.test(t)) return "printed";
   const f = family?.family ?? "";
   if (stock?.kind?.includes("tube")) return "cut tube";
-  if (/\b(shaft|axle|spacer|standoff|hub|bushing|pin|insert|collar|sleeve)\b/i.test(t) && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) {
+  if ((stock?.kind === "rod" || stock?.kind === "spacer") && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) return "turned";
+  if (/\b(shaft|axle|spacer|standoff|hub|bushing|pin|insert|collar|sleeve|hex)\b|thunderhex/i.test(t) && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) {
     return "turned";
   }
   if (f === "5052 aluminium") return "bent sheet";
-  if (/wood|foam|rubber/.test(f)) return "soft goods";
+  // Wood is plywood or hardwood cut on the router (bumper backing), not soft goods.
+  if (/foam|rubber/.test(f)) return "soft goods";
   if (/aluminium|polycarbonate|polypropylene|polyethylene|carbon fibre|acetal|wood/.test(f) || stock?.kind === "plate") {
     return "router-cut plate";
   }
@@ -110,7 +134,7 @@ const MCMASTER_RE = /(^|[^a-z0-9])\d{4,5}[a-z]\d{1,4}(?![a-z0-9])/i;
 const VENDOR_SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^f?r\d+zz/i;
 const STANDARD_RE = /^[A-Z][a-z]+(?: [a-z&]+)* (?:cap )?(?:screw|bolt|nut|washer|pin|rivet|ring)\b/;
 const GENERATED_RE = /^\d+\s*T\s+(?:HTD|GT2|GT3|\d+M|\d+mm)\b.*\bbelt\b|^chain with \d+ links|^\d+L\s.*chain|^\d+ tooth x \d+mm .*belt|tooth custom pulley/i;
-const FILE_RE = /^[a-z0-9]+(-[a-z0-9]+){2,}$|\.(step|stp|sldprt|x_t)\b|_step\b/i;
+const FILE_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$|\.(step|stp|sldprt|x_t)\b|_step\b/i;
 
 /** Where a bought (cots) part's model most likely came from: "vendor-number" (FRCDesignLib or the vendor's own
  *  CAD: a vendor part number), "mcmaster", "onshape-standard" (Standard Content fasteners), "generated" (a
@@ -163,6 +187,13 @@ const CAMERAS = [
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
 const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+/** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
+ *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
+function notDevice(r) {
+  if (NOT_DEVICE_RE.test(r.name ?? "")) return true;
+  const named = [...MOTORS, ...CAMERAS].some(([, re]) => re.test(r.name ?? ""));
+  return !named && NOT_DEVICE_RE.test(r.description ?? "");
+}
 
 /** Motors and cameras by model, in pieces, per top-level group. A motor modelled as an assembly with its own parts
  *  (4946's "Kraken X44 Brushless Motor" inside itself; 3005's "Neo Vortex and Spark Flex") counts once: rows inside a
@@ -175,7 +206,7 @@ export function electricsInventory(rows) {
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
-    if (NOT_DEVICE_RE.test(r.name ?? "")) continue;
+    if (notDevice(r)) continue;
     const motor = MOTORS.find(([, re]) => re.test(text))?.[0];
     const camera = motor ? null : CAMERAS.find(([, re]) => re.test(text))?.[0];
     const kind = motor ? "motors" : camera ? "cameras" : null;
@@ -190,6 +221,19 @@ export function electricsInventory(rows) {
   return out;
 }
 
+const MECHANISM_WORDS = [["drive", /\bdrive\s*(train|base)?\b|\bdrivetrain\b|\bchassis\b|\bswerve\b/i], ["intake", /\bintake\b/i],
+  ["shooter", /\bshooter\b|\blauncher\b|\bflywheel\b/i], ["hopper", /\bhopper\b|\bspindexer\b|\bindexer\b|\bfeeder\b/i],
+  ["climber", /\bclimb(er)?\b|\bhang(er)?\b/i], ["turret", /\bturret\b/i], ["elevator", /\belevator\b|\blift\b/i],
+  ["arm", /\barm\b|\bpivot\b|\bwrist\b/i]];
+/** The mechanism a subassembly path names, from its deepest named level ("SHT0000 › SHT1000 Shooter" -> "shooter"). */
+function mechanismWord(path) {
+  for (const level of String(path).split(" › ").reverse()) {
+    const hit = MECHANISM_WORDS.find(([, re]) => re.test(level));
+    if (hit) return hit[0];
+  }
+  return null;
+}
+
 /** Subassemblies in different top-level groups with the same motors (two or more, by model): likely two versions of
  *  one mechanism shown together (469: SHT0000 › SHT1000 Shooter and the top-level SHT1100, 5 Kraken X44 each; INT0000
  *  and INT_1000, 2 Kraken X60 each). Each group offers its shallowest assembly per motor set. Returns
@@ -200,7 +244,7 @@ export function sameMotorSets(rows) {
   const motorRows = [];
   for (const r of live) {
     const item = String(r.item);
-    if (motorRows.some((m) => item.startsWith(`${m.item}.`)) || NOT_DEVICE_RE.test(r.name ?? "")) continue;
+    if (motorRows.some((m) => item.startsWith(`${m.item}.`)) || notDevice(r)) continue;
     const model = MOTORS.find(([, re]) => re.test(`${r.name ?? ""} ${r.description ?? ""}`))?.[0];
     if (model) motorRows.push({ item, model, n: r.qty ?? 1 });
   }
@@ -226,7 +270,7 @@ export function sameMotorSets(rows) {
     if (count(m) < 2) continue;
     const parent = item.split(".").slice(0, -1).join(".");
     if (parent && sig.get(parent) && key(sig.get(parent)) === key(m)) continue;
-    const g = item.split(".")[0];
+    const g = byItem.get(item)?.group || item.split(".")[0];
     const k = `${g}|${key(m)}`;
     if (!best.has(k) || item.split(".").length < best.get(k).split(".").length) best.set(k, item);
   }
@@ -243,6 +287,10 @@ export function sameMotorSets(rows) {
       const stem = (n) => /^[A-Za-z]{2,}/.exec(String(n ?? ""))?.[0].toUpperCase() ?? null;
       const motors = Number(ki.split("|")[1].split(", ").reduce((t, x) => t + parseInt(x, 10), 0));
       if (motors < 3 && (!stem(na) || stem(na) !== stem(nb))) continue;
+      // Names that say which mechanism each is, and differ, are two mechanisms (1987: "Drive Train Assembly", whose
+      // rotor hopper holds 3 Kraken X60, and "V5 intake", 3 more).
+      const [wa, wb] = [mechanismWord(path(ii)), mechanismWord(path(ij))];
+      if (wa && wb && wa !== wb) continue;
       out.push({ motors: ki.split("|")[1], a: path(ii), b: path(ij) });
     }
   }
@@ -252,6 +300,7 @@ export function sameMotorSets(rows) {
 const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
+  ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
 ];
 
@@ -265,11 +314,14 @@ export function numberingScheme(rows) {
     const i = CODE_PATTERNS.findIndex(([, re]) => re.test(name) || re.test((r.name ?? "").trim()));
     if (i < 0) continue;
     out[i].count += 1;
-    if (out[i].examples.length < 5 && !out[i].examples.includes(r.name)) out[i].examples.push(r.name);
+    // A code from the Part number column is shown with its part's name (1987: "PRT-077 (arm plate)").
+    const example = name !== (r.name ?? "").trim() && r.name ? `${name} (${r.name})` : r.name;
+    if (out[i].examples.length < 5 && !out[i].examples.includes(example)) out[i].examples.push(example);
   }
-  const coded = out[0].count + out[1].count;
+  const generic = out.find((p) => p.pattern.startsWith("generic")).count;
+  const coded = out.reduce((t, p) => t + p.count, 0) - generic;
   return { patterns: out.filter((p) => p.count), coverage: team.length ? +(coded / team.length).toFixed(2) : 0,
-    generic: out[2].count, teamRows: team.length };
+    generic, teamRows: team.length };
 }
 
 const baseName = (n) => String(n ?? "").replace(/\s*<\d+>\s*$/, "").trim();
@@ -295,8 +347,10 @@ export function duplicateAssemblies(rows, { nested = [], instances = [] } = {}) 
     if (!ancestorsOf.has(n)) ancestorsOf.set(n, []);
     ancestorsOf.get(n).push(stack.slice(0, r.depth));
   }
-  const dupNames = new Set([...where].filter(([n, groups]) => groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))
-    .map(([n]) => n));
+  // Generic and generator names ("Assembly 2", 2910's "Custom Spacer Stack") repeat without being one design twice.
+  const generated = (n) => /^(part|assembly|part studio)\s*\d+$/i.test(n) || /\bcustom\b/i.test(n);
+  const dupNames = new Set([...where].filter(([n, groups]) => !generated(n) &&
+    (groups.size > 1 || (tops.has(n) && [...groups].some((g) => g !== "(top level)")))).map(([n]) => n));
   // Where each copy is linked from (readNested captures it for repeated subassemblies; top-level instances carry
   // linkedUrl): one document element in every copy means one part inserted in several places.
   const srcOf = (url) => /\/documents\/([0-9a-f]{24})\/[wvm]\/[0-9a-f]{24}\/e\/([0-9a-f]{24})/.exec(url ?? "")?.slice(1, 3).join("/") ?? null;
@@ -351,9 +405,13 @@ export function massSummary(rows, header = []) {
     if (kg === null) { missing += 1; continue; }
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
-    if (/\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name)) battery += kg * (r.pieces ?? r.qty ?? 1);
-    else if (/bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`)) bumpers += kg * (r.pieces ?? r.qty ?? 1);
-    if (r.source === "team") team.push({ name: r.name, material: r.material ?? "", lb: +(kg / MASS_UNITS.lb).toFixed(2), group: r.group ?? "" });
+    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
+    const isBumper = !isBattery && /bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`);
+    if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
+    else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
+    if (r.source === "team") {
+      team.push({ name: r.name, material: r.material ?? "", lb: +(kg / MASS_UNITS.lb).toFixed(2), group: r.group ?? "", ...(isBumper ? { bumper: true } : {}) });
+    }
     const m = kg * (r.pieces ?? r.qty ?? 1);
     total += m;
     bySubsystem[r.group || "(top level)"] = (bySubsystem[r.group || "(top level)"] ?? 0) + m;
@@ -564,6 +622,7 @@ export function matchPartsToFeatures(list, usage = null) {
 
 const UNUSED_RE = /\b(old|unused|backup|copy|test|wip|scrap|archive|delete|temp|spare|do not use|ignore)\b/i;
 const GENERIC_RE = /^(part|part studio|body|assembly)\s*\d+$/i;
+const GAME_PIECE_RE = /^(fuel|frc game piece|game ?piece|note|coral|algae|cargo|power cell)(\s*\d+)?$/i;
 const VENDOR_STYLE_RE = /\((?:[^)]*\b(bore|od|id|wd|wide|dp|durometer|\d+a)\b[^)]*)\)/i;
 
 /** What a study should answer or ask about, as [{kind, where, detail, ask}]. `ask` is the question for the owner (or
@@ -591,7 +650,9 @@ export function caveats(study) {
   const loose = onRobot.filter((i) => topParts.has(baseName(i.name)) || GENERIC_RE.test(baseName(i.name)));
   for (const i of loose) {
     add(GENERIC_RE.test(baseName(i.name)) ? "generic name" : "loose part at top level", i.name,
-      "a part placed straight into the robot assembly; see its context shot", `What does ${i.name} do, and is it on the robot?`);
+      topParts.has(baseName(i.name)) ? "a part placed straight into the robot assembly; see its context shot"
+        : "a subassembly with a generic name; its isolated shots and contents say what it is",
+      `What does ${i.name} do, and is it on the robot?`);
   }
   for (const i of onRobot.filter((x) => UNUSED_RE.test(x.name))) {
     add("name suggests unused", i.name, "visible, but its name suggests it is not on the robot", `Is ${i.name} on the robot?`);
@@ -612,7 +673,8 @@ export function caveats(study) {
   }
   const nested = (study.nestedInstances ?? []).filter((n) => !offNames.has(baseName(n.parent)) &&
     !offChildren.has(`${baseName(n.parent)}|${baseName(n.name)}`));
-  const hiddenInside = nested.filter((n) => n.hidden);
+  // Origin Cubes are layout references that teams hide and the BOM leaves out (2910-2026 hides one in each subassembly).
+  const hiddenInside = nested.filter((n) => n.hidden && !/^origin cube\b/i.test(baseName(n.name)));
   if (hiddenInside.length) {
     add("hidden inside a subassembly", hiddenInside.map((n) => `${baseName(n.parent)} › ${n.name}`).join(", "),
       study.hiddenOffRobot ? "left out of the counts with the rest of what the owner hid" : "the BOM still counts these; hidden usually means not on the robot",
@@ -653,6 +715,37 @@ export function caveats(study) {
   for (const i of onRobot.filter((x) => (x.badges ?? []).some((b) => /degrees of freedom/i.test(b)))) {
     add("floating instance", i.name, "has degrees of freedom (not fixed)");
   }
+  // A "Simplified …" stand-in for a COTS assembly (1987: "Simplified Swerve X2") is one body: the motors and parts
+  // inside the real thing are not in the BOM, so motor counts and mass come out low.
+  const simplified = new Map();
+  // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
+  const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? ""))) {
+    simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
+  }
+  for (const [name, n] of simplified) {
+    add("simplified COTS model", name, `${n} pieces modelled as single bodies: motors and parts inside them are not in the BOM, so motor counts are low`,
+      null);
+  }
+  // A game piece modelled in the robot for reference (2910-2026: "Fuel" in the shooter) is in the BOM but not a part.
+  const pieces = rows.filter((x) => !x.offRobot && GAME_PIECE_RE.test((x.name ?? "").trim()));
+  if (pieces.length) {
+    add("game piece in the BOM", [...new Set(pieces.map((x) => `${x.group} › ${x.name}`))].join(", "),
+      `${pieces.reduce((t, x) => t + (x.pieces ?? x.qty ?? 1), 0)} game-piece models counted as parts; label them excluded by BOM path`, null);
+  }
+  // One model split into many same-name part rows under one parent: an imported STEP's bodies or a board's layers
+  // (359-2026: 96 "REV-21-2120" in a climber kit; 3005-2024: 100 "REV-11-1956"; 4946-2026: 157 "new_MPM_silkscreen").
+  const siblings = new Map();
+  for (const x of rows.filter((r) => !r.isAssembly && !r.offRobot)) {
+    const k = `${String(x.item).split(".").slice(0, -1).join(".")}|${(x.name ?? "").trim()}`;
+    if (!siblings.has(k)) siblings.set(k, { first: x, n: 0 });
+    siblings.get(k).n++;
+  }
+  for (const { first, n } of siblings.values()) {
+    if (n < 20) continue;
+    add("one model on many rows", `${first.group} › ${first.name}`,
+      `${n} part rows named "${first.name}" under one parent: one model split into bodies, so row counts overstate it`, null);
+  }
   const suppressed = inst.filter((x) => x.suppressed).map((x) => x.name);
   if (suppressed.length) add("suppressed instances", suppressed.join(", "), "suppressed, so left out of the BOM");
 
@@ -675,7 +768,8 @@ export function caveats(study) {
       el.cameraPieces > 2 ? `Did all ${el.cameraPieces} cameras run at competition?` : null);
   }
   for (const part of (study.mass?.heaviestTeamParts ?? []).filter((x) => x.lb > 8)) {
-    add("heavy team part", part.name, `${part.lb} lb each (${part.material || "no material"}, in ${part.group || "top level"}): a solid placeholder, or a material set too dense?`,
+    add("heavy team part", part.name, `${part.lb} lb each (${part.material || "no material"}, in ${part.group || "top level"}` +
+      `${part.bumper ? "; a bumper part, left out of the robot mass" : ""}): a solid placeholder, or a material set too dense?`,
       null);
   }
   const robotLb = study.mass?.robotLb ?? study.mass?.totalLb;
