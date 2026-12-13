@@ -33,7 +33,7 @@ Hits include absolute image paths; open them with Read.
 - **frcdesign.org:** text, images and the recommended FeatureScripts. It has no license, so the clone stays in gitignored `kb/raw/` and nothing from it is committed.
 - **Chief Delphi:** only the threads in `kb/sources/chiefdelphi-threads.json`, fetched at least 10 s apart with a generic User-Agent. No `/search` and no category crawling; for private reference only. To add threads, edit the list (`kb.py cd-candidates` suggests some) and run `kb.py ingest chiefdelphi`.
 - **YouTube talks:** `kb/sources/videos.json` (transcripts plus captioned slides).
-- **Browser robot studies.** They cost 0 API calls.
+- **Browser robot studies.** They cost 0 API calls. Every team's CAD follows its own conventions: see [Teams' CAD varies](#teams-cad-varies-infer-then-ask) before writing the notes.
   - Run `node scripts/kb_study.mjs --url <url> --key <team-year[-suffix]>`. Then write `kb/studies/<key>/notes.md` and run `kb.py ingest study <key>`.
   - **Limits:** at most 5 robots per session, one run each, never in a loop. Pick exemplars from `kb/sources/exemplars.json`, or a robot a current design needs.
   - **Never study someone else's live editable workspace.** The study hides and shows instances and adds BOM columns, and in a `/w/` those changes persist for its owners. It would undo the hiding an owner did to mark what is on the robot. The script refuses. View-only link shares are fine: their column changes are local. Our own documents (any `did` in `onshape/registry.json`) are allowed, so a design of ours can be swept the same way.
@@ -93,3 +93,67 @@ Hits include absolute image paths; open them with Read.
   - **Re-ingesting** after editing notes replaces the notes chunks and drops mechanisms the header no longer lists. Captions come from the cache in `kb/raw/captions.jsonl`; delete an image's line there to re-caption it.
   - **Robot CAD often holds versions that never coexisted** (for example, three shooters on top of each other). In the notes header, label every top-level instance: `"instances": {"SHT0000": "as-built", "SHT1100": "superseded", "CLM0000": "excluded"}`. Valid labels are as-built, superseded, alternative, unknown, excluded and duplicate. Excluded means never on the robot and is ignored entirely; duplicate is a copy of something counted elsewhere (469: the turret's copy of DTN3339, which is fixed to the chassis). Superseded, excluded and duplicate all leave the rows out of the counts, and a key written as a BOM path ("SHT0000 › SHT2000 Turret › DTN3339") reaches inside subassemblies. Whole-robot shots are captioned as overlapping variants when superseded, alternative or excluded instances appear in them (not for unknown ones). Superseded parts are kept out of briefs, and excluded subassemblies get no shots or parts list.
 - **Curated (committed, written by Claude):** facts in `kb/curated/facts/*.json`, each with evidence; patterns in `kb/curated/patterns/<kind>.md`, each with a fit checklist. Load them with `kb.py ingest curated`; `npm test` validates them.
+
+## Teams' CAD varies: infer, then ask
+
+No CAD convention is universal. The study's rules were tuned on three robots (469, 3005 and 4946, 2026-12-12), and every new team will break some of them. Treat each caveat as a question about *this* team's practice, not as a fact about the robot. For each caveat, decide whether the CAD itself settles it or only the owner knows. In the notes' `## Caveats`, record how each was settled: "resolved from context", "resolved, traced", "resolved, the user" (quoted, with the date) or "open".
+
+**Where teams differ (seen so far):**
+- **Naming.**
+  - Some use subsystem codes (469: `SHT1101A`, `INT_MK2_1100-C`), some part-number prefixes (3005: `3A09:`).
+  - Many leave generic "Part N" names: 469's loose gussets and its bumper pieces.
+  - Some rename feature instances after parts (3005's Surface Text named "3A09").
+
+  Don't infer a role from a name alone. Use where the part sits (context shots), its material, its mass and its neighbours.
+- **Old versions.**
+  - Some teams keep them in the robot assembly: 469 had an old shooter and an old indexer inside SHT0000, an old intake at the top level, and a post-Troy camera mount.
+  - Others keep them in other documents or branches, or as suppressed reference copies (3005's drivetrain copies inside Bumpers).
+  - Clues: the same motor set, `_V2`/`MK2` suffixes, linked sources in different documents, Part Studios named "OLD" or "Copy".
+- **Hiding.**
+  - Owners hide at the top level, inside subassemblies, or not at all, and they forget some (469's CLM1010).
+  - Use `--hidden-off-robot` only when the owner says hidden means off the robot.
+  - A team's public CAD may hide nothing at all.
+- **Duplicates.** The same element can be inserted twice (469's turret: trace the linked sources), or different designs can share one name (469's INT_1000 inside the old intake).
+- **Structure.**
+  - One document per subsystem with linked documents (469: five), or a few documents (3005's "(PUBLIC)" ones).
+  - A view-only link share hides the linked documents (4946).
+  - Bumpers and the battery sit at the top level (3005's "9: Bumpers") or deep in the drivetrain (469's BMP0000).
+- **Materials and mass.**
+  - Materials can be complete or missing (469: 55 team rows without one), and spellings drift.
+  - Colour can encode material (3005: blue = PLA) or be left at the default.
+  - Modelled masses are approximations (3005's battery is 15 lb) and rows go missing, so treat BOM totals as estimates.
+- **Bought parts.**
+  - Teams use FRCDesignLib, vendor STEP files, McMaster, or their own generators for bought stock (3005's shaft generator models REV hex shafts).
+  - Made vs bought follows what the part is, not the tool that drew it.
+  - Fasteners may be fully modelled (469: a third of all pieces) or absent.
+- **FeatureScripts:** public libraries or in-house ones, generic `myFeature` names, and folders that hide features (3005).
+- **The CAD versus the robot.**
+  - Cameras and motors that never ran stay in the CAD (469: 14 Limelights for 6 that ran).
+  - Pinned versions mean the assembly lags what was built.
+  - The as-built state may be one named version, not the workspace.
+
+**Infer, and say so in the notes,** when the evidence is in the CAD:
+- the hidden or suppressed state;
+- a traced linked source;
+- where a part sits in a context shot;
+- its material and mass;
+- matching motor sets;
+- version pins.
+
+Also infer when the answer wouldn't change a count or a lesson.
+
+**Ask the owner** only what only they know:
+- which of two *visible* copies or versions was on the robot;
+- what ran at competition;
+- what was removed or replaced, and when;
+- whether a team-looking part was bought, when it matters.
+
+How to ask:
+- Ask in one batch after the sweep, about five questions at most.
+- Name the instance and the evidence in each question, and offer your best guess, so they can answer in a word.
+- When the robot isn't the user's team's, there is no one to ask (exemplar robots): leave the caveat open with the best inference, and report counts with and without the doubtful parts.
+
+**Make answers reproducible.** Record them as notes-header labels (`superseded`, `duplicate`, `excluded`, with BOM-path keys such as "SHT0000 › SHT1000 Shooter" for parts inside subassemblies), so `kb_reclassify.mjs` gives the same counts. When a new kind of variance shows up:
+1. Add a rule or a caveat to `scripts/lib/study_insights.mjs`, with a test built from that robot's rows.
+2. Re-derive the saved studies.
+3. Add the example to this list.

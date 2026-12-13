@@ -50,6 +50,7 @@ Before any MCP call, say what it costs. The PreToolUse hook prints `Onshape API 
 
 ## Rules that bite
 
+- **Teams' CAD varies.** Before trusting a robot study's counts or writing its notes, read [Teams' CAD varies: infer, then ask](references/knowledge-base.md#teams-cad-varies-infer-then-ask). Settle what the CAD shows (hidden state, linked sources, context shots, motor sets) yourself. Ask the owner, in one short batch, only what only they know (what ran, which visible copy was built), and record each answer as a notes-header label.
 - **Reference before modelling.** Run `kb.py brief <kind>` and look at its reference images before writing a mechanism's FeatureScript; after each `--shots` push, compare against them and the fit checklist ([knowledge base](references/knowledge-base.md)).
 - **Import COTS, never model it.** Every wheel, shaft, bearing, pulley, sprocket, gear, gearbox, motor, spacer and electronic part comes from FRCDesignLib: in code if it has a Part Studio, else into the subsystem's Assembly. A stand-in is named "(placeholder)" and listed in `REFERENCES.md` ([cots](references/cots.md)). Don't pre-index the library.
 - **Every part you model gets a material** ([push loop › Materials](references/push-loop.md)). `npm test` checks active robots.
