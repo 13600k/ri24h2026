@@ -17,11 +17,17 @@ export function withPieces(rows) {
   });
 }
 
-/** The depth-0 row name above each row ("SHT0000"), for grouping by top-level subsystem. */
+/** The depth-0 row name above each row ("SHT0000"), for grouping by top-level subsystem. A robot wrapped in one
+ *  top-level assembly (359-2026: "Main" holds Drivebase, Turret, Climber and Bumper) is grouped by the wrapper's
+ *  subassemblies instead; parts placed straight in the wrapper keep the wrapper's name. */
 export function withGroup(rows) {
-  let group = "";
+  const tops = rows.filter((r) => r.depth === 0);
+  const wrapped = tops.length === 1 && Boolean(tops[0].isAssembly) && rows.filter((r) => r.depth === 1 && r.isAssembly).length >= 2;
+  let group = "", top = "";
   return rows.map((row) => {
-    if (row.depth === 0) group = (row.name || row.description || "").trim();
+    const name = (row.name || row.description || "").trim();
+    if (row.depth === 0) group = top = name;
+    else if (wrapped && row.depth === 1) group = row.isAssembly ? name : top;
     return { ...row, group };
   });
 }
@@ -261,7 +267,7 @@ export function sameMotorSets(rows) {
     if (count(m) < 2) continue;
     const parent = item.split(".").slice(0, -1).join(".");
     if (parent && sig.get(parent) && key(sig.get(parent)) === key(m)) continue;
-    const g = item.split(".")[0];
+    const g = byItem.get(item)?.group || item.split(".")[0];
     const k = `${g}|${key(m)}`;
     if (!best.has(k) || item.split(".").length < best.get(k).split(".").length) best.set(k, item);
   }

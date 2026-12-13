@@ -2,7 +2,7 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features|shots]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
 /** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked}: maxCode caps Part Studios whose Show code is
@@ -28,8 +28,8 @@ export function parseStudyArgs(argv) {
     throw new Error(`--url must be an Onshape document URL\n${USAGE}`);
   }
   if (!out.key || !KEY_RE.test(out.key)) throw new Error(`--key must look like 4946-2026 or 469-2026-intake\n${USAGE}`);
-  if (out.only !== null && !["bom", "robot", "features", "nested"].includes(out.only)) {
-    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
+  if (out.only !== null && !["bom", "robot", "features", "nested", "shots"].includes(out.only)) {
+    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
   }
   if (out.copyOf !== null) {
     const doc = (u) => u.match(/\/documents\/([0-9a-f]{24})/)?.[1];
@@ -366,14 +366,33 @@ const DRIVE_RE = /swerve|\bmk\d|maxswerve|\bmodule\b|drive ?train|\bdrive\b|chas
 export function pickChassisInstance(instances, bom) {
   const score = new Map();
   let group = null;
+  // Under a wrapper (one top-level assembly holding the robot, 359-2026), the groups are its children.
+  const depth = wrappedBom(bom) ? 1 : 0;
   for (const r of bom) {
-    if (r.depth === 0) group = base(r.name || r.description);
+    if (r.depth < depth) continue;
+    if (r.depth === depth) group = base(r.name || r.description);
     if (group && DRIVE_RE.test(`${r.name} ${r.description}`)) score.set(group, (score.get(group) ?? 0) + 1);
   }
   const visible = instances.filter((i) => !i.hidden && !i.suppressed);
   const ranked = visible.map((i) => ({ i, s: (score.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
   return ranked[0]?.i ?? null;
+}
+
+/** True when the BOM's only top-level row is an assembly holding two or more subassemblies: a wrapper around the whole
+ *  robot (359-2026: "Main" holds Drivebase, Turret, Climber and Bumper). Its children then act as the top level. */
+export function wrappedBom(bom) {
+  const tops = bom.filter((r) => r.depth === 0);
+  return tops.length === 1 && Boolean(tops[0].isAssembly) && bom.filter((r) => r.depth === 1 && r.isAssembly).length >= 2;
+}
+
+/** The one visible top-level instance that wraps the robot, with its visible children ({name, children: [{name}]}),
+ *  or null. Isolated shots and drivetrain framing then use the children (359-2026's "Main <1>"). */
+export function wrapperOf(instances, nested = []) {
+  const visible = instances.filter((i) => !i.hidden && !i.suppressed);
+  if (visible.length !== 1) return null;
+  const kids = nested.filter((n) => n.parent === visible[0].name && !n.hidden && !n.suppressed);
+  return kids.length >= 2 ? { name: visible[0].name, children: kids.map((k) => ({ name: k.name })) } : null;
 }
 
 /** Linked top-level instances worth opening for their Part Studios' code: from another document, on the robot, and

@@ -18,7 +18,7 @@ import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
   tabType, orderTabs, parseInstanceTitle, classifyBom, markOffRobot, uniqueSlug, finishStudy, pickChassisInstance, linkedTargets,
-  contextTargets, isOwnDocument, excludedInstances, parseNotesHeader, featureListIncomplete } from "./lib/study.mjs";
+  contextTargets, isOwnDocument, excludedInstances, parseNotesHeader, featureListIncomplete, wrapperOf } from "./lib/study.mjs";
 import { featureUsage } from "./lib/study_insights.mjs";
 import { readShowCode } from "./lib/showcode.mjs";
 
@@ -126,6 +126,8 @@ async function trimShot(png) {
 
 /** Screenshots of the graphics area (minus the bottom toolbar) in the given views. */
 const shotSlugs = new Map();  // file-name slug -> subject, so same-named subjects don't overwrite each other's shots
+/** Shots a --only shots run keeps: zoom-to-fit, context and Part Studio tab shots (it re-takes robot and isolated ones). */
+const keptShot = (s) => s.subject === "main" || /^(context|tab) /.test(s.subject);
 
 async function shoot(subject, views, { frame = null } = {}) {
   const out = [];
@@ -476,17 +478,68 @@ async function isolatedShots(inst) {
   return shoot(inst.name, ["iso", "front"]);  // uniqueSlug drops "<1>" from file names, keeps same-named instances apart
 }
 
-/** Back to the owner's visibility after the isolated shots: show all, then hide again what was hidden. */
-async function restoreVisibility(instances) {
+/** Back to the owner's visibility after the isolated shots: show all, then hide again what was hidden (with a
+ *  wrapper expanded, its hidden children too). */
+async function restoreVisibility(instances, hiddenKids = []) {
   const box = await page.locator("canvas").first().boundingBox();
   // Right-click empty canvas for "Show all instances"; never the toolbar's "Show all", which also shows mate connectors.
-  if (!(await contextMenu(() => page.mouse.click(box.x + 20, box.y + box.height - 130, { button: "right" }), "Show all instances"))) {
+  // The model can cover any one spot (359-2026: the whole robot isolated, full-screen window), so try a few.
+  const spots = [[20, box.height - 130], [20, 60], [box.width / 2, box.height - 110], [box.width - 220, box.height - 130], [box.width - 220, 220]];
+  let shown = false;
+  for (const [x, y] of spots) {
+    if ((shown = await contextMenu(() => page.mouse.click(box.x + x, box.y + y, { button: "right" }), "Show all instances"))) break;
+  }
+  if (!shown) {
     note("restore visibility", "no Show all instances");
     return;
   }
-  for (const inst of instances.filter((i) => i.hidden && !i.suppressed)) {
+  for (const inst of [...instances.filter((i) => i.hidden && !i.suppressed), ...hiddenKids]) {
     if (!(await contextMenu(() => instanceRow(inst.name).click({ button: "right" }), "Hide"))) note(`restore ${inst.name}`, "no Hide");
   }
+}
+
+/** Opens or closes a top-level tree row by its instance name; true if it changed. The expander answers a pointer and
+ *  mouse event sequence, not a bare click (see readNested). */
+async function setExpanded(name, open) {
+  const id = await page.evaluate((name) => [...document.querySelectorAll(".ns-assembly-instance-row")]
+    .find((r) => r.querySelector(".assemblyTreeName")?.textContent.includes(name))?.getAttribute("data-id") ?? null, name);
+  if (!id) throw new Error(`no tree row for ${name}`);
+  const state = (id) => document.querySelector(`.ns-assembly-instance-row[data-id="${id}"]`)?.classList.contains("ns-assembly-expanded") ?? false;
+  if ((await page.evaluate(state, id)) === open) return false;
+  await page.evaluate((id) => {
+    const e = document.querySelector(`.ns-assembly-instance-row[data-id="${id}"] .node-expander`);
+    for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) e?.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }));
+  }, id);
+  await waitUntil(({ id, open }) => (document.querySelector(`.ns-assembly-instance-row[data-id="${id}"]`)?.classList.contains("ns-assembly-expanded") ?? false) === open,
+    { id, open }, { timeout: 5000 });
+  await page.waitForTimeout(800);
+  return true;
+}
+
+/** The framed whole-robot shots, then iso and front shots of each top-level instance on its own, then the owner's
+ *  visibility put back. A robot wrapped in one subassembly (359-2026: "Main") is framed on, and isolated by, the
+ *  wrapper's children, with the wrapper expanded in the tree meanwhile and closed again after. */
+async function subsystemShots(instances, nested, bom) {
+  const out = [];
+  const wrapper = wrapperOf(instances, nested);
+  const opened = wrapper ? await setExpanded(wrapper.name, true).catch((e) => { note(`expand ${wrapper.name}`, e); return false; }) : false;
+  try {
+    const chassis = pickChassisInstance(wrapper ? wrapper.children : instances, bom);
+    if (chassis) {
+      try { await ensureConnected(); out.push(...await shoot("robot", ["iso", "front", "right", "top"], { frame: () => zoomToInstance(chassis.name, { clear: true, out: 5 }) })); }
+      catch (e) { note("robot framing", e); }
+    } else note("robot framing", "no drivetrain-like instance; main-* shots only");
+    // With --hidden-off-robot, hidden instances never went on the robot: no isolated shots for them.
+    const targets = [...instances.filter((i) => !i.suppressed && !(opts.hiddenOffRobot && i.hidden)), ...(wrapper?.children ?? [])];
+    for (const inst of targets.slice(0, opts.maxElements)) {
+      try { await ensureConnected(); out.push(...await isolatedShots(inst)); } catch (e) { note(`isolate ${inst.name}`, e); }
+    }
+    const hiddenKids = wrapper ? nested.filter((n) => n.parent === wrapper.name && n.hidden && !n.suppressed) : [];
+    try { await ensureConnected(); await restoreVisibility(instances, hiddenKids); } catch (e) { note("restore visibility", e); }
+  } finally {
+    if (opened) await setExpanded(wrapper.name, false).catch((e) => note(`collapse ${wrapper.name}`, e));
+  }
+  return out;
 }
 
 /** Select an instance (clearing any earlier selection) and zoom to it; with `clear`, drop the highlight afterwards
@@ -629,6 +682,17 @@ try {
         features[entry.studio] = await featureListOf();
       } catch (e) { note(`features ${entry.studio}`, e); }
     }
+  } else if (main && opts.only === "shots") {
+    // Fix-up: re-take the framed robot shots and the isolated shots (a wrapper's children too), keeping the rest.
+    mainAssembly = main.name;
+    await openElement(main.eid);
+    instances = await readInstances();
+    try { nestedInstances = await readNested(instances); } catch (e) { note("nested instances", e); }
+    let savedStudy = {};
+    try { savedStudy = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8")); } catch { /* none */ }
+    // Kept shots keep their file names: the new isolated shots must not reuse "main" or "context-…".
+    for (const s of (savedStudy.shots ?? []).filter((x) => keptShot(x))) uniqueSlug(s.subject, shotSlugs);
+    shots.push(...await subsystemShots(instances, nestedInstances, savedStudy.bom ?? []));
   } else if (main && opts.only === "nested") {
     // Fix-up: re-read instances and one level of the tree (with linked sources of repeated subassemblies) only.
     mainAssembly = main.name;
@@ -650,17 +714,8 @@ try {
     shots.push(...await shoot("main", ["iso", "front", "right", "top"]));
     try { await ensureConnected(); ({ rows: bom, header: bomHeader, offered: bomColumnsOffered } = await readBom()); } catch (e) { note("bom", e); }
     if (opts.hiddenOffRobot || excluded.length) bom = markOffRobot(bom, instances, { useHidden: opts.hiddenOffRobot, excluded, nested: nestedInstances });
-    // Whole robot framed on the drivetrain while everything on the robot is still shown.
-    const chassis = pickChassisInstance(instances, bom);
-    if (chassis) {
-      try { await ensureConnected(); shots.push(...await shoot("robot", ["iso", "front", "right", "top"], { frame: () => zoomToInstance(chassis.name, { clear: true, out: 5 }) })); }
-      catch (e) { note("robot framing", e); }
-    } else note("robot framing", "no drivetrain-like instance; main-* shots only");
-    // With --hidden-off-robot, hidden instances never went on the robot: no isolated shots for them.
-    for (const inst of instances.filter((i) => !i.suppressed && !(opts.hiddenOffRobot && i.hidden)).slice(0, opts.maxElements)) {
-      try { await ensureConnected(); shots.push(...await isolatedShots(inst)); } catch (e) { note(`isolate ${inst.name}`, e); }
-    }
-    try { await ensureConnected(); await restoreVisibility(instances); } catch (e) { note("restore visibility", e); }
+    // Whole robot framed on the drivetrain while everything on the robot is still shown, then each subsystem alone.
+    shots.push(...await subsystemShots(instances, nestedInstances, bom));
     // Loose and generic-named parts: highlighted where they sit, close up and from the top.
     for (const t of contextTargets(instances, bom)) {
       try {
@@ -735,6 +790,8 @@ const raw = saved && opts.only === "nested"
   ? { ...saved, features: { ...saved.features, ...features }, errors: [...(saved.errors ?? []), ...errors] }
   : saved && opts.only === "robot"
   ? { ...saved, shots: [...(saved.shots ?? []).filter((x) => x.subject !== "robot"), ...shots], errors: [...(saved.errors ?? []), ...errors] }
+  : saved && opts.only === "shots"
+  ? { ...saved, instances, nestedInstances, shots: [...(saved.shots ?? []).filter((x) => keptShot(x)), ...shots], errors: [...(saved.errors ?? []), ...errors] }
   : saved ? { ...saved, instances, nestedInstances, bom, bomHeader, bomColumnsOffered, errors: [...(saved.errors ?? []), ...errors], bomReadAt: new Date().toISOString() } : studyRecord({ version: 3, url: opts.copyOf ?? opts.url, key: opts.key, tabs, mainAssembly, instances, bom, bomHeader,
   features, variables, shots, errors, studiedFrom: opts.copyOf ? opts.url : null, hiddenOffRobot: opts.hiddenOffRobot,
   bomColumnsOffered, linkedDocs, code, nestedInstances });

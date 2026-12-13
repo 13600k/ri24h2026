@@ -1,11 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
+import { wrapperOf, wrappedBom, parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
   parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
   parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
   featureListIncomplete } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
+
+test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (359 Main)", () => {
+  const nested = [{ parent: "Main <1>", name: "Drivebase Assembly <1>" }, { parent: "Main <1>", name: "Turret Assembly <1>" },
+    { parent: "Main <1>", name: "Old turret <1>", hidden: true }];
+  assert.deepEqual(wrapperOf([{ name: "Main <1>" }, { name: "Fuel <1>", suppressed: true }], nested),
+    { name: "Main <1>", children: [{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }] });
+  assert.equal(wrapperOf([{ name: "Main <1>" }, { name: "Intake <1>" }], nested), null, "two visible top-level instances");
+  assert.equal(wrapperOf([{ name: "Main <1>" }], nested.slice(0, 1)), null, "one child is not a wrapper");
+  const bom = [bomRow("1", { isAssembly: true, name: "Main" }), bomRow("1.1", { isAssembly: true, name: "Drivebase Assembly" }),
+    bomRow("1.1.1", { name: "SDS MK5n" }), bomRow("1.1.2", { name: "Bellypan" }), bomRow("1.2", { isAssembly: true, name: "Turret Assembly" }),
+    bomRow("1.2.1", { name: "Ring" })];
+  assert.equal(wrappedBom(bom), true);
+  assert.equal(wrappedBom(bom.slice(0, 4)), false);
+  assert.equal(pickChassisInstance([{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }], bom).name, "Drivebase Assembly <1>");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "359-2026", "--only", "shots"]).only, "shots");
+});
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
   assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),

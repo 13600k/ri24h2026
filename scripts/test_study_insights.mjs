@@ -17,6 +17,11 @@ test("withPieces multiplies quantities down the tree (a structured BOM counts pe
     row("1.2", { isAssembly: true, qty: 3, name: "Wheel set" }), row("1.2.1", { qty: 4, name: "Bolt" }), row("2", { qty: 5, name: "Plate" })]);
   assert.deepEqual(rows.map((r) => r.pieces), [2, 2, 6, 24, 5]);
   assert.deepEqual(withGroup(rows).map((r) => r.group), ["MAXSwerve", "MAXSwerve", "MAXSwerve", "MAXSwerve", "Plate"]);
+  // 359 (2026) wraps the robot in one assembly, "Main": its subassemblies are the groups.
+  const wrapped = withGroup([row("1", { isAssembly: true, name: "Main" }), row("1.1", { isAssembly: true, name: "Drivebase Assembly" }),
+    row("1.1.1", { name: "Kraken X60" }), row("1.2", { isAssembly: true, name: "Turret Assembly" }), row("1.2.1", { name: "Ring" }),
+    row("1.3", { name: "Loose plate" })]);
+  assert.deepEqual(wrapped.map((r) => r.group), ["Main", "Drivebase Assembly", "Drivebase Assembly", "Turret Assembly", "Turret Assembly", "Main"]);
 });
 
 test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () => {
