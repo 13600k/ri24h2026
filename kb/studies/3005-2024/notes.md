@@ -55,7 +55,7 @@ Top-level instances: 1 Drivetrain, 2 Intake, 3 Launcher, 4 Pivot, 5 Diverter, 7 
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. 3005 gives every part it makes a code: subsystem digit, letter, two digits ("3A11: Side Crossbar"; assemblies "2-06: ..."). Vendor parts keep their vendor numbers, often in the Name (REV-21-xxxx, McMaster numbers). That makes the split unusually clean.
 
-- **Bought (COTS): 315 part rows, 1,385 pieces.** By origin:
+- **Bought (COTS): 314 part rows, 1,384 pieces.** By origin:
   - vendor part numbers, 785: REV motion and electronics, GT2 belts and pulleys, the MAXSwerve modules;
   - Onshape Standard Content fasteners, 371;
   - McMaster, 73: inserts, rod ends, set screws;
@@ -63,7 +63,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
   - other, 134: ArduCam UC-844 cameras, a TP-Link LS1005G switch, a NucBox PC, a Limelight 2.
 
   The REV models carry REV's materials (hardened alloy steel hardware, aluminium, ABS housings). **Fasteners are modelled in full**: 523 screws, 252 rivets, 110 nuts, 77 standoffs and spacers, 11 washers. That is 54% of all part pieces, the most of the three studied robots.
-- **Made by the team: 269 part rows, 433 pieces.** 108 rows carry a code, and 12 are left as "Part N".
+- **Made by the team: 270 part rows, 434 pieces.** (The "OMAP Radio Mount (2337)", team 2337's public printed design, counts as made since 2026-12-12.) 108 rows carry a code, and 12 are left as "Part N".
   - **By process (guessed from material, name and stock):**
     - printed, 183;
     - router-cut plate, 123;
@@ -87,7 +87,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - parts with no material are mostly "Default" or blue.
 
     So colour tells a print from metal at a glance in their CAD.
-- **Team parts with no material: 48 rows.** These are mostly electronics mounts and placeholders (1G04, 1D99, the "Reggy" regulator mount, the NUC mount, LED strips) and leftover "Part N" bodies.
+- **Team parts with no material: 49 rows.** These are mostly electronics mounts and placeholders (1G04, 1D99, the "Reggy" regulator mount, the NUC mount, LED strips) and leftover "Part N" bodies.
 - **Mass (BOM):** 105.7 lb counted, 47.9 kg: drivetrain 14.5 kg, launcher 9.0, pivot 6.9, climber 5.3, intake 5.2, bumpers 4.7, diverter 2.3. Without the battery (modelled at 15 lb) and the bumpers (10.4 lb), that is about 80 lb. 86 rows have no mass, so the real robot is heavier.
 - **Lesson:** 3005 assigns a material to essentially every machined, bent and printed part, and its CAD colour follows the material. Their thin-wall structure is polypropylene, not aluminium.
 
@@ -137,7 +137,7 @@ The sweep's caveats list (study.json `caveats`), answered:
 - **Part Studios named as old (noted):** "OLD - 4D: Camera Mount" and "OLD - 4G: LL Mount" in 4: Pivot.
 - **Feature list incomplete (noted):** the climber document's LIMELIGHT3GCAD_STEP studio, a Limelight 3G imported as STEP whose 35 bodies repeat names. Its parts are not in the robot's BOM; the climber's BOM carries 2 ArduCams and a 7A30 Limelight 3G Mount.
 - **Custom feature not tied (noted):** `myFeature [edbfe26]` in 4B Pivot Drive, one use; probably a gear or pulley generator (see Feature scripts). No API call was spent on a single use.
-- **Materials (noted):** 48 team rows have none. The spelling drift and the "RSL" Material cell are above.
+- **Materials (noted):** 49 team rows have none. The spelling drift and the "RSL" Material cell are above.
 - **Nested instances (noted):** one level under each subassembly (97 instances), nothing is hidden. The suppressed ones are:
   - in 2: Intake, a 2F01 plate, two screws and a "Part 3";
   - in 9: Bumpers, whole copies of DRIVETRAIN and PIVOT STRUCTURE and the frame plates 1A01 and 1A08. These are reference geometry for designing the bumpers in context, kept suppressed so they stay out of the BOM. That is a habit worth copying.

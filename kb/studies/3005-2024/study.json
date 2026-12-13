@@ -6032,10 +6032,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(0, 0, 255)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "4: Pivot",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "3.45",
@@ -11107,12 +11107,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 315,
-    "qty": 1385
+    "rows": 314,
+    "qty": 1384
    },
    "team": {
-    "rows": 269,
-    "qty": 433
+    "rows": 270,
+    "qty": 434
    },
    "unknown": {
     "rows": 0,
@@ -11123,7 +11123,7 @@
    "cots": {
     "Aluminum - 6061": 78,
     "N/A": 20,
-    "(none)": 169,
+    "(none)": 168,
     "Aluminum": 204,
     "Hardened Alloy Steel": 398,
     "Steel": 49,
@@ -11146,7 +11146,7 @@
     "Steel Grade 2": 1
    },
    "team": {
-    "(none)": 56,
+    "(none)": 57,
     "Aluminum - 6061": 57,
     "6061-T6": 11,
     "PLA": 171,
@@ -11171,7 +11171,7 @@
   "families": {
    "cots": {
     "6061 aluminium": 78,
-    "(none)": 189,
+    "(none)": 188,
     "aluminium (alloy not given)": 204,
     "steel": 457,
     "7075 aluminium": 103,
@@ -11185,7 +11185,7 @@
     "Viton": 10
    },
    "team": {
-    "(none)": 59,
+    "(none)": 60,
     "6061 aluminium": 68,
     "PLA": 172,
     "aluminium (alloy not given)": 2,
@@ -11203,7 +11203,7 @@
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 48,
+  "teamPartsWithoutMaterial": 49,
   "offRobotRows": 0,
   "materialSpellings": {
    "6061 aluminium": [
@@ -11223,7 +11223,7 @@
    "RSL"
   ],
   "processes": {
-   "unknown": 69,
+   "unknown": 70,
    "router-cut plate": 123,
    "printed": 183,
    "bent sheet": 38,
@@ -11235,7 +11235,7 @@
    "vendor-number": 785,
    "onshape-standard": 371,
    "mcmaster": 73,
-   "other": 134,
+   "other": 133,
    "generated": 22
   }
  },
@@ -27712,7 +27712,7 @@
   ],
   "coverage": 0.37,
   "generic": 12,
-  "teamRows": 291
+  "teamRows": 292
  },
  "mass": {
   "totalKg": 47.94,
@@ -27768,7 +27768,7 @@
  "appearance": {
   "(no material)": {
    "translucent magenta": 1,
-   "blue": 19,
+   "blue": 20,
    "Default": 20,
    "red": 4,
    "black": 2,
@@ -27881,7 +27881,7 @@
   {
    "kind": "team parts without material",
    "where": "BOM",
-   "detail": "48 team part rows have no material",
+   "detail": "49 team part rows have no material",
    "ask": null
   },
   {

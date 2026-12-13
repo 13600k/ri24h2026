@@ -1805,11 +1805,11 @@
    "material": "Aluminum - 6061",
    "mass": "0.153 lb",
    "appearance": "rgb(204, 204, 204)",
-   "source": "cots",
+   "source": "team",
    "pieces": 4,
    "group": "GAv3",
    "family": "6061 aluminium",
-   "origin": "other"
+   "process": "router-cut plate"
   },
   {
    "item": "2.1.20",
@@ -2940,11 +2940,14 @@
    "material": "Aluminum - 6061",
    "mass": "0.511 lb",
    "appearance": "rgb(179, 179, 179)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "!V5.0 Assembly Main",
    "family": "6061 aluminium",
-   "origin": "other"
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.18",
@@ -2958,10 +2961,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "!V5.0 Assembly Main",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "3.19",
@@ -3941,10 +3944,13 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "!V5.0 Assembly Main",
-   "origin": "other"
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.59",
@@ -3958,10 +3964,13 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "!V5.0 Assembly Main",
-   "origin": "other"
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.60",
@@ -3975,10 +3984,13 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(77, 77, 77)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "!V5.0 Assembly Main",
-   "origin": "other"
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
   },
   {
    "item": "3.61",
@@ -4648,7 +4660,7 @@
    "material": "N/A",
    "mass": "No value",
    "appearance": "N/A",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain"
   },
@@ -4682,11 +4694,11 @@
    "material": "Polycarbonate",
    "mass": "0.126 lb",
    "appearance": "rgba(196, 226, 243, 0.48)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
    "family": "polycarbonate",
-   "origin": "other"
+   "process": "router-cut plate"
   },
   {
    "item": "4.10.3",
@@ -4700,11 +4712,11 @@
    "material": "Polycarbonate",
    "mass": "0.083 lb",
    "appearance": "rgba(196, 226, 243, 0.48)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
    "family": "polycarbonate",
-   "origin": "other"
+   "process": "router-cut plate"
   },
   {
    "item": "4.10.4",
@@ -4770,10 +4782,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(50, 45, 45)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "4.10.6",
@@ -4787,10 +4799,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(230, 230, 230)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "4.10.7",
@@ -4804,10 +4816,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(230, 230, 230)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "4.10.8",
@@ -4821,10 +4833,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(230, 230, 230)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "4.11",
@@ -8217,10 +8229,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(157, 207, 237)",
-   "source": "cots",
+   "source": "team",
    "pieces": 2,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "4.27",
@@ -8651,10 +8663,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(230, 230, 230)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Drivetrain",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "5",
@@ -8890,10 +8902,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "rgb(165, 165, 165)",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Upright Assembly",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "5.13",
@@ -8940,10 +8952,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "Default",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Upright Assembly",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "5.13.3",
@@ -8957,10 +8969,10 @@
    "material": "",
    "mass": "No value",
    "appearance": "Default",
-   "source": "cots",
+   "source": "team",
    "pieces": 1,
    "group": "Upright Assembly",
-   "origin": "other"
+   "process": "unknown"
   },
   {
    "item": "5.14",
@@ -9350,18 +9362,18 @@
   "materialColumn": true,
   "countedAs": "pieces",
   "assemblies": {
-   "cots": 10,
-   "team": 18,
+   "cots": 9,
+   "team": 19,
    "unknown": 0
   },
   "parts": {
    "cots": {
-    "rows": 173,
-    "qty": 477
+    "rows": 156,
+    "qty": 456
    },
    "team": {
-    "rows": 144,
-    "qty": 271
+    "rows": 161,
+    "qty": 292
    },
    "unknown": {
     "rows": 0,
@@ -9372,11 +9384,11 @@
    "cots": {
     "Alloy Steel": 139,
     "Aluminum - 7075": 50,
-    "Aluminum - 6061": 57,
+    "Aluminum - 6061": 52,
     "Viton Rubber": 15,
-    "(none)": 94,
+    "(none)": 80,
     "Carbon Steel": 26,
-    "Polycarbonate": 20,
+    "Polycarbonate": 18,
     "Steel": 13,
     "Aluminum - 5052": 44,
     "ABS": 2,
@@ -9387,9 +9399,9 @@
     "Aluminum": 2
    },
    "team": {
-    "Aluminum - 6061": 159,
-    "(none)": 61,
-    "Polycarbonate": 18,
+    "Aluminum - 6061": 164,
+    "(none)": 75,
+    "Polycarbonate": 20,
     "300 Series Stainless Steel": 1,
     "400 Series Stainless Steel": 11,
     "PLA": 7,
@@ -9403,10 +9415,10 @@
    "cots": {
     "steel": 178,
     "7075 aluminium": 51,
-    "6061 aluminium": 57,
+    "6061 aluminium": 52,
     "Viton": 15,
-    "(none)": 94,
-    "polycarbonate": 20,
+    "(none)": 80,
+    "polycarbonate": 18,
     "5052 aluminium": 44,
     "ABS": 2,
     "magnet": 1,
@@ -9415,9 +9427,9 @@
     "aluminium (alloy not given)": 2
    },
    "team": {
-    "6061 aluminium": 159,
-    "(none)": 62,
-    "polycarbonate": 18,
+    "6061 aluminium": 164,
+    "(none)": 76,
+    "polycarbonate": 20,
     "stainless steel (300 series)": 1,
     "stainless steel (400 series)": 11,
     "PLA": 7,
@@ -9426,13 +9438,13 @@
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 47,
+  "teamPartsWithoutMaterial": 60,
   "offRobotRows": 0,
   "materialSpellings": {},
   "nonMaterials": [],
   "processes": {
-   "router-cut plate": 173,
-   "unknown": 53,
+   "router-cut plate": 183,
+   "unknown": 64,
    "machined": 14,
    "printed": 15,
    "cut tube": 5,
@@ -9441,7 +9453,7 @@
   "origins": {
    "vendor-number": 349,
    "generated": 15,
-   "other": 93,
+   "other": 72,
    "mcmaster": 20
   },
   "ecadRows": 173
@@ -10188,7 +10200,7 @@
   "patterns": [
    {
     "pattern": "generic (Part 3, Part Studio 2)",
-    "count": 59,
+    "count": 65,
     "examples": [
      "Part 22",
      "Part 1",
@@ -10199,8 +10211,8 @@
    }
   ],
   "coverage": 0,
-  "generic": 59,
-  "teamRows": 162
+  "generic": 65,
+  "teamRows": 180
  },
  "mass": {
   "totalKg": 68.36,
@@ -10254,26 +10266,27 @@
  },
  "appearance": {
   "6061 aluminium": {
-   "light grey": 90,
+   "light grey": 95,
    "Default": 58,
    "dark grey": 1,
    "grey": 10
   },
   "(no material)": {
-   "light grey": 16,
-   "grey": 14,
+   "light grey": 20,
+   "grey": 15,
    "translucent light grey": 1,
    "black": 7,
-   "Default": 12,
-   "dark grey": 10,
+   "Default": 14,
+   "dark grey": 15,
    "N/A": 1,
+   "light blue": 2,
    "red": 1
   },
   "polycarbonate": {
    "translucent light grey": 15,
    "grey": 1,
    "Default": 1,
-   "translucent light blue": 1
+   "translucent light blue": 3
   },
   "stainless steel (300 series)": {
    "grey": 1
@@ -10342,7 +10355,7 @@
   {
    "kind": "team parts without material",
    "where": "BOM",
-   "detail": "47 team part rows have no material",
+   "detail": "60 team part rows have no material",
    "ask": null
   },
   {

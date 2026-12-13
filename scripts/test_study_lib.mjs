@@ -71,7 +71,11 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { description: "3/16\" Blind Rivet (.126\" - .250\" Grip Length, Aluminum)" },
     { name: "s18v20x-step-up-step-down-voltage-regulator" }, { name: "d42v55fx-step-down-voltage-regulator" },
     { name: "REV-21-2062" }, { name: "92395A515" }, { name: "6926K51_Compression Lug" }, { name: "ArduCam UC-844" },
-    { name: "TP-Link LS1005G" }, { name: "NucBox PC" }]) {
+    { name: "TP-Link LS1005G" }, { name: "NucBox PC" },
+    // 1987 (2026): WCP Swerve X2 modules, simplified; a bought spring, a network switch and a constant-force spring.
+    { name: "Simplified Swerve X2", partNumber: "N/A", material: "X2 Module" }, { name: "X2I + CANnect" }, { name: "10.6lb spring" },
+    { name: "Brainboxes SW-005 Network Switch", partNumber: "SW-005" },
+    { name: "Constant Force Spring (50\" Travel, 16.5 lbs)", partNumber: "ELEV-SPRING-002" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -79,7 +83,10 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "3A35: Pivot Sprocket" }, { name: "2-06: Short Shaft Pulley Roller" }, { name: "1-2: PDH assembly" },
     { description: "3D Printed Pulley" },
     { name: "36t Custom HTD 5mm Pulley (1.688\" Wide, 1/2\" Hex Bore w/ WCP Insert )" }, { name: "Tube 1\"x1\"x23\"" },
-    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" }]) {
+    { partNumber: "N/A", description: "Custom Spacer" }, { partNumber: "SHT1100-003", name: "Hood side plate" },
+    // A team's mount for a bought part carries the part's name (1987: "Limelight Plate"; "toob bearing plate").
+    { name: "Limelight Plate" }, { name: "toob bearing plate" }, { name: "Battery Bracket" }, { name: "Spring Holder" },
+    { name: "spring guide" }, { name: "Pigeon Mount" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");

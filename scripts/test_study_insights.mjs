@@ -27,6 +27,11 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   // 316 (2026) set a bumper backing to Onshape's "Aluminum - 2024": an alloy, not a spelling of plain aluminium.
   assert.equal(fam("Aluminum - 2024"), "2024 aluminium");
   assert.equal(fam("Aluminum - 6063"), "6063 aluminium");
+  // 1987 (2026): drivetrain tube set to Onshape's "Aluminum - 1060", bumper boards to "Walnut, Black".
+  assert.equal(fam("Aluminum - 1060"), "1060 aluminium");
+  assert.equal(fam("Walnut, Black"), "wood");
+  assert.equal(fam("Pine"), "wood");
+  assert.equal(fam("1018 Steel"), "steel");
   assert.equal(fam("3D Printed PLA"), "PLA");
   assert.equal(fam("3D Printed PETG"), "PETG");
   assert.equal(fam("3D Printed"), "printed (plastic not given)");
@@ -67,6 +72,7 @@ test("processOf guesses how a team part is made", () => {
   assert.equal(p("7A04: Hook side plate", "Aluminum - 5052"), "bent sheet");
   assert.equal(p('Tube 1"x1"x23"', "Aluminum - 6061"), "cut tube");
   assert.equal(p("Custom hex shaft", "Aluminum - 7075"), "turned");
+  assert.equal(p('3/8" ThunderHex (1.875 in)', "7075 Aluminum"), "turned", "1987 cuts its hex stock to length");
   assert.equal(p("Intake inner plates", "Aluminum - 6061"), "router-cut plate");
   assert.equal(p("Roller floor plate", "Polycarbonate"), "router-cut plate");
   assert.equal(p("Bumper backing", "Birch"), "soft goods");
@@ -117,6 +123,9 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   assert.equal(n.patterns[1].count, 2);
   assert.equal(n.generic, 1);
   assert.equal(n.coverage, 0.71);
+  // 1987 (2026) numbers parts in the Part number column ("PRT-077"): the examples show the codes, not the names.
+  const pn = numberingScheme([{ name: "arm plate", partNumber: "PRT-077", source: "team" }, { name: "Hopper", partNumber: "ASM-070", source: "team" }]);
+  assert.deepEqual(pn.patterns[0].examples, ["PRT-077 (arm plate)", "ASM-070 (Hopper)"]);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -237,6 +246,16 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     assert.ok(kinds.includes(k), `missing ${k} in ${JSON.stringify(kinds)}`);
   }
   assert.match(caveats(study).find((c) => c.where === "Part 3 <2>").detail, /a part placed straight/);
+  // 1987 (2026): four "Simplified Swerve X2" bodies stand in for the modules, so their 8 motors are not in the BOM.
+  const simple = deriveStudy({ instances: [{ name: "Drive Train Assembly <1>" }],
+    bom: [row("1", { isAssembly: true, name: "Drive Train Assembly", source: "team" }),
+      row("1.1", { name: "Simplified Swerve X2", qty: 4, material: "X2 Module" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const sc = caveats(simple).find((c) => c.kind === "simplified COTS model");
+  assert.equal(sc?.where, "Simplified Swerve X2");
+  assert.match(sc.detail, /4 pieces/);
+  simple.bom.push(row("1.2", { name: "Simplified MPM" }));
+  assert.deepEqual(caveats(simple).filter((c) => c.kind === "simplified COTS model").map((c) => c.where), ["Simplified Swerve X2"]);
   // 316 (2026): its shooter is a subassembly left as "Assembly 1", not a loose part.
   const sub = deriveStudy({ instances: [{ name: "Assembly 1 <1>" }],
     bom: [row("1", { isAssembly: true, name: "Assembly 1", source: "team" }), row("1.1", { name: "Plate", source: "team", material: "6061" })],
@@ -322,6 +341,12 @@ test("sameMotorSets finds two versions of a mechanism by their motors (469 shoot
     row("2", { isAssembly: true, name: b }), row("2.1", { name: "Kraken X60 Brushless Motor", qty: 2 })];
   assert.equal(sameMotorSets(two("INT0000", "INT_1000")).length, 1, "two motors and a shared code");
   assert.equal(sameMotorSets(two("Intake v3", "GAv3")).length, 0, "two motors by chance (4946)");
+  // 1987 (2026): the drivetrain (its rotor hopper) and the intake hold 3 Kraken X60 each: different mechanisms by name.
+  const three = (a, b) => [row("1", { isAssembly: true, name: a }), row("1.1", { name: "Kraken X60 Brushless Motor", qty: 3 }),
+    row("2", { isAssembly: true, name: b }), row("2.1", { name: "Kraken X60 Brushless Motor", qty: 3 })];
+  assert.equal(sameMotorSets(three("Drive Train Assembly", "V5 intake")).length, 0, "named for different mechanisms");
+  assert.equal(sameMotorSets(three("V3 shooter", "Shooter MK2")).length, 1, "both shooters");
+  assert.equal(sameMotorSets(three("SHT1000", "V5 intake")).length, 1, "a code alone says nothing about the mechanism");
 });
 
 test("featureUsage names an uncatalogued Feature Studio by its commonest descriptive name (3005 Surface Text)", () => {

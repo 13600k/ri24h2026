@@ -60,21 +60,23 @@ Top-level layout (`main-top`, `main-front`, `main-right`):
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. All six subassemblies come from other documents (`linked`).
 
-- **Bought (COTS): 173 part rows, 477 pieces.** By origin:
+- **Bought (COTS): 156 part rows, 456 pieces.** By origin:
   - vendor part numbers, 349: SDS MK5n modules, Kraken X60/X44, FR8ZZ-HexHD bearings, WCP rounded-hex shafts, REV/WCP gears and HTD pulleys, AndyMark Stealth and compliant wheels, sushi rollers, CTRE electronics (Pigeon 2.0, CANivore), the PDP 2.0 and breakers;
   - McMaster, 20;
   - FeatureScript-generated belts, 15;
-  - other, 93: Limelights, the battery, rivets and hardware without vendor numbers.
+  - other, 72: Limelights, the battery, rivets and hardware without vendor numbers.
 
   The COTS models carry their vendors' materials (alloy steel hardware, 6061/7075/5052 aluminium, Viton belts). **Fasteners:** 84 screws, 42 blind rivets, 33 standoffs and spacers, 12 nuts. That is 23% of part pieces, the least of the three studied robots: the riveted GAv3 gearbox is the exception.
-- **Made by the team: 144 part rows, 271 pieces**, leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
+- **Made by the team: 161 part rows, 292 pieces**, leaving out a KiCad-exported circuit board in the drivetrain. Its 173 rows are silkscreen, soldermask, pad and footprint bodies (`new_MPM_*`): one team-designed board, whose WAGO 2606/2601 connectors are COTS.
   - **By process:**
-    - router-cut plate, 173;
+    - router-cut plate, 183;
     - printed, 15;
     - machined, 14;
     - soft goods, 11;
     - cut tube, 5;
-    - unknown, 53.
+    - unknown, 64.
+
+    Since 2026-12-12 a team mount named after the bought part it holds counts as made: "Limelight mount", "Battery Bracket", "Radio Shield", the bearing mounts, pulley mounts and turret plate spacers. Those 17 rows had been counted as bought.
   - **By material family:**
     - **6061 aluminium, 159:** intake inner/outer/motor plates, gearbox main/helper/drive plates, shooter side plates, hood plates, the turret's inner and outer races and internal 120T rack, upright brackets and tubes, the bellypan (6.4 lb) and the top pan (5.5 lb).
     - **Polycarbonate, 18:** intake side panels, the feeder's "Ring Floor" and "Ring Ceiling", the 9 lb D-shaped "Hopper Walls" on the bumpers, and the top poly of the upright.
@@ -83,8 +85,8 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - **Wood (Balsa), 11:** the bumper backing, modelled as Balsa in place of plywood.
   - **Spelling:** one name per material (no drift).
   - **Appearance:** 6061 keeps Onshape's light grey or Default; polycarbonate is translucent; PLA prints are dark grey. Colour doesn't carry meaning here.
-- **Team parts with no material: 47 rows (62 pieces):** the feeder's curved shrouds and ramps (thin rolled sheet with rivet lines; *estimate*: polycarbonate or aluminium sheet), the turret's 300T spine gears and lower/upper sleeves, the intake "Drop Hard Stop", "Intake bumper v2" and the drivetrain "Inner Wall" pieces.
-- **Naming:** no part-number scheme. Parts are named descriptively ("Intake outer plates") or left as "Part N" (59 of 162 team rows), and vendor numbers sit in the Part number column.
+- **Team parts with no material: 60 rows (75 pieces).** 13 of them are the reclassified mounts and their parts. The rest are the feeder's curved shrouds and ramps (thin rolled sheet with rivet lines; *estimate*: polycarbonate or aluminium sheet), the turret's 300T spine gears and lower/upper sleeves, the intake "Drop Hard Stop", "Intake bumper v2" and the drivetrain "Inner Wall" pieces.
+- **Naming:** no part-number scheme. Parts are named descriptively ("Intake outer plates") or left as "Part N" (65 of 180 team rows, assemblies included), and vendor numbers sit in the Part number column.
 - **Mass (BOM):** 150.7 lb in all, made up of:
   - the battery, 12.9 lb;
   - the Bumpers group, 21.6 lb, which also holds the 9 lb hopper walls and a 5.3 lb 6061 "Part 9";
@@ -106,7 +108,7 @@ The sweep's caveats list (study.json `caveats`), answered:
 - **Circuit board fragments (resolved):** the drivetrain's `new_MPM` board, 173 layer bodies, is counted as one board, not as parts.
 - **Cameras (noted):** 2 Limelight 4s in the drivetrain (one mirrored), with their field-of-view frustums modelled.
 - **Heavy team part (noted):** "Hopper Walls", 9 lb of polycarbonate: the large D-shaped wall around the hopper (`robot-iso`), on the bumpers. Plausible for its size.
-- **Team parts without material (noted):** 47 rows, listed above.
+- **Team parts without material (noted):** 60 rows, listed above.
 - **Linked documents not readable (open):** four documents: Intake v3, GAv3, !V5.0 Assembly Main, and the drivetrain document, which also holds Upright Assembly and Bumpers.
 - **Nested instances (noted):** three suppressed inside subassemblies: GAv3 › "Bearing mount Slip ring", Upright Assembly › a second 14" bearing, and Bumpers › "Sheet Walls". Suppressed instances stay out of the BOM.
 

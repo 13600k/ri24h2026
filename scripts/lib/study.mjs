@@ -99,7 +99,12 @@ const COTS_RE = new RegExp([
   "\\bpd[hp]\\b", "power distribution", "breaker", "\\bradio\\b", "battery", "cancoder", "canivore", "pigeon",
   "limelight", "candle", "encoder", "magnet", "talon", "spark (max|flex)", "\\bmpm\\b", "joint block", "tube plug",
   "brushless motor", "servo", "limit switch", "beam break", "solenoid", "\\bsds\\b", "\\bwcp\\b", "thrifty",
-  "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}"].join("|"), "i");
+  "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}",
+  // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
+  "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
+  "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
+// A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
+const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
 // A team's part code before a colon: 3005-2024 numbers every part and assembly this way.
 const TEAM_CODE_RE = /^[0-9A-Z]{1,5}([-_][0-9A-Z]{1,5})?:\s/;
 // A vendor STEP import keeps its file-style name: lowercase words joined by hyphens (s18v20x-step-up-step-down-...).
@@ -114,7 +119,8 @@ export function classifySource(row) {
   // whatever COTS words follow.
   if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim())) return "team";
   const name = (row.name ?? "").trim();
-  if (SKU_RE.test(pn) || SKU_RE.test(name) || COTS_RE.test(words) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";
   return [row.description, row.name].some((t) => (t ?? "").trim()) || (pn && !/^(n\/?a|-+)$/i.test(pn)) ? "team" : "unknown";
 }
 

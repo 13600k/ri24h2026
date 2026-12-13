@@ -40,7 +40,7 @@ const FAMILIES = [
   [/(300 series|30[0-9]\b).*stainless|stainless.*\b30[0-9]\b/i, "stainless steel (300 series)"],
   [/(400 series|4[0-9]{2}\b).*stainless|stainless.*\b4[0-9]{2}\b/i, "stainless steel (400 series)"],
   [/stainless/i, "stainless steel"], [/steel/i, "steel"], [/brass/i, "brass"], [/bronze/i, "bronze"],
-  [/neoprene/i, "neoprene"], [/viton/i, "Viton"], [/silicone/i, "silicone"], [/urethane/i, "urethane"], [/rubber/i, "rubber"], [/balsa|birch|plywood|\bwood\b|maple|oak/i, "wood"],
+  [/neoprene/i, "neoprene"], [/viton/i, "Viton"], [/silicone/i, "silicone"], [/urethane/i, "urethane"], [/rubber/i, "rubber"], [/balsa|birch|plywood|\bwood\b|maple|\boak\b|walnut|\bpine\b|poplar|cherry|mahogany|spruce|cedar|beech|\bmdf\b|hardboard/i, "wood"],
   [/foam|\bxpe\b/i, "foam"], [/neodymium|magnet/i, "magnet"], [/\baluminum|\baluminium/i, "aluminium (alloy not given)"],
 ];
 
@@ -49,7 +49,12 @@ const FAMILIES = [
 export function materialFamily(raw) {
   const t = String(raw ?? "").trim();
   if (!t || /^(n\/?a|none|-+\s*none\s*-+)$/i.test(t)) return null;
-  for (const [re, family, printed] of FAMILIES) if (re.test(t)) return { family, printed: Boolean(printed) };
+  for (const [re, family, printed] of FAMILIES) {
+    if (!re.test(t)) continue;
+    // Any numbered alloy is its own family (1987's "Aluminum - 1060", 316's "Aluminum - 2024"), not "alloy not given".
+    const alloy = family === "aluminium (alloy not given)" && /\b([1-7]\d{3})\b/.exec(t);
+    return { family: alloy ? `${alloy[1]} aluminium` : family, printed: Boolean(printed) };
+  }
   return { family: "not a material", printed: false };
 }
 
@@ -93,7 +98,7 @@ export function processOf(row, family = materialFamily(row.material), stock = st
   if (family?.printed || /3d[- ]?print|\bprinted\b/i.test(t)) return "printed";
   const f = family?.family ?? "";
   if (stock?.kind?.includes("tube")) return "cut tube";
-  if (/\b(shaft|axle|spacer|standoff|hub|bushing|pin|insert|collar|sleeve)\b/i.test(t) && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) {
+  if (/\b(shaft|axle|spacer|standoff|hub|bushing|pin|insert|collar|sleeve|hex)\b|thunderhex/i.test(t) && /alumin|steel|brass|bronze|acetal|nylon/.test(f)) {
     return "turned";
   }
   if (f === "5052 aluminium") return "bent sheet";
@@ -191,6 +196,19 @@ export function electricsInventory(rows) {
   return out;
 }
 
+const MECHANISM_WORDS = [["drive", /\bdrive\s*(train|base)?\b|\bdrivetrain\b|\bchassis\b|\bswerve\b/i], ["intake", /\bintake\b/i],
+  ["shooter", /\bshooter\b|\blauncher\b|\bflywheel\b/i], ["hopper", /\bhopper\b|\bspindexer\b|\bindexer\b|\bfeeder\b/i],
+  ["climber", /\bclimb(er)?\b|\bhang(er)?\b/i], ["turret", /\bturret\b/i], ["elevator", /\belevator\b|\blift\b/i],
+  ["arm", /\barm\b|\bpivot\b|\bwrist\b/i]];
+/** The mechanism a subassembly path names, from its deepest named level ("SHT0000 › SHT1000 Shooter" -> "shooter"). */
+function mechanismWord(path) {
+  for (const level of String(path).split(" › ").reverse()) {
+    const hit = MECHANISM_WORDS.find(([, re]) => re.test(level));
+    if (hit) return hit[0];
+  }
+  return null;
+}
+
 /** Subassemblies in different top-level groups with the same motors (two or more, by model): likely two versions of
  *  one mechanism shown together (469: SHT0000 › SHT1000 Shooter and the top-level SHT1100, 5 Kraken X44 each; INT0000
  *  and INT_1000, 2 Kraken X60 each). Each group offers its shallowest assembly per motor set. Returns
@@ -244,6 +262,10 @@ export function sameMotorSets(rows) {
       const stem = (n) => /^[A-Za-z]{2,}/.exec(String(n ?? ""))?.[0].toUpperCase() ?? null;
       const motors = Number(ki.split("|")[1].split(", ").reduce((t, x) => t + parseInt(x, 10), 0));
       if (motors < 3 && (!stem(na) || stem(na) !== stem(nb))) continue;
+      // Names that say which mechanism each is, and differ, are two mechanisms (1987: "Drive Train Assembly", whose
+      // rotor hopper holds 3 Kraken X60, and "V5 intake", 3 more).
+      const [wa, wb] = [mechanismWord(path(ii)), mechanismWord(path(ij))];
+      if (wa && wb && wa !== wb) continue;
       out.push({ motors: ki.split("|")[1], a: path(ii), b: path(ij) });
     }
   }
@@ -266,7 +288,9 @@ export function numberingScheme(rows) {
     const i = CODE_PATTERNS.findIndex(([, re]) => re.test(name) || re.test((r.name ?? "").trim()));
     if (i < 0) continue;
     out[i].count += 1;
-    if (out[i].examples.length < 5 && !out[i].examples.includes(r.name)) out[i].examples.push(r.name);
+    // A code from the Part number column is shown with its part's name (1987: "PRT-077 (arm plate)").
+    const example = name !== (r.name ?? "").trim() && r.name ? `${name} (${r.name})` : r.name;
+    if (out[i].examples.length < 5 && !out[i].examples.includes(example)) out[i].examples.push(example);
   }
   const coded = out[0].count + out[1].count;
   return { patterns: out.filter((p) => p.count), coverage: team.length ? +(coded / team.length).toFixed(2) : 0,
@@ -659,6 +683,18 @@ export function caveats(study) {
   }
   for (const i of onRobot.filter((x) => (x.badges ?? []).some((b) => /degrees of freedom/i.test(b)))) {
     add("floating instance", i.name, "has degrees of freedom (not fixed)");
+  }
+  // A "Simplified …" stand-in for a COTS assembly (1987: "Simplified Swerve X2") is one body: the motors and parts
+  // inside the real thing are not in the BOM, so motor counts and mass come out low.
+  const simplified = new Map();
+  // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
+  const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? ""))) {
+    simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
+  }
+  for (const [name, n] of simplified) {
+    add("simplified COTS model", name, `${n} pieces modelled as single bodies: motors and parts inside them are not in the BOM, so motor counts are low`,
+      null);
   }
   const suppressed = inst.filter((x) => x.suppressed).map((x) => x.name);
   if (suppressed.length) add("suppressed instances", suppressed.join(", "), "suppressed, so left out of the BOM");
