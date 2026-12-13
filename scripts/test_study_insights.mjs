@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   withPieces, withGroup, materialFamily, stockOf, processOf, cotsOrigin, hardwareSummary, numberingScheme,
-  duplicateAssemblies, ecadBoards, parseMass, featureMapCandidates, featureMapRequest, colorName, electricsInventory, sameMotorSets, massSummary, appearanceSummary, featureUsage, matchPartsToFeatures, caveats, deriveStudy,
+  duplicateAssemblies, ecadBoards, parseMass, featureMapCandidates, featureMapRequest, colorName, electricsInventory, sameMotorSets, massSummary, appearanceSummary, featureUsage, matchPartsToFeatures, caveats, deriveStudy, deriveSources,
 } from "./lib/study_insights.mjs";
 
 const row = (item, extra = {}) => {
@@ -451,4 +451,29 @@ test("massSummary finds bumpers nested inside the drivetrain (469's BMP0000)", (
   assert.equal(m.bumpersLb, 5.26);
   assert.equal(m.batteryLb, 12.89);
   assert.equal(m.robotLb, 3);
+});
+
+test("featureUsage traces Derived features to their source document and counts extrude end bounds (3005 block CAD)", () => {
+  const block = "ae9f878df96e104c784e1b6d", v = "1".repeat(24), e = "2".repeat(24), m = "3".repeat(24);
+  const code = [
+    `features.F1 = function(id)\n{ annotation { "Feature Name" : "Derived 1" }\n importDerived(context, id + "F1", { "buildFunction" : d${block}::v${v}::e${e}::m${m}::build, "parts" : qUnion([]) }); };`,
+    'features.F2 = function(id)\n{ annotation { "Feature Name" : "Extrude 1" }\n extrude(context, id + "F2", { "endBound" : BoundingType.UP_TO_FACE }); };',
+    'features.F3 = function(id)\n{ annotation { "Feature Name" : "Extrude 2" }\n extrude(context, id + "F3", { "endBound" : BoundingType.BLIND }); };',
+    'features.F4 = function(id)\n{ annotation { "Feature Name" : "Extrude 3" }\n extrude(context, id + "F4", { "endBound" : BoundingType.UP_TO_FACE }); };',
+  ].join("\n");
+  const u = featureUsage(code);
+  assert.deepEqual(u.features[0].derivedFrom, { did: block, vid: v, eid: e });
+  assert.equal(u.features[0].library, null);  // a built-in, not a custom feature
+  assert.deepEqual(u.extrudeBounds, { UP_TO_FACE: 2, BLIND: 1 });
+  assert.equal(featureUsage('features.F9 = function(id)\n{ extrude(context, id + "F9", {}); };').extrudeBounds, undefined);
+  const own = "be7ecb57773083221899273d";
+  const study = { url: `https://cad.onshape.com/documents/${own}/w/${"4".repeat(24)}/e/${"5".repeat(24)}`,
+    tabs: [{ eid: "6".repeat(24), name: "Layout" }],
+    linkedDocs: [{ url: `https://cad.onshape.com/documents/${block}/v/${v}/e/x`, title: "3005 2025 Block CAD" }] };
+  const sameDoc = featureUsage(`features.F5 = function(id)\n{ importDerived(context, id + "F5", { "buildFunction" : e${"6".repeat(24)}::m${m}::build }); };`);
+  const src = deriveSources([{ studio: "7A: Elevator", usage: u }, { studio: "8A: Intake", usage: u }, { studio: "1A: Chassis", usage: sameDoc }], study);
+  assert.deepEqual(src.map((x) => [x.doc, x.studios]), [["3005 2025 Block CAD", ["7A: Elevator", "8A: Intake"]], ["this document › Layout", ["1A: Chassis"]]]);
+  const d = deriveStudy({ ...study, code: [{ studio: "7A: Elevator", doc: "x", text: code }] });
+  assert.equal(d.derives[0].did, block);
+  assert.equal(d.code[0].text, undefined);
 });

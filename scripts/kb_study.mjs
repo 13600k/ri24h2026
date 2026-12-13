@@ -4,7 +4,7 @@
 // Start Chrome first: sh scripts/onshape-browser.sh
 //
 //   node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]
-//        [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N]
+//        [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N]
 //
 // One sweep reads: instances with their badges (errors, linked, floating), whole-robot shots (zoom-to-fit, and framed
 // on the drivetrain so camera field-of-view bodies can't dwarf the robot), the structured BOM with Name, Material and
@@ -767,7 +767,7 @@ try {
         .map((t, i) => ({ t, i, generic: /^part studio \d+$/i.test(t.name) })).sort((a, b) => a.generic - b.generic || a.i - b.i).map((x) => x.t);
       doc.partStudios = studios.map((t) => t.name);
       doc.read = 0;
-      for (const st of studios.slice(0, 6)) {
+      for (const st of studios.slice(0, opts.maxPerLinked)) {
         if (!(await readCode(`${doc.title} › ${st.name}`, st.eid, doc.title))) break;
         doc.read += 1;
       }

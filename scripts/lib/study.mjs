@@ -2,17 +2,18 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features|shots]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N] [--only bom|nested|robot|features|shots]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
-/** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked}: maxCode caps Part Studios whose Show code is
- *  read (main document and linked ones), maxLinked the linked documents visited. url must be an Onshape document on onshape.com (enterprise hosts
+/** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked, maxPerLinked}: maxCode caps Part Studios whose
+ *  Show code is read (main document and linked ones), maxLinked the linked documents visited, maxPerLinked the studios
+ *  read in each of them. url must be an Onshape document on onshape.com (enterprise hosts
  *  included). copyOf is the original of a private copy in our own folder: the copy may be an editable workspace, and the
  *  study records copyOf as its url. hiddenOffRobot reads hidden top-level instances as not on the real robot. */
 export function parseStudyArgs(argv) {
-  const out = { maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null };
+  const out = { maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, maxPerLinked: 6, only: null };
   const flags = { "--url": "url", "--key": "key", "--max-elements": "maxElements", "--copy-of": "copyOf",
-    "--max-code": "maxCode", "--max-linked": "maxLinked", "--only": "only" };
+    "--max-code": "maxCode", "--max-linked": "maxLinked", "--max-per-linked": "maxPerLinked", "--only": "only" };
   const switches = { "--hidden-off-robot": "hiddenOffRobot" };
   for (let i = 0; i < argv.length; i++) {
     if (switches[argv[i]]) { out[switches[argv[i]]] = true; continue; }
@@ -20,7 +21,7 @@ export function parseStudyArgs(argv) {
     if (!name) throw new Error(`unknown argument ${argv[i]}\n${USAGE}`);
     const value = argv[++i];
     if (value === undefined || value.startsWith("--")) throw new Error(`${argv[i - 1]} needs a value\n${USAGE}`);
-    out[name] = ["maxElements", "maxCode", "maxLinked"].includes(name) ? Number(value) : value;
+    out[name] = ["maxElements", "maxCode", "maxLinked", "maxPerLinked"].includes(name) ? Number(value) : value;
   }
   let host = "";
   try { host = new URL(out.url).hostname; } catch { /* reported below */ }
@@ -39,7 +40,7 @@ export function parseStudyArgs(argv) {
       throw new Error(`--copy-of must be the original Onshape document URL, a different document from --url\n${USAGE}`);
     }
   }
-  for (const [k, flag] of [["maxElements", "--max-elements"], ["maxCode", "--max-code"], ["maxLinked", "--max-linked"]]) {
+  for (const [k, flag] of [["maxElements", "--max-elements"], ["maxCode", "--max-code"], ["maxLinked", "--max-linked"], ["maxPerLinked", "--max-per-linked"]]) {
     if (!Number.isInteger(out[k]) || out[k] < 0) throw new Error(`${flag} must be an integer\n${USAGE}`);
   }
   return out;

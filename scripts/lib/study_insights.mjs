@@ -503,7 +503,18 @@ export function featureUsage(code, catalog = {}) {
     const nameTemplate = /"Feature Name" : "((?:[^"\\]|\\.)*)"/.exec(body)?.[1] ?? null;
     if (!call) return { fid, call: null, library: null, nameTemplate };
     const [, did, , eid, , symbol] = call;
-    if (!eid) return { fid, call: symbol, library: null, nameTemplate };
+    if (!eid) {
+      const out = { fid, call: symbol, library: null, nameTemplate };
+      // A Derived feature names the Part Studio it pulls parts from as a namespace in its parameters (3005 derives
+      // each subsystem's blocks from its Block CAD document, the High Fidelity Block CAD workflow).
+      if (/derive/i.test(symbol)) {
+        const src = new RegExp(NS_RE).exec(body);
+        if (src) out.derivedFrom = { did: src[1] ?? null, vid: src[2] ?? null, eid: src[3] };
+      }
+      const bound = /"endBound" : BoundingType\.(\w+)/.exec(body)?.[1];
+      if (bound && /extrude/i.test(symbol)) out.endBound = bound;
+      return out;
+    }
     if (!did) return { fid, call: symbol, library: symbol, did: null, eid, sameDocument: true, nameTemplate };
     return { fid, call: symbol, library: null, did, eid, nameTemplate };
   });
@@ -515,7 +526,35 @@ export function featureUsage(code, catalog = {}) {
     if (f.library) custom[f.library] = (custom[f.library] ?? 0) + 1;
     else builtin[f.call] = (builtin[f.call] ?? 0) + 1;
   }
-  return { features, builtin, custom };
+  const out = { features, builtin, custom };
+  // Extrude end conditions: the block-CAD workflow builds detail "up to face" of the derived blocks, never blind.
+  const bounds = countBy(features.filter((f) => f.endBound), (f) => f.endBound);
+  if (Object.keys(bounds).length) out.extrudeBounds = bounds;
+  return out;
+}
+
+/** Where a study's Part Studios derive parts from: [{did, eid, vid, doc, studios: [studio]}], most-used first. `doc`
+ *  names the source when the study opened it (a linked document's title, a tab of this document), else null: a
+ *  Block CAD document is not an instance of the robot, so its name comes from the notes. */
+export function deriveSources(code, study = {}) {
+  const docOf = (did) => (study.linkedDocs ?? []).find((d) => did && d.url?.includes(`/documents/${did}`))?.title ?? null;
+  const ownDid = String(study.studiedFrom ?? study.url ?? "").match(/\/documents\/([0-9a-f]{24})/)?.[1];
+  const tabName = new Map((study.tabs ?? []).map((t) => [t.eid, t.name]));
+  const by = new Map();
+  for (const c of code) {
+    for (const f of c.usage?.features ?? []) {
+      if (!f.derivedFrom) continue;
+      const { did, vid, eid } = f.derivedFrom;
+      const k = `${did ?? "same"}/${eid}`;
+      if (!by.has(k)) {
+        const same = !did || did === ownDid;
+        by.set(k, { did: did ?? null, eid, vid, doc: same ? `this document${tabName.has(eid) ? ` › ${tabName.get(eid)}` : ""}` : docOf(did), studios: [] });
+      }
+      const e = by.get(k);
+      if (!e.studios.includes(c.studio)) e.studios.push(c.studio);
+    }
+  }
+  return [...by.values()].sort((a, b) => b.studios.length - a.studios.length);
 }
 
 const BUILTIN_NAME_RE = /^(sketch|extrude|revolve|sweep|loft|fillet|chamfer|shell|draft|plane|mirror|boolean|split|transform|delete part|pattern|linear pattern|circular pattern|curve pattern|hole|thicken|enclose|rib|wrap|helix|move face|replace face|offset surface|delete face|modify fillet|variable|mate connector|derived|sheet metal|flange|bend|composite part|ø .*)\b/i;
@@ -913,8 +952,9 @@ export function deriveStudy(study, { catalog = {} } = {}) {
   for (const [studio, list] of Object.entries(study.features ?? {})) {
     if (!withCode.has(studio)) code.push({ studio, usage: null, match: matchPartsToFeatures(list, null), fromList: true });
   }
+  const derives = deriveSources(code, study);
   const derived = {
-    ...study, bom: rows, code,
+    ...study, bom: rows, code, ...(derives.length ? { derives } : {}),
     duplicates: duplicateAssemblies(rows, { nested: study.nestedInstances ?? [], instances: study.instances ?? [] }),
     hardware: hardwareSummary(rows),
     electrics: { ...electricsInventory(rows), sameMotorSets: sameMotorSets(rows) },

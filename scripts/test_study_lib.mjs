@@ -37,11 +37,16 @@ test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (3
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
   assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),
-    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null });
+    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, maxPerLinked: 6, only: null });
   assert.equal(parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "5", "--max-linked", "0"]).maxLinked, 0);
   assert.throws(() => parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "x"]), /--max-code must be an integer/);
   assert.equal(parseStudyArgs(["--url", URL, "--key", "469-2026-intake", "--max-elements", "4"]).maxElements, 4);
   assert.equal(parseStudyArgs(["--url", URL.replace("cad.", "1678."), "--key", "kyle-dumper"]).key, "kyle-dumper");
+});
+
+test("parseStudyArgs: --max-per-linked caps the studios read in each linked document (3005-2025: every studio, to trace derives)", () => {
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025", "--max-per-linked", "12"]).maxPerLinked, 12);
+  assert.throws(() => parseStudyArgs(["--url", URL, "--key", "3005-2025", "--max-per-linked", "-1"]), /--max-per-linked must be an integer/);
 });
 
 test("parseStudyArgs: --copy-of names the original of a private copy; --hidden-off-robot is a switch", () => {
