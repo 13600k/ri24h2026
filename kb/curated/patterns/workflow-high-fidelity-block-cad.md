@@ -1,4 +1,4 @@
-<!-- kb: {"kind": "workflow", "references": [{"robot": "3005-2024", "note": "talk author's team; CAD and block CAD linked from their Chief Delphi release"}, {"robot": "3005-2023"}, {"robot": "kyle-dumper", "note": "the user's pick for good block CAD practice"}]} -->
+<!-- kb: {"kind": "workflow", "references": [{"robot": "3005-2025-block", "note": "the talk's team, a year on: layout and block CAD studied with its detailed robot"}, {"robot": "3005-2025", "note": "detail derived from the block CAD, traced studio by studio"}, {"robot": "3005-2024", "note": "talk author's team; CAD and block CAD linked from their Chief Delphi release"}, {"robot": "3005-2023"}, {"robot": "kyle-dumper", "note": "the user's pick for good block CAD practice"}]} -->
 # High Fidelity Block CAD (FRC 3005 RoboChargers)
 
 Source: Orion DeYoe (FRC 3005 mentor design lead, REV Robotics), "High Fidelity Block CAD", 2024 FIRST Mentor Conference, https://www.youtube.com/watch?v=GBdY-TMNkeI. Written by Claude from the talk's transcript and slides. The auto-captions say "2005" where the speaker says 3005.
@@ -43,7 +43,8 @@ Why it is worth it:
    - Constrain to the derived block parts. Use **up-to-face** extrudes, never a typed blind thickness, so block changes propagate.
    - Take shaft centres from the block parts.
    - The outline can be stylised or pocketed, but must **never exceed the block envelope** ([37:21](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=2241s)).
-7. **Late season.** Drop the process and model directly when you are iterating on a well-defined robot ([38:29](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=2309s)).
+7. **Wire it in the block CAD** (3005, 2025; Orion DeYoe's 2025 New England Mentor Conference talk "You Should CAD Your Wires", announced in [CD 504887 post 6](https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887/6); seen in `3005-2025-block`). Place the electronics as blocks, then route each wire as a swept body between mate connectors on the devices, through intermediate connectors with entry and exit tangents, at its real diameter (3005: 4, 8 and 10 mm). Merge the wires into the ELECTRONICS blocks, so the detailed robot derives the wiring with everything else and never redraws it.
+8. **Late season.** Drop the process and model directly when you are iterating on a well-defined robot ([38:29](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=2309s)).
 
 One experienced person (a mentor or senior student) owns the block CAD and keeps it healthy, using Onshape versions to push only complete states ([16:52](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=1012s)).
 
@@ -93,8 +94,27 @@ Modelling rules from the talk ([24:50](https://www.youtube.com/watch?v=GBdY-TMNk
 - [ ] Checked in the field assembly for reach and angle of attack, with the mechanism in each named position.
 - [ ] Detail parts use up-to-face and constraints to the block parts, never typed thicknesses or centre distances.
 - [ ] No detail part exceeds its block envelope.
+- [ ] The electronics are blocks and every wire is routed in the block CAD at its real diameter, so the detail derives the wiring.
 
 ## Reference robots
+
+- **3005 RoboChargers 2025 (Reefscape): `3005-2025-block` with `3005-2025`.** The talk's workflow a year on, studied as a pair on 2026-12-14.
+  - **Followed:**
+    - layout sketches first: extension limits, drivetrain and bumpers, then the field from both approach directions, then one sketch per mechanism, all in vehicle coordinates;
+    - one Part Studio with a folder per subsystem;
+    - ALL-CAPS colour-coded blocks;
+    - block assembly sliders and revolutes with limits (stage 1: 24");
+    - reef instances in the block assembly for the field check;
+    - 23 of 43 detail Part Studios derive the blocks, and they extrude mostly up to face;
+    - envelopes held.
+  - **New:**
+    - a "Block CAD Insert" feature that places COTS blocks by type (MAXSwerve, NEO Vortex, MAXLift bearing blocks, roboRIO, PDH, radio, battery);
+    - a "Block CAD Wiring" feature: 36 wires, derived into the robot as parts.
+  - **Departed:**
+    - no named positions or configurations: deployed and stowed states are separate block parts;
+    - the battery block is left out of the block assembly (the robot has it).
+  - **The release has a catch:** the public detail documents derive from a private original Block CAD, not from the published one.
+  - Shots: the block's and the robot's `robot-top` and `main-iso`.
 
 - 3005 RoboChargers 2024 (Crescendo) and 2023 (Charged Up). The CAD and a separate block-CAD document are linked from their Chief Delphi CAD release posts ([39:41](https://www.youtube.com/watch?v=GBdY-TMNkeI&t=2381s)).
 - **kyle-dumper (469 Dumper Design Challenge, 2026).** The user's pick for good block CAD, studied at its July 19 version.

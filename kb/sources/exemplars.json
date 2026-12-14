@@ -152,6 +152,46 @@
    "url": "https://cad.onshape.com/documents/35224a4c458071af6493e731/w/90f22522cb903c559f49ab11/e/6e5c04726aaa7861a47a10ef",
    "why": "Hawaiian Kids 2026: Spectrum's other 2026 link for 359 (probably the earlier version of the V2 release; unconfirmed, not yet sent by the user)",
    "status": "todo"
+  },
+  {
+   "key": "1678-2025",
+   "team": 1678,
+   "year": 2025,
+   "url": "https://1678.onshape.com/documents/0d5fb3dc444f66866c3df100/w/3aa4dce6ea2c22f3ef57d096/e/0f84fb27f2a02ead9cf842de?aa=true",
+   "why": "Citrus Circuits 2025 Reefscape robot 'SubLime' (enterprise link share; subsystem documents mostly not shared); sent by the user 2026-12-13",
+   "status": "studied"
+  },
+  {
+   "key": "5940-2025",
+   "team": 5940,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/96a5f9f437337066b2987626/w/9644a0c5069d0349ab3cf5a6/e/01df3e1fb18f1f03077c9c5d",
+   "why": "BREAD 2025 Reefscape robot 'Taiyaki' (view-only link share, six linked subsystem documents, technical binder); sent by the user 2026-12-13",
+   "status": "studied"
+  },
+  {
+   "key": "5460-2025",
+   "team": 5460,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/d41ce7cc4ba2400ebd24d1d9/w/79e47ccff8ff6422ec562a86/e/13558d082f98b072d1624b4d",
+   "why": "Strike Zone 2025 Reefscape robot 'TITAN' (view-only link share; a SolidWorks import); sent by the user 2026-12-13",
+   "status": "studied"
+  },
+  {
+   "key": "3005-2025-block",
+   "team": 3005,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/ae9f878df96e104c784e1b6d/w/450e030be1894e0ba539f010/e/e3c2d30ebc6aa38a376831bf",
+   "why": "RoboChargers 2025 Reefscape Block CAD (public), the block half of the High Fidelity Block CAD workflow; sent by the user 2026-12-13",
+   "status": "studied"
+  },
+  {
+   "key": "3005-2025",
+   "team": 3005,
+   "year": 2025,
+   "url": "https://cad.onshape.com/documents/be7ecb57773083221899273d/w/3ffbf14ecde31212fdcb4a6a/e/fe6648ecf44d2b65b2b452a4",
+   "why": "RoboChargers 2025 Reefscape robot 'Relay', top-level assembly (public), detailed on the Block CAD; sent by the user 2026-12-13",
+   "status": "studied"
   }
  ]
 }
