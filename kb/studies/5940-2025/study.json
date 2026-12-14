@@ -9846,8 +9846,7 @@
    "group": "A-0600 Climber",
    "family": "polycarbonate",
    "stock": {
-    "kind": "plate",
-    "thickness": 614
+    "kind": "plate"
    },
    "process": "router-cut plate"
   },

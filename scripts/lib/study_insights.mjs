@@ -108,7 +108,8 @@ export function stockOf(row) {
     return isTube ? { kind: "round tube", wall: v } : { kind: "plate", thickness: v };
   }
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
-  if (thick) return { kind: "plate", thickness: num(thick[1]) };
+  // A part number before "PLATE" is not a thickness (1706: "C-RB-20-101_PLATE_INTAKE"); plates are under 2" thick.
+  if (thick && num(thick[1]) < 2) return { kind: "plate", thickness: num(thick[1]) };
   if (/\b(plate|gusset|panel|sheet|bellypan|belly pan)\b/i.test(t)) return { kind: "plate" };
   return null;
 }

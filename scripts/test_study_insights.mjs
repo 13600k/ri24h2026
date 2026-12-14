@@ -89,6 +89,9 @@ test("stockOf reads tube and plate stock from names (469 Roller Floor, 3005 clim
   assert.deepEqual(stockOf({ name: "9470-2026-SHO-POLY125-HOODROLLER" }), { kind: "round tube", wall: 0.125 });
   assert.equal(stockOf({ name: "9470-2026-SHO-PETGHF-HOODHUB" }), null);
   assert.deepEqual(stockOf({ name: "9470-2026-DCMP-INT-ALU25-ROLLERMOUNTINGPLATE" }), { kind: "plate", thickness: 0.25 });
+  // 1706 (2026): "C-RB-20-101_PLATE_INTAKE" is plate number 101, not 101" thick.
+  assert.deepEqual(stockOf({ name: "C-RB-20-101_PLATE_INTAKE" }), { kind: "plate" });
+  assert.deepEqual(stockOf({ name: "C-RB-20-106_PLATE_GEARBOX" }), { kind: "plate" });
   assert.deepEqual(stockOf({ name: "Left Side Primary Plate" }), { kind: "plate" });
   assert.equal(stockOf({ name: "Spacer A" }), null);
 });
