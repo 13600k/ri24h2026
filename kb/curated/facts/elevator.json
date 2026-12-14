@@ -1,0 +1,92 @@
+{
+ "facts": [
+  {
+   "id": "elevator-reefscape-rigging-variety",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "Four 2025 Reefscape elevators used four different riggings: continuous Dyneema rope wound on an aluminium-tube drum (1678), cascade on #25 chain with Dyneema runs for the upper stage (5940), continuous HTD belt (5460) and continuous #25 chain (3005, chosen 'mostly due to familiarity'). Rigging is a team preference, not a game constraint.",
+   "value": null,
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {"url": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2025-cad-code-and-strategy-release/502199", "where": "posts 9-10: rope on a drum", "robot": "1678-2025"},
+    {"url": "https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing", "where": "5940 binder p.7: cascade, #25 chain and Dyneema", "robot": "5940-2025"},
+    {"url": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541", "where": "post 20: elevator belt", "robot": "5460-2025"},
+    {"url": "https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887", "where": "post 8: chain for familiarity", "robot": "3005-2025"}
+   ]
+  },
+  {
+   "id": "elevator-5940-cascade-speed",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "5940's two-stage cascade elevator runs two Kraken X60s at 7:1 (10t:70T 20 DP) into #25 chain (313 links), rides SDS bearing blocks, is counterbalanced by two 10 lb constant-force springs, keeps a rolling spring tensioner on the chain against skipping under hard acceleration, and reaches full height in 0.5 s.",
+   "value": {"typical": 0.5, "unit": "s to full height"},
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing", "where": "5940 binder p.7: elevator", "robot": "5940-2025"}
+   ]
+  },
+  {
+   "id": "elevator-1678-rope-drum",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "1678's two-stage continuous elevator winds Dyneema rope on a drum cut from aluminium tube, driven by two Kraken X60s through WCP 12T pulleys and a 36T printed pulley (3:1); eight WCP inline clamping bearing blocks guide the stages, and a pocketed 7075 plate under the elevator is its bottom hard stop.",
+   "value": {"typical": 3, "unit": "reduction (:1)"},
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2025-cad-code-and-strategy-release/502199", "where": "posts 9-12 and the BOM", "robot": "1678-2025"}
+   ]
+  },
+  {
+   "id": "elevator-fixed-length-belt",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "A continuous belt elevator needs no take-up spring when every belt run is parallel to the tubes, because the path length doesn't change as the stages move: 5460 tensioned its belts once before week 1 and never touched them. In tight space they used a fixed tensioner; with room they would use a ratchet plate.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541", "where": "post 20", "robot": "5460-2025"}
+   ]
+  },
+  {
+   "id": "elevator-stiffness-bearing-spacing",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "For a stiff elevator (5460): buy bearing blocks (WCP or SDS) rather than make them, keep 6 in or more between the bearings of each stage so stages don't overextend, and draw a force diagram; theirs showed the stages racking into a parallelogram, fixed by a cross bar on the back of the elevator. Large triangular base plates riveted to the chassis tie it down; those rivets were the only elevator maintenance of the season.",
+   "value": {"min": 6, "unit": "in between bearings per stage"},
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541", "where": "post 30", "robot": "5460-2025"}
+   ]
+  },
+  {
+   "id": "elevator-counterbalance-or-ballast",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "Counterbalancing differs: 5940 fits two 10 lb constant-force springs to cut current draw; 5460 tried constant-force springs to hold the first stage down, removed them for lack of room for the travel, and instead ballasted its bumpers (about 30 lb with weight plates) to stay stable with a 20+ lb carriage and arm at full height.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing", "where": "5940 binder p.7", "robot": "5940-2025"},
+    {"url": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541", "where": "posts 30 and 39", "robot": "5460-2025"}
+   ]
+  },
+  {
+   "id": "elevator-3005-maxlift-hard-stops",
+   "topic": "elevator",
+   "mechanism_kind": "elevator",
+   "statement": "3005's 2025 elevator is a tower and three moving stages on REV MAXLift end-mount bearing blocks (12), driven by three NEO Vortex motors in a gearbox built into a 2x1 tube, with continuous #25 chain (two chain sweeps of about 850-885 links in the CAD). Its hard stops are bearings that land on gussets: first Markforged Onyx, then MaxComposite to save weight; one Onyx stop deformed over time and was replaced.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {"url": "https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887", "where": "posts 8, 10 and 12, and the 3005-2025 study BOM", "robot": "3005-2025"}
+   ]
+  }
+ ]
+}
