@@ -667,7 +667,19 @@ def validate_cd_list(obj) -> List[str]:
             problems.append(where + ": team must be an integer or null")
         if not (t.get("why") or "").strip():
             problems.append(where + ": why is required")
+        binders = t.get("binders", [])
+        if not isinstance(binders, list) or not all(isinstance(b, str) and b.startswith(("http://", "https://")) for b in binders):
+            problems.append(where + ": binders must be a list of http(s) URLs")
     return problems
+
+
+_DRIVE_FILE_RE = re.compile(r"https://drive\.google\.com/file/d/([\w-]+)")
+
+
+def binder_download_url(url: str) -> str:
+    """A binder link as a direct download: a Google Drive viewer link becomes its uc?export=download URL."""
+    m = _DRIVE_FILE_RE.match(url or "")
+    return "https://drive.google.com/uc?export=download&id=%s" % m.group(1) if m else url
 
 
 def chunk_text(text: str, max_chars: int = 1600) -> List[str]:

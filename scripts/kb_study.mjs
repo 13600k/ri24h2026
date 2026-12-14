@@ -4,7 +4,7 @@
 // Start Chrome first: sh scripts/onshape-browser.sh
 //
 //   node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]
-//        [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N]
+//        [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N]
 //
 // One sweep reads: instances with their badges (errors, linked, floating), whole-robot shots (zoom-to-fit, and framed
 // on the drivetrain so camera field-of-view bodies can't dwarf the robot), the structured BOM with Name, Material and
@@ -18,7 +18,7 @@ import { join, relative } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace,
   tabType, orderTabs, parseInstanceTitle, classifyBom, markOffRobot, uniqueSlug, finishStudy, pickChassisInstance, linkedTargets,
-  contextTargets, isOwnDocument, excludedInstances, parseNotesHeader, featureListIncomplete, wrapperOf } from "./lib/study.mjs";
+  contextTargets, isOwnDocument, excludedInstances, parseNotesHeader, featureListIncomplete, wrapperOf, isTabFolder } from "./lib/study.mjs";
 import { featureUsage } from "./lib/study_insights.mjs";
 import { readShowCode } from "./lib/showcode.mjs";
 
@@ -72,6 +72,27 @@ const readTabs = () => page.evaluate(() => [...document.querySelectorAll("tab-li
   eid: t.getAttribute("data-id"),
   icon: t.getAttribute("data-icon-src") ?? "",
 }))).then((tabs) => tabs.map(({ icon, ...t }) => ({ ...t, type: tabType(icon) })));
+
+/** Tabs, with the elements inside tab folders one level down, tagged `folder` (3005-2025's elevator keeps its Part
+ *  Studios in TOWER and STAGE 1-3; 5460 in "Chassis - 1XX"). A folder's click shows only its contents, so the page
+ *  is reloaded after each. Import folders ("CAD Imports") hold no features and are skipped. */
+async function readTabsWithFolders() {
+  const top = await readTabs();
+  const out = [...top];
+  const home = page.url();
+  for (const f of top.filter((t) => isTabFolder(t))) {
+    try {
+      await page.locator(`tab-list-item[data-id="${f.eid}"]`).first().click({ timeout: 10000 });
+      await page.waitForTimeout(2500);
+      const inside = (await readTabs()).filter((t) => !top.some((x) => x.eid === t.eid));
+      out.push(...inside.map((t) => ({ ...t, folder: f.name })));
+      f.opened = true;
+    } catch (e) { note(`folder ${f.name}`, e); }
+    await page.goto(home);
+    await settle(45000);
+  }
+  return out;
+}
 
 const toolTitles = () => page.evaluate(() =>
   [...document.querySelectorAll("[data-bs-original-title]")].map((e) => e.getAttribute("data-bs-original-title")));
@@ -349,7 +370,8 @@ async function readBom() {
   const tool = page.locator('div.tool[data-bs-original-title="Bill of Materials"], ' +
     '[data-automation="content-pane-toggle-bom-table-button"]').first();
   if (!(await tool.count())) throw new Error("no BOM in this view (public documents offer none)");
-  await tool.click();
+  // The button toggles the panel, and the panel can still be open from an earlier visit (1678-2025, 2026-12-13).
+  if (!(await page.locator("os-table.os-bom-table").filter({ visible: true }).count())) await tool.click();
   await page.waitForSelector("os-table.os-bom-table", { timeout: 30000 });
   await page.waitForTimeout(3000);
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
@@ -406,9 +428,20 @@ async function readBom() {
     // The table's scroll container overlaps this header button, so a pointer click never lands: use a DOM click.
     const rowCount = () => page.evaluate(() => document.querySelectorAll("os-table.os-bom-table .os-tr").length);
     const before = await rowCount();
-    await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
-    await page.waitForTimeout(700);
-    await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).first().click({ timeout: 5000 });
+    // Open the more-menu only when it is closed: clicking its button on an open menu closes it, and the click on
+    // "Expand all" then timed out (1678-2025, 2026-12-13). Click the visible item, and try once more.
+    const menuOpen = () => page.evaluate(() => [...document.querySelectorAll(".dropdown-menu")]
+      .some((m) => /Expand\s+all/.test(m.textContent) && m.offsetWidth));
+    for (let attempt = 0; ; attempt++) {
+      if (!(await menuOpen())) {
+        await page.evaluate(() => document.querySelector("a.os-table-more-button-control").click());
+        await page.waitForTimeout(700);
+      }
+      try {
+        await page.locator(".dropdown-menu").getByText("Expand all", { exact: true }).filter({ visible: true }).first().click({ timeout: 5000 });
+        break;
+      } catch (e) { if (attempt) throw e; }
+    }
     // Expansion can take many seconds (with Mass and Appearance columns, 469's took over 5 s): wait until rows are
     // added. (A test on item numbers in the cells never matched in practice, though the rows were there.)
     // A BOM with no subassemblies never grows; the caveat "BOM not expanded" catches one that should have.
@@ -621,8 +654,12 @@ async function readCode(studio, eid, doc) {
   const entry = { studio, doc, eid };
   try {
     entry.usage = featureUsage(await readShowCode(page, elementUrl(eid)), catalog);
-    if (!features[studio]) features[studio] = await featureListOf();
   } catch (e) { entry.error = String(e?.message ?? e).split("\n")[0]; }
+  // The feature list shows even where Show code doesn't (a view-only link share; 5940-2025, 2026-12-13).
+  try {
+    if (!page.url().includes(`/e/${eid}`)) await page.goto(elementUrl(eid));
+    if (!features[studio]) features[studio] = await featureListOf();
+  } catch (e) { entry.listError = String(e?.message ?? e).split("\n")[0]; }
   code.push(entry);
   return true;
 }
@@ -634,7 +671,16 @@ try { excluded = excludedInstances(parseNotesHeader(readFileSync(join(studyDir, 
 let tabs = [], instances = [], bom = [], bomHeader = [], shots = [], variables = [], mainAssembly = null;
 let bomColumnsOffered = [], nestedInstances = [];
 const features = {}, code = [], linkedDocs = [];
+const folderTabs = [], folderStudios = new Map();
 try {
+  // A lapsed session still opens public and link-shared documents, but with a reduced UI: no Show code, Properties or
+  // Applications (3005-2025-block read no code on 2026-12-14). The sign-in page sends a live session on to documents.
+  await page.goto("https://cad.onshape.com/signin", { waitUntil: "domcontentloaded" });
+  if (!(await page.waitForURL(/^https:\/\/cad\.onshape\.com\/documents/, { timeout: 15000 }).then(() => true, () => false))) {
+    await browser.close().catch(() => {});
+    console.error("not signed in to Onshape: run node scripts/onshape_login.mjs, then study again.");
+    process.exit(2);
+  }
   if (!page.url().startsWith(opts.url.split("?")[0])) await page.goto(opts.url);
   await settle();
   // A private copy (--copy-of) or a document in our registry is ours to change; anyone else's editable workspace is refused.
@@ -648,7 +694,7 @@ try {
   }
   await page.evaluate(() => document.querySelectorAll(".model-flyout-versions-history [class*='close'], " +
     ".document-panel [class*='close-button']").forEach((b) => b.offsetWidth && b.click()));
-  tabs = await readTabs();
+  tabs = opts.only ? await readTabs() : await readTabsWithFolders();
   // Two tabs can share a name (469 has two "Deflector Plate" Part Studios): label repeats "Name (2)".
   const seenNames = new Map();
   for (const t of tabs) {
@@ -681,6 +727,51 @@ try {
         await settle(45000);
         features[entry.studio] = await featureListOf();
       } catch (e) { note(`features ${entry.studio}`, e); }
+    }
+  } else if (opts.only === "folders") {
+    // Fix-up: read the Part Studios inside tab folders, here and in the linked documents, that the run didn't see
+    // (studies before 2026-12-14 read only the tab bar).
+    const saved = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8"));
+    const seen = new Set((saved.code ?? []).map((c) => `${c.doc}/${c.eid}`));
+    const docs = [{ title: "main", url: opts.url }, ...(saved.linkedDocs ?? []).filter((d) => d.accessible)];
+    for (const d of docs) {
+      try {
+        await ensureConnected();
+        await page.goto(d.url);
+        await settle(45000);
+        const all = await readTabsWithFolders();
+        if (d.title === "main") folderTabs.push(...all.filter((t) => t.folder));
+        const fresh = all.filter((t) => t.folder && t.type === "partstudio" && !seen.has(`${d.title}/${t.eid}`));
+        for (const st of fresh.slice(0, opts.maxPerLinked)) {
+          if (!(await readCode(d.title === "main" ? st.name : `${d.title} › ${st.name}`, st.eid, d.title))) break;
+        }
+        if (d.title !== "main") folderStudios.set(d.title, all.filter((t) => t.folder && t.type === "partstudio").map((t) => t.name));
+      } catch (e) { note(`folders ${d.title}`, e); }
+    }
+  } else if (opts.only === "code") {
+    // Fix-up: re-read Show code for saved Part Studios whose code failed (a lapsed session, a slow menu) or was
+    // parsed before the parser found calls nested after other blocks (features with no call; fixed 2026-12-14).
+    const saved = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8"));
+    const docUrl = (entry) => entry.doc === "main" ? opts.url : saved.linkedDocs?.find((d) => d.title === entry.doc)?.url;
+    // A study made through a private copy saved the copy's element ids, and a copy's elements get new ids (469's Main,
+    // 2026-12-14): find the main document's studios by tab name ("Deflector Plate (2)" for the second of a name).
+    const byName = new Map();
+    if (saved.studiedFrom) {
+      const seen = new Map();
+      for (const t of await readTabs()) {
+        const n = (seen.get(t.name) ?? 0) + 1;
+        seen.set(t.name, n);
+        byName.set(n > 1 ? `${t.name} (${n})` : t.name, t.eid);
+      }
+    }
+    for (const entry of (saved.code ?? []).filter((c) => c.error || c.usage?.features?.some((f) => !f.call || (/derive/i.test(f.call) && !f.derivedFrom)))) {
+      const base = docUrl(entry)?.match(/^(https:\/\/[^/]+\/documents\/[0-9a-f]{24}\/[wvm]\/[0-9a-f]{24})/)?.[1];
+      const eid = (entry.doc === "main" && byName.get(entry.studio)) || entry.eid;
+      if (!base || !eid) { note(`code ${entry.studio}`, "no document URL saved"); continue; }
+      try {
+        await ensureConnected();
+        code.push({ studio: entry.studio, doc: entry.doc, eid, usage: featureUsage(await readShowCode(page, `${base}/e/${eid}`), catalog) });
+      } catch (e) { note(`code ${entry.studio}`, e); }
     }
   } else if (main && opts.only === "shots") {
     // Fix-up: re-take the framed robot shots and the isolated shots (a wrapper's children too), keeping the rest.
@@ -761,13 +852,13 @@ try {
       }
       doc.accessible = true;
       doc.title = (await page.title()).replace(/\s*[|-]\s*Onshape\s*$/i, "").split(" | ")[0].trim();
-      const docTabs = await readTabs();
+      const docTabs = await readTabsWithFolders();
       // Named studios first: "Part Studio 13" tells less than "SHT3200 PARTS" (469's shooter document has 15).
       const studios = docTabs.filter((t) => t.type === "partstudio")
         .map((t, i) => ({ t, i, generic: /^part studio \d+$/i.test(t.name) })).sort((a, b) => a.generic - b.generic || a.i - b.i).map((x) => x.t);
       doc.partStudios = studios.map((t) => t.name);
       doc.read = 0;
-      for (const st of studios.slice(0, 6)) {
+      for (const st of studios.slice(0, opts.maxPerLinked)) {
         if (!(await readCode(`${doc.title} › ${st.name}`, st.eid, doc.title))) break;
         doc.read += 1;
       }
@@ -788,6 +879,15 @@ const raw = saved && opts.only === "nested"
   ? { ...saved, instances, nestedInstances, errors: [...(saved.errors ?? []), ...errors] }
   : saved && opts.only === "features"
   ? { ...saved, features: { ...saved.features, ...features }, errors: [...(saved.errors ?? []), ...errors] }
+  : saved && opts.only === "folders"
+  ? { ...saved, tabs: [...(saved.tabs ?? []), ...folderTabs.filter((t) => !(saved.tabs ?? []).some((x) => x.eid === t.eid))],
+      code: [...(saved.code ?? []), ...code], features: { ...saved.features, ...features },
+      linkedDocs: (saved.linkedDocs ?? []).map((d) => folderStudios.has(d.title)
+        ? { ...d, partStudios: [...new Set([...(d.partStudios ?? []), ...folderStudios.get(d.title)])], read: (d.read ?? 0) + code.filter((c) => c.doc === d.title).length } : d),
+      errors: [...(saved.errors ?? []), ...errors] }
+  : saved && opts.only === "code"
+  // Keep what else the entry holds (an API feature map costs calls: 3005-2024's 3A and 4A, 469's SHT1100).
+  ? { ...saved, code: (saved.code ?? []).map((c) => { const x = code.find((y) => y.studio === c.studio); return x ? { ...c, ...x, error: undefined } : c; }), errors: [...(saved.errors ?? []), ...errors] }
   : saved && opts.only === "robot"
   ? { ...saved, shots: [...(saved.shots ?? []).filter((x) => x.subject !== "robot"), ...shots], errors: [...(saved.errors ?? []), ...errors] }
   : saved && opts.only === "shots"

@@ -1,0 +1,6136 @@
+{
+ "version": 3,
+ "key": "3005-2025-block",
+ "url": "https://cad.onshape.com/documents/ae9f878df96e104c784e1b6d/w/450e030be1894e0ba539f010/e/e3c2d30ebc6aa38a376831bf",
+ "hiddenOffRobot": false,
+ "takenAt": "2026-12-14T13:59:20.749Z",
+ "tabs": [
+  {
+   "name": "LAYOUT & BLOCK CAD",
+   "eid": "e3c2d30ebc6aa38a376831bf",
+   "type": "partstudio"
+  },
+  {
+   "name": "Block CAD Assembly",
+   "eid": "e7c0a28c0d5f607eb0101d93",
+   "type": "assembly"
+  },
+  {
+   "name": "Variables",
+   "eid": "4e0aac00b11c293b3b22d638",
+   "type": "variables"
+  }
+ ],
+ "mainAssembly": "Block CAD Assembly",
+ "instances": [
+  {
+   "name": "BLOCK CAD - DRIVETRAIN <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "More than one part is fixed"
+   ],
+   "error": true,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - BUMPERS <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR TOWER <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR FIRST <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR THIRD <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CLIMBER <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - LATERATOR CARRIAGE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR SECOND <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ALGAE GRIPPER <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "Coral <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "Algae <1>",
+   "suppressed": false,
+   "hidden": true,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR CHAIN RH <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELEVATOR CHAIN LH <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - LATERATOR BASE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CORAL CHUTE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ALGAE GRIPPER DRIVE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CORAL SERIALIZER V2 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - LATERATOR DRIVE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CLIMBER DRIVE <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - BELLY PAN <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - DRAG CHAIN 1 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - DRAG CHAIN 2 <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELECTRONICS - CONTROL <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELECTRONICS - ETHERNET <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - ELECTRONICS - POWER <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - LATERATOR DRAG CHAIN <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  },
+  {
+   "name": "BLOCK CAD - CORAL FLAP (STOWED) <1>",
+   "suppressed": false,
+   "hidden": false,
+   "rigid": false,
+   "badges": [
+    "Has degrees of freedom"
+   ],
+   "error": false,
+   "linked": false
+  }
+ ],
+ "bom": [
+  {
+   "item": "1",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - DRIVETRAIN",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(22, 81, 176)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - DRIVETRAIN",
+   "process": "unknown"
+  },
+  {
+   "item": "2",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - BUMPERS",
+   "vendor": "",
+   "material": "Polyurethane",
+   "mass": "15 lb",
+   "appearance": "rgb(255, 0, 0)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - BUMPERS",
+   "family": "urethane",
+   "process": "unknown"
+  },
+  {
+   "item": "3",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR TOWER",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(114, 62, 0)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR TOWER",
+   "process": "unknown"
+  },
+  {
+   "item": "4",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR FIRST",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(193, 118, 28)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR FIRST",
+   "process": "unknown"
+  },
+  {
+   "item": "5",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR THIRD",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(235, 204, 167)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR THIRD",
+   "process": "unknown"
+  },
+  {
+   "item": "6",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CLIMBER",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(153, 153, 153)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CLIMBER",
+   "process": "unknown"
+  },
+  {
+   "item": "7",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CORAL EJECTOR (DEPLOYED)",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(174, 85, 188)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CORAL EJECTOR (DEPLOYED)",
+   "process": "unknown"
+  },
+  {
+   "item": "8",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - LATERATOR CARRIAGE",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(152, 31, 172)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - LATERATOR CARRIAGE",
+   "process": "unknown"
+  },
+  {
+   "item": "9",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR SECOND",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(233, 165, 84)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR SECOND",
+   "process": "unknown"
+  },
+  {
+   "item": "10",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ALGAE GRIPPER",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(95, 167, 61)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ALGAE GRIPPER",
+   "process": "unknown"
+  },
+  {
+   "item": "11",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "Coral",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "offRobot": true,
+   "pieces": 1,
+   "group": "Coral",
+   "process": "unknown"
+  },
+  {
+   "item": "12",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "",
+   "description": "",
+   "name": "Algae",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(87, 198, 189)",
+   "source": "team",
+   "offRobot": true,
+   "pieces": 3,
+   "group": "Algae",
+   "process": "unknown"
+  },
+  {
+   "item": "13",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 3,
+   "partNumber": "",
+   "description": "",
+   "name": "Reef",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "team",
+   "pieces": 3,
+   "group": "Reef",
+   "process": "unknown"
+  },
+  {
+   "item": "14",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR CHAIN RH",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR CHAIN RH",
+   "origin": "other"
+  },
+  {
+   "item": "15",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELEVATOR CHAIN LH",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(128, 128, 128)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELEVATOR CHAIN LH",
+   "origin": "other"
+  },
+  {
+   "item": "16",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - LATERATOR BASE",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(97, 12, 111)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - LATERATOR BASE",
+   "process": "unknown"
+  },
+  {
+   "item": "17",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CORAL CHUTE",
+   "vendor": "",
+   "material": "Polycarbonate",
+   "mass": "3.0131456 lb",
+   "appearance": "rgb(87, 198, 189)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CORAL CHUTE",
+   "family": "polycarbonate",
+   "process": "router-cut plate"
+  },
+  {
+   "item": "18",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ALGAE GRIPPER DRIVE",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(167, 210, 147)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ALGAE GRIPPER DRIVE",
+   "process": "unknown"
+  },
+  {
+   "item": "19",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CORAL SERIALIZER V2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(36, 177, 166)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CORAL SERIALIZER V2",
+   "process": "unknown"
+  },
+  {
+   "item": "20",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - LATERATOR DRIVE",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(195, 139, 205)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - LATERATOR DRIVE",
+   "process": "unknown"
+  },
+  {
+   "item": "21",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CLIMBER DRIVE",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(102, 102, 102)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CLIMBER DRIVE",
+   "process": "unknown"
+  },
+  {
+   "item": "22",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - BELLY PAN",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(83, 135, 192)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - BELLY PAN",
+   "stock": {
+    "kind": "plate"
+   },
+   "process": "router-cut plate"
+  },
+  {
+   "item": "23",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - DRAG CHAIN 1",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "Default",
+   "source": "cots",
+   "pieces": 1,
+   "group": "BLOCK CAD - DRAG CHAIN 1",
+   "origin": "other"
+  },
+  {
+   "item": "24",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - DRAG CHAIN 2",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(248, 135, 1)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "BLOCK CAD - DRAG CHAIN 2",
+   "origin": "other"
+  },
+  {
+   "item": "25",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELECTRONICS - CONTROL",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(27, 208, 60)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELECTRONICS - CONTROL",
+   "process": "unknown"
+  },
+  {
+   "item": "26",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELECTRONICS - ETHERNET",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(248, 135, 1)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELECTRONICS - ETHERNET",
+   "process": "unknown"
+  },
+  {
+   "item": "27",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - ELECTRONICS - POWER",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(253, 58, 171)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - ELECTRONICS - POWER",
+   "process": "unknown"
+  },
+  {
+   "item": "28",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - LATERATOR DRAG CHAIN",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(97, 12, 111)",
+   "source": "cots",
+   "pieces": 1,
+   "group": "BLOCK CAD - LATERATOR DRAG CHAIN",
+   "origin": "other"
+  },
+  {
+   "item": "29",
+   "depth": 0,
+   "isAssembly": false,
+   "qty": 1,
+   "partNumber": "",
+   "description": "",
+   "name": "BLOCK CAD - CORAL FLAP (STOWED)",
+   "vendor": "",
+   "material": "",
+   "mass": "No value",
+   "appearance": "rgb(137, 218, 211)",
+   "source": "team",
+   "pieces": 1,
+   "group": "BLOCK CAD - CORAL FLAP (STOWED)",
+   "process": "unknown"
+  }
+ ],
+ "bomHeader": [
+  "Item",
+  "Quantity",
+  "Part number",
+  "Description",
+  "Name",
+  "Material",
+  "Mass",
+  "Appearance"
+ ],
+ "sourcing": {
+  "materialColumn": true,
+  "countedAs": "pieces",
+  "assemblies": {
+   "cots": 0,
+   "team": 0,
+   "unknown": 0
+  },
+  "parts": {
+   "cots": {
+    "rows": 5,
+    "qty": 5
+   },
+   "team": {
+    "rows": 22,
+    "qty": 24
+   },
+   "unknown": {
+    "rows": 0,
+    "qty": 0
+   }
+  },
+  "materials": {
+   "cots": {
+    "(none)": 5
+   },
+   "team": {
+    "(none)": 22,
+    "Polyurethane": 1,
+    "Polycarbonate": 1
+   },
+   "unknown": {}
+  },
+  "families": {
+   "cots": {
+    "(none)": 5
+   },
+   "team": {
+    "(none)": 22,
+    "urethane": 1,
+    "polycarbonate": 1
+   },
+   "unknown": {}
+  },
+  "teamPartsWithoutMaterial": 20,
+  "offRobotRows": 2,
+  "materialSpellings": {},
+  "nonMaterials": [],
+  "processes": {
+   "unknown": 22,
+   "router-cut plate": 2
+  },
+  "origins": {
+   "other": 5
+  }
+ },
+ "features": {
+  "LAYOUT & BLOCK CAD": [
+   "Default geometry",
+   "Origin",
+   "Top",
+   "Front",
+   "Right",
+   "SKETCHES (30)",
+   "DRIVETRAIN (22)",
+   "BUMPERS (7)",
+   "REEF (3)",
+   "CORAL & GUIDES (12)",
+   "ELEVATOR (85)",
+   "LATERATOR (15)",
+   "ALGAE GRIPPER (14)",
+   "ALGAE GRIPPER DRIVE (24)",
+   "LATERATOR DRIVE (25)",
+   "ALGAE (2)",
+   "CORAL EJECTOR (30)",
+   "CORAL SERIALIZER (48)",
+   "CORAL CHUTE (41)",
+   "CAGE (11)",
+   "CLIMBER (11)",
+   "CLIMBER DRIVE (35)",
+   "DRAG CHAIN (17)",
+   "CORAL SERIALIZER V2 (42)",
+   "ELECTRONICS - DEVICES (10)",
+   "ELECTRONICS - POWER SYSTEM (44)",
+   "ELECTRONICS - ETHERNET (6)",
+   "ELECTRONICS - CONTROL (1)",
+   "ELECTRONICS - CAN (28)",
+   "Parts (38)",
+   "BLOCK CAD - DRIVETRAIN",
+   "BLOCK CAD - BELLY PAN",
+   "BLOCK CAD - BUMPERS",
+   "Reef",
+   "Coral",
+   "BLOCK CAD - CORAL EJECTOR (DEPLOYED)",
+   "BLOCK CAD - ELEVATOR TOWER",
+   "BLOCK CAD - ELEVATOR FIRST",
+   "BLOCK CAD - ELEVATOR THIRD",
+   "BLOCK CAD - ELEVATOR CHAIN RH",
+   "BLOCK CAD - ELEVATOR CHAIN LH",
+   "BLOCK CAD - ELEVATOR SECOND",
+   "BLOCK CAD - LATERATOR BASE",
+   "BLOCK CAD - LATERATOR CARRIAGE",
+   "BLOCK CAD - ALGAE GRIPPER",
+   "BLOCK CAD - ALGAE GRIPPER DRIVE",
+   "BLOCK CAD - LATERATOR DRIVE",
+   "Algae",
+   "Coral",
+   "BLOCK CAD - CORAL EJECTOR (STOWED)",
+   "BLOCK CAD - CORAL SERIALIZER",
+   "BLOCK CAD - CORAL CHUTE",
+   "BLOCK CAD - CORAL FLAP (DEPLOYED)",
+   "BLOCK CAD - CORAL FLAP (STOWED)",
+   "Cage (Climbed)",
+   "BLOCK CAD - CLIMBER",
+   "BLOCK CAD - CLIMBER DRIVE",
+   "BLOCK CAD - DRAG CHAIN 1",
+   "BLOCK CAD - DRAG CHAIN 2",
+   "BLOCK CAD - LATERATOR DRAG CHAIN",
+   "BLOCK CAD - CORAL SERIALIZER V2",
+   "BLOCK CAD - ELECTRONICS - CONTROL",
+   "BLOCK CAD - ELECTRONICS - ETHERNET",
+   "Arducam B0433",
+   "BLOCK CAD - BATTERY",
+   "BLOCK CAD - ELECTRONICS - POWER",
+   "BLOCK CAD - ELECTRONICS - CAD"
+  ]
+ },
+ "variables": [],
+ "shots": [
+  {
+   "file": "kb/media/studies/3005-2025-block/main-iso.png",
+   "view": "iso",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/main-front.png",
+   "view": "front",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/main-right.png",
+   "view": "right",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/main-top.png",
+   "view": "top",
+   "subject": "main"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/robot-iso.png",
+   "view": "iso",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/robot-front.png",
+   "view": "front",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/robot-right.png",
+   "view": "right",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/robot-top.png",
+   "view": "top",
+   "subject": "robot"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-drivetrain-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - DRIVETRAIN <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-drivetrain-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - DRIVETRAIN <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-bumpers-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - BUMPERS <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-bumpers-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - BUMPERS <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-tower-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - ELEVATOR TOWER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-tower-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - ELEVATOR TOWER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-first-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - ELEVATOR FIRST <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-first-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - ELEVATOR FIRST <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-third-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - ELEVATOR THIRD <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-third-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - ELEVATOR THIRD <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-climber-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - CLIMBER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-climber-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - CLIMBER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-coral-ejector-deployed-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-coral-ejector-deployed-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-laterator-carriage-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - LATERATOR CARRIAGE <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-laterator-carriage-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - LATERATOR CARRIAGE <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-second-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - ELEVATOR SECOND <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-elevator-second-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - ELEVATOR SECOND <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-algae-gripper-iso.png",
+   "view": "iso",
+   "subject": "BLOCK CAD - ALGAE GRIPPER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/block-cad-algae-gripper-front.png",
+   "view": "front",
+   "subject": "BLOCK CAD - ALGAE GRIPPER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/coral-iso.png",
+   "view": "iso",
+   "subject": "Coral <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/coral-front.png",
+   "view": "front",
+   "subject": "Coral <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/algae-iso.png",
+   "view": "iso",
+   "subject": "Algae <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/algae-front.png",
+   "view": "front",
+   "subject": "Algae <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-drivetrain-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - DRIVETRAIN <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-drivetrain-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - DRIVETRAIN <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-bumpers-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - BUMPERS <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-bumpers-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - BUMPERS <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-tower-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - ELEVATOR TOWER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-tower-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - ELEVATOR TOWER <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-first-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - ELEVATOR FIRST <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-first-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - ELEVATOR FIRST <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-third-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - ELEVATOR THIRD <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-elevator-third-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - ELEVATOR THIRD <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-climber-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - CLIMBER <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-climber-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - CLIMBER <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-coral-ejector-deployed-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-coral-ejector-deployed-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-laterator-carriage-iso.png",
+   "view": "iso",
+   "subject": "context BLOCK CAD - LATERATOR CARRIAGE <1>"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/context-block-cad-laterator-carriage-1-whole-top.png",
+   "view": "top",
+   "subject": "context BLOCK CAD - LATERATOR CARRIAGE <1> whole"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/tab-layout-block-cad-iso.png",
+   "view": "iso",
+   "subject": "tab LAYOUT & BLOCK CAD"
+  },
+  {
+   "file": "kb/media/studies/3005-2025-block/tab-layout-block-cad-front.png",
+   "view": "front",
+   "subject": "tab LAYOUT & BLOCK CAD"
+  }
+ ],
+ "errors": [],
+ "bomColumnsOffered": [
+  "Appearance",
+  "Name",
+  "Revision",
+  "State",
+  "Vendor",
+  "Project",
+  "Product line",
+  "Material",
+  "Title 1",
+  "Title 2",
+  "Title 3",
+  "Not revision managed",
+  "Unit of measure",
+  "Category",
+  "Mass",
+  "Subassembly BOM behavior",
+  "Tessellation quality"
+ ],
+ "linkedDocs": [],
+ "code": [
+  {
+   "studio": "LAYOUT & BLOCK CAD",
+   "doc": "main",
+   "eid": "e3c2d30ebc6aa38a376831bf",
+   "usage": {
+    "features": [
+     {
+      "fid": "FJb9ryQmcMavDpN_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "EXTENSION LIMITS, SIDE"
+     },
+     {
+      "fid": "FVB4467lJt7DDBL_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "EXTENSION LIMITS, TOP"
+     },
+     {
+      "fid": "FPFOCYdvJPxt3ue_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "DRIVETRAIN & BUMPERS, SIDE"
+     },
+     {
+      "fid": "FCnXbyO3Fz5frf2_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "DRIVETRAIN & BUMPERS, TOP"
+     },
+     {
+      "fid": "FTtnygl9dxnK0OH_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "CORAL STATION, FORWARD"
+     },
+     {
+      "fid": "FeuhM7glxZuQyu5_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "CORAL STATION, BACKWARD"
+     },
+     {
+      "fid": "FZZHX6VX2fqBXTm_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "REEF, FORWARD"
+     },
+     {
+      "fid": "Fo7mfxDBbYoBEC9_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "REEF, BACKWARD"
+     },
+     {
+      "fid": "FrkewcKj767aa6q_2",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "REEF, TOP"
+     },
+     {
+      "fid": "FfdTk4XW4iOfuTq_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "PROCESSOR, FORWARD"
+     },
+     {
+      "fid": "FDuRqJJdv1O4kob_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "PROCESSOR, BACKWARD"
+     },
+     {
+      "fid": "FFh90LQ3mpjMe1L_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "NET"
+     },
+     {
+      "fid": "F9DksuQwAc0cfQ9_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "CAGE, DEEP (ANGLED)"
+     },
+     {
+      "fid": "FUnhjlE9EQph9E8_2",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "CAGE, DEEP (VERTICAL)"
+     },
+     {
+      "fid": "FSgVXu7mUJfD8bm_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "CAGE, SHALLOW"
+     },
+     {
+      "fid": "F41cVxgjJCYfMp3_0",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Climber Plane"
+     },
+     {
+      "fid": "FSTOQ029RJRLGB0_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Climber"
+     },
+     {
+      "fid": "FK7HsHSkuU23XPr",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "F4Az3qwukBx5TsQ",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "Fa8ugq5AHdvboWz",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FyGGxlcSLXMHr9L",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FnnDFx62nds4Gmg_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Coral Layout"
+     },
+     {
+      "fid": "Fipxt7cPg2EzFDd_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Funnel Layout"
+     },
+     {
+      "fid": "FgAONOAdYE4LffN_0",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Chute Plane"
+     },
+     {
+      "fid": "Fuxe6G4MfmLzufP_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Coral Serializer"
+     },
+     {
+      "fid": "FFpgfDLiZMVBGAV",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FEXbmxXR7KrycTd_0",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 10"
+     },
+     {
+      "fid": "FSjAeJ7GFSjQMQ2_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Coral Chute"
+     },
+     {
+      "fid": "Fo5BginkiwgLBdp_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Elevator, Side"
+     },
+     {
+      "fid": "F1HDQkA4WcWSQ1U_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Laterator"
+     },
+     {
+      "fid": "F34aezwwyBhC5fR_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Algae Layout"
+     },
+     {
+      "fid": "FXdudXbAyoFG0Q9_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Climber"
+     },
+     {
+      "fid": "Fgg6d6Pdimnrr2o_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Algae Pivot"
+     },
+     {
+      "fid": "FGjFOaCnsQ5RFBz_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Mechanical, Coral Ejector"
+     },
+     {
+      "fid": "FvugAOeh2z7FbqO_0",
+      "call": "refVariables",
+      "library": "refVariables",
+      "did": "028ca8fb10baf53e1f6fce96",
+      "eid": "cff696283a01d6fb11fad189",
+      "nameTemplate": "#var Advanced Variables"
+     },
+     {
+      "fid": "FV0rdjqJLykKMkE_0",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 1"
+     },
+     {
+      "fid": "FYTL7fChEyRgEMp",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FsSOT7JAeEedp6J_1",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 2"
+     },
+     {
+      "fid": "FRjSFjnZ8fl9ipI",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FDEA3GDOzh7OAdW_2",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 3"
+     },
+     {
+      "fid": "FfTQrTQZrYZufqb",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fwl9NSgiQpFw48k_3",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 4"
+     },
+     {
+      "fid": "FyZ8wkYijnOZJeP",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FUCf7rQ7rVSkjhj_4",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 1"
+     },
+     {
+      "fid": "FXk9r70uAwhI3bp_4",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FI7Z9j0WzGTDynR_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 49"
+     },
+     {
+      "fid": "F1NmGg8i89bRrWU_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 53",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F3flQexArBLDlCv_1",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 15"
+     },
+     {
+      "fid": "Fx1VikyVppRyJZw_1",
+      "call": "assignVariable",
+      "library": null,
+      "nameTemplate": "###name = #value"
+     },
+     {
+      "fid": "F6soKX0qhybs7Z5_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 50"
+     },
+     {
+      "fid": "FTtZ9b7hT9SCTQm_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 54",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FMKfyHO9pZdgYp7_2",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 51"
+     },
+     {
+      "fid": "FwpCOiMHzBYPdgV_2",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 55",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FMK5Q2DyRLVshpG_1",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 6"
+     },
+     {
+      "fid": "FnAt6v1R1RO0m90_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Belly Pan Electronics Layout"
+     },
+     {
+      "fid": "FmHt6AcScNhVBMi_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 52"
+     },
+     {
+      "fid": "FJWioZlyxtfHB6I_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 56",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FwN7ll4Eoj5BVqP_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 53"
+     },
+     {
+      "fid": "FdSlb07RY7zpoNE_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 57",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F2abkago5PSxPYi_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 54"
+     },
+     {
+      "fid": "FIzW3J3w3rWxmdo_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 58",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FHiyfFCsBxzktdW_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 2"
+     },
+     {
+      "fid": "Fp4YwuL97QcPs88_1",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 2",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "Fn3jX3UBuxi16sy_2",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 1"
+     },
+     {
+      "fid": "Fqoxnj9OvgGGKsU_2",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 2"
+     },
+     {
+      "fid": "F7s1qEXnMt5F1ns_2",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 180"
+     },
+     {
+      "fid": "F8cviBZ1N6jKjeS_2",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 160",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FgptRiCnQqEm70p_2",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 9"
+     },
+     {
+      "fid": "Fd9NcTVngwMcQv2_2",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FUUB8ruXgb9MCP3_3",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 3"
+     },
+     {
+      "fid": "FRoxeZbjRYYwdkY_3",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 4"
+     },
+     {
+      "fid": "FSL7dUDv8Mv6JNm_3",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 3"
+     },
+     {
+      "fid": "Fz0cmARDD0chr8N_3",
+      "call": "revolve",
+      "library": null,
+      "nameTemplate": "Revolve 1"
+     },
+     {
+      "fid": "FF8kgfE8TvPtNxa_4",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 1"
+     },
+     {
+      "fid": "FQ9YwdEVnHjCnMS_4",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 4"
+     },
+     {
+      "fid": "FHqI9LISzSSNgb2_4",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F8CT8ErUTl8cGQg_5",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 5"
+     },
+     {
+      "fid": "FJLyVCwaccXaexg_5",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 5",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "F1jybQhtCyv4w5Q_5",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 6"
+     },
+     {
+      "fid": "FrCcxw8IpLUjUzy_5",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 6",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FKIr1RiUhCjm7yY_5",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 1"
+     },
+     {
+      "fid": "FLwnHJGO6525hm4_5",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 1"
+     },
+     {
+      "fid": "F0p2gKmzdujZoAP_5",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 1"
+     },
+     {
+      "fid": "FxCXU4OGfEaIVji_5",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 2"
+     },
+     {
+      "fid": "FI4E0W3xdNI2s0V_5",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 7"
+     },
+     {
+      "fid": "FYYyznmKZ8SghlA_5",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 7",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "F0Fl3TDA4H4zcX5_6",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 8"
+     },
+     {
+      "fid": "FRlRBvqHt4QKzjU_6",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 8",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FCga6BM9E4rEMvZ_7",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 18"
+     },
+     {
+      "fid": "FR5xt0TSaja793K_7",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 17",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FoswpqKEnk93sWT_7",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 9"
+     },
+     {
+      "fid": "FHDIPJUreAPo1Qx_7",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 9",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FRbkHXlVxw9Aoj0_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 10"
+     },
+     {
+      "fid": "F8PAgy9uhTKiQhb_8",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 10",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FGDF56pjd95fiQm_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 11"
+     },
+     {
+      "fid": "FAH416D2erq5ZxA_8",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FWfdeSjsILpvubl_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 20"
+     },
+     {
+      "fid": "Fg8H27rdgyQIQOf_8",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 35",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FpvF713kIp7rbB2_8",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 6"
+     },
+     {
+      "fid": "F5jwYNFYiiWQNqg_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Elevator Drive Layout"
+     },
+     {
+      "fid": "FdU2G78pA04bm8X",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "F5XkvVzUGAwC2aG_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 21"
+     },
+     {
+      "fid": "Fh6f8N7tG6QRLGd_8",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 19",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FpmzBqxNKO4CuRI_24",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 32"
+     },
+     {
+      "fid": "FDATQHzkr04EJ8o_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 20",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FXVO2fMnWKglRjJ_24",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 28",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FA1ATd408sOLTxc_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 31",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FuECzjx3pV7noNO_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 32",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FtXjIrfJVeqGXe0_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 33",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "Fya6naqtCO0q1Lm_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 34",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FFkZyRXD2FCJ3z5_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 29"
+     },
+     {
+      "fid": "FXqV9mD45Iz1sSO_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 36",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Flo9AswukzxVLOd_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 37",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F5JTmRV92ZFKCf1_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 36"
+     },
+     {
+      "fid": "FUh0cYr0O0W9WXt_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 42",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F93fdp35Alo09T4_17",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 8"
+     },
+     {
+      "fid": "FbBf4pcaxdx0KG8_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 33"
+     },
+     {
+      "fid": "F3eVMoR4hWGkjpX",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "F7dN3H75R0hhJA9_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 5"
+     },
+     {
+      "fid": "FmjLRUsgXJvxQtg",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FUwsMJPIhGg1ZHn_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 6"
+     },
+     {
+      "fid": "FzN34U1UMFFGnal",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FJrWh8zcMV5QwXA_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 7"
+     },
+     {
+      "fid": "FcFYwxRmJliMv4m",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FYfcIH8hqiB4pzj_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 38",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fi78VLdQBLtZWKt_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 39",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FVJQJfipFftyHWh_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 34"
+     },
+     {
+      "fid": "FTH4FagFwiA5x0o_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 40",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F6VfXMIK3oyptaY_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 35"
+     },
+     {
+      "fid": "FjLuhZcOqvsS38y_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 41",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FiLnZXOuyB3NXDv_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 37"
+     },
+     {
+      "fid": "FLX9l4HWPIjzFhM_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 43",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fy6Cps1ELhC9dL3_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 38"
+     },
+     {
+      "fid": "FljDGhsPODyDRkK_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 44",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FOFQpbaZXK1Jjwb_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 39"
+     },
+     {
+      "fid": "FEWLLH16haV831L_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 45",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F4veykVpqOWkyKj_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 42"
+     },
+     {
+      "fid": "FkC1Tmin4EpBsop_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 48",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FNoOXsbl3Psc20Z_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 43"
+     },
+     {
+      "fid": "FRLWDMpvJfFn4Iv_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 49",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FRMBzSpj1dJwtNe_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 8"
+     },
+     {
+      "fid": "Fn9UxbMoy4cbuYp",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F48qK1gYbY0eSwU_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 9"
+     },
+     {
+      "fid": "FvYZ4H7oYcQNPWj",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F3VbtoUOzBFg98x_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 10"
+     },
+     {
+      "fid": "FJob2KNVFObkIOx",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FPLp1YLMepdg8Sb_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 11"
+     },
+     {
+      "fid": "FcWudT8132INUlB",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FS7E6EvvStI9Sqj_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 12"
+     },
+     {
+      "fid": "F9cowfxPtAFRuMl",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F6TcgymwtXkI6BS_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 13"
+     },
+     {
+      "fid": "Fot4I4tEWwyiM3s",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FTXr1W27MUDoLES_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 14"
+     },
+     {
+      "fid": "FCzv2UDvKlLWwqT",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FTva5EDyQxme8sg_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 15"
+     },
+     {
+      "fid": "FgTrWk6PBTb8pJG",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FQh2Yf4VFN0xPKp_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 16"
+     },
+     {
+      "fid": "FxRFmBKGMIY7HDp",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FdtNpvPGa31j6aB_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 17"
+     },
+     {
+      "fid": "Fpfz2M4mu3lgprS",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FC1SbETNkWl9eLk_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 18"
+     },
+     {
+      "fid": "FVGKef1FSUmNBCf",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FyRmDlTqB2pYEfz_17",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 19"
+     },
+     {
+      "fid": "FgMrXTC8iS2MEWV",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FR74Uw8TnK0X7T8_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 40"
+     },
+     {
+      "fid": "FXaGLbTJ6pbajD8_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 46",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FTlBSnVQrJvf1A5_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 41"
+     },
+     {
+      "fid": "FYtccolxYROs3Sr_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 47",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FnIT7doXg2MZOum_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 145"
+     },
+     {
+      "fid": "Fo7jHTnGPoqEZDe_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 130",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FlxsOaXX8RGtn6L_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 48"
+     },
+     {
+      "fid": "FfI6MBAEYNTkmV5_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 52",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FeqmDNW4iSPhjqp_17",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 4"
+     },
+     {
+      "fid": "FC2CbF8TpfpAFwz_17",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 9"
+     },
+     {
+      "fid": "Fb9zQmvtmm0i24O_17",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 5"
+     },
+     {
+      "fid": "FeT4cGG3xsUfhG5_17",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 23"
+     },
+     {
+      "fid": "FsFB8avyIokEmVu_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 140"
+     },
+     {
+      "fid": "FQoUfQtP069rxnD_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 126",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FycLlxVQOKjPkSN_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 141"
+     },
+     {
+      "fid": "FOtOfi54l0kgw77_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 127",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FBVFZhdkO2KkZvm_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 142"
+     },
+     {
+      "fid": "FjUBvGrWZKcd67v_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 128",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "Fp8SdGcPo8LZCsb_17",
+      "call": "chamfer",
+      "library": null,
+      "nameTemplate": "Chamfer 2"
+     },
+     {
+      "fid": "FNi8Zp3hfLn60Bs_17",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 2"
+     },
+     {
+      "fid": "FrXM7DkB67ywgtS_18",
+      "call": "booleanBodies",
+      "library": null,
+      "nameTemplate": "Boolean 1"
+     },
+     {
+      "fid": "FkGSCeb2FrxdQbp_8",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 7"
+     },
+     {
+      "fid": "FkPTglMfm2T0bgm_9",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 31"
+     },
+     {
+      "fid": "Fp1S0JGfnRWYDAX_9",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 30",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "Fcs2gi0raRiZZ8n_17",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 26"
+     },
+     {
+      "fid": "Fef0Z8E2rGJlPaS_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 30"
+     },
+     {
+      "fid": "FlDkzFMOKKn9Mqu",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FcTG9DQZAyIeENS_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 29",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FiHs7w0mhPeSTcW_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 97",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FgYZ7yMYdQQLUQf_18",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 27"
+     },
+     {
+      "fid": "FtxGVVv5m7MEaZI_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 99"
+     },
+     {
+      "fid": "FkpZt8e1ccogUL3",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "F7LKupmRGGvnWVn_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 98",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FPTSgDbKXgpezzc_18",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 8"
+     },
+     {
+      "fid": "FUCnv1ShVxxHsXr_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 100"
+     },
+     {
+      "fid": "FKZpbaHdsISp2BT",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "Fp3LROEAPW6JQvm_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 99",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FYLXbE0GrXf9g2n_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 85"
+     },
+     {
+      "fid": "F8d73Vx3dgAXC8U_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 85",
+      "endBound": "UP_TO_NEXT"
+     },
+     {
+      "fid": "Fe5IJhjDloaCf0g_9",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 3"
+     },
+     {
+      "fid": "FMOrIwb66SGCjoC_9",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 12"
+     },
+     {
+      "fid": "FBlMw0s4aHQxWVf",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "Fhj8F7snTRqOarN_9",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 12",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FBQekVZYMzxOLrE_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 13"
+     },
+     {
+      "fid": "FzDCiGBHtAP4pFZ_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 13",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FDnTPMzRV7hcbtg_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 14"
+     },
+     {
+      "fid": "FcaiwiYUPaHQeFb_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 14",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FWxLrdDwRMaCtY2_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 71"
+     },
+     {
+      "fid": "F4xQearAmhONE0M_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 72",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FEnYhcnH99x4xwJ_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 15"
+     },
+     {
+      "fid": "FwbfsWoaGuuALIt_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 15",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FyOod7aqMvDCulR_17",
+      "call": "refVariables",
+      "library": "refVariables",
+      "did": "028ca8fb10baf53e1f6fce96",
+      "eid": "cff696283a01d6fb11fad189",
+      "nameTemplate": "#var Advanced Variables"
+     },
+     {
+      "fid": "FZvQuOnyRJB1j0h_17",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 2"
+     },
+     {
+      "fid": "F25ivxOadYkfFU2_12",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 3"
+     },
+     {
+      "fid": "FkZm9EwJt6cVs7d_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 61"
+     },
+     {
+      "fid": "FB2jDIRRjLx14XG_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 63",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FM8JzGZrEPM3YA7_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 69"
+     },
+     {
+      "fid": "FdSpl0nXcHjhJdY_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 70",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FVy4frjaWj7PWTK_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 70"
+     },
+     {
+      "fid": "FaNjumO7uTi9opM_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 71",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fdd6HmJ8ccWjNlj_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 68"
+     },
+     {
+      "fid": "F9pqMaFvlIbnnpR_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 29"
+     },
+     {
+      "fid": "Fw4mExcapCLpGhR",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FOogSBTU34m7lbp_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 65"
+     },
+     {
+      "fid": "FOTImPoojoF4Qog_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 67",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "Fub70pUbFvgBTDW_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 66"
+     },
+     {
+      "fid": "FRg4BCvXCNYzltV_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 68",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FHT7MDP2O3709in_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 67"
+     },
+     {
+      "fid": "F7mGG6sciryjk4M_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 69",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FqTLjq3OugxNffy_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 80"
+     },
+     {
+      "fid": "FxEGQO5Tg1alRHY_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 81",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fj4NLG8xkStQXcO_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 81"
+     },
+     {
+      "fid": "FQSCKAIf0VEYtYk_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 82",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FrmNiwbgdt2NIFP_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 82"
+     },
+     {
+      "fid": "Fa27K30EcshMR8j_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 83",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FyGmBEsYTaiOxH4_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 83"
+     },
+     {
+      "fid": "Fii09H4rUaSUJdM_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 84",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FSX1T4oeYkQqy1o_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 111"
+     },
+     {
+      "fid": "FEHeoEf2u6CYVKh_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 110",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F3NAVZlMkNo3ASN_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 62"
+     },
+     {
+      "fid": "FITUi4DoSvJ5X9s_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 64",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FsSyN3vyndONdkL_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 63"
+     },
+     {
+      "fid": "FTNIhl61ykNABpS_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 65",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FoPDJercXyVpehr_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 64"
+     },
+     {
+      "fid": "FggtrZzlxBiNaK3_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 66",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FLZwOAPi8lnENVU_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 28"
+     },
+     {
+      "fid": "FJ3T7Dcfe8XNzEo",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FTLnsHeCUwfFBzA_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 72"
+     },
+     {
+      "fid": "FepoUcW7ifgWu5w_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 73",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FByfdRnnxxCVXzO_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 73"
+     },
+     {
+      "fid": "F2vq84NV89R7hKq_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 74",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FdOiLAPJ2aZfiqC_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 74"
+     },
+     {
+      "fid": "FGMIf2UUqlBsz5c_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 75",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FgREJK0L3Lg9V12_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 75"
+     },
+     {
+      "fid": "FWkrKKZC8smA8qS_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 76",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FSiXNyodE4VTI11_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 76"
+     },
+     {
+      "fid": "FUyD0H7RorcxBk2_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 77",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FEfiFtF0wizRR1X_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 77"
+     },
+     {
+      "fid": "FYq7L47F7a7nl7E_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 78",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FRKiMzKTTY3pNUt_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 78"
+     },
+     {
+      "fid": "FLQgSMviZ3o6M2g_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 79",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FeRQ7p43rdIJQjR_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 79"
+     },
+     {
+      "fid": "Ft85sII4wD8Kt0D_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 80",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F1phdO7dSqU04Ka_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 110"
+     },
+     {
+      "fid": "FpwyHQOqZqHagw3_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 109",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F9UUobQKT9AFtyu_9",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 16"
+     },
+     {
+      "fid": "FOwtNBOAa7r6QLH_9",
+      "call": "revolve",
+      "library": null,
+      "nameTemplate": "Revolve 2"
+     },
+     {
+      "fid": "FriIFrOlsfX80BC_10",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 4"
+     },
+     {
+      "fid": "FbTyRMxYWTmQVj2_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 17"
+     },
+     {
+      "fid": "FmqQy8YCqWkOZ7l_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 16",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F7AF2OPYjwfkYkm_10",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 3"
+     },
+     {
+      "fid": "FypDIxeLw6tyQ3H_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 19"
+     },
+     {
+      "fid": "FQV8Z1vIIATeytl_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 18",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F4xFYBUTyEsASJh_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 17"
+     },
+     {
+      "fid": "F8ryEOKfMnmQCLo_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 84"
+     },
+     {
+      "fid": "FTWOgAeOVkSJ0UL_19",
+      "call": "revolve",
+      "library": null,
+      "nameTemplate": "Revolve 4"
+     },
+     {
+      "fid": "Fw3JP10PWmxkfUx_20",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 3"
+     },
+     {
+      "fid": "Fq9BXAVkx8uOI8Z_20",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 4"
+     },
+     {
+      "fid": "FmhV0NRvBZl53T7_20",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 5"
+     },
+     {
+      "fid": "FNUcXcBI5cUnseH_20",
+      "call": "booleanBodies",
+      "library": null,
+      "nameTemplate": "Boolean 3"
+     },
+     {
+      "fid": "FHtotvf4txfvAgn_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 92"
+     },
+     {
+      "fid": "FaQADGEH5X38IC9_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 91",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FpBvnGT8qngD92Y_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 87"
+     },
+     {
+      "fid": "FLyY3Vo90gHAmm6_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 87",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FXdlQtZJFfGzwNA_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 91"
+     },
+     {
+      "fid": "Fq80uBo9twWEVsh_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 90",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FURU8s8JX4F7kFS_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 88"
+     },
+     {
+      "fid": "FLDdjT7CjS3Sbmd_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 30"
+     },
+     {
+      "fid": "FlKWQ3aVs6obqeP",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FJHMf7WbFX6swXc_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 96"
+     },
+     {
+      "fid": "FoDBLVxa5jdEmAd_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 95",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "F2K9x05bMZb1OE8_0",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 6"
+     },
+     {
+      "fid": "FxseONHS059A1x7_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 86"
+     },
+     {
+      "fid": "FAjYePHw4mufX7k_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 89"
+     },
+     {
+      "fid": "FiEa0H2B6v6TOdO_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 86",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fkv3binuluRZXT3_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 90"
+     },
+     {
+      "fid": "FZfOcpvrgISpn1y_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 88",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FWyrm0II9ed4sEa_19",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 9"
+     },
+     {
+      "fid": "FmJlTqfHzerg4d8_10",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 22"
+     },
+     {
+      "fid": "FzNetRvG8auVZr5_10",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 21",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F1RvWDCcVlcHq8x_11",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 24"
+     },
+     {
+      "fid": "F7nRwzOqKMmlPxX_11",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 23",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FrYMoXXLzl70xly_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 24"
+     },
+     {
+      "fid": "FzPaNNicHBZtdxV_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 153"
+     },
+     {
+      "fid": "FYuG8nhBGz8WIE6_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 138",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FzjSVH4R0UGUzhK_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 154"
+     },
+     {
+      "fid": "FQ2dAXc0VSSCSRE_21",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 139",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FMKIfE5NXp1ots6_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 155"
+     },
+     {
+      "fid": "Fd0mJ4WaQFVddP8_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 140",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F9mHZdPZ6nbEhrA_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 156"
+     },
+     {
+      "fid": "F6FeGVJfKhemXAF_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 141",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FmfoUU8H8dy01wG_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 157"
+     },
+     {
+      "fid": "FCeMbYtGgnuEFku_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 142",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FH6G17dTXm0Rfu8_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 158"
+     },
+     {
+      "fid": "FmKIaV8bOY02ogO_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 143",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F7hYB9laVoMcgCS_19",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 6"
+     },
+     {
+      "fid": "FotxDztgshEyk76_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 34"
+     },
+     {
+      "fid": "FaNv7Y0U6Tg2fp9_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 159"
+     },
+     {
+      "fid": "FoueewA8FPjyiFG_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 144",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FJhaebLOvb76aIR_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 160"
+     },
+     {
+      "fid": "FZ9pbmFoyKC9zrL_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 145",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FtRNqt9HH3zzWDX_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 161"
+     },
+     {
+      "fid": "FLESVDEBBDRClRC_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 146",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FnFaKUmOB73nclL_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 163"
+     },
+     {
+      "fid": "FIqVehuHmogvuTy_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 149",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FQhbjmHJr1FAZ8W_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 164"
+     },
+     {
+      "fid": "FUXiv6L5gHNQimC_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 150",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FAm6cY6PpqrN2fS_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 165"
+     },
+     {
+      "fid": "FvdgVcqbh1gNlZk_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 151",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F6NAgne1iFMkNuA_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 13"
+     },
+     {
+      "fid": "FC9DzkPUdYKOlTb_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 23"
+     },
+     {
+      "fid": "F9GvT27nU3pgIvK_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 22",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FwjOLm5cU67kN9S_19",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 7"
+     },
+     {
+      "fid": "FoVdFphqnWJeTFT_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 14"
+     },
+     {
+      "fid": "FkPyt35ayRf5yOO_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 47"
+     },
+     {
+      "fid": "FCO1NBMagZHKDEC_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 136",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FKnUofYT88rCtTE_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 151"
+     },
+     {
+      "fid": "FNi6bkwwOH8S9L7_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 137",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "Fp6FJ8MPp6wJOFm_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 152"
+     },
+     {
+      "fid": "FrmB0SJB2cAOkQ3_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 147",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FlmYubERUL3ijIO_19",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 7"
+     },
+     {
+      "fid": "Fg1hhRnS2CH3jAK_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 162"
+     },
+     {
+      "fid": "FxBBf7EEAptJYWH_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 148",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FmSPAw9beFLXFVq_20",
+      "call": "booleanBodies",
+      "library": null,
+      "nameTemplate": "Boolean 2"
+     },
+     {
+      "fid": "FXoSUJHmBDLzZBM_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 132"
+     },
+     {
+      "fid": "Fvo9sBnHRM6lklr_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 122",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F8eWUTmmCVB26sn_17",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 44"
+     },
+     {
+      "fid": "Fezb7NEcfAAKVxn",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FV3V0QA6ZNgb5g8_17",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 50",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FjIsTbYqtBbqgaT_18",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 11"
+     },
+     {
+      "fid": "F97LlWDkqK6J1cB_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 45"
+     },
+     {
+      "fid": "F9MltltAFzjerQI_18",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 12"
+     },
+     {
+      "fid": "FPTm5JNfEq4gJIg_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 46"
+     },
+     {
+      "fid": "FG4wDaCh8Bh3VIW_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 51",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FbsXCm02VLnmech_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 150"
+     },
+     {
+      "fid": "FhraTqOENRdmuYG_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 135",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FAJGTFRNaS4NW55_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 148"
+     },
+     {
+      "fid": "FbP7aayhJJDoDOZ_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 133",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FQempu0CqXeMpiI_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 146"
+     },
+     {
+      "fid": "FaVwBiyS5kxOrZa_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 131",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FD5MhYTBh4xC5hL_18",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 6"
+     },
+     {
+      "fid": "FVWlQakDeUgFqjp_19",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 5"
+     },
+     {
+      "fid": "Fpkmd0vWvtN6MmV_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 132",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FXBpVxYsp0JcsoE_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 28"
+     },
+     {
+      "fid": "FNE1yU5FYLURXzj_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 93"
+     },
+     {
+      "fid": "Ff3FgxGzdSbJxgt_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 89",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FnuAuO1yfN25rzQ_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 94"
+     },
+     {
+      "fid": "FSNfWnxBotI6hTH_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 92",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FdycacOtRI5LbDF_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 95"
+     },
+     {
+      "fid": "FZNjEkkxLfgqha9_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 93",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FjawYiiWc2l52K0_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 94",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "F6vIVifVnVROKP6_20",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 10"
+     },
+     {
+      "fid": "FP8qn7N9CQ8stKD_20",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 11"
+     },
+     {
+      "fid": "FEJBgNaONnSCMuC_20",
+      "call": "chamfer",
+      "library": null,
+      "nameTemplate": "Chamfer 3"
+     },
+     {
+      "fid": "FlUbQyeNl9uAjTy_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 97"
+     },
+     {
+      "fid": "FRHNVhYgdNZl6aQ_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 96",
+      "endBound": "UP_TO_NEXT"
+     },
+     {
+      "fid": "F766Vco970ffKEX_20",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 12"
+     },
+     {
+      "fid": "FMAF29W8rqtDZGS_20",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 10"
+     },
+     {
+      "fid": "FoqIdY4kaU4PZEG_20",
+      "call": "refVariables",
+      "library": "refVariables",
+      "did": "028ca8fb10baf53e1f6fce96",
+      "eid": "cff696283a01d6fb11fad189",
+      "nameTemplate": "#var Advanced Variables"
+     },
+     {
+      "fid": "Fc4I6PT41Gp6Z1a_20",
+      "call": "transform",
+      "library": null,
+      "nameTemplate": "Transform 7"
+     },
+     {
+      "fid": "FSMqMTBKPfQqI31_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 98"
+     },
+     {
+      "fid": "FJLrgYAAgPuNNz2_20",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 38"
+     },
+     {
+      "fid": "FIaNNvUsZ2eWBfm",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F03jd9AOz2L6R1B_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 101"
+     },
+     {
+      "fid": "FpyXmqTUEUDdTQn_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 100",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FvFVwdy18EXzTcG_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 102"
+     },
+     {
+      "fid": "FH3q7uoEdGf31eZ_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 101",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FMtAZQLbPE74xHt_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 129",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fie49G3qHMiI1en_21",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 134",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FmxgHrc6b9fGHg6_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 57"
+     },
+     {
+      "fid": "FAsCVgNkvg4IKzl_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 60",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FyV9NiExDAvp0iY_20",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 7"
+     },
+     {
+      "fid": "FZexaRzYMCPOKai_20",
+      "call": "shell",
+      "library": null,
+      "nameTemplate": "Shell 1"
+     },
+     {
+      "fid": "F2N1hYm2nSURUZp_20",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 16"
+     },
+     {
+      "fid": "FJ3Vo2UzKpFHEST_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 58"
+     },
+     {
+      "fid": "FClNNaZfuYPcWjO_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 61",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "FJnB9O1l7G3f6i7_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 59"
+     },
+     {
+      "fid": "FcfysgbPYEVqnYY_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 62",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "F3J50dzSAUAfeKb_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 60"
+     },
+     {
+      "fid": "FgciKF3peWqDMFN_19",
+      "call": "revolve",
+      "library": null,
+      "nameTemplate": "Revolve 3"
+     },
+     {
+      "fid": "Ff1pfwgElWaeqvc_11",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 5"
+     },
+     {
+      "fid": "F1LfPJTFCJqGdLx_11",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 25"
+     },
+     {
+      "fid": "FBRKgWZMRhX5dM3_11",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 24",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FGcWlupNW1wnJWU_12",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 26"
+     },
+     {
+      "fid": "F84YKKus0pihQWe_12",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 25",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fdkfg5FsslwAc3G_12",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 27"
+     },
+     {
+      "fid": "Fjk1089mZ389p2D_12",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 26",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FIHBKeiDVf8ApPK_12",
+      "call": "draft",
+      "library": null,
+      "nameTemplate": "Draft 1"
+     },
+     {
+      "fid": "FfQ5INCdfljzDZG_12",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 28"
+     },
+     {
+      "fid": "FDo3YqKZIpR5m40_12",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 27",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FG26Nu8qhJPPNVW_12",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 2"
+     },
+     {
+      "fid": "Flmq8csqjXVwV8v_19",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 18"
+     },
+     {
+      "fid": "FSDXy08sswLaXtW_19",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 103"
+     },
+     {
+      "fid": "F4S5UDRVQhOVyQh_19",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 102",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FBBquZZ06do82LJ_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 104"
+     },
+     {
+      "fid": "Fzb1XgcHNzSSx2o_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 103",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fl3gDJ7FWKx1chz_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 105"
+     },
+     {
+      "fid": "F9CE2dGW67W13Yp_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 104",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FMaWLcbn0bCn0Ig_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 106"
+     },
+     {
+      "fid": "FUCHg4l3Fl1Bt5X_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 105",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F4us1uWXxeV7QkR_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 107"
+     },
+     {
+      "fid": "FrcH38mhjeWedNZ_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 106",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FMX4ILl1gk3DeuL_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 108"
+     },
+     {
+      "fid": "FzZicqAdYm73UC3_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 107",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FRhJSrMRbmOUx9X_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 109"
+     },
+     {
+      "fid": "FLTkPfnAoleioSj_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 108",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F984XLwwvZfJHZi_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 112"
+     },
+     {
+      "fid": "FULRmPDtWYoPzyl_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 111",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FYlwoyJnI0M2O7y_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 113"
+     },
+     {
+      "fid": "FYFPPdaQ7mTxodV_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 112",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FsUyEXAwF1IWKV3_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 114"
+     },
+     {
+      "fid": "Fuoe6wGKNxEKdfv_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 113",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FjhDLNaqGQCh6qO_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 115"
+     },
+     {
+      "fid": "F11rCuz3s1pQIDB_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 114",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fy9wCxBlQTQOoOW_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 116"
+     },
+     {
+      "fid": "FQ7a3qXRvZrf1yb_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 115",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FSvRM91dTlnDyQ5_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 117"
+     },
+     {
+      "fid": "F2ycEoiuXcdwibK_20",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 31"
+     },
+     {
+      "fid": "FV3nDf3rlYKNWSm",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fc1HOAc2UiR8bVC_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 118"
+     },
+     {
+      "fid": "FPMtle4alj2tQ5y_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 116",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FbBPp2XvYE1lz3B_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 119"
+     },
+     {
+      "fid": "FT5KHlkeeg0p6Ga_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 117",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fx9W2ZQHpzBpxS1_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 120"
+     },
+     {
+      "fid": "FTCHfIQqdxhCu7N_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 118",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FH22tBDT9vKYYEa_20",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 121"
+     },
+     {
+      "fid": "FXoe6qrmFP6COgK_20",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 119",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FfvvyPfXO92kBPo_21",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 21"
+     },
+     {
+      "fid": "FVAO58hfWK8CsL1_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 131"
+     },
+     {
+      "fid": "F2l9DhGHMMcXVXU_21",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 121",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FNHM7uIS1T52UmF_22",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 22"
+     },
+     {
+      "fid": "FHuhbubmmnDGasr_22",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 133"
+     },
+     {
+      "fid": "Fe2Evs1Xcci9F9G_22",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 123",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FX8tIFwQ4gWwhDq_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 134"
+     },
+     {
+      "fid": "Fey80JZwHs4Y9HM_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 124",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FAuMQkIBMQ4fiy1_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 135"
+     },
+     {
+      "fid": "FDnEvNu6B8FlQ8h_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 125",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FEQJ5J2hewYbjyL_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 136"
+     },
+     {
+      "fid": "FGInWPKlsrpDWcb_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 137"
+     },
+     {
+      "fid": "Fg42HIhCzqx7clY_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 138"
+     },
+     {
+      "fid": "FbxGbDNBCOc4r6H_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 139"
+     },
+     {
+      "fid": "Flr6fxfHKASCw9w_25",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 25"
+     },
+     {
+      "fid": "Fv7dBD8sDgEsEiu_23",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 166"
+     },
+     {
+      "fid": "FMQfLnHgj4BZSjF_23",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 152",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FS12wggVpgpfkb3_24",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 98"
+     },
+     {
+      "fid": "Ffy3cXM6lmBX9eB_24",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 100",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FxQTzW3GK03DyU5_27",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 101"
+     },
+     {
+      "fid": "FBiIMu0yxe41XCJ_27",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 101",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FVkzmMBmJw3oYB0_29",
+      "call": "linearPattern",
+      "library": null,
+      "nameTemplate": "Linear pattern 1"
+     },
+     {
+      "fid": "F7f54PjAjKt8pXu_29",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 13"
+     },
+     {
+      "fid": "FUkt0wW5WqlFRFQ_29",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 102"
+     },
+     {
+      "fid": "FXuCSbTHy0VoOIj_29",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 129",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FbujTwd5wwGWyVw_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 143"
+     },
+     {
+      "fid": "F0elZva0CdFJdN5_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 134",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FlWlVXNGWgrswD4_30",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 14"
+     },
+     {
+      "fid": "FNELqGAgjZGCgiJ_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 144"
+     },
+     {
+      "fid": "FvNBXC4MY8bKc5h_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 161",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F6qRq5vCpVqgTOw_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 162",
+      "endBound": "UP_TO_VERTEX"
+     },
+     {
+      "fid": "F4xKd2fDr8s3nzf_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 163",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FGlsfr22CeUBfVM_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 147"
+     },
+     {
+      "fid": "FGtFlnAjTEt5RKV_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 164",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fjg3FzLfsz0RLA6_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 185"
+     },
+     {
+      "fid": "F2HTAvVA9NxUeS4_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 171",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FyFZcmB2WTv77li_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 172",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FLkv6OmwbegHYYA_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 186"
+     },
+     {
+      "fid": "FmnvGWpcmx7Wfnt_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 174",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F6JIWf0aF6oSWvK_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 187"
+     },
+     {
+      "fid": "FzMMNbYJEAFd2Uc_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 175",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F5wyhRcwDMH4gOg_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 176",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FLQVe24t3qKDg3I_30",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 15"
+     },
+     {
+      "fid": "FknDJ22hQL867YZ_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 173",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FM4PUSNX5DO8tIp_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 149"
+     },
+     {
+      "fid": "FMmRYJ6hrzrezKL_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 165",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fmze6h590R25zEd_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 181"
+     },
+     {
+      "fid": "FHcvW5keQnIEJM6_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 166",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FAXYd5FAotfn9Kb_30",
+      "call": "mirror",
+      "library": null,
+      "nameTemplate": "Mirror 16"
+     },
+     {
+      "fid": "Fph3jrA8mIl2L0d_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 182"
+     },
+     {
+      "fid": "FZ6wTJloZDGSbpH_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 167",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FfqGbBY5gAXxamG_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 168",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FI0otIT2Dqz9qKl_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 183"
+     },
+     {
+      "fid": "FDNFJyWClYyQ2gN_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 169",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F7sbJimO9GypyVt_30",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 38"
+     },
+     {
+      "fid": "FrHx6pRPqirzjNR",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FAJUxom7CJry6zX_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 184"
+     },
+     {
+      "fid": "FQVp9kesAQ8dl8A_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 170",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "Fa7EqekJNmODcmt_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 188"
+     },
+     {
+      "fid": "FkQjkq5RbMnBkxF_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 177",
+      "endBound": "UP_TO_SURFACE"
+     },
+     {
+      "fid": "FMijP6d9DrdEi06_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 22"
+     },
+     {
+      "fid": "FAVvwBeS0LumzWV",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fq9NAg4e3BCenEF_23",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 32"
+     },
+     {
+      "fid": "FcJFOqXJvcrZIcl",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FJSGRlwgSZ6VJNe_24",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 33"
+     },
+     {
+      "fid": "F0Q7oFfKvi55Wz2",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F2t2oHihq0CPlPt_21",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 26"
+     },
+     {
+      "fid": "FXi0bZUr7sSEpKO",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FvG9bwyKiXHdQnu_22",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 27"
+     },
+     {
+      "fid": "FTqFdynGLARRm8g",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F39jZ7whkAlZc91_25",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 35"
+     },
+     {
+      "fid": "FoBCItGvBltaGzW",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FEd2YtBJV3SYDUj_25",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 8"
+     },
+     {
+      "fid": "F4f5HcupPWRvEO7_25",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 36"
+     },
+     {
+      "fid": "F7VFjERJl9cDaM6_26",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 9"
+     },
+     {
+      "fid": "FLKrpIkrktMyzED_26",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 37"
+     },
+     {
+      "fid": "FhGDEeogyDOsa8P_18",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 55"
+     },
+     {
+      "fid": "FQ2aJUbRGsz5MXE_18",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 59",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FDLtSOrTjL2OgPq_18",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 20"
+     },
+     {
+      "fid": "FP08xjKN6INOzil",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FgmiRqNbQc939hr_19",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 21"
+     },
+     {
+      "fid": "FJmuCceqqdTpIwb",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FF3lV0HXLsx5QPd_18",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 23"
+     },
+     {
+      "fid": "FW0iZGqYPC8UiIH",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FAhTnsLIzgwm3B8_20",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 24"
+     },
+     {
+      "fid": "F4PujnfbYkAKm9K",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FrCusE9SOtq9vXy_21",
+      "call": "myFeature",
+      "library": "Block CAD Insert",
+      "did": "ad01a92e1e6952557f882a27",
+      "eid": "a7f8f7cc6a8d528debf8b9e5",
+      "nameTemplate": "Block CAD Insert 25"
+     },
+     {
+      "fid": "FU5JjlNclJYo3tF_22",
+      "call": "chamfer",
+      "library": null,
+      "nameTemplate": "Chamfer 1"
+     },
+     {
+      "fid": "Fm6OkBB9Am8nugC_22",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "Ffh2Q6joL9y4TgV_21",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 4"
+     },
+     {
+      "fid": "F1QjS3UTcXOhDcO_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F2sHIARYsOQhXN4_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FgQLPIIJpmEcfic_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F4odT1grPX542Ie_21",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector 5"
+     },
+     {
+      "fid": "FiBKUuzWklaNRmE_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FYSzFEcyEE9DNJc_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 128"
+     },
+     {
+      "fid": "FcOchAcGlWpsRZi_21",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 120",
+      "endBound": "THROUGH_ALL"
+     },
+     {
+      "fid": "FOiU3axsFLnoRok_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 126"
+     },
+     {
+      "fid": "F6BYtf9qRvIlr5t_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 125"
+     },
+     {
+      "fid": "FVIX3H9Yg5xlYuQ_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 127"
+     },
+     {
+      "fid": "FLDWvUn9umqSPwD_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 124"
+     },
+     {
+      "fid": "FNVZGG7LDiiSVUr_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 56"
+     },
+     {
+      "fid": "FCWqUeqpvFsqVNL_21",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 19"
+     },
+     {
+      "fid": "F950wpv7wvNbAwW_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 122"
+     },
+     {
+      "fid": "FR7bYWXPqEKhvYc_21",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 20"
+     },
+     {
+      "fid": "FK4PblAXup5zkzO_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 123"
+     },
+     {
+      "fid": "FjkRmUfmaNUWtBD_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FYNzOfMAsT4eHrc",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FNSWdw4PJejtyCO",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fs95mKtI7g8oqo9_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FM9pMHc7ilBkjgc",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FIjhhU4RayO8StD",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FUMPClkenNqAM4n",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FNXSGNQWqbvq12j",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FC7GpqnTkZxHjv4_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FUKTP6g5tVgLuAa",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F7lI30oubH7Jyhb",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FqGIr6jHxOLDx1S",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F6PTHxnBhkvrrox",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fj7OMXfNiVNYMko_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "Fy6TjojTfx9UmzK",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F9KxiUHy2iRLMiK",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FZntTipv8yNR5IX",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FDfCnC2iNByHZzV",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FzJm9sUkUTpS9BL",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F4sGbJ9qESlNJ1J_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FHntzPCFZZl0QYp",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FNurax2SB7RniZF",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FigrxSw7U5Yn3vU",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FbhS62rAN86okXt",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fy4dUZzTAilQg70_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FDF4xsjB4bWa0Dr",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FmRwLpOH4d7YRL1",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FWmyLAqTBajGZwo",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FxsWlbKBIWuayLa",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FZFQf0BZa8yIqUl_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FAoYaRtpoCNhA6L",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F3s6w9X7lAHNQHd",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F7ID0GGM1SWQslg",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FXD2ndgIhOGB8Yj_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F0KGhUhIxPf2ztr",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FDqziMFu7bgj9yV_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "Fyjyk16VsSEvRtc_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FcXmCgOyYd2pQTF_22",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "Fay8NB8efR2maZx",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FBX5mJFohNLy0t4_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 129"
+     },
+     {
+      "fid": "FSJ2zQtGv8Yub0d",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "F4Gbk9xQM99H8Sy_21",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 130"
+     },
+     {
+      "fid": "F5oNPPO43JjH66f",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FTszVGRwPUpl3FD_21",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "Fx2tVtes8Pypf5S",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FunptLmnIdM4Fzs",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FpJkB3tzadwpqFp_22",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FT4wpdY8tZstyiw",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Ff98VZlIC8Hry5D",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FQKByfDnCV3MmJS_23",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F0YZmwzBHndjAZh",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fg8sFXmCSPttIx5",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FSf9ZwalLlNo63q_24",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FpnHPx4iTeYAfAF",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FPNabwXYqxVjNkf",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FHby62Nsgc5BmIf_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F0ewnXqLOGq97r9",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F1dlJoDme6EWuTF",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FmGKhKEfYiFIIvd_25",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 168"
+     },
+     {
+      "fid": "FlDDR05g3NKWWuG_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FfqVz00d84rOHuR_25",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 167"
+     },
+     {
+      "fid": "FC9FbnulrbMyxKD_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FYs5KeN1fzSOD6l_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FcIT4ppJSjfmYf8_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F1O00LRDUdLYqrd_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FCS3iphbJ29AcDw",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FlnckJqpFlsjp2H_26",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 169"
+     },
+     {
+      "fid": "FQzSWjLirxNM2Yn_26",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 170"
+     },
+     {
+      "fid": "FSz00fba2vCvsoR",
+      "call": "cPoint",
+      "library": null,
+      "nameTemplate": "Edge point"
+     },
+     {
+      "fid": "FER4vjlVKzuwS5M_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 153",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F5Yrr0Z0S6uYJwO_26",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 174"
+     },
+     {
+      "fid": "FacslvMjkNWWLh2_26",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 155",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FSHXVsZEuvX4H1F_28",
+      "call": "fillet",
+      "library": null,
+      "nameTemplate": "Fillet 8"
+     },
+     {
+      "fid": "Fivy12w0ermZfUE_25",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FQLiHRBI2rmBPeu_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FJnwXNX2VDZkWbg",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FAaGOBTKANIdNKz_28",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 171"
+     },
+     {
+      "fid": "Fm008Y1DeHia6jJ_28",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 154",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FAHRqGxJzliYeAQ_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FbrOZZBPWbgCQE9",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FCgjUz1iYEc4BqR",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "Fuloy80VHS3mGB7_26",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 172"
+     },
+     {
+      "fid": "FRWrzfbTHKPnMX3_26",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 173"
+     },
+     {
+      "fid": "FxHn2dQiZyY9lxH_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FKQkBCbVgFNIWaK",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FVHBVempfxY5VHm_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FRkVogyn4PlZsT9",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F3HAfakYp44Frgu",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FsfqJuxUHpBbKS8_28",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 175"
+     },
+     {
+      "fid": "FtG6Ijf6IgG1mUv_28",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 156",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FRRtKT78VoZuUw9_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FFhgWxP3gEMS9bF",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FMXzB8lUNiINEYz_28",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FzpZI7iIpsweQNL_29",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 176"
+     },
+     {
+      "fid": "FxemUkQKN3hfg7p_29",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 157",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "FAA9f766AGVhI5N_29",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "F9jYv2TS9K3ETLy",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FhnrYxvqvvE9ENS_28",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 177"
+     },
+     {
+      "fid": "F5E4u9f0XC3l2Xn_28",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 158",
+      "endBound": "BLIND"
+     },
+     {
+      "fid": "F9vg1wxjAUJrzGk_29",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FvRd9O7W4RWYwFO",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F3wh8bF13150QLZ_29",
+      "call": "myFeature",
+      "library": "myFeature [eab966e]",
+      "did": "c57a832e944b213c9c260d03",
+      "eid": "ab966e2f92057abc10669ebc",
+      "nameTemplate": "#title - #length"
+     },
+     {
+      "fid": "FmjMTMLhAFnLnKw",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FI83R2PIffwYDtR",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FyNhQsywyPls6Zm",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FQTrGwrQCNex0y4",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FSrC1NGVG9Y41as_30",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 178"
+     },
+     {
+      "fid": "FHHogd9nQIQpKiY_30",
+      "call": "extrude",
+      "library": null,
+      "nameTemplate": "Extrude 159",
+      "endBound": "BLIND"
+     }
+    ],
+    "builtin": {
+     "newSketch": 218,
+     "cPlane": 30,
+     "cPoint": 15,
+     "mateConnector": 97,
+     "extrude": 181,
+     "assignVariable": 1,
+     "fillet": 9,
+     "revolve": 4,
+     "mirror": 16,
+     "transform": 7,
+     "chamfer": 3,
+     "booleanBodies": 3,
+     "shell": 1,
+     "draft": 1,
+     "linearPattern": 1
+    },
+    "custom": {
+     "refVariables": 3,
+     "Block CAD Insert": 39,
+     "myFeature [eab966e]": 36
+    },
+    "extrudeBounds": {
+     "UP_TO_SURFACE": 40,
+     "BLIND": 118,
+     "UP_TO_VERTEX": 13,
+     "THROUGH_ALL": 8,
+     "UP_TO_NEXT": 2
+    }
+   },
+   "match": {
+    "parts": [
+     "BLOCK CAD - DRIVETRAIN",
+     "BLOCK CAD - BELLY PAN",
+     "BLOCK CAD - BUMPERS",
+     "Reef",
+     "Coral",
+     "BLOCK CAD - CORAL EJECTOR (DEPLOYED)",
+     "BLOCK CAD - ELEVATOR TOWER",
+     "BLOCK CAD - ELEVATOR FIRST",
+     "BLOCK CAD - ELEVATOR THIRD",
+     "BLOCK CAD - ELEVATOR CHAIN RH",
+     "BLOCK CAD - ELEVATOR CHAIN LH",
+     "BLOCK CAD - ELEVATOR SECOND",
+     "BLOCK CAD - LATERATOR BASE",
+     "BLOCK CAD - LATERATOR CARRIAGE",
+     "BLOCK CAD - ALGAE GRIPPER",
+     "BLOCK CAD - ALGAE GRIPPER DRIVE",
+     "BLOCK CAD - LATERATOR DRIVE",
+     "Algae",
+     "Coral",
+     "BLOCK CAD - CORAL EJECTOR (STOWED)",
+     "BLOCK CAD - CORAL SERIALIZER",
+     "BLOCK CAD - CORAL CHUTE",
+     "BLOCK CAD - CORAL FLAP (DEPLOYED)",
+     "BLOCK CAD - CORAL FLAP (STOWED)",
+     "Cage (Climbed)",
+     "BLOCK CAD - CLIMBER",
+     "BLOCK CAD - CLIMBER DRIVE",
+     "BLOCK CAD - DRAG CHAIN 1",
+     "BLOCK CAD - DRAG CHAIN 2",
+     "BLOCK CAD - LATERATOR DRAG CHAIN",
+     "BLOCK CAD - CORAL SERIALIZER V2",
+     "BLOCK CAD - ELECTRONICS - CONTROL",
+     "BLOCK CAD - ELECTRONICS - ETHERNET",
+     "Arducam B0433",
+     "BLOCK CAD - BATTERY",
+     "BLOCK CAD - ELECTRONICS - POWER",
+     "BLOCK CAD - ELECTRONICS - CAD"
+    ],
+    "matched": [],
+    "customUnmatched": [
+     "Block CAD Insert 1",
+     "Block CAD Insert 2",
+     "Block CAD Insert 3",
+     "Block CAD Insert 4",
+     "Block CAD Insert 5",
+     "Block CAD Insert 6",
+     "Block CAD Insert 7",
+     "Block CAD Insert 8",
+     "Block CAD Insert 9",
+     "Block CAD Insert 10",
+     "Block CAD Insert 11",
+     "Block CAD Insert 12",
+     "Block CAD Insert 13",
+     "Block CAD Insert 14",
+     "Block CAD Insert 15",
+     "Block CAD Insert 16",
+     "Block CAD Insert 17",
+     "Block CAD Insert 18",
+     "Block CAD Insert 19",
+     "Block CAD Insert 29",
+     "Block CAD Insert 28",
+     "Block CAD Insert 30",
+     "Block CAD Insert 34",
+     "Block CAD Insert 38",
+     "Block CAD Insert 31",
+     "Block CAD Insert 22",
+     "Block CAD Insert 32",
+     "Block CAD Insert 33",
+     "Block CAD Insert 26",
+     "Block CAD Insert 27",
+     "Block CAD Insert 35",
+     "Block CAD Insert 36",
+     "Block CAD Insert 37",
+     "Block CAD Insert 20",
+     "Block CAD Insert 21",
+     "Block CAD Insert 23",
+     "Block CAD Insert 24",
+     "Block CAD Insert 25",
+     "myFeature [eab966e]"
+    ],
+    "folders": [
+     "SKETCHES (30)",
+     "DRIVETRAIN (22)",
+     "BUMPERS (7)",
+     "REEF (3)",
+     "CORAL & GUIDES (12)",
+     "ELEVATOR (85)",
+     "LATERATOR (15)",
+     "ALGAE GRIPPER (14)",
+     "ALGAE GRIPPER DRIVE (24)",
+     "LATERATOR DRIVE (25)",
+     "ALGAE (2)",
+     "CORAL EJECTOR (30)",
+     "CORAL SERIALIZER (48)",
+     "CORAL CHUTE (41)",
+     "CAGE (11)",
+     "CLIMBER (11)",
+     "CLIMBER DRIVE (35)",
+     "DRAG CHAIN (17)",
+     "CORAL SERIALIZER V2 (42)",
+     "ELECTRONICS - DEVICES (10)",
+     "ELECTRONICS - POWER SYSTEM (44)",
+     "ELECTRONICS - ETHERNET (6)",
+     "ELECTRONICS - CONTROL (1)",
+     "ELECTRONICS - CAN (28)"
+    ],
+    "names": {
+     "FV0rdjqJLykKMkE_0": "Block CAD Insert 1",
+     "FsSOT7JAeEedp6J_1": "Block CAD Insert 2",
+     "FDEA3GDOzh7OAdW_2": "Block CAD Insert 3",
+     "Fwl9NSgiQpFw48k_3": "Block CAD Insert 4",
+     "F7dN3H75R0hhJA9_17": "Block CAD Insert 5",
+     "FUwsMJPIhGg1ZHn_17": "Block CAD Insert 6",
+     "FJrWh8zcMV5QwXA_17": "Block CAD Insert 7",
+     "FRMBzSpj1dJwtNe_17": "Block CAD Insert 8",
+     "F48qK1gYbY0eSwU_17": "Block CAD Insert 9",
+     "F3VbtoUOzBFg98x_17": "Block CAD Insert 10",
+     "FPLp1YLMepdg8Sb_17": "Block CAD Insert 11",
+     "FS7E6EvvStI9Sqj_17": "Block CAD Insert 12",
+     "F6TcgymwtXkI6BS_17": "Block CAD Insert 13",
+     "FTXr1W27MUDoLES_17": "Block CAD Insert 14",
+     "FTva5EDyQxme8sg_17": "Block CAD Insert 15",
+     "FQh2Yf4VFN0xPKp_17": "Block CAD Insert 16",
+     "FdtNpvPGa31j6aB_17": "Block CAD Insert 17",
+     "FC1SbETNkWl9eLk_17": "Block CAD Insert 18",
+     "FyRmDlTqB2pYEfz_17": "Block CAD Insert 19",
+     "F9pqMaFvlIbnnpR_19": "Block CAD Insert 29",
+     "FLZwOAPi8lnENVU_19": "Block CAD Insert 28",
+     "FLDdjT7CjS3Sbmd_19": "Block CAD Insert 30",
+     "FotxDztgshEyk76_19": "Block CAD Insert 34",
+     "FJLrgYAAgPuNNz2_20": "Block CAD Insert 38",
+     "F2ycEoiuXcdwibK_20": "Block CAD Insert 31",
+     "F7sbJimO9GypyVt_30": "Block CAD Insert 22",
+     "FMijP6d9DrdEi06_19": "Block CAD Insert 32",
+     "Fq9NAg4e3BCenEF_23": "Block CAD Insert 33",
+     "FJSGRlwgSZ6VJNe_24": "Block CAD Insert 26",
+     "F2t2oHihq0CPlPt_21": "Block CAD Insert 27",
+     "FvG9bwyKiXHdQnu_22": "Block CAD Insert 35",
+     "F39jZ7whkAlZc91_25": "Block CAD Insert 36",
+     "F4f5HcupPWRvEO7_25": "Block CAD Insert 37",
+     "FLKrpIkrktMyzED_26": "Block CAD Insert 20",
+     "FDLtSOrTjL2OgPq_18": "Block CAD Insert 21",
+     "FgmiRqNbQc939hr_19": "Block CAD Insert 23",
+     "FF3lV0HXLsx5QPd_18": "Block CAD Insert 24",
+     "FAhTnsLIzgwm3B8_20": "Block CAD Insert 25",
+     "FrCusE9SOtq9vXy_21": "Block CAD Insert 25",
+     "Fm6OkBB9Am8nugC_22": "myFeature",
+     "F1QjS3UTcXOhDcO_21": "myFeature",
+     "F2sHIARYsOQhXN4_21": "myFeature",
+     "FgQLPIIJpmEcfic_21": "myFeature",
+     "FiBKUuzWklaNRmE_21": "myFeature",
+     "FjkRmUfmaNUWtBD_21": "myFeature",
+     "Fs95mKtI7g8oqo9_21": "myFeature",
+     "FC7GpqnTkZxHjv4_21": "myFeature",
+     "Fj7OMXfNiVNYMko_21": "myFeature",
+     "F4sGbJ9qESlNJ1J_21": "myFeature",
+     "Fy4dUZzTAilQg70_21": "myFeature",
+     "FZFQf0BZa8yIqUl_21": "myFeature",
+     "FXD2ndgIhOGB8Yj_21": "myFeature",
+     "FDqziMFu7bgj9yV_21": "myFeature",
+     "Fyjyk16VsSEvRtc_21": "myFeature",
+     "FcXmCgOyYd2pQTF_22": "myFeature",
+     "FTszVGRwPUpl3FD_21": "myFeature",
+     "FpJkB3tzadwpqFp_22": "myFeature",
+     "FQKByfDnCV3MmJS_23": "myFeature",
+     "FSf9ZwalLlNo63q_24": "myFeature",
+     "FHby62Nsgc5BmIf_25": "myFeature",
+     "FlDDR05g3NKWWuG_25": "myFeature",
+     "FC9FbnulrbMyxKD_25": "myFeature",
+     "FYs5KeN1fzSOD6l_25": "myFeature",
+     "FcIT4ppJSjfmYf8_25": "myFeature",
+     "F1O00LRDUdLYqrd_25": "myFeature",
+     "Fivy12w0ermZfUE_25": "myFeature",
+     "FQLiHRBI2rmBPeu_28": "myFeature",
+     "FAHRqGxJzliYeAQ_28": "myFeature",
+     "FxHn2dQiZyY9lxH_28": "myFeature",
+     "FVHBVempfxY5VHm_28": "myFeature",
+     "FRRtKT78VoZuUw9_28": "myFeature",
+     "FMXzB8lUNiINEYz_28": "myFeature",
+     "FAA9f766AGVhI5N_29": "myFeature",
+     "F9vg1wxjAUJrzGk_29": "myFeature",
+     "F3wh8bF13150QLZ_29": "myFeature"
+    },
+    "modifiers": []
+   }
+  }
+ ],
+ "nestedInstances": [],
+ "duplicates": {
+  "duplicates": [],
+  "versions": []
+ },
+ "hardware": {
+  "total": {},
+  "bySubsystem": {},
+  "hardwarePieces": 0,
+  "partPieces": 29,
+  "share": 0
+ },
+ "electrics": {
+  "motors": {},
+  "cameras": {},
+  "byGroup": {},
+  "motorPieces": 0,
+  "cameraPieces": 0,
+  "sameMotorSets": []
+ },
+ "numbering": {
+  "patterns": [],
+  "coverage": 0,
+  "generic": 0,
+  "teamRows": 22
+ },
+ "mass": {
+  "totalKg": 8.17,
+  "totalLb": 18.01,
+  "rowsWithoutMass": 25,
+  "batteryLb": 0,
+  "bumpersLb": 15,
+  "robotLb": 3.01,
+  "bySubsystemKg": {
+   "BLOCK CAD - BUMPERS": 6.8,
+   "BLOCK CAD - CORAL CHUTE": 1.37
+  },
+  "heaviestTeamParts": [
+   {
+    "name": "BLOCK CAD - BUMPERS",
+    "material": "Polyurethane",
+    "lb": 15,
+    "group": "BLOCK CAD - BUMPERS",
+    "bumper": true
+   },
+   {
+    "name": "BLOCK CAD - CORAL CHUTE",
+    "material": "Polycarbonate",
+    "lb": 3.01,
+    "group": "BLOCK CAD - CORAL CHUTE"
+   }
+  ]
+ },
+ "appearance": {
+  "(no material)": {
+   "blue": 2,
+   "dark orange": 1,
+   "orange": 3,
+   "light orange": 1,
+   "grey": 2,
+   "magenta": 4,
+   "green": 3,
+   "Default": 3,
+   "dark magenta": 1,
+   "cyan": 2
+  },
+  "urethane": {
+   "red": 1
+  },
+  "polycarbonate": {
+   "cyan": 1
+  }
+ },
+ "counts": {
+  "note": "Pieces multiply each row's quantity by its parents' (a structured BOM gives quantity per parent)."
+ },
+ "caveats": [
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - DRIVETRAIN <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - DRIVETRAIN <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - BUMPERS <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - BUMPERS <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR TOWER <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR TOWER <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR FIRST <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR FIRST <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR THIRD <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR THIRD <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CLIMBER <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CLIMBER <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - LATERATOR CARRIAGE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - LATERATOR CARRIAGE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR SECOND <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR SECOND <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ALGAE GRIPPER <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ALGAE GRIPPER <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR CHAIN RH <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR CHAIN RH <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELEVATOR CHAIN LH <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELEVATOR CHAIN LH <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - LATERATOR BASE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - LATERATOR BASE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CORAL CHUTE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CORAL CHUTE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ALGAE GRIPPER DRIVE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ALGAE GRIPPER DRIVE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CORAL SERIALIZER V2 <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CORAL SERIALIZER V2 <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - LATERATOR DRIVE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - LATERATOR DRIVE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CLIMBER DRIVE <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CLIMBER DRIVE <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - BELLY PAN <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - BELLY PAN <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - DRAG CHAIN 1 <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - DRAG CHAIN 1 <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - DRAG CHAIN 2 <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - DRAG CHAIN 2 <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELECTRONICS - CONTROL <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELECTRONICS - CONTROL <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELECTRONICS - ETHERNET <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELECTRONICS - ETHERNET <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - ELECTRONICS - POWER <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - ELECTRONICS - POWER <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - LATERATOR DRAG CHAIN <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - LATERATOR DRAG CHAIN <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "loose part at top level",
+   "where": "BLOCK CAD - CORAL FLAP (STOWED) <1>",
+   "detail": "a part placed straight into the robot assembly; see its context shot",
+   "ask": "What does BLOCK CAD - CORAL FLAP (STOWED) <1> do, and is it on the robot?"
+  },
+  {
+   "kind": "CAD error",
+   "where": "BLOCK CAD - DRIVETRAIN <1>",
+   "detail": "error marker on the instance row (no reason in its tooltip)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - ELEVATOR FIRST <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - ELEVATOR THIRD <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - CLIMBER <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - CORAL EJECTOR (DEPLOYED) <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - LATERATOR CARRIAGE <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - ELEVATOR SECOND <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - ALGAE GRIPPER <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - LATERATOR BASE <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - ALGAE GRIPPER DRIVE <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - CORAL SERIALIZER V2 <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - LATERATOR DRIVE <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - BELLY PAN <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - DRAG CHAIN 2 <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - LATERATOR DRAG CHAIN <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "floating instance",
+   "where": "BLOCK CAD - CORAL FLAP (STOWED) <1>",
+   "detail": "has degrees of freedom (not fixed)",
+   "ask": null
+  },
+  {
+   "kind": "heavy team part",
+   "where": "BLOCK CAD - BUMPERS",
+   "detail": "15 lb each (Polyurethane, in BLOCK CAD - BUMPERS; a bumper part, left out of the robot mass): a solid placeholder, or a material set too dense?",
+   "ask": null
+  },
+  {
+   "kind": "masses missing",
+   "where": "BOM",
+   "detail": "27 of 29 part rows have no mass (an imported model?): the BOM mass is not the robot's",
+   "ask": null
+  },
+  {
+   "kind": "team parts without material",
+   "where": "BOM",
+   "detail": "20 team part rows have no material",
+   "ask": null
+  },
+  {
+   "kind": "custom feature not tied to parts",
+   "where": "LAYOUT & BLOCK CAD",
+   "detail": "Block CAD Insert 1; Block CAD Insert 2; Block CAD Insert 3; Block CAD Insert 4; Block CAD Insert 5; Block CAD Insert 6; Block CAD Insert 7; Block CAD Insert 8; Block CAD Insert 9; Block CAD Insert 10; Block CAD Insert 11; Block CAD Insert 12; Block CAD Insert 13; Block CAD Insert 14; Block CAD Insert 15; Block CAD Insert 16; Block CAD Insert 17; Block CAD Insert 18; Block CAD Insert 19; Block CAD Insert 29; Block CAD Insert 28; Block CAD Insert 30; Block CAD Insert 34; Block CAD Insert 38; Block CAD Insert 31; Block CAD Insert 22; Block CAD Insert 32; Block CAD Insert 33; Block CAD Insert 26; Block CAD Insert 27; Block CAD Insert 35; Block CAD Insert 36; Block CAD Insert 37; Block CAD Insert 20; Block CAD Insert 21; Block CAD Insert 23; Block CAD Insert 24; Block CAD Insert 25; myFeature [eab966e]",
+   "ask": null
+  }
+ ]
+}

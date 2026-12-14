@@ -2,17 +2,18 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--only bom|nested|robot|features|shots]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N] [--only bom|nested|robot|features|code|folders|shots]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
-/** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked}: maxCode caps Part Studios whose Show code is
- *  read (main document and linked ones), maxLinked the linked documents visited. url must be an Onshape document on onshape.com (enterprise hosts
+/** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked, maxPerLinked}: maxCode caps Part Studios whose
+ *  Show code is read (main document and linked ones), maxLinked the linked documents visited, maxPerLinked the studios
+ *  read in each of them. url must be an Onshape document on onshape.com (enterprise hosts
  *  included). copyOf is the original of a private copy in our own folder: the copy may be an editable workspace, and the
  *  study records copyOf as its url. hiddenOffRobot reads hidden top-level instances as not on the real robot. */
 export function parseStudyArgs(argv) {
-  const out = { maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null };
+  const out = { maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, maxPerLinked: 6, only: null };
   const flags = { "--url": "url", "--key": "key", "--max-elements": "maxElements", "--copy-of": "copyOf",
-    "--max-code": "maxCode", "--max-linked": "maxLinked", "--only": "only" };
+    "--max-code": "maxCode", "--max-linked": "maxLinked", "--max-per-linked": "maxPerLinked", "--only": "only" };
   const switches = { "--hidden-off-robot": "hiddenOffRobot" };
   for (let i = 0; i < argv.length; i++) {
     if (switches[argv[i]]) { out[switches[argv[i]]] = true; continue; }
@@ -20,7 +21,7 @@ export function parseStudyArgs(argv) {
     if (!name) throw new Error(`unknown argument ${argv[i]}\n${USAGE}`);
     const value = argv[++i];
     if (value === undefined || value.startsWith("--")) throw new Error(`${argv[i - 1]} needs a value\n${USAGE}`);
-    out[name] = ["maxElements", "maxCode", "maxLinked"].includes(name) ? Number(value) : value;
+    out[name] = ["maxElements", "maxCode", "maxLinked", "maxPerLinked"].includes(name) ? Number(value) : value;
   }
   let host = "";
   try { host = new URL(out.url).hostname; } catch { /* reported below */ }
@@ -28,8 +29,8 @@ export function parseStudyArgs(argv) {
     throw new Error(`--url must be an Onshape document URL\n${USAGE}`);
   }
   if (!out.key || !KEY_RE.test(out.key)) throw new Error(`--key must look like 4946-2026 or 469-2026-intake\n${USAGE}`);
-  if (out.only !== null && !["bom", "robot", "features", "nested", "shots"].includes(out.only)) {
-    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
+  if (out.only !== null && !["bom", "robot", "features", "code", "folders", "nested", "shots"].includes(out.only)) {
+    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots), "features" (re-read empty feature lists) "code" (re-read Show code that failed or missed calls) or "folders" (read the Part Studios inside tab folders), merged into the saved study\n${USAGE}`);
   }
   if (out.copyOf !== null) {
     const doc = (u) => u.match(/\/documents\/([0-9a-f]{24})/)?.[1];
@@ -39,7 +40,7 @@ export function parseStudyArgs(argv) {
       throw new Error(`--copy-of must be the original Onshape document URL, a different document from --url\n${USAGE}`);
     }
   }
-  for (const [k, flag] of [["maxElements", "--max-elements"], ["maxCode", "--max-code"], ["maxLinked", "--max-linked"]]) {
+  for (const [k, flag] of [["maxElements", "--max-elements"], ["maxCode", "--max-code"], ["maxLinked", "--max-linked"], ["maxPerLinked", "--max-per-linked"]]) {
     if (!Number.isInteger(out[k]) || out[k] < 0) throw new Error(`${flag} must be an integer\n${USAGE}`);
   }
   return out;
@@ -103,6 +104,8 @@ const COTS_RE = new RegExp([
   "regulator", "pololu", "arducam", "tp-link", "nucbox", "\\bamt\\d{3}",
   // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
   "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
+  // 1678 (2025): connectors, a Limelight's fan model, an e-chain, the Vivid Hosting VH-109 radio (FRC's radio from 2025).
+  "\\bvh-?109\\b", "\\brj45\\b", "\\bov\\d{4}\\b", "brainbox", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
   "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
 // A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
@@ -114,6 +117,8 @@ const TEAM_DIGITS_RE = /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(-\d{1,
 // A vendor STEP import keeps its file-style name: lowercase words joined by hyphens (s18v20x-step-up-step-down-...).
 // It needs letters: "21-01-04" is a team's part number (2910-2026), not a file.
 const FILE_NAME_RE = /^(?=[^a-z]*[a-z])[a-z0-9]+(-[a-z0-9]+){2,}$/;
+// A vendor's CAD file named by its catalogue number and a suffix (1678-2025: "139700_EP01", "141138_SW").
+const VENDOR_FILE_RE = /^\d{5,}_[A-Za-z]{1,4}\d{0,3}$/;
 
 /** "cots", "team" or "unknown" for one BOM row, from its own fields. A heuristic: confirm it against the shots.
  *  A part number that is not a vendor SKU (a team's own numbering) does not make a part COTS; "custom" never is. */
@@ -138,7 +143,7 @@ export function classifySource(row) {
   if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim()) ||
     TEAM_DIGITS_RE.test((row.name ?? "").trim())) return "team";
   const name = (row.name ?? "").trim();
-  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
+  if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || VENDOR_FILE_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
   if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";
   return [row.description, row.name].some((t) => (t ?? "").trim()) || (pn && !/^(n\/?a|-+)$/i.test(pn)) ? "team" : "unknown";
 }
@@ -343,6 +348,11 @@ export function isEditableWorkspace(url, toolTitles) {
 }
 
 /** Tab kind from its data-icon-src (or element type) string. */
+/** A tab folder (its id is not an element id), other than the import folder, which holds no features. */
+export function isTabFolder(t) {
+  return t.type === "other" && Boolean(t.eid) && !/^[0-9a-f]{24}$/.test(t.eid) && !/import/i.test(`${t.eid} ${t.name}`);
+}
+
 export function tabType(icon) {
   const s = String(icon ?? "");
   if (/variable/i.test(s)) return "variables";
@@ -387,9 +397,20 @@ export function pickChassisInstance(instances, bom) {
     if (group && DRIVE_RE.test(`${r.name} ${r.description}`)) score.set(group, (score.get(group) ?? 0) + 1);
   }
   const visible = instances.filter((i) => !i.hidden && !i.suppressed);
-  const ranked = visible.map((i) => ({ i, s: (score.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
+  const rank = (sc) => visible.map((i) => ({ i, s: (sc.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
-  return ranked[0]?.i ?? null;
+  const ranked = rank(score);
+  if (ranked.length) return ranked[0].i;
+  // Nothing drive-like by name (5460-2025, an import named by codes, its modules only by SKU): the group that holds
+  // the battery, roboRIO, power distribution or bumpers is the drivetrain.
+  const fallback = new Map();
+  group = null;
+  for (const r of bom) {
+    if (r.depth < depth) continue;
+    if (r.depth === depth) group = base(r.name || r.description);
+    if (group && /battery|roborio|\bpd[hp]\b|power distribution|\bbumpers?\b/i.test(`${r.name} ${r.description}`)) fallback.set(group, (fallback.get(group) ?? 0) + 1);
+  }
+  return rank(fallback)[0]?.i ?? null;
 }
 
 /** True when the BOM's only top-level row is an assembly holding two or more subassemblies: a wrapper around the whole

@@ -61,21 +61,21 @@ Grouping (the wrapper's children):
 
 From the BOM. Counts are **pieces** (each row's quantity times its parents'). The `source`, `process` and `origin` tags were checked against the shots. 359 uses plain descriptive names, with no part numbering scheme.
 
-- **Bought (COTS): 424 part rows, 1,239 pieces.** By origin:
+- **Bought (COTS): 425 part rows, 1,240 pieces.** By origin:
   - vendor part numbers, 479: SDS MK5n, Kraken X60/X44 (WCP-0940/0941), REV MAXPlanetary, WCP gears, pulleys and bearings, AndyMark kit parts (am-4646, am-4663 …), CTRE electronics, and the climber kit's 96 "REV-21-2120" rows;
   - McMaster, 256;
-  - other, 239;
+  - other, 240;
   - Onshape Standard Content fasteners, 149;
   - vendor STEP, 90: the Kaydon turret bearing, modelled with its 87 balls, two races and a separator;
   - generated, 26 (belts).
   - **Fasteners:** 366 screws, 146 nuts, 100 standoffs and spacers, 43 washers, 45% of part pieces.
   - The AndyMark kit model gives nearly every part, including nuts, bearings and screws, the material "Aluminum - 6061", so its COTS materials are wrong.
-- **Made by the team: 162 part rows, 230 pieces.**
+- **Made by the team: 161 part rows, 229 pieces.** The Brainboxes network switch ("Brainbox") counts as bought since 2026-12-13.
   - **By process:**
     - router-cut plate, 95: 6061 plates, polycarbonate walls and covers, birch bumper backing;
     - printed, 95;
     - cut tube, 15: the polycarbonate roller tubes and the 1.5x1.5 tie tube;
-    - unknown, 14;
+    - unknown, 13;
     - turned, 4;
     - machined, 4: the stainless bumper corner brackets;
     - soft goods, 3: pool noodles.
@@ -90,7 +90,7 @@ From the BOM. Counts are **pieces** (each row's quantity times its parents'). Th
     - **Wood, 3:** birch bumper backing. **Foam, 3:** pool noodles.
     - **Stainless, 4:** bumper corner brackets.
     - **None, 17 pieces.**
-- **Team parts with no material: 14 rows.** Brainpan, Brainbox, Outer Intake Rack, Inner Tapped Intake Rack, Intake Washer Plate, Roller Indexer Gearbox Plate, Shooter Guard, "Composite part 1", "ll4 back right mount v2" and five "Part15" (pieces of the LL4 mounts).
+- **Team parts with no material: 13 rows.** Brainpan, Outer Intake Rack, Inner Tapped Intake Rack, Intake Washer Plate, Roller Indexer Gearbox Plate, Shooter Guard, "Composite part 1", "ll4 back right mount v2" and five "Part15" (pieces of the LL4 mounts).
 - **Naming:** descriptive names ("Dt left framerail", "Kicker Gearbox Plate"), with a few jokes ("BIGUS Shooter Mount", "NOGUS endconnector"). There are no codes, and 5 generic rows.
 - **Appearance:** 6061 is light grey, prints and Krakens black, polycarbonate clear, and bumpers red with white "359".
 - **Mass (BOM):** 117.3 lb in all, with 124 rows that have no mass (96 of them the climber kit's REV-21-2120 rows).
@@ -115,7 +115,7 @@ The sweep's caveats list (study.json `caveats`), answered. 359 isn't the user's 
 - **CAD error, Main <1> (noted):** "Subassembly contains error", and "Part(s) inside are fixed". It is a public release of a versioned assembly; the shots show a complete robot.
 - **Cameras in the CAD, 5 Limelight 4 in the Turret Assembly (open):** five mounts, each with its own name and printed or post mount, so they are not one camera mounted twice. Whether all five ran at events is unknown. Count 5 as built, with 3 to 5 the plausible range.
 - **One model on many rows, Climber Assmbly › REV-21-2120 (resolved from context):** 96 one-body rows with no material or mass inside AndyMark's climber kit, *estimate*: one imported REV model split into bodies. The COTS row count is 95 too high, and the climber's mass is missing it.
-- **Team parts without material (noted):** 14 rows, listed above.
+- **Team parts without material (noted):** 13 rows, listed above.
 - **Material spelled several ways (noted):** "6061-T6" and "Aluminum - 6061"; "3D Printed PLA" and "PLA".
 - **Printed parts without the plastic (noted):** 28 "3D Printed" custom spacers. *Estimate:* PLA, like the team's other prints.
 - **Bought kit with team parts inside (noted):** the climber kit, renamed "rebuild-jeff V1 am-4667 …", counts as bought. Its "3DP Climber Clamp Block" counts as made, because of its print material. "Double Hooks V3" and a "1x1 Simple Example Tube" inside it still count as bought; the hooks are *likely* the team's (a V3, 6061).

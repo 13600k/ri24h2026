@@ -529,7 +529,9 @@ def ingest_chiefdelphi(conn, cfg: kblib.Config, *, refresh: bool = False, raw_di
         res = kb_db.upsert_chunks(conn, src, chunks, cfg, era=era, ctype="post", robot_id=robot_id)
         out["chunks"] += len(chunks)
         out["embed_failed"] += res["embed_failed"]
-        pdfs = list(dict.fromkeys(u for _, e in extracted for u in e["pdfs"]))[:CD_MAX_PDFS]
+        # Binders linked off Chief Delphi (a team site, Google Drive) are listed under the thread's "binders".
+        binders = [kblib.binder_download_url(u) for u in t.get("binders", [])]
+        pdfs = list(dict.fromkeys([u for _, e in extracted for u in e["pdfs"]] + binders))[:CD_MAX_PDFS]
         for url in pdfs:
             path = _download(url, folder / "files", file_delay, CD_MAX_PDF_BYTES)
             pages = _pdf_pages(path) if path else []

@@ -1,0 +1,227 @@
+{
+ "facts": [
+  {
+   "id": "reefscape-2025-robot-weight",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2025 REEFSCAPE: the robot may weigh at most 115 lb without bumpers and battery (R103), and 135 lb with bumpers (R408). The same 115 lb limit as 2026.",
+   "value": {
+    "max": 115,
+    "unit": "lb"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, Section 8 (V11), R103 and R408"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/robot-construction-rules-(r)",
+     "where": "R103 ROBOT weight limit"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-starting-size",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2025 REEFSCAPE: in its starting configuration a robot may have a robot perimeter of at most 120 in and be at most 3 ft 6 in (42 in) tall (R104). There is no height limit during the match, so elevators start below 42 in and extend toward the 6 ft L4 branches.",
+   "value": {
+    "max": 42,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, Section 8 (V11), R104 STARTING CONFIGURATION - max size"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/robot-construction-rules-(r)",
+     "where": "R104"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-extension",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2025 REEFSCAPE: a robot may not extend more than 1 ft 6 in (18 in) beyond the vertical projection of its robot perimeter (R105, G415), in any direction. Section 7.4.3 adds restrictions for some field areas.",
+   "value": {
+    "max": 18,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, R105 ROBOT extension limit and G415 Expansion limits"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/game-rules-(g)",
+     "where": "G415"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-bumper-zone",
+   "topic": "game",
+   "mechanism_kind": "bumper",
+   "statement": "2025 REEFSCAPE bumpers: padding at least 2 1/4 in deep and 4 1/2 in tall (pool noodles or listed foams) on backing at least 4 1/2 in tall, filling the bumper zone 2 1/2 in to 5 3/4 in above the floor (R402, R405). Bumpers may extend at most 4 in from the robot perimeter (R403), and corners must be filled (R406).",
+   "value": {
+    "min": 2.5,
+    "max": 5.75,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, Section 8.4 BUMPER Rules, R402-R406"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/robot-construction-rules-(r)",
+     "where": "R405 BUMPER ZONE"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-coral",
+   "topic": "game",
+   "mechanism_kind": "end-effector",
+   "statement": "2025 REEFSCAPE CORAL: an 11 7/8 in length of 4 in Schedule 40 cellular-core PVC pipe, 4 1/2 in OD and 4 in ID, weighing 1.1-1.8 lb (section 5.7.1; AndyMark am-5601). Coral grippers are sized around the 4.5 in OD.",
+   "value": {
+    "typical": 4.5,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.7.1 CORAL"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "CORAL"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-algae",
+   "topic": "game",
+   "mechanism_kind": "end-effector",
+   "statement": "2025 REEFSCAPE ALGAE: a 16.25 in (plus or minus 1/4 in) rubber playground ball, inflated at events to 16-16.5 in (section 5.7.2; AndyMark am-5602).",
+   "value": {
+    "min": 16,
+    "typical": 16.25,
+    "max": 16.5,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.7.2 ALGAE"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "ALGAE"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-reef-levels",
+   "topic": "game",
+   "mechanism_kind": "elevator",
+   "statement": "2025 REEFSCAPE REEF: the L1 trough's front edge is 18 in off the carpet; the top of the L2 branch is 31 7/8 in and of L3 47 5/8 in, both angled up at 35 degrees and inset 1 5/8 in from the reef base; the L4 branch is vertical with its top at 72 in, inset 1 1/8 in. The branches are 1 1/4 in Schedule 40 steel pipe, 13 in apart on centre on each face (section 5.3). An elevator's travel is set by L4.",
+   "value": {
+    "max": 72,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.3 REEF"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "REEF"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-coral-station",
+   "topic": "game",
+   "mechanism_kind": "intake-funnel",
+   "statement": "2025 REEFSCAPE CORAL STATION: CORAL slides down a 55 degree chute and out of an opening 6 ft 4 in wide by 7 in tall, whose bottom is 3 ft 1 1/2 in (37.5 in) above the carpet (section 5.6.2). Funnel intakes catch coral at that height.",
+   "value": {
+    "typical": 37.5,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.6.2 CORAL STATION"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "CORAL STATION"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-algae-goals",
+   "topic": "game",
+   "mechanism_kind": "end-effector",
+   "statement": "2025 REEFSCAPE ALGAE goals: the PROCESSOR opening is 28 in wide by 20 in tall, with its bottom 7 in off the carpet (section 5.5). The NET's lowest point hangs 6 ft 4 in (76 in) above the carpet (section 5.4.2).",
+   "value": {
+    "typical": 76,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.4.2 NET and 5.5 PROCESSOR"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "NET, PROCESSOR"
+    }
+   ]
+  },
+  {
+   "id": "reefscape-2025-cage",
+   "topic": "game",
+   "mechanism_kind": "climber",
+   "statement": "2025 REEFSCAPE CAGE: a 2 ft tall by 7 3/8 in wide welded frame of four 1 in Schedule 40 steel pipes. A shallow CAGE hangs with its bottom 2 ft 6 1/8 in off the carpet; a deep CAGE hangs on 19 links of 1/4 in chain with its bottom 3 1/8 in off the carpet (section 5.4.1). Endgame points: PARK 2, off the ground on a shallow CAGE 6, on a deep CAGE 12 (Table 6-2).",
+   "value": {
+    "typical": 3.125,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+     "where": "2025 Game Manual, 5.4.1 CAGE and Table 6-2"
+    },
+    {
+     "url": "https://www.frcmanual.com/2025/arena",
+     "where": "CAGE"
+    }
+   ]
+  }
+ ]
+}

@@ -4575,10 +4575,10 @@
    "material": "",
    "mass": "0.284 lb",
    "appearance": "rgb(50, 50, 50)",
-   "source": "team",
+   "source": "cots",
    "pieces": 1,
    "group": "Drivebase Assembly",
-   "process": "unknown"
+   "origin": "other"
   },
   {
    "item": "1.1.85",
@@ -11645,12 +11645,12 @@
   },
   "parts": {
    "cots": {
-    "rows": 424,
-    "qty": 1239
+    "rows": 425,
+    "qty": 1240
    },
    "team": {
-    "rows": 162,
-    "qty": 230
+    "rows": 161,
+    "qty": 229
    },
    "unknown": {
     "rows": 0,
@@ -11661,7 +11661,7 @@
    "cots": {
     "Aluminum - 6061": 374,
     "SDS MK5 Components": 12,
-    "(none)": 275,
+    "(none)": 276,
     "Carbon Steel": 150,
     "Aluminum - 7075": 39,
     "Alloy Steel": 142,
@@ -11675,7 +11675,7 @@
    },
    "team": {
     "6061-T6": 10,
-    "(none)": 17,
+    "(none)": 16,
     "Aluminum - 6061": 67,
     "Aluminum - 7075": 4,
     "Polycarbonate": 27,
@@ -11693,7 +11693,7 @@
    "cots": {
     "6061 aluminium": 374,
     "not a material": 12,
-    "(none)": 275,
+    "(none)": 276,
     "steel": 330,
     "7075 aluminium": 63,
     "stainless steel": 149,
@@ -11704,7 +11704,7 @@
    },
    "team": {
     "6061 aluminium": 77,
-    "(none)": 17,
+    "(none)": 16,
     "7075 aluminium": 4,
     "polycarbonate": 27,
     "ABS": 28,
@@ -11716,7 +11716,7 @@
    },
    "unknown": {}
   },
-  "teamPartsWithoutMaterial": 14,
+  "teamPartsWithoutMaterial": 13,
   "offRobotRows": 0,
   "materialSpellings": {
    "6061 aluminium": [
@@ -11731,7 +11731,7 @@
   "nonMaterials": [],
   "processes": {
    "router-cut plate": 95,
-   "unknown": 14,
+   "unknown": 13,
    "cut tube": 15,
    "printed": 95,
    "turned": 4,
@@ -11739,7 +11739,7 @@
    "soft goods": 3
   },
   "origins": {
-   "other": 239,
+   "other": 240,
    "vendor-number": 479,
    "mcmaster": 256,
    "onshape-standard": 149,
@@ -11969,7 +11969,7 @@
   ],
   "coverage": 0,
   "generic": 5,
-  "teamRows": 211
+  "teamRows": 210
  },
  "mass": {
   "totalKg": 53.22,
@@ -12029,7 +12029,6 @@
   "(no material)": {
    "light grey": 10,
    "translucent light grey": 5,
-   "dark grey": 1,
    "Default": 1
   },
   "7075 aluminium": {
@@ -12085,7 +12084,7 @@
   {
    "kind": "team parts without material",
    "where": "BOM",
-   "detail": "14 team part rows have no material",
+   "detail": "13 team part rows have no material",
    "ask": null
   },
   {

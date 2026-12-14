@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { wrapperOf, wrappedBom, parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
   parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
   parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
-  featureListIncomplete } from "./lib/study.mjs";
+  featureListIncomplete, isTabFolder } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
@@ -33,15 +33,22 @@ test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (3
   assert.equal(wrappedBom(bom.slice(0, 4)), false);
   assert.equal(pickChassisInstance([{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }], bom).name, "Drivebase Assembly <1>");
   assert.equal(parseStudyArgs(["--url", URL, "--key", "359-2026", "--only", "shots"]).only, "shots");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025-block", "--only", "code"]).only, "code");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025", "--only", "folders"]).only, "folders");
 });
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
   assert.deepEqual(parseStudyArgs(["--url", URL, "--key", "4946-2026"]),
-    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, only: null });
+    { url: URL, key: "4946-2026", maxElements: 12, copyOf: null, hiddenOffRobot: false, maxCode: 40, maxLinked: 12, maxPerLinked: 6, only: null });
   assert.equal(parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "5", "--max-linked", "0"]).maxLinked, 0);
   assert.throws(() => parseStudyArgs(["--url", URL, "--key", "4946-2026", "--max-code", "x"]), /--max-code must be an integer/);
   assert.equal(parseStudyArgs(["--url", URL, "--key", "469-2026-intake", "--max-elements", "4"]).maxElements, 4);
   assert.equal(parseStudyArgs(["--url", URL.replace("cad.", "1678."), "--key", "kyle-dumper"]).key, "kyle-dumper");
+});
+
+test("parseStudyArgs: --max-per-linked caps the studios read in each linked document (3005-2025: every studio, to trace derives)", () => {
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025", "--max-per-linked", "12"]).maxPerLinked, 12);
+  assert.throws(() => parseStudyArgs(["--url", URL, "--key", "3005-2025", "--max-per-linked", "-1"]), /--max-per-linked must be an integer/);
 });
 
 test("parseStudyArgs: --copy-of names the original of a private copy; --hidden-off-robot is a switch", () => {
@@ -107,7 +114,14 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     // 2910 (2026): an HTD belt named by its code (410 mm, 5M, 9 mm wide).
     { name: "410-5M-09" }, { name: "CANrange", description: "CANrange" }, { name: "Robot Signal Light (RSL) (Allen Bradley)" },
     // 359 (2026): AndyMark's kit, its SKU in the middle of the team's name for it.
-    { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" }]) {
+    { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" },
+    // 1678 (2025): network and power connectors, a Limelight's fan, an e-chain and vendor CAD files with numeric names.
+    { name: "Straight RJ45 Connector" }, { name: "terminal with cover_1" }, { name: "LL fan model" }, { name: "echain" },
+    { name: "139700_EP01" }, { name: "141138_SW" }, { name: "VH-109" },
+    // 5940 (2025): an Arducam module named by its OmniVision sensor.
+    { name: "Simplified OV2311 Cam" },
+    // 5460 (2025): the Brainboxes switch under a shorter name.
+    { name: "SW-005 (Brainbox Switch)" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -121,7 +135,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "spring guide" }, { name: "Pigeon Mount" },
     // 2910 (2026) names parts by number (subsystem-assembly-part), with the words in Description: not STEP file names.
     { name: "21-01-04", description: "Inner Frame Rails", material: "Aluminum - 7050" }, { name: "32-10-1", description: "Hood Idler Pulley" },
-    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" }]) {
+    { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" },
+    // 1678 (2025): team, year, kind and number; a fan duct is the team's.
+    { name: "1678-25-P-0701" }, { name: "1678-2025-B-0101" }, { name: "Fan Shroud" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");
@@ -294,6 +310,12 @@ test("pickChassisInstance frames shots on the drivetrain, linkedTargets and cont
     { name: "Old <1>", hidden: true, linkedUrl: L("5") }, { name: "SHT0000 <2>", linkedUrl: L("1") }];
   assert.equal(pickChassisInstance(instances, bom).name, "469_2026A_DTN_0000 <1>");
   assert.equal(pickChassisInstance([{ name: "Shooter <1>" }], []), null);
+  // 5460 (2025), a SolidWorks import named by codes, its modules by SKU ("WCP-1601 (FL)"): the group holding the
+  // battery, roboRIO and bumpers is the drivetrain.
+  const sw = [bomRow("1", { isAssembly: true, name: "5460-FRC25-402-A02" }), bomRow("1.1", { name: "REV-21-2104 (Max Planetary Output)" }),
+    bomRow("2", { isAssembly: true, name: "5460-FRC25-101-A01" }), bomRow("2.1", { name: "WCP-1601 (FL)" }), bomRow("2.2", { name: "Battery-12V" }),
+    bomRow("2.3", { name: "am-3000a (NI roboRIO 2)" }), bomRow("2.4", { name: "BUMPERS (2025)" })];
+  assert.equal(pickChassisInstance([{ name: "5460-FRC25-402-A02 <1>" }, { name: "5460-FRC25-101-A01 <1>" }], sw).name, "5460-FRC25-101-A01 <1>");
   assert.deepEqual(linkedTargets(instances, bom).map((i) => i.name), ["SHT0000 <1>", "469_2026A_DTN_0000 <1>"]);
   assert.deepEqual(contextTargets(instances, bom).map((i) => i.name), ["Part 3 <2>"]);
 });
@@ -347,4 +369,10 @@ test("markOffRobot takes excluded BOM paths for parts inside visible subassembli
   const out = markOffRobot(rows, [], { useHidden: false, excluded: ["INT0000", "SHT0000 › SHT1000 Shooter", "SHT0000 › SHT2000 Turret › DTN4004"] });
   assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.1", "1.1.1", "1.2.1", "1.2.1.1", "2", "2.1"]);
   assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded", E: "duplicate" } }), ["B", "C › D", "E"]);
+});
+
+test("isTabFolder: a folder tab, not an element or the import folder (3005-2025, 5460-2025)", () => {
+  assert.equal(isTabFolder({ name: "TOWER", eid: "Jc3UmZVKpeKjpVa+", type: "other" }), true);
+  assert.equal(isTabFolder({ name: "CAD Imports", eid: "CADImportBlobs", type: "other" }), false);
+  assert.equal(isTabFolder({ name: "2G: Tower Drag Chain", eid: "c5e8a8284a25268b21c2e81e", type: "partstudio" }), false);
 });

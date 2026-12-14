@@ -178,19 +178,20 @@ export function hardwareSummary(rows) {
 
 // Motors and cameras by model. Rows named after one but not one (back caps, pinions, mounts) are skipped.
 const MOTORS = [
-  ["Kraken X60", /kraken x60/i], ["Kraken X44", /kraken x44/i], ["Falcon 500", /falcon 500/i], ["Minion", /\bminion\b/i],
+  ["Kraken X60", /kraken x60|\bwcp-0940\b/i], ["Kraken X44", /kraken x44/i], ["Falcon 500", /falcon 500/i], ["Minion", /\bminion\b/i],
   ["NEO Vortex", /\bvortex\b/i], ["NEO 550", /\bneo ?550\b/i], ["NEO", /\bneo\b/i], ["CIM", /\b(mini ?)?cim\b/i],
-  ["775", /\b775\b/i], ["BAG", /\bbag motor\b/i],
+  ["775", /\b775\b/i], ["BAG", /\bbag motor\b|\bwith bag\b/i],
 ];
 const CAMERAS = [
   ["Limelight 4", /limelight 4/i], ["Limelight 3G", /limelight 3g/i], ["Limelight 3", /limelight 3\b/i], ["Limelight 2", /limelight 2/i],
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
-const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
 /** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
  *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
 function notDevice(r) {
-  if (NOT_DEVICE_RE.test(r.name ?? "")) return true;
+  // "Limelight 4_NO FOV" (5460-2025) is the camera without its field-of-view body.
+  if (NOT_DEVICE_RE.test(String(r.name ?? "").replace(/no[ _-]?fov\b/i, ""))) return true;
   const named = [...MOTORS, ...CAMERAS].some(([, re]) => re.test(r.name ?? ""));
   return !named && NOT_DEVICE_RE.test(r.description ?? "");
 }
@@ -201,10 +202,17 @@ function notDevice(r) {
 export function electricsInventory(rows) {
   const out = { motors: {}, cameras: {}, byGroup: {}, motorPieces: 0, cameraPieces: 0 };
   const counted = [];
+  // Onshape gives identical parts one row. Sibling rows in a run with one name are the bodies of one imported model
+  // (5460-2025, from SolidWorks: 36 rows "VersaPlanetary v2 Two Stage 100_1 with BAG", 3 rows "WCP-0940"): one device.
+  const parentOf = (item) => item.split(".").slice(0, -1).join(".");
+  let prev = null;
   for (const r of rows) {
     if (r.offRobot) continue;
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
+    const body = prev && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
+    prev = { name: r.name, parent: parentOf(item) };
+    if (body) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
     if (notDevice(r)) continue;
     const motor = MOTORS.find(([, re]) => re.test(text))?.[0];
@@ -300,6 +308,9 @@ export function sameMotorSets(rows) {
 const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
+  ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
+  ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
+  ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
 ];
@@ -406,7 +417,9 @@ export function massSummary(rows, header = []) {
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
     const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
-    const isBumper = !isBattery && /bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`);
+    // Level by level: "1: Drivetrain & Bumpers" (3005-2025) names the whole drivetrain, not its bumpers.
+    const bumperLevel = (n) => /bumper|\bbmp\d/i.test(n) && !/drive ?train|drive ?base|chassis|\bdtn/i.test(n);
+    const isBumper = !isBattery && [r.group ?? "", ...path].some(bumperLevel);
     if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
     else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
     if (r.source === "team") {
@@ -496,14 +509,35 @@ export function libraryNames(features, catalog = {}) {
 export function featureUsage(code, catalog = {}) {
   const known = new Map(Object.values(catalog).map((e) => [`${e.did}/${e.eid}`, e.name]));
   const blocks = [...String(code).matchAll(/features\.(\w+) = function\(id\)/g)];
-  const features = blocks.map((m, i) => {
-    const body = code.slice(m.index, blocks[i + 1]?.index ?? code.length);
+  const features = blocks.map((m) => {
     const fid = m[1];
-    const call = new RegExp(`(?:${NS_RE}::)?(\\w+)\\(context, id \\+ "${fid}"`).exec(body);
-    const nameTemplate = /"Feature Name" : "((?:[^"\\]|\\.)*)"/.exec(body)?.[1] ?? null;
-    if (!call) return { fid, call: null, library: null, nameTemplate };
+    // The call usually sits in the feature's own block, but a block can hold other blocks before its call
+    // (3005-2025-block: sketches wrapped in `if (true) { ... }`), so search on from the block's start. Ids are unique.
+    const callRe = new RegExp(`(?:${NS_RE}::)?(\\w+)\\(context, id \\+ "${fid}"`, "g");
+    callRe.lastIndex = m.index;
+    const call = callRe.exec(code);
+    const lead = code.slice(m.index, call ? call.index : m.index + 2000);
+    const NAME_RE = /"Feature Name" : "((?:[^"\\]|\\.)*)"/g;
+    if (!call) return { fid, call: null, library: null, nameTemplate: [...lead.matchAll(NAME_RE)].pop()?.[1] ?? null };
+    // The call's parameters run to the next feature's annotation: usually one line, but a Derived feature's
+    // buildFunction can span lines (3005-2024: `function() { return d…::v…::e…::m…::build(); }`).
+    const from = call.index + call[0].length;
+    const next = code.indexOf("annotation {", from);
+    const body = code.slice(from, Math.min(next < 0 ? code.length : next, from + 6000));
+    const nameTemplate = [...lead.matchAll(NAME_RE)].pop()?.[1] ?? [...body.matchAll(NAME_RE)][0]?.[1] ?? null;
     const [, did, , eid, , symbol] = call;
-    if (!eid) return { fid, call: symbol, library: null, nameTemplate };
+    if (!eid) {
+      const out = { fid, call: symbol, library: null, nameTemplate };
+      // A Derived feature names the Part Studio it pulls parts from as a namespace in its parameters (3005 derives
+      // each subsystem's blocks from its Block CAD document, the High Fidelity Block CAD workflow).
+      if (/derive/i.test(symbol)) {
+        const src = new RegExp(NS_RE).exec(body);
+        if (src) out.derivedFrom = { did: src[1] ?? null, vid: src[2] ?? null, eid: src[3] };
+      }
+      const bound = /"endBound" : BoundingType\.(\w+)/.exec(body)?.[1];
+      if (bound && /extrude/i.test(symbol)) out.endBound = bound;
+      return out;
+    }
     if (!did) return { fid, call: symbol, library: symbol, did: null, eid, sameDocument: true, nameTemplate };
     return { fid, call: symbol, library: null, did, eid, nameTemplate };
   });
@@ -515,10 +549,41 @@ export function featureUsage(code, catalog = {}) {
     if (f.library) custom[f.library] = (custom[f.library] ?? 0) + 1;
     else builtin[f.call] = (builtin[f.call] ?? 0) + 1;
   }
-  return { features, builtin, custom };
+  const out = { features, builtin, custom };
+  // Extrude end conditions: the block-CAD workflow builds detail "up to face" of the derived blocks, never blind.
+  const bounds = countBy(features.filter((f) => f.endBound), (f) => f.endBound);
+  if (Object.keys(bounds).length) out.extrudeBounds = bounds;
+  return out;
 }
 
-const BUILTIN_NAME_RE = /^(sketch|extrude|revolve|sweep|loft|fillet|chamfer|shell|draft|plane|mirror|boolean|split|transform|delete part|pattern|linear pattern|circular pattern|curve pattern|hole|thicken|enclose|rib|wrap|helix|move face|replace face|offset surface|delete face|modify fillet|variable|mate connector|derived|sheet metal|flange|bend|composite part|ø .*)\b/i;
+/** Where a study's Part Studios derive parts from: [{did, eid, vid, doc, studios: [studio]}], most-used first. `doc`
+ *  names the source when the study opened it (a linked document's title, a tab of this document), else null: a
+ *  Block CAD document is not an instance of the robot, so its name comes from the notes. */
+export function deriveSources(code, study = {}) {
+  const docOf = (did) => (study.linkedDocs ?? []).find((d) => did && d.url?.includes(`/documents/${did}`))?.title ?? null;
+  const ownDid = String(study.studiedFrom ?? study.url ?? "").match(/\/documents\/([0-9a-f]{24})/)?.[1];
+  const tabName = new Map((study.tabs ?? []).map((t) => [t.eid, t.name]));
+  const by = new Map();
+  for (const c of code) {
+    for (const f of c.usage?.features ?? []) {
+      if (!f.derivedFrom) continue;
+      const { did, vid, eid } = f.derivedFrom;
+      // No did: the studio's own document, which for a linked document's studio is that document, not the robot's.
+      const home = !did && c.doc && c.doc !== "main" ? c.doc : null;
+      const k = `${did ?? home ?? "same"}/${eid}`;
+      if (!by.has(k)) {
+        const same = !home && (!did || did === ownDid);
+        const doc = home ? `${home} (same document)` : same ? `this document${tabName.has(eid) ? ` › ${tabName.get(eid)}` : ""}` : docOf(did);
+        by.set(k, { did: did ?? null, eid, vid, doc, studios: [] });
+      }
+      const e = by.get(k);
+      if (!e.studios.includes(c.studio)) e.studios.push(c.studio);
+    }
+  }
+  return [...by.values()].sort((a, b) => b.studios.length - a.studios.length);
+}
+
+const BUILTIN_NAME_RE = /^(sketch|extrude|revolve|sweep|loft|fillet|chamfer|shell|draft|plane|mirror|boolean|split|transform|delete part|pattern|linear pattern|circular pattern|curve pattern|hole|thicken|enclose|rib|wrap|helix|move face|replace face|offset surface|delete face|modify fillet|variable|mate connector|derived|sheet metal|finish sheet metal|flange|bend|corner break|composite part|ø .*)\b/i;
 // Built-in Show-code calls that make bodies.
 const MAKER_RE = /^(extrude|revolve|sweep|loft|thicken|enclose|derive|importDerived|sheetMetal|linearPattern|circularPattern|curvePattern|mirror|transform|fCuboid|fCylinder|cube|cylinder|sphere|opExtrude)/i;
 // Custom features that change parts rather than make them (469's "Part Lighten" and "Fillet All Edges"): which parts
@@ -527,7 +592,7 @@ const MAKER_RE = /^(extrude|revolve|sweep|loft|thicken|enclose|derive|importDeri
 // Dogbones, corner overcuts and laser joints (3005) relieve or slot existing plates for cutting.
 const MODIFIER_RE = /fillet|chamfer|lighten|pocket|lattice|isogrid|\bholes?\b|edge|bevel|engrave|label|\btext\b|counterbore|countersink|shell|rib|converter|dogbone|overcut|relief|joint/i;
 // Features that never make or change parts (layout helpers).
-const NO_PART_RE = /^(origin cube|frc design functions|variable|configuration|named view)|variables?\b/i;  // 3005's refVariables
+const NO_PART_RE = /^(origin cube|frc design functions|variable|configuration|named view|parametric part numbers)|variables?\b/i;  // 3005's refVariables
 // Part-name shapes that only a generator makes, with the feature-name test that marks the generator.
 const SIGNATURES = [
   { part: /^tube \d.*"x/i, feature: /tube|box ?tube|converter/i, library: "Tube Converter (or a box-tube feature)" },
@@ -610,8 +675,17 @@ export function matchPartsToFeatures(list, usage = null) {
   // A library tied once is known for every call (Robot belt 1, 2, 3). An untied feature shows by its feature-list
   // name, or by its library when only the symbol is known ("myFeature [e8db1f4]", not "myFeature").
   const tiedLibs = new Set(matched.map((m) => m.library).filter(Boolean));
+  // A belt tied by its size ("41T 5M Belt - 200.98mm" → "41T 5M 9mm Wide Belt") was made by the studio's belt
+  // generator, whose Show code name is only a template ("#_name"; 469's "Belt & Chain Gen", found 2026-12-14).
+  if (usage && matched.some((m) => m.how === "belt size")) {
+    for (const f of usage.features) if (f.library && /belt|chain/i.test(`${f.library} ${f.call}`)) tiedLibs.add(f.library);
+  }
   const customLooking = (usage ? makers.filter((f) => !tiedLibs.has(f.library)).map((f) => (f.ui === f.call ? f.library : f.ui))
-    : features.filter((f) => !BUILTIN_NAME_RE.test(f) && !parts.includes(f))).filter(makesParts);
+    // Without Show code a renamed built-in ("pivot plate", "Swerve outline") looks custom: only names still in a
+    // feature's default shape ("Chain Generator 1", "Spur gear (? teeth)", "Hex Shaft (WCP)") count (5940-2025, a
+    // view-only link share).
+    : features.filter((f) => !BUILTIN_NAME_RE.test(f) && !parts.includes(f) && !/^#/.test(f) &&
+      (/\s\d+$/.test(f) || /\(((\?|\d+)\s*\w+|[A-Z]{2,})\)$/.test(f)))).filter(makesParts);
   const tied = new Set(matched.map((m) => m.feature));
   const customUnmatched = parts.length > 1 ? [...new Set(customLooking.filter((f) => !tied.has(f)))] : [];
   const names = Object.fromEntries(customs.map((f) => [f.fid, f.ui]));  // Show-code fid -> feature-list name
@@ -629,7 +703,10 @@ const VENDOR_STYLE_RE = /\((?:[^)]*\b(bore|od|id|wd|wide|dp|durometer|\d+a)\b[^)
  *  for the notes, for a public robot). Built from the derived study (see deriveStudy). */
 export function caveats(study) {
   const out = [];
-  const add = (kind, where, detail, ask = null) => out.push({ kind, where, detail, ask });
+  // The same finding twice says nothing new (1678-2025: two gearboxes in one group split into the same bodies).
+  const add = (kind, where, detail, ask = null) => {
+    if (!out.some((c) => c.kind === kind && c.where === where && c.detail === detail)) out.push({ kind, where, detail, ask });
+  };
   const rows = study.bom ?? [];
   const inst = study.instances ?? [];
   const offNames = new Set(rows.filter((r) => r.depth === 0 && r.offRobot).map((r) => baseName(r.name || r.description)));
@@ -720,7 +797,10 @@ export function caveats(study) {
   const simplified = new Map();
   // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
   const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
-  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? ""))) {
+  // An assembly that still holds motors hides none (5940-2025: "Simplified Swerve X2i" with its Kraken X60s).
+  const holdsMotor = (r) => r.isAssembly && rows.some((x) => String(x.item).startsWith(`${r.item}.`) && /kraken|falcon|\bneo\b|vortex|minion|brushless motor/i.test(x.name ?? ""));
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
+    !rows.some((p) => p.isAssembly && String(x.item).startsWith(`${p.item}.`) && p.name === x.name && holdsMotor(p)))) {
     simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
   }
   for (const [name, n] of simplified) {
@@ -777,6 +857,18 @@ export function caveats(study) {
     add("BOM mass too high", "BOM", `${robotLb} lb without battery and bumpers (${study.mass.totalLb} lb in all): well over the weight limit, so duplicates or parts not on the robot are still in the BOM`,
       "Which subassemblies are not on the robot?");
   }
+  // Tab folders hold Part Studios and assemblies the tab bar doesn't list (5460-2025: "Chassis - 1XX"); their ids
+  // are not element ids.
+  const opened = new Set((study.tabs ?? []).map((x) => x.folder).filter(Boolean));
+  for (const t of (study.tabs ?? []).filter((x) => x.type === "other" && x.eid && !/^[0-9a-f]{24}$/.test(x.eid) && !/import/i.test(`${x.eid} ${x.name}`) && !opened.has(x.name))) {
+    add("tab folders not opened", t.name, "a tab folder: the Part Studios and assemblies inside it were not read");
+  }
+  // An imported model (5460-2025, from SolidWorks) carries no masses: the BOM mass says nothing.
+  const partRows = rows.filter((r) => !r.isAssembly);
+  const noMass = partRows.filter((r) => !parseMass(r.mass)).length;
+  if ((study.bomHeader ?? []).includes("Mass") && partRows.length >= 20 && noMass / partRows.length > 0.9) {
+    add("masses missing", "BOM", `${noMass} of ${partRows.length} part rows have no mass (an imported model?): the BOM mass is not the robot's`);
+  }
   if (rows.some((r) => r.isAssembly) && !rows.some((r) => r.depth > 0)) {
     add("BOM not expanded", "BOM", "assemblies but no child rows were read; counts cover top-level rows only", null);
   }
@@ -803,7 +895,18 @@ export function caveats(study) {
   for (const d of (study.linkedDocs ?? []).filter((x) => !x.accessible)) {
     add("linked document not readable", d.instance, d.reason ?? "could not open", "Can the subsystem documents be shared too?");
   }
-  for (const c of (study.code ?? []).filter((x) => x.error)) add("Part Studio code not read", c.studio, c.error);
+  // A view-only link share offers no Show code in a Part Studio's tab menu (only "Open in new browser tab" and
+  // "Applications"; 5940-2025, 2026-12-13), though public documents and our own do: one caveat per document.
+  // Only when no studio of the document offered it: one missing entry among readable studios is a slow menu (469's
+  // "the belts"), not the share.
+  const NO_ENTRY_RE = /no Show code entry/i;
+  const byDoc = new Map();
+  for (const c of study.code ?? []) byDoc.set(c.doc, [...(byDoc.get(c.doc) ?? []), c]);
+  const hiddenDocs = new Set([...byDoc].filter(([, cs]) => cs.every((c) => c.error && NO_ENTRY_RE.test(c.error))).map(([d]) => d));
+  for (const doc of hiddenDocs) {
+    add("Show code not offered", doc, `${byDoc.get(doc).length} Part Studios: the tab menu has no Show code, as in a view-only link share; their feature lists are read instead`);
+  }
+  for (const c of (study.code ?? []).filter((x) => x.error && !hiddenDocs.has(x.doc))) add("Part Studio code not read", c.studio, c.error);
   for (const c of study.code ?? []) {
     if (c.match?.customUnmatched?.length) {
       add("custom feature not tied to parts", c.studio, c.match.customUnmatched.join("; "), null);
@@ -913,8 +1016,9 @@ export function deriveStudy(study, { catalog = {} } = {}) {
   for (const [studio, list] of Object.entries(study.features ?? {})) {
     if (!withCode.has(studio)) code.push({ studio, usage: null, match: matchPartsToFeatures(list, null), fromList: true });
   }
+  const derives = deriveSources(code, study);
   const derived = {
-    ...study, bom: rows, code,
+    ...study, bom: rows, code, ...(derives.length ? { derives } : {}),
     duplicates: duplicateAssemblies(rows, { nested: study.nestedInstances ?? [], instances: study.instances ?? [] }),
     hardware: hardwareSummary(rows),
     electrics: { ...electricsInventory(rows), sameMotorSets: sameMotorSets(rows) },

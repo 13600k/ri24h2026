@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   withPieces, withGroup, materialFamily, stockOf, processOf, cotsOrigin, hardwareSummary, numberingScheme,
-  duplicateAssemblies, ecadBoards, parseMass, featureMapCandidates, featureMapRequest, colorName, electricsInventory, sameMotorSets, massSummary, appearanceSummary, featureUsage, matchPartsToFeatures, caveats, deriveStudy,
+  duplicateAssemblies, ecadBoards, parseMass, featureMapCandidates, featureMapRequest, colorName, electricsInventory, sameMotorSets, massSummary, appearanceSummary, featureUsage, matchPartsToFeatures, caveats, deriveStudy, deriveSources,
 } from "./lib/study_insights.mjs";
 
 const row = (item, extra = {}) => {
@@ -154,6 +154,16 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   assert.deepEqual(digits.patterns.map((p) => [p.pattern, p.count]), [["digit groups (21-01-04, 32-17 …)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
   assert.equal(digits.coverage, 0.6);
   assert.equal(digits.generic, 1);
+  // 1678 (2025): team, year, kind letter and number ("1678-25-P-0701" parts, "1678-2025-B-0101" assemblies).
+  const team = numberingScheme(["1678-25-P-0701", "1678-2025-B-0101", "1678-25-P-124", "1678-25-1128", "Part 31"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(team.patterns.map((p) => [p.pattern, p.count]), [["team-year-kind-number (1678-25-P-0701)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
+  assert.equal(team.coverage, 0.8);
+  // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
+  const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
+  // 5460 (2025): team, season, subsystem number, kind letter and number.
+  const season = numberingScheme(["5460-FRC25-101-D20", "5460-FRC25-304-A02", "Part 1"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(season.patterns.map((p) => [p.pattern, p.count]), [["team-season-subsystem-kind (5460-FRC25-101-D20)", 2], ["generic (Part 3, Part Studio 2)", 1]]);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -287,6 +297,12 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
     bomHeader: ["Item", "Name", "Material"] });
   const split = deriveStudy({ ...simple, bom: [...simple.bom, ...Array.from({ length: 20 }, (_, i) => row(`1.${9 + i}`, { name: "REV-21-2120", source: "cots" }))] });
   assert.equal(caveats(split).find((c) => c.kind === "one model on many rows")?.where, "Drive Train Assembly › REV-21-2120");
+  // 1678 (2025): two gearboxes in one group, each splitting "REV-21-2101" into 22 rows, gave the same caveat twice.
+  const twice = deriveStudy({ ...simple, bom: [...simple.bom, row("1.5", { isAssembly: true, name: "MAX Planetary", source: "cots" }),
+    ...Array.from({ length: 20 }, (_, i) => row(`1.5.${i + 1}`, { name: "REV-21-2101", source: "cots" })),
+    row("1.6", { isAssembly: true, name: "MAX Planetary", source: "cots" }),
+    ...Array.from({ length: 20 }, (_, i) => row(`1.6.${i + 1}`, { name: "REV-21-2101", source: "cots" }))] });
+  assert.equal(caveats(twice).filter((c) => c.kind === "one model on many rows").length, 1);
   simple.bom.push(row("1.3", { name: "Fuel", source: "team" }));
   assert.equal(caveats(deriveStudy(simple)).find((c) => c.kind === "game piece in the BOM")?.where, "Drive Train Assembly › Fuel");
   simple.bom.pop();
@@ -295,6 +311,14 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   assert.match(sc.detail, /4 pieces/);
   simple.bom.push(row("1.2", { name: "Simplified MPM" }));
   assert.deepEqual(caveats(simple).filter((c) => c.kind === "simplified COTS model").map((c) => c.where), ["Simplified Swerve X2"]);
+  // 5940 (2025): "Simplified Swerve X2i" is an assembly that still holds its Kraken X60s: nothing is missing.
+  const withMotors = deriveStudy({ instances: [{ name: "A-0100 Drivebase <1>" }],
+    bom: [row("1", { isAssembly: true, name: "A-0100 Drivebase", source: "team" }),
+      row("1.1", { isAssembly: true, qty: 4, name: "Simplified Swerve X2i", source: "cots" }),
+      row("1.1.1", { name: "Simplified Swerve X2i", source: "cots" }),
+      row("1.1.2", { qty: 2, name: "Kraken X60 powered by Talon FX (WCP-0940)", source: "cots" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  assert.deepEqual(caveats(withMotors).filter((c) => c.kind === "simplified COTS model"), []);
   // 316 (2026): its shooter is a subassembly left as "Assembly 1", not a loose part.
   const sub = deriveStudy({ instances: [{ name: "Assembly 1 <1>" }],
     bom: [row("1", { isAssembly: true, name: "Assembly 1", source: "team" }), row("1.1", { name: "Plate", source: "team", material: "6061" })],
@@ -451,4 +475,149 @@ test("massSummary finds bumpers nested inside the drivetrain (469's BMP0000)", (
   assert.equal(m.bumpersLb, 5.26);
   assert.equal(m.batteryLb, 12.89);
   assert.equal(m.robotLb, 3);
+});
+
+test("featureUsage traces Derived features to their source document and counts extrude end bounds (3005 block CAD)", () => {
+  const block = "ae9f878df96e104c784e1b6d", v = "1".repeat(24), e = "2".repeat(24), m = "3".repeat(24);
+  const code = [
+    `features.F1 = function(id)\n{ annotation { "Feature Name" : "Derived 1" }\n importDerived(context, id + "F1", { "buildFunction" : d${block}::v${v}::e${e}::m${m}::build, "parts" : qUnion([]) }); };`,
+    'features.F2 = function(id)\n{ annotation { "Feature Name" : "Extrude 1" }\n extrude(context, id + "F2", { "endBound" : BoundingType.UP_TO_FACE }); };',
+    'features.F3 = function(id)\n{ annotation { "Feature Name" : "Extrude 2" }\n extrude(context, id + "F3", { "endBound" : BoundingType.BLIND }); };',
+    'features.F4 = function(id)\n{ annotation { "Feature Name" : "Extrude 3" }\n extrude(context, id + "F4", { "endBound" : BoundingType.UP_TO_FACE }); };',
+  ].join("\n");
+  const u = featureUsage(code);
+  assert.deepEqual(u.features[0].derivedFrom, { did: block, vid: v, eid: e });
+  assert.equal(u.features[0].library, null);  // a built-in, not a custom feature
+  assert.deepEqual(u.extrudeBounds, { UP_TO_FACE: 2, BLIND: 1 });
+  assert.equal(featureUsage('features.F9 = function(id)\n{ extrude(context, id + "F9", {}); };').extrudeBounds, undefined);
+  const own = "be7ecb57773083221899273d";
+  const study = { url: `https://cad.onshape.com/documents/${own}/w/${"4".repeat(24)}/e/${"5".repeat(24)}`,
+    tabs: [{ eid: "6".repeat(24), name: "Layout" }],
+    linkedDocs: [{ url: `https://cad.onshape.com/documents/${block}/v/${v}/e/x`, title: "3005 2025 Block CAD" }] };
+  const sameDoc = featureUsage(`features.F5 = function(id)\n{ importDerived(context, id + "F5", { "buildFunction" : e${"6".repeat(24)}::m${m}::build }); };`);
+  const src = deriveSources([{ studio: "7A: Elevator", usage: u }, { studio: "8A: Intake", usage: u }, { studio: "1A: Chassis", usage: sameDoc }], study);
+  assert.deepEqual(src.map((x) => [x.doc, x.studios]), [["3005 2025 Block CAD", ["7A: Elevator", "8A: Intake"]], ["this document › Layout", ["1A: Chassis"]]]);
+  const d = deriveStudy({ ...study, code: [{ studio: "7A: Elevator", doc: "x", text: code }] });
+  assert.equal(d.derives[0].did, block);
+  assert.equal(d.code[0].text, undefined);
+});
+
+test("a view-only link share hides Show code: one caveat per document, not per Part Studio (5940-2025, 1678-2025)", () => {
+  const no = "no Show code entry for this tab";
+  const study = { code: [{ studio: "A-0200 Elevator › carriage", doc: "A-0200 Elevator", error: no },
+    { studio: "A-0200 Elevator › elevator main", doc: "A-0200 Elevator", error: no },
+    { studio: "A-0600 Climber › main", doc: "A-0600 Climber", error: no },
+    { studio: "Intake › Rollers", doc: "Intake", error: "the Show code view did not appear within 20 s" }] };
+  const c = caveats(study);
+  assert.deepEqual(c.filter((x) => x.kind === "Show code not offered").map((x) => [x.where, x.detail.split(":")[0]]),
+    [["A-0200 Elevator", "2 Part Studios"], ["A-0600 Climber", "1 Part Studios"]]);
+  assert.deepEqual(c.filter((x) => x.kind === "Part Studio code not read").map((x) => x.where), ["Intake › Rollers"]);
+  // 469-2026: one studio without the entry among readable ones stays a per-studio caveat.
+  const one = caveats({ code: [{ studio: "main › the belts", doc: "main", error: no }, { studio: "main › Part Studio 3", doc: "main", usage: { features: [] } }] });
+  assert.deepEqual(one.filter((x) => /Show code|code not read/.test(x.kind)).map((x) => [x.kind, x.where]), [["Part Studio code not read", "main › the belts"]]);
+});
+
+test("with no Show code, only names shaped like a FeatureScript's default count as untied custom features (5940-2025)", () => {
+  const list = ["Swerve outline", "Electronics layout", "#bumperSpacing = 3/16", "pivot attacher thingymajiggy", "Delete P-0208",
+    "P-0226 (aka P-0215B)", "Finish sheet metal model 1", "Parametric Part Numbers 1", "Corner break 2", "Chain Generator 1",
+    "Spur gear (? teeth)", "Robot belt 5", "Parts (3)", "P-0201", "P-0202", "P-0203"];
+  assert.deepEqual(matchPartsToFeatures(list, null).customUnmatched, ["Chain Generator 1", "Spur gear (? teeth)", "Robot belt 5"]);
+});
+
+test("an imported model: tab folders not opened, and masses missing (5460-2025, imported from SolidWorks)", () => {
+  const rows = Array.from({ length: 20 }, (_, i) => row(`1.${i + 1}`, { name: `5460-FRC25-101-D${i}`, source: "team", mass: "No value" }));
+  const study = deriveStudy({ instances: [{ name: "5460-FRC25-101-A01 <1>" }],
+    tabs: [{ name: "5460-FRC25-000-A00", eid: "13558d082f98b072d1624b4d", type: "assembly" }, { name: "Chassis - 1XX", eid: "lyhCOjVHXkOhZ1kG", type: "other" }],
+    bom: [row("1", { isAssembly: true, name: "5460-FRC25-101-A01", source: "team" }), ...rows], bomHeader: ["Item", "Name", "Material", "Mass"] });
+  const c = caveats(study);
+  assert.deepEqual(c.filter((x) => x.kind === "tab folders not opened").map((x) => x.where), ["Chassis - 1XX"]);
+  // A folder whose contents were read (tabs tagged with it) raises nothing (3005-2025's elevator TOWER).
+  const read = caveats({ ...study, tabs: [...study.tabs, { name: "1A: Frame", eid: "a".repeat(24), type: "partstudio", folder: "Chassis - 1XX" }] });
+  assert.equal(read.filter((x) => x.kind === "tab folders not opened").length, 0);
+  assert.equal(c.filter((x) => x.kind === "masses missing").length, 1);
+});
+
+test("electricsInventory counts a model split into bodies once, and knows a Kraken X60 by its WCP number (5460-2025)", () => {
+  const rows = [row("1", { isAssembly: true, name: "5460-FRC25-402-A02" }),
+    ...["1.14", "1.15", "1.16"].map((i) => row(i, { name: "WCP-0940", group: "5460-FRC25-402-A02" })),
+    row("1.17", { name: "5460-FRC25-402-D12", group: "5460-FRC25-402-A02" }),
+    row("2", { isAssembly: true, name: "5460-FRC25-304-A02" }),
+    ...Array.from({ length: 36 }, (_, i) => row(`2.${73 + i}`, { name: "VersaPlanetary v2 Two Stage 100_1 with BAG", group: "5460-FRC25-304-A02" })),
+    row("3", { isAssembly: true, name: "5460-FRC25-201-A01" }),
+    row("3.1", { isAssembly: true, name: "WCP-0940 - Kraken X60_Cypress Board", group: "5460-FRC25-201-A01" }),
+    row("3.1.1", { name: "Body", group: "5460-FRC25-201-A01" }),
+    row("3.2", { isAssembly: true, name: "WCP-0940 - Kraken X60_Cypress Board (1)", group: "5460-FRC25-201-A01" })];
+  const e = electricsInventory(rows);
+  assert.deepEqual(e.motors, { "Kraken X60": 3, BAG: 1 });
+  assert.deepEqual(electricsInventory([row("1", { name: "Limelight 4_NO FOV", qty: 2, pieces: 2 })]).cameras, { "Limelight 4": 2 });
+  // 3005-2025: a gearbox's motor input kit is not the motor.
+  assert.deepEqual(electricsInventory([row("1", { name: "REV-21-2130", description: "Vortex MAXPlanetary Input Kit" }),
+    row("2", { name: "NEO Vortex Brushless Motor (REV-21-1652)" })]).motors, { "NEO Vortex": 1 });
+});
+
+test("featureUsage finds a call that follows other feature blocks inside its own (3005-2025-block)", () => {
+  const code = [
+    "        features.FA_0 = function(id)",
+    "            {",
+    "                annotation { 'unused' : true }",
+    "                var features = features;",
+    "                if (true)",
+    "                {",
+    "                    features.FB_1 = function(id)",
+    "                    {",
+    "                        annotation { \"Feature Name\" : \"Extrude 1\" }",
+    "                        extrude(context, id + \"FB_1\", { \"endBound\" : BoundingType.UP_TO_SURFACE });",
+    "                    };",
+    "                    annotation { \"Feature Name\" : \"Climber\" }",
+    `                    dc57a832e944b213c9c260d03::v4a845f553c8f8a7cfa73883f::eab966e2f92057abc10669ebc::m614d1e951a2cb1756261b3ba::myFeature(context, id + "FA_0", { "title" : "Block CAD Wiring" });`,
+    "                }",
+    "            };"].join("\n");
+  const u = featureUsage(code, {});
+  assert.deepEqual(u.features.map((f) => [f.fid, f.call, f.nameTemplate]), [["FA_0", "myFeature", "Climber"], ["FB_1", "extrude", "Extrude 1"]]);
+  assert.deepEqual(u.extrudeBounds, { UP_TO_SURFACE: 1 });
+  assert.equal(u.features[0].eid, "ab966e2f92057abc10669ebc");
+});
+
+test("massSummary: a drivetrain named with its bumpers is not all bumper (3005-2025)", () => {
+  const rows = [row("1", { isAssembly: true, name: "1: Drivetrain & Bumpers", group: "1: Drivetrain & Bumpers" }),
+    row("1.1", { name: "1A01: Rear Tube", mass: "2 lb", group: "1: Drivetrain & Bumpers" }),
+    row("1.2", { isAssembly: true, name: "1-03: Bumpers", group: "1: Drivetrain & Bumpers" }),
+    row("1.2.1", { name: "1B01: Bumper Backing", mass: "3 lb", group: "1: Drivetrain & Bumpers" })];
+  const m = massSummary(rows, ["Item", "Mass"]);
+  assert.equal(m.bumpersLb, 3);
+  assert.equal(m.robotLb, 2);
+});
+
+test("deriveSources: a linked document's derive from its own tabs names that document (3005-2025 molds)", () => {
+  const code = [{ studio: "5: Coral Serializer (PUBLIC) › 5D: Flapper Mold", doc: "5: Coral Serializer (PUBLIC)",
+    usage: { features: [{ fid: "F1", call: "importDerived", derivedFrom: { did: null, vid: null, eid: "d54ade2daa355b50a6895c8d" } }] } }];
+  assert.deepEqual(deriveSources(code, { url: "https://cad.onshape.com/documents/" + "b".repeat(24) + "/w/" + "c".repeat(24) + "/e/" + "d".repeat(24) }).map((d) => d.doc),
+    ["5: Coral Serializer (PUBLIC) (same document)"]);
+});
+
+test("featureUsage traces a Derived feature whose build function spans lines (3005-2024 1A: Chassis)", () => {
+  const code = [
+    "        features.F3fNkzABsHyAaea_0 = function(id)",
+    "            {",
+    "                    annotation { \"Feature Name\" : \"Derived 1\" }",
+    "                    importDerived(context, id + \"F3fNkzABsHyAaea_0\", { \"parts\" : qUnion([q1]), \"buildFunction\" : function()",
+    "                                    {",
+    "                                        return d05587a7fc911364357e66321::va9fff8133655b040d702424c::ef1410e760305f009687d4169::m2c078474b6c7cdd860756c84::build();",
+    "                                    } });",
+    "            };",
+    "        features.FB_1 = function(id)",
+    "            {",
+    "                    annotation { \"Feature Name\" : \"Extrude 1\" }",
+    "                    extrude(context, id + \"FB_1\", { \"endBound\" : BoundingType.BLIND });",
+    "            };"].join("\n");
+  const u = featureUsage(code, {});
+  assert.deepEqual(u.features[0].derivedFrom, { did: "05587a7fc911364357e66321", vid: "a9fff8133655b040d702424c", eid: "f1410e760305f009687d4169" });
+  assert.deepEqual(u.extrudeBounds, { BLIND: 1 });
+});
+
+test("matchPartsToFeatures credits a belt tied by size to the studio's belt generator (469's \"Belt & Chain Gen\")", () => {
+  const list = ["Sketch 1", "41T 5M Belt - 200.98mm", "Parts (1)", "41T 5M 9mm Wide Belt"];
+  const usage = { features: [{ fid: "F1", call: "BeltChainGen", library: "Belt & Chain Gen", did: "d", eid: "e", nameTemplate: "#_name" }], builtin: {}, custom: { "Belt & Chain Gen": 1 } };
+  const m = matchPartsToFeatures(list, usage);
+  assert.deepEqual(m.customUnmatched, []);
 });

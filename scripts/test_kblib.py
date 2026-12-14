@@ -195,6 +195,16 @@ class PureTests(unittest.TestCase):
         self.assertTrue(kblib.validate_cd_list({"threads": [good, old]}))
         self.assertTrue(kblib.validate_cd_list({"threads": [good, dict(good)]}))
         self.assertTrue(kblib.validate_cd_list({"threads": [dict(good, url="https://example.com/t/x/504887")]}))
+        # A binder linked off Chief Delphi (5940-2025: a Google Drive PDF) is listed under binders.
+        drive = "https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing"
+        self.assertEqual(kblib.validate_cd_list({"threads": [dict(good, binders=[drive])]}), [])
+        self.assertTrue(kblib.validate_cd_list({"threads": [dict(good, binders=["ftp://x/binder.pdf"])]}))
+        self.assertTrue(kblib.validate_cd_list({"threads": [dict(good, binders=drive)]}))
+
+    def test_binder_download_url(self):
+        self.assertEqual(kblib.binder_download_url("https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing"),
+                         "https://drive.google.com/uc?export=download&id=1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI")
+        self.assertEqual(kblib.binder_download_url("https://example.org/2025-binder.pdf"), "https://example.org/2025-binder.pdf")
 
     def test_cd_topic_id(self):
         self.assertEqual(kblib.cd_topic_id("https://www.chiefdelphi.com/t/frc-2813-gear-heads-2026-cad-release/519883"),

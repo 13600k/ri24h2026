@@ -19973,7 +19973,21 @@
    "subject": "robot"
   }
  ],
- "errors": [],
+ "errors": [
+  "code Part Studio 4: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Deflector Plate: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Deflector Plate (2): locator.waitFor: Timeout 60000ms exceeded.",
+  "code Roller Floor: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Part Studio 5: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Part Studio 3: locator.waitFor: Timeout 60000ms exceeded.",
+  "code 23t pulley: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Part Studio 1: locator.waitFor: Timeout 60000ms exceeded.",
+  "code tiktok shop: locator.waitFor: Timeout 60000ms exceeded.",
+  "code the belts: locator.waitFor: Timeout 60000ms exceeded.",
+  "code 469_2026A_GEO: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Part Studio 4: locator.waitFor: Timeout 60000ms exceeded.",
+  "code Deflector Plate: locator.waitFor: Timeout 60000ms exceeded."
+ ],
  "bomColumnsOffered": [
   "No columns available"
  ],
@@ -20305,14 +20319,14 @@
   {
    "studio": "Deflector Plate (2)",
    "doc": "main",
-   "eid": "e23e3b194a90e22b66120662",
+   "eid": "d76de39d5bd78379fb00762c",
    "usage": {
     "features": [
      {
       "fid": "Fqk2y9AnpObsfY4_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 1"
      },
      {
       "fid": "FjHHm1s5vr3ehu0",
@@ -20322,9 +20336,9 @@
      },
      {
       "fid": "F2z6haWrthZsYQv_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "FEpV7w9QUAjpwKM",
@@ -20370,9 +20384,10 @@
      },
      {
       "fid": "FMn2RFmIoVe8pJ4_0",
-      "call": null,
+      "call": "extrude",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FFESZxCryPqLNTH",
@@ -20384,19 +20399,21 @@
       "fid": "FQ58A8QbaIExYEy_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FScFrDzCVJG14RO_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fr2H5LouD2WRk1H_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 3"
      },
      {
       "fid": "FTMWpxKldM6Iy18",
@@ -20414,7 +20431,8 @@
       "fid": "FMWJuVuT2v9jqFx_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "FgX9cK6cYBTLI8y_3",
@@ -20424,9 +20442,9 @@
      },
      {
       "fid": "FYrOay71zwrGcxu_2",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 4"
      },
      {
       "fid": "FAw61EcT9p1qVJ1",
@@ -20444,7 +20462,8 @@
       "fid": "FWM4X0HOzgf5Loh_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "BLIND"
      },
      {
       "fid": "FIcFbJMUvEhY9bj_3",
@@ -20490,9 +20509,9 @@
      },
      {
       "fid": "Fr2V3mIJPKagGEc_4",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 5"
      },
      {
       "fid": "F0FZAlLiEz9QXwm",
@@ -20510,7 +20529,8 @@
       "fid": "FYdSMUoGMBRkIn4_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fw9coxTEQ6T5Ig1_4",
@@ -20570,14 +20590,20 @@
      }
     ],
     "builtin": {
+     "cPlane": 1,
      "importForeign": 14,
-     "extrude": 5,
-     "hole": 4,
-     "newSketch": 5
+     "newSketch": 9,
+     "extrude": 6,
+     "hole": 4
     },
     "custom": {
      "Fillet All Edges": 4,
      "Part Lighten": 3
+    },
+    "extrudeBounds": {
+     "UP_TO_SURFACE": 2,
+     "BLIND": 3,
+     "THROUGH_ALL": 1
     }
    },
    "match": {
@@ -20607,7 +20633,7 @@
   {
    "studio": "Roller Floor",
    "doc": "main",
-   "eid": "631114a9039ce31cceda2b23",
+   "eid": "bd6e3bbe5781886cadb697d7",
    "usage": {
     "features": [
      {
@@ -20620,9 +20646,9 @@
      },
      {
       "fid": "FkaV3sZax8BKP8u_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "FPHW1J6yub0Lqf9",
@@ -20646,25 +20672,29 @@
       "fid": "FAghiLYOdE66Bus_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FOSPHExKHcp8og5_8",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fq5EiRAyQ0P9XcV_10",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "F46gNzFyBLWxS1P_11",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "F6j9THJZ7jDcJc2_12",
@@ -20676,13 +20706,15 @@
       "fid": "FzM1EjpS5bFOXue_12",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "BLIND"
      },
      {
       "fid": "FWA6ys9wTrI45Vi_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fhj8X8yKJ8z01Io_16",
@@ -20696,7 +20728,8 @@
       "fid": "FNGUPUfCVgpVY07_880",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 18"
+      "nameTemplate": "Extrude 18",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFh7HY9Z1Nm6HrP_881",
@@ -20722,13 +20755,15 @@
       "fid": "F9BP9bH5mAUzjcB_880",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 16"
+      "nameTemplate": "Extrude 16",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F7vWLOn6mRN5QBQ_880",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 17"
+      "nameTemplate": "Extrude 17",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F9jmtTGCCt0sdnD_16",
@@ -20740,7 +20775,8 @@
       "fid": "FlUKEl6IYRpedsL_16",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "BLIND"
      },
      {
       "fid": "FO7yT52jur1h2hQ_17",
@@ -20752,7 +20788,8 @@
       "fid": "FyDzERT3C9TLdvt_17",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 10"
+      "nameTemplate": "Extrude 10",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F6QkQim3jJ8IVSt_22",
@@ -20776,7 +20813,8 @@
       "fid": "FRzBA7ZEw27Ri9E_887",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 27"
+      "nameTemplate": "Extrude 27",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fit7sAPhYZ20qvP_888",
@@ -20788,9 +20826,9 @@
      },
      {
       "fid": "F2gsOXmg2JLXs1y_888",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 18"
      },
      {
       "fid": "FWl6SVCHiaAkWFR",
@@ -20802,7 +20840,8 @@
       "fid": "Fc41j5lWIE8vynV_888",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 28"
+      "nameTemplate": "Extrude 28",
+      "endBound": "BLIND"
      },
      {
       "fid": "FIit6Cq1p401zlp_889",
@@ -20822,7 +20861,8 @@
       "fid": "FyTWaJECxgx7Yxh_901",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 34"
+      "nameTemplate": "Extrude 34",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fj0CRtcCUtzCu0C_903",
@@ -20842,13 +20882,19 @@
       "fid": "F5wZNcszhkQ3dGe_22",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "BLIND"
      },
      {
       "fid": "FMpsNx3HlNQWemZ_23",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Derived 1"
+      "nameTemplate": "Derived 1",
+      "derivedFrom": {
+       "did": "f5c8080d4ef45beed1b8c6b6",
+       "vid": "43652d3c66c0b4615db209b0",
+       "eid": "6644ae7a37c0c8a8613d7f2b"
+      }
      },
      {
       "fid": "FNj7EsqXu9JXGmz_926",
@@ -20866,13 +20912,15 @@
       "fid": "FYyx47d0XA4DOtR_878",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 13"
+      "nameTemplate": "Extrude 13",
+      "endBound": "BLIND"
      },
      {
       "fid": "FnaGlMnwUV2CVUL_879",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 14"
+      "nameTemplate": "Extrude 14",
+      "endBound": "BLIND"
      },
      {
       "fid": "FuheufXUZjaXQSm_879",
@@ -20884,25 +20932,29 @@
       "fid": "FfYRVa1vC7OIx7f_879",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 15"
+      "nameTemplate": "Extrude 15",
+      "endBound": "BLIND"
      },
      {
       "fid": "FGXodr55xWnCX0p_881",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 19"
+      "nameTemplate": "Extrude 19",
+      "endBound": "BLIND"
      },
      {
       "fid": "FZY4fUECeAOnCR7_882",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 20"
+      "nameTemplate": "Extrude 20",
+      "endBound": "BLIND"
      },
      {
       "fid": "FEw9PH7dqUnzqfY_883",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 21"
+      "nameTemplate": "Extrude 21",
+      "endBound": "BLIND"
      },
      {
       "fid": "FmO2KEDguJXPc8r_885",
@@ -20914,7 +20966,8 @@
       "fid": "FUzAZQ3FFLn5e0l_885",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 22"
+      "nameTemplate": "Extrude 22",
+      "endBound": "BLIND"
      },
      {
       "fid": "FWCFVo1YisQ4rsW_903",
@@ -20926,7 +20979,8 @@
       "fid": "Fy3YGbZu7VlX3wU_903",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 35"
+      "nameTemplate": "Extrude 35",
+      "endBound": "BLIND"
      },
      {
       "fid": "F5JtzVAYuZBaIUT_904",
@@ -20938,13 +20992,15 @@
       "fid": "FjMAe5pB2OZL06q_904",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 37"
+      "nameTemplate": "Extrude 37",
+      "endBound": "BLIND"
      },
      {
       "fid": "F5C78AoQUcLG9Nn_885",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 23"
+      "nameTemplate": "Extrude 23",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRaOc2Da0GghgE0_885",
@@ -20956,13 +21012,14 @@
       "fid": "FF8tLOEOLUqDh92_885",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 24"
+      "nameTemplate": "Extrude 24",
+      "endBound": "BLIND"
      },
      {
       "fid": "FKjr9MQB0d7HK74_886",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 16"
      },
      {
       "fid": "Fe7M75yTFmlRrdF",
@@ -20992,7 +21049,8 @@
       "fid": "Fz75Ib1pCdfTqwZ_881",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "BLIND"
      },
      {
       "fid": "FA7G77YJeJYzkGO_886",
@@ -21004,7 +21062,8 @@
       "fid": "FXYPsNhtRcDV5jx_886",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
      },
      {
       "fid": "FZ8rOtaKwzeUICP_886",
@@ -21016,13 +21075,16 @@
       "fid": "FhKJkRhuLksMAKn_886",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 26"
+      "nameTemplate": "Extrude 26",
+      "endBound": "BLIND"
      },
      {
       "fid": "F58f8vJtMLG37EO_891",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "Fevs6JOJkriqrlQ",
@@ -21034,25 +21096,28 @@
       "fid": "FAulE8ciMrw5zJ1_904",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 38"
+      "nameTemplate": "Extrude 38",
+      "endBound": "BLIND"
      },
      {
       "fid": "F9Z431qrOO3Z01m_905",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 39"
+      "nameTemplate": "Extrude 39",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1nngVO9PJK5WxS_886",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 25"
+      "nameTemplate": "Extrude 25",
+      "endBound": "BLIND"
      },
      {
       "fid": "FiiLEy84H6MrTb3_907",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 59"
      },
      {
       "fid": "FUONqhaWpdvEPBU",
@@ -21078,7 +21143,8 @@
       "fid": "FxUEv5C5DOyowdD_889",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 29"
+      "nameTemplate": "Extrude 29",
+      "endBound": "BLIND"
      },
      {
       "fid": "FyKv4WHlVeaeTjs_890",
@@ -21120,7 +21186,8 @@
       "fid": "FEVppvwIPBJzvbJ_892",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 30"
+      "nameTemplate": "Extrude 30",
+      "endBound": "BLIND"
      },
      {
       "fid": "FHV5HGH1SlfH3zs_893",
@@ -21132,19 +21199,22 @@
       "fid": "FrDpkYjfy9Dv1SR_893",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 31"
+      "nameTemplate": "Extrude 31",
+      "endBound": "BLIND"
      },
      {
       "fid": "FlDr2yvK9qjOMjK_894",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 32"
+      "nameTemplate": "Extrude 32",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F3phi2QU77kCpvL_898",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 33"
+      "nameTemplate": "Extrude 33",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FvvWAbNRohQ496P_904",
@@ -21156,13 +21226,15 @@
       "fid": "FsJoEr6GRHxkcje_904",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 36"
+      "nameTemplate": "Extrude 36",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FDUnwsazlpO7W7S_907",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 40"
+      "nameTemplate": "Extrude 40",
+      "endBound": "BLIND"
      },
      {
       "fid": "FSGg19awM5DhrJ0_908",
@@ -21192,7 +21264,8 @@
       "fid": "FF44XSsw5jy9qDA_908",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 41"
+      "nameTemplate": "Extrude 41",
+      "endBound": "BLIND"
      },
      {
       "fid": "FVbyrirhIQwuMKt_910",
@@ -21204,7 +21277,8 @@
       "fid": "FtbwFd7uVadilSX_910",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 42"
+      "nameTemplate": "Extrude 42",
+      "endBound": "BLIND"
      },
      {
       "fid": "FMI1HnK67b6QH2G_911",
@@ -21216,7 +21290,8 @@
       "fid": "FIbfe79ww1VyEXN_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 43"
+      "nameTemplate": "Extrude 43",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FvBk8w585hlkb6b_911",
@@ -21228,7 +21303,8 @@
       "fid": "FNyNkkQz1NKKKON_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 44"
+      "nameTemplate": "Extrude 44",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FG42omDovuAb9Jp_911",
@@ -21240,7 +21316,8 @@
       "fid": "FvXCw1cSaoVZHtk_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 45"
+      "nameTemplate": "Extrude 45",
+      "endBound": "BLIND"
      },
      {
       "fid": "Few114M2sjgmjSk_911",
@@ -21252,19 +21329,22 @@
       "fid": "FxwzhjNKCJqSjGJ_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 46"
+      "nameTemplate": "Extrude 46",
+      "endBound": "BLIND"
      },
      {
       "fid": "FoZBiI2kunBp2Ks_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 47"
+      "nameTemplate": "Extrude 47",
+      "endBound": "BLIND"
      },
      {
       "fid": "FOQJW1mDVuVsbDb_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 48"
+      "nameTemplate": "Extrude 48",
+      "endBound": "BLIND"
      },
      {
       "fid": "FHp63mLTTl9vA5E_911",
@@ -21276,7 +21356,8 @@
       "fid": "FDEGmSyXF51ODLD_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 49"
+      "nameTemplate": "Extrude 49",
+      "endBound": "BLIND"
      },
      {
       "fid": "FjYh1VE5ewjyPkH_911",
@@ -21288,13 +21369,14 @@
       "fid": "FxDVD6XMuZEKZUS_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 50"
+      "nameTemplate": "Extrude 50",
+      "endBound": "BLIND"
      },
      {
       "fid": "FJjhIOJm1Z7zeJj_911",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 31"
      },
      {
       "fid": "FuntRPkAAwIpS4W",
@@ -21306,7 +21388,8 @@
       "fid": "FvmyGqK4mPFiio3_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 51"
+      "nameTemplate": "Extrude 51",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FzrDBDtDP7X9eUq_911",
@@ -21318,7 +21401,8 @@
       "fid": "FUX0czWp5skoCJI_911",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 52"
+      "nameTemplate": "Extrude 52",
+      "endBound": "BLIND"
      },
      {
       "fid": "FPYaNokrB7my927_913",
@@ -21330,7 +21414,8 @@
       "fid": "FhlDeops4npc9rx_913",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 53"
+      "nameTemplate": "Extrude 53",
+      "endBound": "BLIND"
      },
      {
       "fid": "FxpkE2i9nz0X1xZ_914",
@@ -21342,7 +21427,8 @@
       "fid": "FAnDEuFVOlZWmR8_914",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "FgVnOgdV4pba4lW_915",
@@ -21354,7 +21440,8 @@
       "fid": "FvB1hP5IAYYVi2R_915",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 54"
+      "nameTemplate": "Extrude 54",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fo9q8xDK3aUwTBQ_915",
@@ -21366,7 +21453,8 @@
       "fid": "FNFb104IPsgFSdA_915",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 55"
+      "nameTemplate": "Extrude 55",
+      "endBound": "BLIND"
      },
      {
       "fid": "FkyZwjNRus3zbw1_916",
@@ -21378,13 +21466,15 @@
       "fid": "FErvJn0NwM3mkBp_916",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 56"
+      "nameTemplate": "Extrude 56",
+      "endBound": "BLIND"
      },
      {
       "fid": "FgGHFIjIPnE0nVW_917",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 57"
+      "nameTemplate": "Extrude 57",
+      "endBound": "BLIND"
      },
      {
       "fid": "F3cwBHT69aTf5Pp_917",
@@ -21402,19 +21492,21 @@
       "fid": "FNJjnnLmA5Kzv8L_917",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 58"
+      "nameTemplate": "Extrude 58",
+      "endBound": "BLIND"
      },
      {
       "fid": "FKLm0dBhuZNRUNb_918",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 59"
+      "nameTemplate": "Extrude 59",
+      "endBound": "BLIND"
      },
      {
       "fid": "FJelsRpMUW8BP1t_920",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 40"
      },
      {
       "fid": "FrROfw3uY4GjRH6",
@@ -21426,7 +21518,8 @@
       "fid": "FBxZtyMfVqWOkf4_920",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 61"
+      "nameTemplate": "Extrude 61",
+      "endBound": "BLIND"
      },
      {
       "fid": "FeIEfOLQzrUTgYP_921",
@@ -21450,7 +21543,8 @@
       "fid": "F0QxMWF5bZ2qqSz_921",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 63"
+      "nameTemplate": "Extrude 63",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1CGPdKPRioJyI2_922",
@@ -21462,7 +21556,8 @@
       "fid": "FTuOVA0Vozw0qYl_922",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 64"
+      "nameTemplate": "Extrude 64",
+      "endBound": "BLIND"
      },
      {
       "fid": "FydC5eY39u5nRC9_923",
@@ -21474,7 +21569,8 @@
       "fid": "FMUOmQdeUhfYrHh_923",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 65"
+      "nameTemplate": "Extrude 65",
+      "endBound": "BLIND"
      },
      {
       "fid": "FhUYVqv6UFugqE6_924",
@@ -21486,7 +21582,8 @@
       "fid": "Fg4ImPJLopJ7y3H_924",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 66"
+      "nameTemplate": "Extrude 66",
+      "endBound": "BLIND"
      },
      {
       "fid": "FhqK40FiuDQpSfc_924",
@@ -21496,9 +21593,11 @@
      },
      {
       "fid": "FjXaAatJ8GvCjLG_924",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FgldAqoDi0ucdcA",
@@ -21510,19 +21609,22 @@
       "fid": "FWsLY0IQziU2VWw_925",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 67"
+      "nameTemplate": "Extrude 67",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FEWUl5pkUeMQ6wz_925",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 68"
+      "nameTemplate": "Extrude 68",
+      "endBound": "BLIND"
      },
      {
       "fid": "FGrXjhi6y7NxPBf_926",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 69"
+      "nameTemplate": "Extrude 69",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fub97p9kEPiz2Uv_926",
@@ -21566,7 +21668,8 @@
       "fid": "Fz0dKnFcyx8CXmd_926",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 70"
+      "nameTemplate": "Extrude 70",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXXIA7rhsv7T7dD_927",
@@ -21578,7 +21681,8 @@
       "fid": "Ftug4lvlQt4bO9l_927",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 71"
+      "nameTemplate": "Extrude 71",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7rjz4sxUC0Pc7y_930",
@@ -21590,7 +21694,8 @@
       "fid": "F34JSubpaGtp7re_930",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 72"
+      "nameTemplate": "Extrude 72",
+      "endBound": "BLIND"
      },
      {
       "fid": "FuWnitOsQE121A0_926",
@@ -21608,13 +21713,15 @@
       "fid": "F4CH4xhUF1WbE6T_931",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 73"
+      "nameTemplate": "Extrude 73",
+      "endBound": "BLIND"
      },
      {
       "fid": "FhzV6ELUgMWZIzJ_932",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 74"
+      "nameTemplate": "Extrude 74",
+      "endBound": "BLIND"
      },
      {
       "fid": "FKiJbWplTJamnGJ_932",
@@ -21638,7 +21745,8 @@
       "fid": "F5aKIqjLtP7BDNy_933",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 78"
+      "nameTemplate": "Extrude 78",
+      "endBound": "BLIND"
      },
      {
       "fid": "FpT4hO7BW7xjmEE_934",
@@ -21690,9 +21798,9 @@
      },
      {
       "fid": "F9q5rq7Iv5XEwLG_934",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 57"
      },
      {
       "fid": "FfsJUbNGKzGaZK8",
@@ -21704,7 +21812,8 @@
       "fid": "Fxj9hWvmJMGko1j_934",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 77"
+      "nameTemplate": "Extrude 77",
+      "endBound": "BLIND"
      },
      {
       "fid": "F76MMumQnwTxEDQ_935",
@@ -21722,9 +21831,9 @@
      },
      {
       "fid": "Fc4J5Mgm3cgLwd1_932",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 53"
      },
      {
       "fid": "FzohQ6VWXA3r2IN",
@@ -21736,7 +21845,8 @@
       "fid": "FNoMu4PoMvoIrM5_932",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 75"
+      "nameTemplate": "Extrude 75",
+      "endBound": "BLIND"
      },
      {
       "fid": "F2Rv0SBrixrOJUE_933",
@@ -21766,7 +21876,8 @@
       "fid": "FvPrCT2xlJyTek2_934",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 76"
+      "nameTemplate": "Extrude 76",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRQPetid4BzEqjR_934",
@@ -21784,7 +21895,8 @@
       "fid": "FZ0Q1k0gDkW9SFF_935",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 79"
+      "nameTemplate": "Extrude 79",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1EPHFU5v47oGa2_936",
@@ -21822,7 +21934,8 @@
       "fid": "FKhe7baqycY3cwI_936",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 80"
+      "nameTemplate": "Extrude 80",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fk6OYp0A6h3LUjl_937",
@@ -21854,7 +21967,8 @@
       "fid": "FOgn3LhVkUaLTVG_937",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 81"
+      "nameTemplate": "Extrude 81",
+      "endBound": "BLIND"
      },
      {
       "fid": "FxpFyDkc3dGbFZ4_938",
@@ -21886,7 +22000,8 @@
       "fid": "F9gGOu9RyXmsv9H_938",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 82"
+      "nameTemplate": "Extrude 82",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fz36vfS0xkpXXaX_939",
@@ -21926,7 +22041,8 @@
       "fid": "FUWj0xncwBm19zE_939",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 83"
+      "nameTemplate": "Extrude 83",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fcpy7XCmE01BD94_940",
@@ -21972,7 +22088,8 @@
       "fid": "FXeybFFdoc8Kumt_940",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 84"
+      "nameTemplate": "Extrude 84",
+      "endBound": "BLIND"
      },
      {
       "fid": "F3Tpbl4MpHIaZRb_941",
@@ -22022,7 +22139,8 @@
       "fid": "F81a2YhItHQ5THm_941",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 85"
+      "nameTemplate": "Extrude 85",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFJVwBQLhGqJKPD_942",
@@ -22048,13 +22166,15 @@
       "fid": "FaUVZx3z4gFmayM_942",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 86"
+      "nameTemplate": "Extrude 86",
+      "endBound": "BLIND"
      },
      {
       "fid": "FjTAQNJ4garWZfA_942",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 87"
+      "nameTemplate": "Extrude 87",
+      "endBound": "BLIND"
      },
      {
       "fid": "FgywpgqpajoB5ds_942",
@@ -22064,9 +22184,9 @@
      },
      {
       "fid": "FgCoujB15ZxwhHg_942",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 70"
      },
      {
       "fid": "FMqoRGgL1dGga2C",
@@ -22084,7 +22204,8 @@
       "fid": "FKYdjFwuBkITqkK_942",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 88"
+      "nameTemplate": "Extrude 88",
+      "endBound": "BLIND"
      },
      {
       "fid": "FbJN74LKPSKNlGG_943",
@@ -22122,7 +22243,8 @@
       "fid": "FesbgtHcz9Uy4sW_943",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 89"
+      "nameTemplate": "Extrude 89",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1wPYI96tOvBqF9_943",
@@ -22142,7 +22264,8 @@
       "fid": "FZA2kWGB6tz7BFa_943",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 90"
+      "nameTemplate": "Extrude 90",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FDdI4151dBojOog_943",
@@ -22154,7 +22277,8 @@
       "fid": "FbnTfwz1MufNUrD_943",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 91"
+      "nameTemplate": "Extrude 91",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fx33xK84gO9bx7P_944",
@@ -22198,7 +22322,8 @@
       "fid": "FEx6iJZeDIBPmyt_944",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 92"
+      "nameTemplate": "Extrude 92",
+      "endBound": "BLIND"
      },
      {
       "fid": "F2vSch3wR98MUPt_945",
@@ -22252,7 +22377,8 @@
       "fid": "FzgK6B5XMxHCivH_945",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 93"
+      "nameTemplate": "Extrude 93",
+      "endBound": "BLIND"
      },
      {
       "fid": "FUfJW1FsPFnLemR_945",
@@ -22270,7 +22396,8 @@
       "fid": "FM6AReFTtHWvbkc_945",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 94"
+      "nameTemplate": "Extrude 94",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1iVsAm7RVHcAE8_946",
@@ -22308,7 +22435,8 @@
       "fid": "Fz8Y7uLHI7W2Agt_946",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 95"
+      "nameTemplate": "Extrude 95",
+      "endBound": "BLIND"
      },
      {
       "fid": "F97CiLdHYwjvDwG_946",
@@ -22328,7 +22456,8 @@
       "fid": "FTHotiKPl1zo6Ya_946",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 96"
+      "nameTemplate": "Extrude 96",
+      "endBound": "BLIND"
      },
      {
       "fid": "F2zaQoi10QrsQbc_947",
@@ -22346,13 +22475,15 @@
       "fid": "FqUHOVU89kXeGvn_947",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 97"
+      "nameTemplate": "Extrude 97",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fi1eM3ZiISRI6Rm_947",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 98"
+      "nameTemplate": "Extrude 98",
+      "endBound": "BLIND"
      },
      {
       "fid": "Flf7GLaFnAIu6aa_948",
@@ -22364,7 +22495,8 @@
       "fid": "FDL6T7byvuc3NGA_948",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 99"
+      "nameTemplate": "Extrude 99",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FaF0c01qXtnDy0g_949",
@@ -22402,7 +22534,8 @@
       "fid": "F9DxZoHhDHT9FdB_949",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 60"
+      "nameTemplate": "Extrude 60",
+      "endBound": "BLIND"
      },
      {
       "fid": "FOXAguP93zyPuOP_950",
@@ -22420,7 +22553,8 @@
       "fid": "FFAOSDNh5eDA1xc_950",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 62"
+      "nameTemplate": "Extrude 62",
+      "endBound": "BLIND"
      },
      {
       "fid": "FIjlTxpOfvOTegu_951",
@@ -22440,7 +22574,8 @@
       "fid": "FRgjZwkYzxfMA2f_951",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 100"
+      "nameTemplate": "Extrude 100",
+      "endBound": "BLIND"
      },
      {
       "fid": "F74B347IjM5LAXH_952",
@@ -22452,7 +22587,8 @@
       "fid": "F82c0oYTaenczfU_952",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 101"
+      "nameTemplate": "Extrude 101",
+      "endBound": "BLIND"
      },
      {
       "fid": "FIDM2ZWPBPagtHn_953",
@@ -22566,9 +22702,9 @@
      },
      {
       "fid": "FteIyjGG9YA5tg4_953",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 94"
      },
      {
       "fid": "FdV6DaVZZf7FZCO",
@@ -22586,13 +22722,14 @@
       "fid": "Fq5rFAyDiTYlsNw_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 102"
+      "nameTemplate": "Extrude 102",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fzbr6tO4iY6MWPJ_953",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 95"
      },
      {
       "fid": "FlgEgCF9PJPNcMz",
@@ -22610,13 +22747,15 @@
       "fid": "FXtDDdlhaE9HLyW_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 103"
+      "nameTemplate": "Extrude 103",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FftdYL94ZqGlcGW_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 107"
+      "nameTemplate": "Extrude 107",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7AoOtso6E8BSGk_953",
@@ -22644,9 +22783,9 @@
      },
      {
       "fid": "F0VtKoTmX6rY9g2_953",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 96"
      },
      {
       "fid": "F5uT4D8KPM2oplF",
@@ -22694,19 +22833,22 @@
       "fid": "FyqBS7PK0wTarcs_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 104"
+      "nameTemplate": "Extrude 104",
+      "endBound": "BLIND"
      },
      {
       "fid": "FM0T5R7uKDoEThh_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 105"
+      "nameTemplate": "Extrude 105",
+      "endBound": "BLIND"
      },
      {
       "fid": "FWdfbrz6h7mziU9_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 106"
+      "nameTemplate": "Extrude 106",
+      "endBound": "BLIND"
      },
      {
       "fid": "FwwhmV9HjoXvRQU_953",
@@ -22716,9 +22858,9 @@
      },
      {
       "fid": "FKCzPv0ehy7BiOt_953",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 98"
      },
      {
       "fid": "FxlJFmJXxgP1yFt",
@@ -22736,13 +22878,14 @@
       "fid": "FNfEpwNN84IUVQI_953",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 108"
+      "nameTemplate": "Extrude 108",
+      "endBound": "BLIND"
      },
      {
       "fid": "FBYGdQBH1BHh4uC_954",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 99"
      },
      {
       "fid": "FT60PeKNAYJbzsg",
@@ -22754,7 +22897,8 @@
       "fid": "F48KAL76XUy30A7_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 110"
+      "nameTemplate": "Extrude 110",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FbxrfRgLtqUgTD9_954",
@@ -22764,9 +22908,9 @@
      },
      {
       "fid": "FxX4X29JIh9IitA_954",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 100"
      },
      {
       "fid": "FwwA6YCGeMBUp59",
@@ -22778,7 +22922,8 @@
       "fid": "F3KjSu3UpP63GtF_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 111"
+      "nameTemplate": "Extrude 111",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fa9Oze2SWDBOH4b_954",
@@ -22796,13 +22941,14 @@
       "fid": "FgQ8XhUkI5dKQEk_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 112"
+      "nameTemplate": "Extrude 112",
+      "endBound": "BLIND"
      },
      {
       "fid": "FlMk8KuM8xaAjz1_954",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 102"
      },
      {
       "fid": "FuB84HNxCkehAXP",
@@ -22850,13 +22996,15 @@
       "fid": "FPpPoBJUM5Xqcnm_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 109"
+      "nameTemplate": "Extrude 109",
+      "endBound": "BLIND"
      },
      {
       "fid": "F3Mg5WPY98qJXd0_954",
-      "call": null,
+      "call": "extrude",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Extrude 113",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F2Niwz8IvXOcMgY",
@@ -22874,9 +23022,9 @@
      },
      {
       "fid": "F4xZlx4butPHPpU_954",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 103"
      },
      {
       "fid": "FgRvVyXM9I2XpAn",
@@ -22894,7 +23042,8 @@
       "fid": "FPITsBamKSWaNeM_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 114"
+      "nameTemplate": "Extrude 114",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "F9x18fR7owRCztT_954",
@@ -22906,7 +23055,8 @@
       "fid": "FxaYwDbgzBv8ouV_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 115"
+      "nameTemplate": "Extrude 115",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fa7KnHHgT993L6X_954",
@@ -22934,9 +23084,9 @@
      },
      {
       "fid": "FaQrREfcePeQXgg_954",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 104"
      },
      {
       "fid": "FlK2rQPniBYPdTP",
@@ -22960,7 +23110,8 @@
       "fid": "FuMvVyUTNrlld8P_954",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 116"
+      "nameTemplate": "Extrude 116",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFPqvXsQtxlqZDv_955",
@@ -23012,7 +23163,8 @@
       "fid": "FsfJ8tOCkxVFZ1V_955",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 117"
+      "nameTemplate": "Extrude 117",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7s96bVSW1iF8Gn_956",
@@ -23042,9 +23194,9 @@
      }
     ],
     "builtin": {
+     "newSketch": 115,
      "importForeign": 25,
-     "newSketch": 97,
-     "extrude": 116,
+     "extrude": 117,
      "cPlane": 21,
      "cPoint": 8,
      "importDerived": 1,
@@ -23064,8 +23216,14 @@
     "custom": {
      "myFeature [ee182af]": 1,
      "Tube Converter": 5,
+     "Belt & Chain Gen": 2,
      "Part Lighten": 18,
      "Fillet All Edges": 12
+    },
+    "extrudeBounds": {
+     "BLIND": 98,
+     "UP_TO_SURFACE": 7,
+     "THROUGH_ALL": 12
     }
    },
    "match": {
@@ -23238,7 +23396,9 @@
      "Fit7sAPhYZ20qvP_888": "Tube Converter 3",
      "FIit6Cq1p401zlp_889": "Tube Converter 4",
      "Fj0CRtcCUtzCu0C_903": "Tube Converter 5",
+     "F58f8vJtMLG37EO_891": "BeltChainGen",
      "F0VxMk8IPN46xQa_907": "Part Lightening - 2 Ribs",
+     "FjXaAatJ8GvCjLG_924": "BeltChainGen",
      "FK5UFvIIjXRZqg8_926": "Part Lightening - 5 Ribs",
      "FpT4hO7BW7xjmEE_934": "Fillet All Edges 2",
      "FX2I047JeFS6QRZ_932": "Part Lightening - 18 Ribs",
@@ -23279,14 +23439,14 @@
   {
    "studio": "Part Studio 5",
    "doc": "main",
-   "eid": "d66d6b3c9c0da2dad6c597f5",
+   "eid": "3bca7a4d1a07d44ed1a7fc41",
    "usage": {
     "features": [
      {
       "fid": "FWgjV38DBkUUVCI_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 1"
      },
      {
       "fid": "FZIKEhzxnJF2Xa3",
@@ -23296,9 +23456,9 @@
      },
      {
       "fid": "FQ8Futn0iBiUkzr_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "F2hzSNOej3F60ba",
@@ -23322,19 +23482,21 @@
       "fid": "F0t2SrK9bqsR5dU_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FSgiOTQFDfpMtXe_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FUtPilWrJT4phuC_2",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 2"
      },
      {
       "fid": "FeNePIdHsci7PIl",
@@ -23346,19 +23508,21 @@
       "fid": "FsJ2DfMnu5PSLzr_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FCrELym4jHz5Iod_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FwvyoMTB5h35RUx_3",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 3"
      },
      {
       "fid": "FZ86jc2kH41lemB",
@@ -23370,13 +23534,15 @@
       "fid": "F6UrCbnBMblDrND_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FaDxihBMZqhUytG_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "FftT1bwCxTqZ03j_3",
@@ -23412,7 +23578,8 @@
       "fid": "FzmYPVcqOROHQFU_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FeCKlToby1VhOXk_3",
@@ -23424,18 +23591,25 @@
       "fid": "FN5XIqCWWCy2XFj_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
+     "cPlane": 1,
      "importForeign": 5,
+     "newSketch": 4,
      "extrude": 8,
      "mateConnector": 1,
      "fillet": 3,
-     "chamfer": 2,
-     "newSketch": 1
+     "chamfer": 2
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 5,
+     "UP_TO_SURFACE": 2,
+     "THROUGH_ALL": 1
+    }
    },
    "match": {
     "parts": [
@@ -23508,14 +23682,14 @@
   {
    "studio": "Part Studio 3",
    "doc": "main",
-   "eid": "4f5d7c7bd8a890b8a94d39e4",
+   "eid": "145c3a48c9659b2d2c18eecc",
    "usage": {
     "features": [
      {
       "fid": "FAj6TzbbXffmOF8_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 1"
      },
      {
       "fid": "FmTcOOkXQa2vm0W",
@@ -23525,9 +23699,9 @@
      },
      {
       "fid": "FKPEj4c1YrRRVBE_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "F5mlCZwAR9TftJ7",
@@ -23555,9 +23729,9 @@
      },
      {
       "fid": "FUdmORMokxAnWY3_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 2"
      },
      {
       "fid": "FWZRiE2tKpP4rOb",
@@ -23573,9 +23747,11 @@
      },
      {
       "fid": "FOnsgONnWJlKubn_0",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "F2jJBroCjRxmEUH",
@@ -23585,9 +23761,11 @@
      },
      {
       "fid": "FN5kbEwHSKvS0UZ_1",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FvJR5kA5xzK2LeY",
@@ -23597,9 +23775,11 @@
      },
      {
       "fid": "FfDvTzdwubEVLcg_2",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FdXvvv1dHgfm70M",
@@ -23611,7 +23791,12 @@
       "fid": "FKFWVTYRjJjp1Rk_3",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Hex Shaft (WCP)"
+      "nameTemplate": "Hex Shaft (WCP)",
+      "derivedFrom": {
+       "did": "360f7941a43b138116bd29b6",
+       "vid": "db0e96c3c7c6287fbbe1fef8",
+       "eid": "9f4aace5c3f38ced43b69179"
+      }
      },
      {
       "fid": "F6Fvr5D92IRcgAy_4",
@@ -23623,23 +23808,31 @@
       "fid": "FiGUoSsLUXFsW3z_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fj0y1zExHmfzDQF_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
+     "cPlane": 2,
      "importForeign": 6,
-     "newSketch": 2,
+     "newSketch": 3,
      "mateConnector": 3,
      "importDerived": 1,
      "extrude": 2
     },
-    "custom": {}
+    "custom": {
+     "Belt & Chain Gen": 3
+    },
+    "extrudeBounds": {
+     "BLIND": 2
+    }
    },
    "match": {
     "parts": [
@@ -23660,14 +23853,18 @@
      }
     ],
     "customUnmatched": [],
-    "names": {},
+    "names": {
+     "FOnsgONnWJlKubn_0": "BeltChainGen",
+     "FN5kbEwHSKvS0UZ_1": "BeltChainGen",
+     "FfDvTzdwubEVLcg_2": "BeltChainGen"
+    },
     "modifiers": []
    }
   },
   {
    "studio": "23t pulley",
    "doc": "main",
-   "eid": "ca8b42da13aa9c221e5036eb",
+   "eid": "8a9f76161b74ca915e3d9818",
    "usage": {
     "features": [
      {
@@ -23688,13 +23885,15 @@
       "fid": "FDdCeMT0G8EdXIT_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXErDnGHCZio78Z_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FPWQz02NnBe2GeT_1",
@@ -23706,13 +23905,19 @@
       "fid": "FrGLLabQXyunhZx_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXdlvxzKtYkBinD_1",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "3D-Print Insert"
+      "nameTemplate": "3D-Print Insert",
+      "derivedFrom": {
+       "did": "871d0cad06b1c23db69c5d1e",
+       "vid": "d22057491115456b9260ba48",
+       "eid": "9dd1837b8a4d27af9f16cbd2"
+      }
      },
      {
       "fid": "Foyp9Tqnv8YdFIy_2",
@@ -23730,7 +23935,12 @@
       "fid": "F0XKQfmqnJpIP7z_1",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "3D-Print Insert"
+      "nameTemplate": "3D-Print Insert",
+      "derivedFrom": {
+       "did": "871d0cad06b1c23db69c5d1e",
+       "vid": "d22057491115456b9260ba48",
+       "eid": "9dd1837b8a4d27af9f16cbd2"
+      }
      }
     ],
     "builtin": {
@@ -23742,6 +23952,9 @@
     },
     "custom": {
      "Belt & Pulley Gen": 1
+    },
+    "extrudeBounds": {
+     "BLIND": 3
     }
    },
    "match": {
@@ -23773,14 +23986,19 @@
   {
    "studio": "Part Studio 1",
    "doc": "main",
-   "eid": "63f565a783e21571a808fc71",
+   "eid": "80a375637329fd6daf269ad9",
    "usage": {
     "features": [
      {
       "fid": "FO44Xuzikzx8Eds_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FfkYvP8zWd6nG1R_1",
@@ -23792,7 +24010,8 @@
       "fid": "FcmX2BTmaQpGlJi_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_NEXT"
      },
      {
       "fid": "FNpikK5yoyQb8jO_1",
@@ -23804,7 +24023,8 @@
       "fid": "FKsLcADqeRy7fTk_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FLyT4o1shTOe7Jy_1",
@@ -23822,7 +24042,8 @@
       "fid": "Fnn6X8Xq903FxpK_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fs6TBlGbNewhfcD_1",
@@ -23840,7 +24061,8 @@
       "fid": "FJx5qJKhFF91LaS_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -23851,7 +24073,11 @@
      "deleteBodies": 1,
      "mirror": 1
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "UP_TO_NEXT": 1,
+     "BLIND": 3
+    }
    },
    "match": {
     "parts": [
@@ -23934,7 +24160,7 @@
   {
    "studio": "tiktok shop",
    "doc": "main",
-   "eid": "1dfcf6006647d82373db9109",
+   "eid": "eddc28f589ef6a051b0e38ec",
    "usage": {
     "features": [
      {
@@ -23947,13 +24173,15 @@
       "fid": "FSTzMiIrMKNHA4F_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "F4FcYt7Ps6Qhnx7_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFJ2I6ZndRjpSoM_2",
@@ -23971,7 +24199,8 @@
       "fid": "FsgcxSfUqt8p38C_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7Q0kQL2tkrNWB3_1",
@@ -23983,31 +24212,36 @@
       "fid": "FwlQHxyIi2FX2gc_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fiq6pMIQopHwZGV_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "UP_TO_NEXT"
      },
      {
       "fid": "Fa5XId4Qh6adFpR_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FkEVY8nPCJGcQua_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Ff4VywwhDtyzr46_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "F9qKxk8MsBJbfjn_1",
@@ -24055,7 +24289,8 @@
       "fid": "Fl0rFHP7I8IPEuf_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "BLIND"
      },
      {
       "fid": "FhPKOWWUleLxdBh_1",
@@ -24073,7 +24308,8 @@
       "fid": "FaxOAJ6Opa9vfEv_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 10"
+      "nameTemplate": "Extrude 10",
+      "endBound": "BLIND"
      },
      {
       "fid": "FjJbDN1a4g0RAxD_1",
@@ -24091,7 +24327,8 @@
       "fid": "FwmW10fWQgdM2qW_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FvLdK6h6tBFsJnb_1",
@@ -24107,9 +24344,9 @@
      },
      {
       "fid": "FTGuDUCZS63wygF_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 8"
      },
      {
       "fid": "FBcZTFanoPrWl55",
@@ -24127,11 +24364,12 @@
       "fid": "F3BVmZkXh4Sx2lD_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
-     "newSketch": 7,
+     "newSketch": 8,
      "extrude": 12,
      "cPlane": 1,
      "fillet": 3,
@@ -24139,7 +24377,13 @@
      "hole": 3,
      "importForeign": 2
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 7,
+     "UP_TO_NEXT": 1,
+     "THROUGH_ALL": 3,
+     "UP_TO_SURFACE": 1
+    }
    },
    "match": {
     "parts": [
@@ -24154,9 +24398,350 @@
   {
    "studio": "the belts",
    "doc": "main",
-   "eid": "e9eb6fd0a6f90e51be088aa2",
-   "error": "no Show code entry for this tab",
-   "usage": null,
+   "eid": "a91049f5c35d743a16c5203d",
+   "usage": {
+    "features": [
+     {
+      "fid": "FuZ56XRvkLrP4oD_0",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 1"
+     },
+     {
+      "fid": "FjhbsKRrncGJhWo",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FKkdKw7Wxtb2FtA_0",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 1"
+     },
+     {
+      "fid": "F6W9T8V8RYdOMDT",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FhIc2rj4kxw641J",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FExH3LtBgvsAS8n_0",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "F989b4SIWgAmyax",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FzNuqPsN6ixZK2s_1",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 2"
+     },
+     {
+      "fid": "FUDFD13t0RrkJb5",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FzKLFfZ1brktakw_1",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 2"
+     },
+     {
+      "fid": "FdkqfrDcRLFgvqA",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "Fdxvyh6lpOZSrVM",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FSyW8sfAFcnqWB8_1",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FxMPnXiwOtjWhL1",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F9cFgmzPH6qsEhU_2",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 3"
+     },
+     {
+      "fid": "Fr9YwV4ZDLVkBUX",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FVwwKlBV1E9NEuZ_2",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 3"
+     },
+     {
+      "fid": "Fwd73t0znH5ZMDJ",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FbSUK34m0CLaphC",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FsZunoniW98QSaS_2",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FMCpLA6GMksYQ5E",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FADW3kzx3u1Ousc_3",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 4"
+     },
+     {
+      "fid": "FYVo6Xv5BuvJDvd",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FhhFaIYrjhyn7LD_3",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 4"
+     },
+     {
+      "fid": "FIMPCvjJQ7KL7po",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "F0EdA05QPLehYGt",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FWR60QFPHJK8srC",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FeIjTlmAs3TgRGB",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FRviDtlJMjGlTb3",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FbHCkErNNuGPI1g",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "F8hx3Phj2vQCiT5_3",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FExcQ6z0Gs6fAur",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FkFN1nAslp46qJH_4",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FVo1lvrGfskH3Zz",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "F9dduEPONxkVpNM_5",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FPDUtePLAw8NwC7",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FuXyQabjkzN9MCg_6",
+      "call": "cPlane",
+      "library": null,
+      "nameTemplate": "Plane 5"
+     },
+     {
+      "fid": "FarR9cF9zI7pf3V",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FauloGTfrYW72ho_6",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 5"
+     },
+     {
+      "fid": "FvnxDoOSgUiLLDo",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FO8bvTeMvwBcnlk",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FPKjrOlacmmmWwt",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FlK2Yb3XH1rGNar",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "FfvkRJRiorf9BbW",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "Fyie3255QeWF4Je",
+      "call": "importForeign",
+      "library": null,
+      "nameTemplate": "In context entity"
+     },
+     {
+      "fid": "Fz0LaKzyFIStXMb_6",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "F623VcWAcZgbsd2",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FS0HPF4qKKr7k3T_7",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FeNV6fsAzUyKoze",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     },
+     {
+      "fid": "FMQT70CawhHbCl9_8",
+      "call": "newSketch",
+      "library": null,
+      "nameTemplate": "Sketch 6"
+     },
+     {
+      "fid": "Frv3kOyiRUFdGQh_8",
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
+     },
+     {
+      "fid": "FFvIdO6Lav0MyyT",
+      "call": "mateConnector",
+      "library": null,
+      "nameTemplate": "Mate connector"
+     }
+    ],
+    "builtin": {
+     "cPlane": 5,
+     "importForeign": 23,
+     "newSketch": 6,
+     "mateConnector": 9
+    },
+    "custom": {
+     "Belt & Chain Gen": 9
+    }
+   },
    "match": {
     "parts": [
      "140T 5M 9mm Wide Belt",
@@ -24216,13 +24801,25 @@
       "how": "belt size"
      }
     ],
-    "customUnmatched": []
+    "customUnmatched": [],
+    "names": {
+     "FExH3LtBgvsAS8n_0": "BeltChainGen",
+     "FSyW8sfAFcnqWB8_1": "BeltChainGen",
+     "FsZunoniW98QSaS_2": "BeltChainGen",
+     "F8hx3Phj2vQCiT5_3": "BeltChainGen",
+     "FkFN1nAslp46qJH_4": "BeltChainGen",
+     "F9dduEPONxkVpNM_5": "BeltChainGen",
+     "Fz0LaKzyFIStXMb_6": "BeltChainGen",
+     "FS0HPF4qKKr7k3T_7": "BeltChainGen",
+     "Frv3kOyiRUFdGQh_8": "BeltChainGen"
+    },
+    "modifiers": []
    }
   },
   {
    "studio": "469_2026A_GEO",
    "doc": "main",
-   "eid": "9abe28439010a8c5da324cb6",
+   "eid": "adb528eacd53f04cb146708b",
    "usage": {
     "features": [
      {
@@ -24287,9 +24884,9 @@
      },
      {
       "fid": "FFwgJ42uewcsKoV_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "SHT_TOP"
      },
      {
       "fid": "Fq5I6HzTHrWQ33w",
@@ -24413,9 +25010,9 @@
      },
      {
       "fid": "FC5C3YtSdZ0gTdn_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Intake Side Plate - Outdated"
      },
      {
       "fid": "FXKDePjfcE2CeCk",
@@ -24444,7 +25041,7 @@
     ],
     "builtin": {
      "assignVariable": 3,
-     "newSketch": 19,
+     "newSketch": 21,
      "cPlane": 10,
      "cPoint": 2
     },
@@ -24469,9 +25066,9 @@
     "features": [
      {
       "fid": "FvJDpJpDkI2Ujy7_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "F2ejB5kDc5Le75z",
@@ -24505,9 +25102,9 @@
      },
      {
       "fid": "FfCPAvgpKq3swAD_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 2"
      },
      {
       "fid": "FVHuaDyxbfvkybj",
@@ -24535,9 +25132,9 @@
      },
      {
       "fid": "FNim99YOZMlM6WK_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 5"
      },
      {
       "fid": "FYiteofHKEOBv23",
@@ -24561,7 +25158,8 @@
       "fid": "Fa3qaedMi8aE2ws_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FU0idqeE2PSsKoD_1",
@@ -24571,9 +25169,9 @@
      },
      {
       "fid": "FCRpBWwR76gVfF4_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 6"
      },
      {
       "fid": "FJcLya3RvZ0pwh3",
@@ -24621,18 +25219,22 @@
       "fid": "FllckzkQNJ8GxgC_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "THROUGH_ALL"
      }
     ],
     "builtin": {
+     "newSketch": 6,
      "importForeign": 15,
      "cPlane": 1,
      "loft": 1,
-     "newSketch": 2,
      "extrude": 2,
      "fillet": 1
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "THROUGH_ALL": 2
+    }
    },
    "match": {
     "parts": [
@@ -24654,13 +25256,18 @@
       "fid": "FQzWe6Ju5YyKkcF_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Derived 1"
+      "nameTemplate": "Derived 1",
+      "derivedFrom": {
+       "did": "538d11dfca97c80e4f1e1073",
+       "vid": "d2fc07323c6c35f60cef92b5",
+       "eid": "adb528eacd53f04cb146708b"
+      }
      },
      {
       "fid": "FwAGxmaE4kp1xNZ_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "FzropYmXkGgyxst",
@@ -24682,9 +25289,9 @@
      },
      {
       "fid": "FKbw9RAVcc09AWi_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 2"
      },
      {
       "fid": "F9M7s4l49Clk92O",
@@ -24718,9 +25325,9 @@
      },
      {
       "fid": "FLrolKXdnHBC7jw_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 5"
      },
      {
       "fid": "FksQVKyDoT0uUZz",
@@ -24730,9 +25337,9 @@
      },
      {
       "fid": "Fuidddnc1fIkCJn_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 6"
      },
      {
       "fid": "Fgfo8TtoRMFvBGv",
@@ -24762,7 +25369,8 @@
       "fid": "FjUFUbIaOKOxrQR_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "F9BSZIyd5lZCOrE_1",
@@ -24778,9 +25386,9 @@
      },
      {
       "fid": "F8AR5FqfSCtTRhs_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 7"
      },
      {
       "fid": "FkFCCDsi0Bx4Hsx",
@@ -24792,7 +25400,8 @@
       "fid": "FbSTJbRI2nF9PiB_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FcH3zAMPGORfQhM_2",
@@ -24810,7 +25419,8 @@
       "fid": "Fm1yMfFvMQM5czV_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FsoHvZ6hxiSG13y_3",
@@ -24852,7 +25462,8 @@
       "fid": "F3AUbD67Nzfc7xJ_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F1vZ0lqPnT6YCkO_4",
@@ -24920,7 +25531,8 @@
       "fid": "FefoYJaIiVfjLqJ_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "BLIND"
      },
      {
       "fid": "FvVnIcniLVKhawX_4",
@@ -24946,7 +25558,8 @@
       "fid": "FPL6mfYibxCC63y_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "FEybRFdDTlCNaHO_4",
@@ -24964,19 +25577,22 @@
       "fid": "F5lJNTeK4oQJdfQ_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "BLIND"
      },
      {
       "fid": "FdOI6DInNiNUPZI_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1GSfUo71xpEUcS_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "BLIND"
      },
      {
       "fid": "F9VLgUQpRTJ37Hf_4",
@@ -24992,9 +25608,9 @@
      },
      {
       "fid": "FhKiTR9mwZ4vRMx_3",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 9"
      },
      {
       "fid": "FAGHEll444Mkso0",
@@ -25102,7 +25718,8 @@
       "fid": "F0Pgm5NxZHSZPhk_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fcue1fztpDkx0ou_5",
@@ -25156,7 +25773,8 @@
       "fid": "FQx9T6YPrvuRvxJ_6",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 10"
+      "nameTemplate": "Extrude 10",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FMdMlPwM6YUvPMg_7",
@@ -25168,7 +25786,8 @@
       "fid": "FDHNWztqYSkwVpW_7",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
      },
      {
       "fid": "FWEF5VoMm2nT3nN_7",
@@ -25198,7 +25817,8 @@
       "fid": "FiPKQfWDlMjHTEe_7",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 14"
+      "nameTemplate": "Extrude 14",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fs4ST67hZJmd025_7",
@@ -25214,9 +25834,9 @@
      },
      {
       "fid": "F1L9yUA9hrSxUf4_7",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 19"
      },
      {
       "fid": "F1sIc7NTbLFwXje",
@@ -25228,7 +25848,8 @@
       "fid": "FpJwW9WtqMCCKMa_7",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 13"
+      "nameTemplate": "Extrude 13",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXTlBqJ29Yo5R7F_8",
@@ -25262,19 +25883,22 @@
       "fid": "FefF1t7LHCaKQO2_8",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 15"
+      "nameTemplate": "Extrude 15",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "Frc244dHmZlSump_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 16"
+      "nameTemplate": "Extrude 16",
+      "endBound": "BLIND"
      },
      {
       "fid": "FJ1jHOQh1rTMvEf_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 17"
+      "nameTemplate": "Extrude 17",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FhKOVG5pU1TS88s_9",
@@ -25290,9 +25914,9 @@
      },
      {
       "fid": "Ff7AJzy10sGC28w_9",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 24"
      },
      {
       "fid": "FhXOySI7ZtrEEy2",
@@ -25310,19 +25934,22 @@
       "fid": "Ff9UYBrVvS3O1CT_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 18"
+      "nameTemplate": "Extrude 18",
+      "endBound": "BLIND"
      },
      {
       "fid": "FTaKX280MHwmw4v_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 19"
+      "nameTemplate": "Extrude 19",
+      "endBound": "BLIND"
      },
      {
       "fid": "FIBJYvNTVfIfE3r_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 20"
+      "nameTemplate": "Extrude 20",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXAUZUPqvht5JNs_9",
@@ -25344,9 +25971,9 @@
      },
      {
       "fid": "FwPCXwlpxFveOgo_9",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 23"
      },
      {
       "fid": "FGT7fBLrnY1Fxd3",
@@ -25376,7 +26003,8 @@
       "fid": "FhURYQxP1HoNexL_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 21"
+      "nameTemplate": "Extrude 21",
+      "endBound": "BLIND"
      },
      {
       "fid": "F2ebZyMi4bvl2Zf_10",
@@ -25402,9 +26030,9 @@
      },
      {
       "fid": "F4SCOehlsAjH6GE_10",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 25"
      },
      {
       "fid": "FxsHADvP7EPFmO2",
@@ -25422,7 +26050,8 @@
       "fid": "FqAGks8jORZo4u2_10",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 22"
+      "nameTemplate": "Extrude 22",
+      "endBound": "BLIND"
      },
      {
       "fid": "FVHlis1cZ1yBmPx_10",
@@ -25440,19 +26069,22 @@
       "fid": "FzySQA2Yfns8DpL_10",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 23"
+      "nameTemplate": "Extrude 23",
+      "endBound": "BLIND"
      },
      {
       "fid": "FjO3bD4NmWrsC8j_11",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 24"
+      "nameTemplate": "Extrude 24",
+      "endBound": "BLIND"
      },
      {
       "fid": "FgCcmFhiBNltlfP_11",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 25"
+      "nameTemplate": "Extrude 25",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7MUiYFSiftRt09_11",
@@ -25477,10 +26109,10 @@
     ],
     "builtin": {
      "importDerived": 1,
+     "newSketch": 26,
      "importForeign": 35,
      "cPlane": 6,
      "cPoint": 1,
-     "newSketch": 16,
      "extrude": 25,
      "fillet": 15,
      "hole": 8,
@@ -25489,6 +26121,10 @@
     "custom": {
      "Part Lighten": 8,
      "Fillet All Edges": 5
+    },
+    "extrudeBounds": {
+     "BLIND": 21,
+     "UP_TO_SURFACE": 4
     }
    },
    "match": {
@@ -25541,7 +26177,12 @@
       "fid": "FOnynwFZhtmfTn0_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FvJDlEGTOUh2yqC_1",
@@ -25553,7 +26194,8 @@
       "fid": "FV34EbrIArupi3M_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "F8X1CyzqyoxcZnv_1",
@@ -25565,7 +26207,8 @@
       "fid": "FZbPwGvIuQxtmjd_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FmzBWr9GGQgMY1G_1",
@@ -25577,7 +26220,8 @@
       "fid": "FiGjDJwRj4pnDlH_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -25585,7 +26229,10 @@
      "newSketch": 3,
      "extrude": 3
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 3
+    }
    },
    "match": {
     "parts": [
@@ -25607,7 +26254,12 @@
       "fid": "FDb5u00nN7irRrk_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FvJDlEGTOUh2yqC_1",
@@ -25619,7 +26271,8 @@
       "fid": "FV34EbrIArupi3M_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FsA7qcunmIbNvDO_1",
@@ -25631,7 +26284,8 @@
       "fid": "FslBuF1HoioPuyJ_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRFZBHy28zbKTw2_1",
@@ -25643,7 +26297,8 @@
       "fid": "F7i05FwafbiQSkT_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -25651,7 +26306,10 @@
      "newSketch": 3,
      "extrude": 3
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 3
+    }
    },
    "match": {
     "parts": [
@@ -25673,7 +26331,12 @@
       "fid": "FDb5u00nN7irRrk_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FvJDlEGTOUh2yqC_1",
@@ -25685,7 +26348,8 @@
       "fid": "FV34EbrIArupi3M_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FsA7qcunmIbNvDO_1",
@@ -25697,7 +26361,8 @@
       "fid": "FslBuF1HoioPuyJ_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRFZBHy28zbKTw2_1",
@@ -25709,7 +26374,8 @@
       "fid": "F7i05FwafbiQSkT_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -25717,7 +26383,10 @@
      "newSketch": 3,
      "extrude": 3
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 3
+    }
    },
    "match": {
     "parts": [
@@ -25739,7 +26408,12 @@
       "fid": "FPk9fPPkkO77N2C_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FFMzHZb6S5ofXPo_1",
@@ -25757,13 +26431,15 @@
       "fid": "FptfiuhqMCIRAEF_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FEpdWA3Pr1Dmh7k_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FItO6axKV1Rnwd5_1",
@@ -25775,7 +26451,8 @@
       "fid": "FDavme4KfdwsEym_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "F5CPysdJMxFyckN_1",
@@ -25787,7 +26464,8 @@
       "fid": "FM5xYMQfSYYh4H3_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -25795,7 +26473,11 @@
      "newSketch": 4,
      "extrude": 4
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "UP_TO_SURFACE": 1,
+     "BLIND": 3
+    }
    },
    "match": {
     "parts": [
@@ -26043,7 +26725,12 @@
       "fid": "F2uW7kuyrgiMhYR_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Derived 1"
+      "nameTemplate": "Derived 1",
+      "derivedFrom": {
+       "did": "f5c8080d4ef45beed1b8c6b6",
+       "vid": "b38d8c6c4e005bd1492aa9c1",
+       "eid": "e72ed2c5eeca4008e09db690"
+      }
      },
      {
       "fid": "FegIJkgEQnwkUrB_0",
@@ -26061,7 +26748,8 @@
       "fid": "Fw3m4q9d9s1X7db_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FDPcMtsnOOLssBc_1",
@@ -26105,7 +26793,8 @@
       "fid": "FKKd71cMs8s87S4_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFpdgnOuw8aefL4_3",
@@ -26143,7 +26832,8 @@
       "fid": "FozAOgf75GDaHTD_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FMCqRbPD0r6udDK_4",
@@ -26187,7 +26877,8 @@
       "fid": "FFVpTEpr8qeBRg4_4",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fxlp0XbW0Qbe1lG_5",
@@ -26213,7 +26904,8 @@
       "fid": "FvV6DgxSmAQZNVz_6",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "BLIND"
      },
      {
       "fid": "FsrUPoKCBjXKmmj_6",
@@ -26225,13 +26917,15 @@
       "fid": "FzQQfJDcvTEYXJI_6",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "FU0CzBXPoswOFHG_6",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 20"
+      "nameTemplate": "Extrude 20",
+      "endBound": "BLIND"
      },
      {
       "fid": "FY9Ht6RvF1sLBQF_6",
@@ -26261,7 +26955,8 @@
       "fid": "FruaOImZbq0Ichd_6",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "BLIND"
      },
      {
       "fid": "FOH3yBt2luT1jg6_7",
@@ -26291,7 +26986,8 @@
       "fid": "F2R1HzISUktpEub_7",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "BLIND"
      },
      {
       "fid": "FoOwAQyq7AiBYOH_8",
@@ -26307,9 +27003,9 @@
      },
      {
       "fid": "FUzBkqQRRrLK9s9_8",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 13"
      },
      {
       "fid": "Fg5MuMgariFWfCx",
@@ -26321,7 +27017,8 @@
       "fid": "FZhaf7X8rgPk4s9_8",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "BLIND"
      },
      {
       "fid": "FbV1so97L9zdZT8_9",
@@ -26333,7 +27030,8 @@
       "fid": "FT0nvUhW8MVU20x_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 10"
+      "nameTemplate": "Extrude 10",
+      "endBound": "BLIND"
      },
      {
       "fid": "F8fJCqpOENIl9ZG_9",
@@ -26427,9 +27125,9 @@
      },
      {
       "fid": "FSnPpnGj9uBEZjB_9",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 18"
      },
      {
       "fid": "FVpR76znade2pMc",
@@ -26447,7 +27145,8 @@
       "fid": "FiUoQ8LzeMY7EKS_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
      },
      {
       "fid": "FGNc3G6sZ5sIAlT_10",
@@ -26471,7 +27170,8 @@
       "fid": "FO5waaNaE3Qy4MQ_10",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "BLIND"
      },
      {
       "fid": "F2Ple6dmxUGbnuS_11",
@@ -26501,7 +27201,8 @@
       "fid": "Fox0b2s1WvJukl4_11",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 13"
+      "nameTemplate": "Extrude 13",
+      "endBound": "BLIND"
      },
      {
       "fid": "F5CTzHtt25F8cDo_12",
@@ -26525,7 +27226,8 @@
       "fid": "FQU4AzZzQ1ewQWx_12",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 14"
+      "nameTemplate": "Extrude 14",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fei8ExFB6RXrLqb_13",
@@ -26557,7 +27259,8 @@
       "fid": "FpnEKZU0rQFXaMK_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 15"
+      "nameTemplate": "Extrude 15",
+      "endBound": "BLIND"
      },
      {
       "fid": "F9Zoia4ayF9YvJ4_13",
@@ -26583,7 +27286,8 @@
       "fid": "FDFWjaF10vN03u9_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 16"
+      "nameTemplate": "Extrude 16",
+      "endBound": "BLIND"
      },
      {
       "fid": "FtULFNmHLheH0FY_13",
@@ -26595,7 +27299,8 @@
       "fid": "F7IRd00sW5bh5Yp_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 17"
+      "nameTemplate": "Extrude 17",
+      "endBound": "BLIND"
      },
      {
       "fid": "FvQZ5lTYCs6Z0kn_10",
@@ -26621,7 +27326,8 @@
       "fid": "FjK7DFipcuE8d7L_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 18"
+      "nameTemplate": "Extrude 18",
+      "endBound": "BLIND"
      },
      {
       "fid": "FGodv5Je3xuD0Dt_13",
@@ -26639,7 +27345,8 @@
       "fid": "FdwR3Bx3i2puFSg_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 19"
+      "nameTemplate": "Extrude 19",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7KsikrHp0JYbd7_13",
@@ -26657,13 +27364,15 @@
       "fid": "FOXPhvy931Ir10A_13",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 21"
+      "nameTemplate": "Extrude 21",
+      "endBound": "BLIND"
      },
      {
       "fid": "FlAUzOwS1exrkfA_14",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 22"
+      "nameTemplate": "Extrude 22",
+      "endBound": "BLIND"
      },
      {
       "fid": "FHBbTL4C0mfY4vN_14",
@@ -26699,13 +27408,15 @@
       "fid": "FNa2G6LhABm7JiL_14",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 23"
+      "nameTemplate": "Extrude 23",
+      "endBound": "BLIND"
      },
      {
       "fid": "FYmk8Jp9hLIooQh_15",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 24"
+      "nameTemplate": "Extrude 24",
+      "endBound": "BLIND"
      },
      {
       "fid": "FdS6j0SdrFgRxwR_15",
@@ -26741,7 +27452,8 @@
       "fid": "FFghmLkEYgYCGVF_15",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 25"
+      "nameTemplate": "Extrude 25",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fb7yU5jIB3hsMaD_16",
@@ -26806,7 +27518,7 @@
     ],
     "builtin": {
      "importDerived": 1,
-     "newSketch": 32,
+     "newSketch": 34,
      "extrude": 25,
      "hole": 26,
      "mirror": 2,
@@ -26819,6 +27531,9 @@
      "Part Lighten": 12,
      "Spur gear": 1,
      "Fillet All Edges": 3
+    },
+    "extrudeBounds": {
+     "BLIND": 25
     }
    },
    "match": {
@@ -27035,9 +27750,9 @@
     "features": [
      {
       "fid": "FRoyY7g7BNSUnaa_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 1"
      },
      {
       "fid": "FMBQoUgGinxgM7H",
@@ -27047,9 +27762,9 @@
      },
      {
       "fid": "FjrqMtoWQrkKG2z_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 1"
      },
      {
       "fid": "FAuBbN0yAKkAP5J",
@@ -27065,9 +27780,9 @@
      },
      {
       "fid": "FfEmwnM9zzY7u7J_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 2"
      },
      {
       "fid": "F4Pg6jDypDzWnok",
@@ -27077,9 +27792,9 @@
      },
      {
       "fid": "FbjKqM0SuhSOt9O_0",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 2"
      },
      {
       "fid": "Fl0QHH2bdCZ61Sj",
@@ -27095,9 +27810,9 @@
      },
      {
       "fid": "FQyuOaX1dRNd1jr_0",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 3"
      },
      {
       "fid": "FcIsXqY6cZNSLcd",
@@ -27113,9 +27828,11 @@
      },
      {
       "fid": "F0fYTcGfNmBwyOX_0",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "F9J5ocgv6tr9dJz",
@@ -27125,9 +27842,11 @@
      },
      {
       "fid": "F7O4kxSEXX0vJf3_1",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FzT9h9hiJLfi78V",
@@ -27137,9 +27856,11 @@
      },
      {
       "fid": "FxvJT6yTHiWsGaE_2",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "Fp5331rctdLInja",
@@ -27161,9 +27882,9 @@
      },
      {
       "fid": "FaG1ZNDYmPlwBfD_3",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 4"
      },
      {
       "fid": "FzuU8fCJl7LwBv4",
@@ -27173,9 +27894,9 @@
      },
      {
       "fid": "Fh3zPGGfDBIkrz4_3",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 4"
      },
      {
       "fid": "FQl3IU3voAMiLxU",
@@ -27191,9 +27912,11 @@
      },
      {
       "fid": "F5TI0GGHh8UJxBk_3",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FwW2YMUJAOXwrAv",
@@ -27203,9 +27926,9 @@
      },
      {
       "fid": "FqODtTwI2mBqy6r_4",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 5"
      },
      {
       "fid": "F6wiU0eEjPDNNZ3",
@@ -27215,9 +27938,9 @@
      },
      {
       "fid": "F5FuujTUF13VOH7_4",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 5"
      },
      {
       "fid": "FQ3LjISiGw1F6Gc",
@@ -27233,9 +27956,11 @@
      },
      {
       "fid": "FI73Kg18wWFguCf_4",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FDrJDsNUepqZNrz",
@@ -27245,9 +27970,9 @@
      },
      {
       "fid": "F6gTkbChK72LWA3_5",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 6"
      },
      {
       "fid": "FY4Lhh7xADPbY3k",
@@ -27257,9 +27982,9 @@
      },
      {
       "fid": "F9C7NEanEbykg2S_5",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 6"
      },
      {
       "fid": "Ftnxk0xYqDezwj1",
@@ -27275,9 +28000,11 @@
      },
      {
       "fid": "F9ZWsW7lmHOsc0V_5",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "F0HSKs4FxfMThEM",
@@ -27287,9 +28014,9 @@
      },
      {
       "fid": "F09X3IrLWd0WcUj_6",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 7"
      },
      {
       "fid": "FY2ojcZLii5OpQb",
@@ -27299,9 +28026,9 @@
      },
      {
       "fid": "Fsdp4UxMpHPptN4_6",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 7"
      },
      {
       "fid": "F3RSXUh3eFD88Zu",
@@ -27317,9 +28044,11 @@
      },
      {
       "fid": "F2z5gDWVeLR9drq_6",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "F7YvbkxMsxiIADn",
@@ -27329,9 +28058,9 @@
      },
      {
       "fid": "FIzhajTeLRovJ7W_7",
-      "call": null,
+      "call": "cPlane",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Plane 8"
      },
      {
       "fid": "FZlw0We3me2BWGL",
@@ -27341,9 +28070,9 @@
      },
      {
       "fid": "FjsGi41YNYuVqP3_7",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 8"
      },
      {
       "fid": "FW29G1L7ZihNhUh",
@@ -27359,9 +28088,11 @@
      },
      {
       "fid": "FcBWmUce1nvyGrr_7",
-      "call": null,
-      "library": null,
-      "nameTemplate": null
+      "call": "BeltChainGen",
+      "library": "Belt & Chain Gen",
+      "did": "53c0b14cad92676c14e04e97",
+      "eid": "59c07f39dcb84652c3dbbf0f",
+      "nameTemplate": "#_name"
      },
      {
       "fid": "FHrYKuHdNt8KyBJ",
@@ -27371,11 +28102,14 @@
      }
     ],
     "builtin": {
+     "cPlane": 8,
      "importForeign": 22,
-     "newSketch": 1,
+     "newSketch": 8,
      "mateConnector": 10
     },
-    "custom": {}
+    "custom": {
+     "Belt & Chain Gen": 8
+    }
    },
    "match": {
     "parts": [
@@ -27431,7 +28165,16 @@
      }
     ],
     "customUnmatched": [],
-    "names": {},
+    "names": {
+     "F0fYTcGfNmBwyOX_0": "BeltChainGen",
+     "F7O4kxSEXX0vJf3_1": "BeltChainGen",
+     "FxvJT6yTHiWsGaE_2": "BeltChainGen",
+     "F5TI0GGHh8UJxBk_3": "BeltChainGen",
+     "FI73Kg18wWFguCf_4": "BeltChainGen",
+     "F9ZWsW7lmHOsc0V_5": "BeltChainGen",
+     "F2z5gDWVeLR9drq_6": "BeltChainGen",
+     "FcBWmUce1nvyGrr_7": "BeltChainGen"
+    },
     "modifiers": []
    }
   },
@@ -27445,7 +28188,12 @@
       "fid": "FbGWNaYRCL0vrcU_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Hex Shaft (WCP)"
+      "nameTemplate": "Hex Shaft (WCP)",
+      "derivedFrom": {
+       "did": "360f7941a43b138116bd29b6",
+       "vid": "db0e96c3c7c6287fbbe1fef8",
+       "eid": "9f4aace5c3f38ced43b69179"
+      }
      },
      {
       "fid": "F2eXKxxz6RnsDOh_1",
@@ -27457,7 +28205,8 @@
       "fid": "FudRuFo1lvePJ6X_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FFHKV7JBzk1k4nj_1",
@@ -27469,7 +28218,8 @@
       "fid": "FYkQxxmqjIfF4zh_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FICqc6SYhEvk8Iz_1",
@@ -27481,13 +28231,15 @@
       "fid": "Fel8i8JpV4Kfv8U_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FzP4dkNGu1Ke8Ks_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      },
      {
       "fid": "FKIVZbKWABP5V6s_1",
@@ -27499,7 +28251,8 @@
       "fid": "F6LBjxkuyPPPl7K_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 5"
+      "nameTemplate": "Extrude 5",
+      "endBound": "BLIND"
      },
      {
       "fid": "FNeRauHBLnCAQik_1",
@@ -27511,7 +28264,8 @@
       "fid": "FTn7bB93w3N4X9b_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRLL43xnBGe4Iz4_1",
@@ -27523,55 +28277,68 @@
       "fid": "FrwTqJrgRgdCSuL_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "BLIND"
      },
      {
       "fid": "FaPrdudI0u6ntOA_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "BLIND"
      },
      {
       "fid": "FxYq8eTeKP8XPcA_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "BLIND"
      },
      {
       "fid": "FPwtGoOWJfMb4UT_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 10"
+      "nameTemplate": "Extrude 10",
+      "endBound": "BLIND"
      },
      {
       "fid": "FSoHTiIAvLiz1Ha_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
      },
      {
       "fid": "F3uHynAyrrZZmFZ_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "BLIND"
      },
      {
       "fid": "FnCbZrSeqN12Qfo_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 13"
+      "nameTemplate": "Extrude 13",
+      "endBound": "BLIND"
      },
      {
       "fid": "FQ2gGOAorjcxMlq_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 14"
+      "nameTemplate": "Extrude 14",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7MSc5dyPBjqhhV_1",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Hex Shaft (WCP)"
+      "nameTemplate": "Hex Shaft (WCP)",
+      "derivedFrom": {
+       "did": "360f7941a43b138116bd29b6",
+       "vid": "db0e96c3c7c6287fbbe1fef8",
+       "eid": "9f4aace5c3f38ced43b69179"
+      }
      },
      {
       "fid": "Fyp5FAS4y7WLWas_2",
@@ -27583,7 +28350,8 @@
       "fid": "FNxnWpd7xsBSLBR_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 15"
+      "nameTemplate": "Extrude 15",
+      "endBound": "BLIND"
      },
      {
       "fid": "FlJiliprtk5QrE4_2",
@@ -27595,7 +28363,8 @@
       "fid": "FOabW3iO8Bp5ytv_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 16"
+      "nameTemplate": "Extrude 16",
+      "endBound": "BLIND"
      },
      {
       "fid": "FRyfFahihLMWcnX_2",
@@ -27607,7 +28376,8 @@
       "fid": "Ft0iLCgHuLjgAR6_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 17"
+      "nameTemplate": "Extrude 17",
+      "endBound": "BLIND"
      },
      {
       "fid": "FJevZX84Nkj8XhI_2",
@@ -27619,31 +28389,40 @@
       "fid": "FkPuYQxCE6jVM7Z_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 18"
+      "nameTemplate": "Extrude 18",
+      "endBound": "BLIND"
      },
      {
       "fid": "FOWTxeMAP4VkDN5_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 20"
+      "nameTemplate": "Extrude 20",
+      "endBound": "BLIND"
      },
      {
       "fid": "FXMQbtft4LMlzsD_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 21"
+      "nameTemplate": "Extrude 21",
+      "endBound": "BLIND"
      },
      {
       "fid": "F5R4Lmbh4PIzFIW_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 19"
+      "nameTemplate": "Extrude 19",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F51GLfGMvJiXp3j_2",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Hex Shaft (WCP)"
+      "nameTemplate": "Hex Shaft (WCP)",
+      "derivedFrom": {
+       "did": "360f7941a43b138116bd29b6",
+       "vid": "db0e96c3c7c6287fbbe1fef8",
+       "eid": "9f4aace5c3f38ced43b69179"
+      }
      },
      {
       "fid": "F63BmbvJixCfAfI_3",
@@ -27655,7 +28434,8 @@
       "fid": "FziuY99Q7pJ7ZdE_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 22"
+      "nameTemplate": "Extrude 22",
+      "endBound": "BLIND"
      },
      {
       "fid": "FLwoJbaojNfRq9v_3",
@@ -27667,7 +28447,8 @@
       "fid": "FarJVpARVP8qkyz_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 23"
+      "nameTemplate": "Extrude 23",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
@@ -27675,7 +28456,11 @@
      "newSketch": 12,
      "extrude": 23
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "BLIND": 22,
+     "UP_TO_SURFACE": 1
+    }
    },
    "match": {
     "parts": [
@@ -27818,7 +28603,12 @@
       "fid": "F3TcjtMugF7oYzp_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FeVrkq47cHc6598_1",
@@ -27830,7 +28620,8 @@
       "fid": "FkTQw3hqELBahVA_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_BODY"
      },
      {
       "fid": "FlOv7P1qQddhic4_1",
@@ -27842,13 +28633,19 @@
       "fid": "FxBqJZF3dqqjMZ6_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FcPiropNR0cKIqZ_1",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "3D-Print Insert"
+      "nameTemplate": "3D-Print Insert",
+      "derivedFrom": {
+       "did": "871d0cad06b1c23db69c5d1e",
+       "vid": "d22057491115456b9260ba48",
+       "eid": "9dd1837b8a4d27af9f16cbd2"
+      }
      },
      {
       "fid": "Fc0KBb7f3sCoEkf_2",
@@ -27876,9 +28673,9 @@
      },
      {
       "fid": "FF1m3SXfThOWYUV_1",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 3"
      },
      {
       "fid": "FESrQy9eamgynfi",
@@ -27890,7 +28687,8 @@
       "fid": "FZecmc2KAKT9l04_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FzPjZ90MaDZLUCI_1",
@@ -27901,7 +28699,7 @@
     ],
     "builtin": {
      "importDerived": 2,
-     "newSketch": 2,
+     "newSketch": 3,
      "extrude": 3,
      "mirror": 1,
      "transform": 2,
@@ -27909,7 +28707,12 @@
      "cPoint": 1,
      "chamfer": 1
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "UP_TO_BODY": 1,
+     "UP_TO_SURFACE": 1,
+     "BLIND": 1
+    }
    },
    "match": {
     "parts": [
@@ -27931,7 +28734,12 @@
       "fid": "F3TcjtMugF7oYzp_0",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)"
+      "nameTemplate": "HTD 5mm Pulley - 1/2\\\" Hex Bore (WCP)",
+      "derivedFrom": {
+       "did": "7348c911d6b36d3b222c1dfe",
+       "vid": "bb1e46a8453a5c9a0b5fc665",
+       "eid": "b568cf62768f549c2f067e7c"
+      }
      },
      {
       "fid": "FeVrkq47cHc6598_1",
@@ -27943,7 +28751,8 @@
       "fid": "FkTQw3hqELBahVA_1",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "UP_TO_BODY"
      },
      {
       "fid": "FlOv7P1qQddhic4_1",
@@ -27955,7 +28764,12 @@
       "fid": "FcPiropNR0cKIqZ_1",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "3D-Print Insert"
+      "nameTemplate": "3D-Print Insert",
+      "derivedFrom": {
+       "did": "871d0cad06b1c23db69c5d1e",
+       "vid": "d22057491115456b9260ba48",
+       "eid": "9dd1837b8a4d27af9f16cbd2"
+      }
      },
      {
       "fid": "Fc0KBb7f3sCoEkf_2",
@@ -27977,9 +28791,9 @@
      },
      {
       "fid": "FKqheHQKRn8Plty_2",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 3"
      },
      {
       "fid": "FmPRkMKW2ZggxNv",
@@ -27991,7 +28805,8 @@
       "fid": "Fzt0ab5YG0e20gD_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FmsN9E67Ih4VU5t_2",
@@ -28003,7 +28818,8 @@
       "fid": "FHGScl0RJQ9wu45_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "F91tvdddXMzhcbN_2",
@@ -28015,19 +28831,25 @@
       "fid": "F8Pn6JVF4BOIDIA_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "BLIND"
      }
     ],
     "builtin": {
      "importDerived": 2,
-     "newSketch": 3,
+     "newSketch": 4,
      "extrude": 4,
      "mirror": 1,
      "transform": 2,
      "cPoint": 1,
      "chamfer": 1
     },
-    "custom": {}
+    "custom": {},
+    "extrudeBounds": {
+     "UP_TO_BODY": 1,
+     "UP_TO_SURFACE": 1,
+     "BLIND": 2
+    }
    },
    "match": {
     "parts": [
@@ -28069,7 +28891,8 @@
       "fid": "FQG7gaFtKFd1HdE_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "BLIND"
      },
      {
       "fid": "FVdWk7NlycGIcTj_5",
@@ -28079,9 +28902,9 @@
      },
      {
       "fid": "FfUPzNI5wsSbBIh_5",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Sketch 2"
      },
      {
       "fid": "FRqKliXDchvvWX3",
@@ -28099,7 +28922,8 @@
       "fid": "Fov79o9fhiJxWdF_5",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FmxU6hLfnjGtC0s_5",
@@ -28119,7 +28943,8 @@
       "fid": "F0QkMeOzqJqEnyF_5",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fr82OEJpTLjNOKP_5",
@@ -28167,7 +28992,7 @@
      }
     ],
     "builtin": {
-     "newSketch": 5,
+     "newSketch": 6,
      "extrude": 3,
      "hole": 1,
      "cPoint": 2
@@ -28175,6 +29000,9 @@
     "custom": {
      "Fillet All Edges": 1,
      "Part Lighten": 4
+    },
+    "extrudeBounds": {
+     "BLIND": 3
     }
    },
    "match": {
@@ -28261,7 +29089,8 @@
       "fid": "F6twaf6qO0XCEaf_2",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Static Hopper Right"
+      "nameTemplate": "Static Hopper Right",
+      "endBound": "BLIND"
      },
      {
       "fid": "FelKuYDxmPFpwSE_3",
@@ -28273,7 +29102,8 @@
       "fid": "FUFd4AXM1VAbiqh_3",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 1"
+      "nameTemplate": "Extrude 1",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fj0mofzDF9YEWnJ_3",
@@ -28291,7 +29121,8 @@
       "fid": "Faqkvb2SfY9N4nf_0",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Static Hopper Left"
+      "nameTemplate": "Static Hopper Left",
+      "endBound": "BLIND"
      },
      {
       "fid": "FrjVdWeUyLDgsGI_16",
@@ -28303,7 +29134,8 @@
       "fid": "FJkyDwYaaYG5rkJ_16",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 4"
+      "nameTemplate": "Extrude 4",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "FauhKADnAoUvxLF_16",
@@ -28327,13 +29159,18 @@
       "fid": "FFFzkWCbmwIHE7F_43",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "Derived 1"
+      "nameTemplate": "Derived 1",
+      "derivedFrom": {
+       "did": "52007aa1e4bce86e6b170ec9",
+       "vid": "1d9f6bb2043b282c38c1cc2d",
+       "eid": "9c2d69d5c5b2c5b4cdf10809"
+      }
      },
      {
       "fid": "FCRVFazgKHLlkVx_45",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 9"
      },
      {
       "fid": "FVZLCywNG68wZs9",
@@ -28349,9 +29186,9 @@
      },
      {
       "fid": "FlvRchkG3r7XlKk_45",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 10"
      },
      {
       "fid": "Fi66OoxLODNdY1U",
@@ -28369,13 +29206,15 @@
       "fid": "FmcKgTwROInHehs_66",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 16"
+      "nameTemplate": "Extrude 16",
+      "endBound": "BLIND"
      },
      {
       "fid": "Fshql8XTvJ7dw3k_37",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Moving Hopper Top"
+      "nameTemplate": "Moving Hopper Top",
+      "endBound": "BLIND"
      },
      {
       "fid": "F6f5cYpXY0wqymY_38",
@@ -28393,13 +29232,15 @@
       "fid": "FeHm12NJZ243QIi_38",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Moving Hopper Left"
+      "nameTemplate": "Moving Hopper Left",
+      "endBound": "BLIND"
      },
      {
       "fid": "F6JnoIH8Swi7r3y_67",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Corner Bracket Subtraction"
+      "nameTemplate": "Corner Bracket Subtraction",
+      "endBound": "BLIND"
      },
      {
       "fid": "F4JcXp0SKPKDRpd_38",
@@ -28417,7 +29258,8 @@
       "fid": "FtWv4F6BY1Rsg11_43",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 9"
+      "nameTemplate": "Extrude 9",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FsiQsefMrw5yIYa_44",
@@ -28429,13 +29271,15 @@
       "fid": "FtTwtQO0JbXFYJP_40",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 6"
+      "nameTemplate": "Extrude 6",
+      "endBound": "BLIND"
      },
      {
       "fid": "F53XdNUro94l0t0_45",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Corner Bracket Subtraction"
+      "nameTemplate": "Corner Bracket Subtraction",
+      "endBound": "BLIND"
      },
      {
       "fid": "FDlPGcFu8A7qn6E_41",
@@ -28459,13 +29303,15 @@
       "fid": "FaJub3iZ2shNtB9_41",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 7"
+      "nameTemplate": "Extrude 7",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1EUlHYFPVFbEZa_45",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 11"
+      "nameTemplate": "Extrude 11",
+      "endBound": "BLIND"
      },
      {
       "fid": "F1mbI15maDF7UFq_42",
@@ -28483,7 +29329,8 @@
       "fid": "FeheFU2CJmt0NOb_46",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 15"
+      "nameTemplate": "Extrude 15",
+      "endBound": "THROUGH_ALL"
      },
      {
       "fid": "Fyw6pWgxhcWrrhc_44",
@@ -28495,7 +29342,12 @@
       "fid": "FwVyUPdmAqSH18y_3",
       "call": "importDerived",
       "library": null,
-      "nameTemplate": "##10-32 Bolt (WCP)"
+      "nameTemplate": "##10-32 Bolt (WCP)",
+      "derivedFrom": {
+       "did": "77461d97ef7c9d816f0c7351",
+       "vid": "9a619db8335247d5ff4994ac",
+       "eid": "113e395e64f6e204464342e4"
+      }
      },
      {
       "fid": "F6yGsEJOO1IQN9E_7",
@@ -28507,25 +29359,28 @@
       "fid": "Fj7wUopuxR78qB3_7",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 2"
+      "nameTemplate": "Extrude 2",
+      "endBound": "BLIND"
      },
      {
       "fid": "FKBStYlL1sc9lQZ_66",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 14"
+      "nameTemplate": "Extrude 14",
+      "endBound": "BLIND"
      },
      {
       "fid": "FTogJfdNqSI4eFp_8",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 3"
+      "nameTemplate": "Extrude 3",
+      "endBound": "BLIND"
      },
      {
       "fid": "FaRgxeKW7ZTjxly_4",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 1"
      },
      {
       "fid": "FbozO9m7Rg0wtlk",
@@ -28541,9 +29396,9 @@
      },
      {
       "fid": "FE3ix1cDpaMQRmn_4",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 2"
      },
      {
       "fid": "FcPBw14nNCGIXcE",
@@ -28559,9 +29414,9 @@
      },
      {
       "fid": "FfXfxWS35FIsJZH_5",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 3"
      },
      {
       "fid": "FJc9cJ8b8owKNHe",
@@ -28579,13 +29434,14 @@
       "fid": "Fpwb71ncGT23FZ8_9",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Pin Slot Cap"
+      "nameTemplate": "Pin Slot Cap",
+      "endBound": "BLIND"
      },
      {
       "fid": "FGp3kUOSVLXK1lm_51",
-      "call": null,
+      "call": "transform",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Transform 4"
      },
      {
       "fid": "FlXU9rbeXfryto5",
@@ -28627,13 +29483,15 @@
       "fid": "FfFH1m2lbGnxb1n_63",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 8"
+      "nameTemplate": "Extrude 8",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FVRz8QzqGAyHNDg_61",
-      "call": null,
+      "call": "extrude",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Extrude 5",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F7zwvHVFw1y6zuW",
@@ -28643,9 +29501,10 @@
      },
      {
       "fid": "Fk8l63KMM1VX4Sx_65",
-      "call": null,
+      "call": "extrude",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Extrude 10",
+      "endBound": "BLIND"
      },
      {
       "fid": "F7Tiy7EKeQIXaCJ",
@@ -28657,13 +29516,15 @@
       "fid": "F4hFRpRvKs3mz7e_67",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Static Hopper"
+      "nameTemplate": "Static Hopper",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "F5qsERwhlt7Z60P_68",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Static Hopper"
+      "nameTemplate": "Static Hopper",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "FeSaRwJsU3ywDVK_65",
@@ -28691,9 +29552,9 @@
      },
      {
       "fid": "FErqXdRp05jOaW3_66",
-      "call": null,
+      "call": "newSketch",
       "library": null,
-      "nameTemplate": null
+      "nameTemplate": "Side Holes"
      },
      {
       "fid": "FuML8BYPJvwrT2Y",
@@ -28723,13 +29584,15 @@
       "fid": "FLgqlB0DTTELXJJ_66",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 12"
+      "nameTemplate": "Extrude 12",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "Fm7zW2FLSQIVOov_66",
       "call": "extrude",
       "library": null,
-      "nameTemplate": "Extrude 13"
+      "nameTemplate": "Extrude 13",
+      "endBound": "UP_TO_SURFACE"
      },
      {
       "fid": "Ftd1QYlT2etiRQt_66",
@@ -28767,11 +29630,12 @@
     "builtin": {
      "assignVariable": 2,
      "cPlane": 4,
-     "newSketch": 15,
-     "extrude": 23,
+     "newSketch": 16,
+     "extrude": 25,
      "hole": 12,
      "fillet": 5,
      "importDerived": 2,
+     "transform": 6,
      "mateConnector": 16,
      "cPoint": 1,
      "sheetMetalStart": 1
@@ -28779,6 +29643,11 @@
     "custom": {
      "Origin Cube": 1,
      "Part Lighten": 1
+    },
+    "extrudeBounds": {
+     "BLIND": 15,
+     "THROUGH_ALL": 3,
+     "UP_TO_SURFACE": 7
     }
    },
    "match": {
@@ -29176,6 +30045,18 @@
    "ask": "Did all 6 cameras run at competition?"
   },
   {
+   "kind": "tab folders not opened",
+   "where": "CAM",
+   "detail": "a tab folder: the Part Studios and assemblies inside it were not read",
+   "ask": null
+  },
+  {
+   "kind": "tab folders not opened",
+   "where": "Stub Rollers",
+   "detail": "a tab folder: the Part Studios and assemblies inside it were not read",
+   "ask": null
+  },
+  {
    "kind": "team parts without material",
    "where": "BOM",
    "detail": "55 team part rows have no material",
@@ -29212,12 +30093,6 @@
    "ask": "Are these bought parts?"
   },
   {
-   "kind": "Part Studio code not read",
-   "where": "the belts",
-   "detail": "no Show code entry for this tab",
-   "ask": null
-  },
-  {
    "kind": "custom feature not tied to parts",
    "where": "Roller Floor",
    "detail": "myFeature [ee182af]",
@@ -29228,7 +30103,7 @@
  "electrics": {
   "motors": {
    "Kraken X60": 9,
-   "Kraken X44": 11
+   "Kraken X44": 10
   },
   "cameras": {
    "Limelight 3G": 2,
@@ -29244,7 +30119,7 @@
     "cameras": 0
    },
    "SHT4000_V2": {
-    "motors": 4,
+    "motors": 3,
     "cameras": 0
    },
    "SHT1100": {
@@ -29268,7 +30143,7 @@
     "cameras": 1
    }
   },
-  "motorPieces": 20,
+  "motorPieces": 19,
   "cameraPieces": 6,
   "sameMotorSets": []
  },
@@ -29664,6 +30539,89 @@
    "parent": "kevin shi <1>",
    "name": "Limelight 4 Camera <1>",
    "linkedUrl": "/documents/990a1de0f0e5dded8f3cec1b/v/50195c55d3747c32e80c3c83/e/03f2744db9cafed2bb5baeee?configuration=FOV_Distance=0.127+meter;List_WHBUcwmKRiHOz7=Default;Show_FOV=true"
+  }
+ ],
+ "derives": [
+  {
+   "did": "7348c911d6b36d3b222c1dfe",
+   "eid": "b568cf62768f549c2f067e7c",
+   "vid": "bb1e46a8453a5c9a0b5fc665",
+   "doc": null,
+   "studios": [
+    "Part Studio 1",
+    "469_2026_SHT › SHT3200 24t Printed Pulley",
+    "469_2026_SHT › SHT3200 20t Printed Pulley",
+    "469_2026_SHT › SHT3200 15t Printed Pulley",
+    "469_2026_SHT › SHT3200 30t Printed Pulley Larger Flanges",
+    "469_2026_SHT_MK2 › 18t motor",
+    "469_2026_SHT_MK2 › 18t hex"
+   ]
+  },
+  {
+   "did": "871d0cad06b1c23db69c5d1e",
+   "eid": "9dd1837b8a4d27af9f16cbd2",
+   "vid": "d22057491115456b9260ba48",
+   "doc": null,
+   "studios": [
+    "23t pulley",
+    "469_2026_SHT_MK2 › 18t motor",
+    "469_2026_SHT_MK2 › 18t hex"
+   ]
+  },
+  {
+   "did": "360f7941a43b138116bd29b6",
+   "eid": "9f4aace5c3f38ced43b69179",
+   "vid": "db0e96c3c7c6287fbbe1fef8",
+   "doc": null,
+   "studios": [
+    "Part Studio 3",
+    "469_2026_SHT_MK2 › shafts"
+   ]
+  },
+  {
+   "did": "f5c8080d4ef45beed1b8c6b6",
+   "eid": "6644ae7a37c0c8a8613d7f2b",
+   "vid": "43652d3c66c0b4615db209b0",
+   "doc": "469_2026_SHT",
+   "studios": [
+    "Roller Floor"
+   ]
+  },
+  {
+   "did": "538d11dfca97c80e4f1e1073",
+   "eid": "adb528eacd53f04cb146708b",
+   "vid": "d2fc07323c6c35f60cef92b5",
+   "doc": null,
+   "studios": [
+    "469_2026_SHT › SHT3200 PARTS"
+   ]
+  },
+  {
+   "did": "f5c8080d4ef45beed1b8c6b6",
+   "eid": "e72ed2c5eeca4008e09db690",
+   "vid": "b38d8c6c4e005bd1492aa9c1",
+   "doc": "469_2026_SHT",
+   "studios": [
+    "469_2026_SHT_MK2 › SHT1100"
+   ]
+  },
+  {
+   "did": "52007aa1e4bce86e6b170ec9",
+   "eid": "9c2d69d5c5b2c5b4cdf10809",
+   "vid": "1d9f6bb2043b282c38c1cc2d",
+   "doc": "469_2026_INT",
+   "studios": [
+    "469_2026_INT_MK2 › INT_2000"
+   ]
+  },
+  {
+   "did": "77461d97ef7c9d816f0c7351",
+   "eid": "113e395e64f6e204464342e4",
+   "vid": "9a619db8335247d5ff4994ac",
+   "doc": null,
+   "studios": [
+    "469_2026_INT_MK2 › INT_2000"
+   ]
   }
  ]
 }

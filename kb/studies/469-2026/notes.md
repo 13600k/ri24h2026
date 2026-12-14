@@ -161,8 +161,7 @@ From the BOM. Counts are **pieces**: each row's quantity times its parents' (a s
 
 ## Feature scripts
 
-From Show code in 30 Part Studios, plus every studio's full feature and part list (scrolled, since the lists are virtualised; Roller Floor alone has 105 parts). Not read:
-- the code of "the belts" (the code view timed out), though its feature list ties all 9 belts by size;
+From Show code in 31 Part Studios, plus every studio's full feature and part list (scrolled, since the lists are virtualised; Roller Floor alone has 105 parts). Re-read 2026-12-14 after a parser fix: it had missed calls nested after other feature blocks (94 features, among them every belt generator call), and "the belts", whose code view had timed out, was read. Not read:
 - 9 more studios in 469_2026_SHT and 3 in 469_2026_SHT_MK2 (over the cap; named studios were read first);
 - the climber document (excluded).
 
@@ -174,7 +173,7 @@ From Show code in 30 Part Studios, plus every studio's full feature and part lis
   - **Belt & Pulley Gen**, 1: "23t pulley", a printed 23t HTD pulley with a printed hex insert ("3D-Print Insert" → `3D-Print Adapter (1/2" Hex Bore, VEX/WCP Profile)`);
   - **Spur gear**, 1: in SHT1100, it made **SHT1103**, a 6061 gear plate;
   - an unnamed custom feature (`myFeature [ee182af]`, one use) in Roller Floor; not tied, and not worth an API call.
-- **Belts are generated:** "45T 5M Belt - 224.25mm"-style features make the "45T 5M 9mm Wide Belt" parts. There are 19 belts in "Part Studio 3", "the belts" and 469_2026_SHT_MK2 › belts, each tied by its size.
+- **Belts are generated** by **Belt & Chain Gen** (22 calls, found by the re-read): "45T 5M Belt - 224.25mm"-style features make the "45T 5M 9mm Wide Belt" parts. There are 19 belts in "Part Studio 3", "the belts" and 469_2026_SHT_MK2 › belts, each tied by its size, plus 2 in Roller Floor.
 - **The exact map from the one API call** (469_2026_SHT_MK2 › SHT1100, evalFeatureScript, 2026-12-11):
   - Part Lighten pocketed SHT1101A, SHT1102A/B, SHT1103, SHT1104A/B/C, SHT1105A/B and SHT1110;
   - Fillet All Edges rounded SHT1104A/B/C, SHT1105A/B and SHT1110;
@@ -219,7 +218,8 @@ The sweep's caveats list (study.json `caveats`), answered. The user's answers of
 - **Materials (noted):** 63 team part rows have none, mostly "Part N" leftovers, hopper parts and camera-mount pieces. The spelling drift is above.
 - **Vendor-style team part:** `4" Brass Flywheel (1/2" Triangle Bore)` is probably bought (the user can confirm).
 - **Part Studios named as old (noted):** "SPACER Copy 1" in 469_2026_DTN.
-- **Code not read and features not tied (noted):** "the belts" (Show code timed out; its feature list ties every belt), and `myFeature [ee182af]` in Roller Floor (one use).
+- **Tab folders not opened, "CAM" and "Stub Rollers" (open; caveat added 2026-12-13):** two tab folders in Main. The sweep reads only the tab bar, so the Part Studios and assemblies inside them were not read (no feature lists or Show code). The BOM and shots don't depend on them.
+- **Features not tied (noted):** `myFeature [ee182af]` in Roller Floor (one use). "The belts", whose Show code timed out in the first sweep, was read on 2026-12-14.
 
 ## Dimensions seen
 

@@ -2,6 +2,33 @@
  "note": "Curated Chief Delphi threads for the FRC CAD reference KB. Only these are fetched (10 s apart, generic User-Agent, private reference). Prune freely.",
  "threads": [
   {
+   "id": 501347,
+   "url": "https://www.chiefdelphi.com/t/team-5940-bread-2025-cad-release/501347",
+   "title": "Team 5940 BREAD 2025 CAD Release",
+   "team": 5940,
+   "year": 2025,
+   "why": "5940 'Taiyaki' 2025 CAD and technical binder (a Google Drive PDF); context for the 5940-2025 study",
+   "binders": [
+    "https://drive.google.com/file/d/1_SqgJesNe7Tdq_ZP9_-2ZuEF4tBZFTFI/view?usp=sharing"
+   ]
+  },
+  {
+   "id": 493541,
+   "url": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541",
+   "title": "5460 Strike Zone 2025 Reveal, CAD and Tech Binder Release",
+   "team": 5460,
+   "year": 2025,
+   "why": "5460 'TITAN' 2025 reveal, CAD and tech binder; context for the 5460-2025 study"
+  },
+  {
+   "id": 502199,
+   "url": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2025-cad-code-and-strategy-release/502199",
+   "title": "1678 Citrus Circuits 2025 CAD, Code and Strategy Release",
+   "team": 1678,
+   "year": 2025,
+   "why": "1678 'SubLime' 2025 release; context for the 1678-2025 study"
+  },
+  {
    "id": 526896,
    "url": "https://www.chiefdelphi.com/t/team-1403-cougar-robotics-2026-cad-release/526896",
    "title": "Team 1403 - Cougar Robotics 2026 CAD Release",
