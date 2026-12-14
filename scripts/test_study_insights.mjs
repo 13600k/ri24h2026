@@ -171,6 +171,9 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   // 9470 (2026): team, year, subsystem, then material and thickness ("9470-2026-SHO-ALU25-MAIN", "…-DCMP-INT-…").
   const mat = numberingScheme(["9470-2026-SHO-ALU25-MAIN", "9470-2026-DCMP-INT-SRPP25-MAINPLATE", "9470-2026-DRUMROLLER", "Part 1"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(mat.patterns.map((p) => [p.pattern, p.count]), [["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
+  // 1706 (2026): robot, subsystem and number, with a revision letter in front ("A-RB-10-001-BACK", "RB-70-105").
+  const rb = numberingScheme(["A-RB-10-001-BACK", "C-RB-20-101_PLATE_INTAKE", "RB-70-105", "RB-50-A-7.281-TT", "Part 37"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(rb.patterns.map((p) => [p.pattern, p.count]), [["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
   // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
   const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
@@ -362,6 +365,9 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   assert.deepEqual(caveats(blocks).filter((c) => c.kind === "simplified COTS model").map((c) => c.where),
     ["Block Thrifty Swerve Narrow A", "Block Thrifty Swerve Narrow B"]);
   assert.match(caveats(blocks).find((c) => c.kind === "no Quantity column")?.detail ?? "", /one piece/);
+  // 3005-2025-block: "BLOCK CAD - DRIVETRAIN" is the team's block-CAD body, not a COTS stand-in.
+  const blockCad = deriveStudy({ ...blocks, bom: [blocks.bom[0], row("1.1", { name: "BLOCK CAD - DRIVETRAIN", source: "team" })] });
+  assert.deepEqual(caveats(blockCad).filter((c) => c.kind === "simplified COTS model"), []);
   assert.equal(caveats({ ...blocks, bomHeader: ["Item", "Quantity", "Name"] }).find((c) => c.kind === "no Quantity column"), undefined);
 });
 

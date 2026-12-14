@@ -322,6 +322,7 @@ const CODE_PATTERNS = [
   ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
   ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
   ["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", /^\d{3,5}-\d{2}(?:\d{2})?-[A-Z]{2}[A-Z0-9]*(?:-[A-Z0-9]+)*\b/],
+  ["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", /^(?:[A-Z]-)?[A-Z]{2}-(?:\d{2}|XX)-(?:\d{3}|[A-Z]-\d)/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
@@ -816,7 +817,7 @@ export function caveats(study) {
   const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
   // An assembly that still holds motors hides none (5940-2025: "Simplified Swerve X2i" with its Kraken X60s).
   const holdsMotor = (r) => r.isAssembly && rows.some((x) => String(x.item).startsWith(`${r.item}.`) && /kraken|falcon|\bneo\b|vortex|minion|brushless motor/i.test(x.name ?? ""));
-  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b|^block\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b|^block\b(?!\s*cad\b)/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
     !rows.some((p) => p.isAssembly && String(x.item).startsWith(`${p.item}.`) && p.name === x.name && holdsMotor(p)))) {
     simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
   }

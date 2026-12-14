@@ -137,8 +137,15 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "21-01-04", description: "Inner Frame Rails", material: "Aluminum - 7050" }, { name: "32-10-1", description: "Hood Idler Pulley" },
     { name: "32-17 Hood Assembly" }, { name: "22-01-10", description: "1/16\" Swerve Lowering Kit Spacer" },
     // 1678 (2025): team, year, kind and number; a fan duct is the team's.
-    { name: "1678-25-P-0701" }, { name: "1678-2025-B-0101" }, { name: "Fan Shroud" }]) {
+    { name: "1678-25-P-0701" }, { name: "1678-2025-B-0101" }, { name: "Fan Shroud" },
+    // 1706 (2026): its own code on stock cut from a WCP tube, whose SKU sits in Part number; team-coded standoffs.
+    { name: "A-RB-10-001-BACK", partNumber: "WCP-1428" }, { name: "C-RB-20-101_PLATE_INTAKE" }, { name: "RB-70-105" },
+    { name: "RB-50-A-7.281-TT" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
+  }
+  // Vendor numbers that look alike stay bought.
+  for (const r of [{ name: "WCP-0972 Rev2" }, { name: "REV-21-2120" }, { name: "TTB-TUBE-008" }]) {
+    assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");
   assert.equal(classifySource(bomRow("1.1", { partNumber: "N/A" })), "unknown");
