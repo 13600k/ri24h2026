@@ -606,6 +606,11 @@ test("electricsInventory counts a model split into bodies once, and knows a Krak
   // 3005-2025: a gearbox's motor input kit is not the motor.
   assert.deepEqual(electricsInventory([row("1", { name: "REV-21-2130", description: "Vortex MAXPlanetary Input Kit" }),
     row("2", { name: "NEO Vortex Brushless Motor (REV-21-1652)" })]).motors, { "NEO Vortex": 1 });
+  // 1706 (2026): a motor modelled as an assembly holding itself, then a plain motor row of the same name: two motors.
+  assert.deepEqual(electricsInventory([row("1", { isAssembly: true, name: "A-RB-70-Spindexer" }),
+    row("1.14", { isAssembly: true, name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" }),
+    row("1.14.1", { name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" }),
+    row("1.15", { name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" })]).motors, { "Kraken X44": 2 });
 });
 
 test("featureUsage finds a call that follows other feature blocks inside its own (3005-2025-block)", () => {

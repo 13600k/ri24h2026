@@ -222,8 +222,9 @@ export function electricsInventory(rows) {
     if (r.offRobot) continue;
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
-    const body = prev && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
-    prev = { name: r.name, parent: parentOf(item) };
+    // Only after a plain row: a motor modelled as an assembly, then a plain row of that name, are two motors (1706-2026).
+    const body = prev && !prev.isAssembly && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
+    prev = { name: r.name, parent: parentOf(item), isAssembly: Boolean(r.isAssembly) };
     if (body) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
     if (notDevice(r)) continue;
