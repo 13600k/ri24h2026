@@ -110,12 +110,16 @@ No CAD convention is universal. The study's rules were tuned on eleven robots an
   - Some rename feature instances after parts (3005's Surface Text named "3A09").
   - Codes take many shapes: team-year-kind-number (1678: `1678-25-P-0701`, assemblies `1678-2025-B-0700`), kind letter and number (5940: `P-0201`, `A-0200`, written by a "Parametric Part Numbers" feature), team-season-subsystem-kind (5460: `5460-FRC25-201-D05`, D for detail and A for assembly), team-year-subsystem-material+thickness (9470: `9470-2026-SHO-ALU25-MAIN` is 1/4" aluminium in the shooter; the study reads the thickness code as stock).
   - A name can code the material and contradict the Material column (9470: `…-PETGHF-…` prints set to "3D Printed PLA"). The caveat "material in the name differs" catches it; the name is usually right.
+  - The code can sit in Part number while the Name stays descriptive or generic (6800: `VR26P-2044E` on a "Part 1", `VR26P-1136B` on "Battery Bottom Panel"). A team code there beats COTS words in the name. Old seasons' codes mark carried-over parts (6800's frame `VR25A-1100A`).
+  - Cut stock can keep the stock's SKU in Part number and the team code in the name (1706: `A-RB-10-001-BACK` with `WCP-1428`). The name's code wins over a vendor SKU. 1706's codes also carry stock length (`RB-XX-A-27.729-TT`, a tube 27.729" long).
+  - Some names are jokes, with no code at all (604: "Bart Simpson", "Roman Balcony", "Reverse Pants", "Dyeper").
 
   Don't infer a role from a name alone. Use where the part sits (context shots), its material, its mass and its neighbours.
 - **Old versions.**
   - Some teams keep them in the robot assembly: 469 had an old shooter and an old indexer inside SHT0000, an old intake at the top level, and a post-Troy camera mount.
   - Others keep them in other documents or branches, or as suppressed reference copies (3005's drivetrain copies inside Bumpers).
   - Clues: the same motor set, `_V2`/`MK2` suffixes, linked sources in different documents, Part Studios named "OLD" or "Copy".
+  - Two robots can share a name. 6800's March reveal and binder describe the first Downpour, a turret robot. The rebuilt robot took the name and the first became "Drizzle". Check a binder's date and event against the CAD before citing its numbers.
 - **Hiding.**
   - Owners hide at the top level, inside subassemblies, or not at all, and they forget some (469's CLM1010).
   - Use `--hidden-off-robot` only when the owner says hidden means off the robot.
@@ -136,15 +140,18 @@ No CAD convention is universal. The study's rules were tuned on eleven robots an
   - Colour can encode material (3005: blue = PLA) or be left at the default.
   - Modelled masses are approximations (3005's battery is 15 lb) and rows go missing, so treat BOM totals as estimates.
   - Bumpers can be placeholder bodies with a large mass (316: 38 lb); the study leaves bumper parts out of the robot mass.
+  - "Backing" names shooter plates too (6800: "Feeder Backing", "Hood Backing"), so it counts as bumper only in the drivetrain or frame. Battery mounts ("Battery Bottom Panel", "Battery Standoff") are not battery mass.
   - Material names carry alloys (316: "Aluminum - 2024"), woods (1987: "Walnut, Black"), foams (359: "Pool Noodle") and composites (2910: "CF Foam Sandwhich Board").
 - **Bought parts.**
   - Teams use FRCDesignLib, vendor STEP files, McMaster, or their own generators for bought stock (3005's shaft generator models REV hex shafts).
   - Made vs bought follows what the part is, not the tool that drew it.
-  - Fasteners may be fully modelled (469: a third of all pieces; 2910: 59%; 9470: 67%, 438 of them rivets) or absent.
-  - Bought modules can be single simplified bodies with no motors inside (1987: "Simplified Swerve X2"), so motor counts run low. Or they can be simplified and still hold their motors (5940: "Simplified Swerve X2i" with Kraken X60s). "Block …" names mean the same stand-in (1706: "Block Thrifty Swerve Narrow A").
+  - Fasteners may be fully modelled (469: a third of all pieces; 2910: 59%; 9470: 67%, 438 of them rivets; 6800: 65%) or absent (604: 18 screws, nuts and washers in all).
+  - Bought modules can be single simplified bodies with no motors inside (1987: "Simplified Swerve X2"), so motor counts run low. Or they can be simplified and still hold their motors (5940: "Simplified Swerve X2i" with Kraken X60s). "Block …" names mean the same stand-in (1706: "Block Thrifty Swerve Narrow A"), and a plain name can too (604: "WCP Swerve X2" with no motors, so no caveat fires).
+  - A bought part can go by a bare catalogue number (1706: `KC080XP0`, a Kaydon Reali-Slim turret bearing).
+  - A motor can be an assembly holding itself, next to a plain motor row of the same name (1706's spindexer, 469's roller floor). That is two motors, not one model split into bodies.
   - A team's BOM template can leave out Quantity (1706): every row reads as one piece. The study now adds Quantity when the Add-column list offers it, and the caveat "no Quantity column" names a BOM read without it (`--only bom` fixes a saved study).
   - Motors can be named only by SKU (5460: `WCP-0940` for a Kraken X60) or by gearbox ("VersaPlanetary … with BAG").
-  - Mounts named after the bought part they hold (1987: "Limelight Plate", "X2I + CANnect Mount") are the team's.
+  - Mounts named after the bought part they hold (1987: "Limelight Plate", "X2I + CANnect Mount") are the team's. Supports, billets and shields are mounts too (6800: "Front Limelight Support"; 604: "Side Camera Shield"), and so is a group named in the plural (6800: "VR26A-1400A Limelights"). A team can model camera mounts with no cameras in them (604).
   - Teams print parts from vendor designs and give them COTS names (359: motor spacers; 1987: "PDH Strain Reliever"); a print material means made. A bought kit can hold team parts (359's climber kit).
   - One bought model can come in as many same-name bodies (359: 96 "REV-21-2120"; 3005: REV's Mini Power Module in 100), inflating row counts.
   - A game piece can be modelled in the BOM (2910: "Fuel" in the shooter); label it `excluded`.
