@@ -614,3 +614,10 @@ test("featureUsage traces a Derived feature whose build function spans lines (30
   assert.deepEqual(u.features[0].derivedFrom, { did: "05587a7fc911364357e66321", vid: "a9fff8133655b040d702424c", eid: "f1410e760305f009687d4169" });
   assert.deepEqual(u.extrudeBounds, { BLIND: 1 });
 });
+
+test("matchPartsToFeatures credits a belt tied by size to the studio's belt generator (469's \"Belt & Chain Gen\")", () => {
+  const list = ["Sketch 1", "41T 5M Belt - 200.98mm", "Parts (1)", "41T 5M 9mm Wide Belt"];
+  const usage = { features: [{ fid: "F1", call: "BeltChainGen", library: "Belt & Chain Gen", did: "d", eid: "e", nameTemplate: "#_name" }], builtin: {}, custom: { "Belt & Chain Gen": 1 } };
+  const m = matchPartsToFeatures(list, usage);
+  assert.deepEqual(m.customUnmatched, []);
+});

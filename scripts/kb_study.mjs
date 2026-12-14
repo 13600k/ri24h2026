@@ -753,12 +753,24 @@ try {
     // parsed before the parser found calls nested after other blocks (features with no call; fixed 2026-12-14).
     const saved = JSON.parse(readFileSync(join(studyDir, "study.json"), "utf8"));
     const docUrl = (entry) => entry.doc === "main" ? opts.url : saved.linkedDocs?.find((d) => d.title === entry.doc)?.url;
+    // A study made through a private copy saved the copy's element ids, and a copy's elements get new ids (469's Main,
+    // 2026-12-14): find the main document's studios by tab name ("Deflector Plate (2)" for the second of a name).
+    const byName = new Map();
+    if (saved.studiedFrom) {
+      const seen = new Map();
+      for (const t of await readTabs()) {
+        const n = (seen.get(t.name) ?? 0) + 1;
+        seen.set(t.name, n);
+        byName.set(n > 1 ? `${t.name} (${n})` : t.name, t.eid);
+      }
+    }
     for (const entry of (saved.code ?? []).filter((c) => c.error || c.usage?.features?.some((f) => !f.call || (/derive/i.test(f.call) && !f.derivedFrom)))) {
       const base = docUrl(entry)?.match(/^(https:\/\/[^/]+\/documents\/[0-9a-f]{24}\/[wvm]\/[0-9a-f]{24})/)?.[1];
-      if (!base || !entry.eid) { note(`code ${entry.studio}`, "no document URL saved"); continue; }
+      const eid = (entry.doc === "main" && byName.get(entry.studio)) || entry.eid;
+      if (!base || !eid) { note(`code ${entry.studio}`, "no document URL saved"); continue; }
       try {
         await ensureConnected();
-        code.push({ studio: entry.studio, doc: entry.doc, eid: entry.eid, usage: featureUsage(await readShowCode(page, `${base}/e/${entry.eid}`), catalog) });
+        code.push({ studio: entry.studio, doc: entry.doc, eid, usage: featureUsage(await readShowCode(page, `${base}/e/${eid}`), catalog) });
       } catch (e) { note(`code ${entry.studio}`, e); }
     }
   } else if (main && opts.only === "shots") {

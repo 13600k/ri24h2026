@@ -125,6 +125,7 @@ No CAD convention is universal. The study's rules were tuned on eleven robots an
   - A view-only link share hides the linked documents (4946), or opens them without Show code: the tab menu holds only "Open in new browser tab" and "Applications" (5940; the study reads feature lists instead). An enterprise link can open one subsystem document and not the rest (1678).
   - Not every team models in Onshape: 5460 imports from SolidWorks to share. Each bought model then arrives split into bodies, with no masses or materials and no feature tree to read.
   - Layout and block CAD can sit in their own document, with the field elements and the wires inside it (3005-2025-block).
+  - Published "(PUBLIC)" documents can be copies whose derives still point at the team's private originals (3005-2025). A copy's elements get new ids (tab folders keep theirs), so element ids can't match a copy to its original; matching part names can (`BLOCK CAD - …`).
   - Bumpers and the battery sit at the top level (3005's "9: Bumpers") or deep in the drivetrain (469's BMP0000).
   - The whole robot can sit inside one wrapper subassembly (359: "Main", a version from another document). The study then groups by, and isolates, the wrapper's children.
   - Subassemblies can keep generator names (316: the shooter is "Assembly 1"); their isolated shots say what they are.

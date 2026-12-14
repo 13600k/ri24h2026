@@ -64,6 +64,7 @@ The same section in `3005-2025-block` describes the block model. Here is how thi
   - 23 studios derive from one Part Studio: document `4ddd2ba7…`, element `8900defd…`, version `52096412…`. This is not the public Block CAD (`ae9f878d…`, element `e3c2d30e…`), and it doesn't open with this account ("Resource does not exist, or you do not have permission").
   - It is the team's own Block CAD: the parts it supplies carry the block names. The BOM holds `BLOCK CAD - BATTERY` (lead, 15.9 lb) and `BLOCK CAD - ELECTRONICS - CONTROL`, `- ETHERNET` and `- POWER` in the drivetrain.
   - So the public documents are published copies, and their derives still point at the private originals.
+  - The element ids differ too (`8900defd…` against the public `e3c2d30e…`), but that says nothing: a copied document's elements get new ids, while tab folders keep theirs (checked on 469's Main and its study copy, 2026-12-14).
   - Other private sources feed single studios: laterator `41e722bd…`, ejector and algae `c7030c14…`, serializer `dd4fc294…`, gearbox `c7ba0021…` and `dd4730b2…`, tower strap `d570f9c3…`. These are *likely* COTS or shared team parts; they can't be opened.
 - **Which studios don't derive the block:**
   - spacer and hard-stop studios ("2E", "2F", "2J", "3C") and the auto carriage stop;

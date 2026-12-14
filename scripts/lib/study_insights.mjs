@@ -675,6 +675,11 @@ export function matchPartsToFeatures(list, usage = null) {
   // A library tied once is known for every call (Robot belt 1, 2, 3). An untied feature shows by its feature-list
   // name, or by its library when only the symbol is known ("myFeature [e8db1f4]", not "myFeature").
   const tiedLibs = new Set(matched.map((m) => m.library).filter(Boolean));
+  // A belt tied by its size ("41T 5M Belt - 200.98mm" → "41T 5M 9mm Wide Belt") was made by the studio's belt
+  // generator, whose Show code name is only a template ("#_name"; 469's "Belt & Chain Gen", found 2026-12-14).
+  if (usage && matched.some((m) => m.how === "belt size")) {
+    for (const f of usage.features) if (f.library && /belt|chain/i.test(`${f.library} ${f.call}`)) tiedLibs.add(f.library);
+  }
   const customLooking = (usage ? makers.filter((f) => !tiedLibs.has(f.library)).map((f) => (f.ui === f.call ? f.library : f.ui))
     // Without Show code a renamed built-in ("pivot plate", "Swerve outline") looks custom: only names still in a
     // feature's default shape ("Chain Generator 1", "Spur gear (? teeth)", "Hex Shaft (WCP)") count (5940-2025, a
