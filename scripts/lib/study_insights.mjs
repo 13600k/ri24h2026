@@ -103,7 +103,9 @@ export function stockOf(row) {
   const code = /-(?:ALU|AL|POLY|PC|SRPP|HDPE|UHMW|CF|G10|DELRIN|STEEL)(\d{2,4})-/i.exec(row.name ?? "");
   if (code) {
     const v = Number(`0.${code[1]}`);
-    return /roller|tube/i.test(row.name) ? { kind: "round tube", wall: v } : { kind: "plate", thickness: v };
+    // "…-ALU25-ROLLERMOUNTINGPLATE" is a plate that holds a roller.
+    const isTube = /roller|tube/i.test(row.name) && !/plate|mount|bracket|cap|hub|support|spacer/i.test(row.name);
+    return isTube ? { kind: "round tube", wall: v } : { kind: "plate", thickness: v };
   }
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
   if (thick) return { kind: "plate", thickness: num(thick[1]) };
