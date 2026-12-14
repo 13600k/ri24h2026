@@ -158,6 +158,9 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   const team = numberingScheme(["1678-25-P-0701", "1678-2025-B-0101", "1678-25-P-124", "1678-25-1128", "Part 31"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(team.patterns.map((p) => [p.pattern, p.count]), [["team-year-kind-number (1678-25-P-0701)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
   assert.equal(team.coverage, 0.8);
+  // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
+  const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -305,6 +308,14 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   assert.match(sc.detail, /4 pieces/);
   simple.bom.push(row("1.2", { name: "Simplified MPM" }));
   assert.deepEqual(caveats(simple).filter((c) => c.kind === "simplified COTS model").map((c) => c.where), ["Simplified Swerve X2"]);
+  // 5940 (2025): "Simplified Swerve X2i" is an assembly that still holds its Kraken X60s: nothing is missing.
+  const withMotors = deriveStudy({ instances: [{ name: "A-0100 Drivebase <1>" }],
+    bom: [row("1", { isAssembly: true, name: "A-0100 Drivebase", source: "team" }),
+      row("1.1", { isAssembly: true, qty: 4, name: "Simplified Swerve X2i", source: "cots" }),
+      row("1.1.1", { name: "Simplified Swerve X2i", source: "cots" }),
+      row("1.1.2", { qty: 2, name: "Kraken X60 powered by Talon FX (WCP-0940)", source: "cots" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  assert.deepEqual(caveats(withMotors).filter((c) => c.kind === "simplified COTS model"), []);
   // 316 (2026): its shooter is a subassembly left as "Assembly 1", not a loose part.
   const sub = deriveStudy({ instances: [{ name: "Assembly 1 <1>" }],
     bom: [row("1", { isAssembly: true, name: "Assembly 1", source: "team" }), row("1.1", { name: "Plate", source: "team", material: "6061" })],
@@ -486,4 +497,26 @@ test("featureUsage traces Derived features to their source document and counts e
   const d = deriveStudy({ ...study, code: [{ studio: "7A: Elevator", doc: "x", text: code }] });
   assert.equal(d.derives[0].did, block);
   assert.equal(d.code[0].text, undefined);
+});
+
+test("a view-only link share hides Show code: one caveat per document, not per Part Studio (5940-2025, 1678-2025)", () => {
+  const no = "no Show code entry for this tab";
+  const study = { code: [{ studio: "A-0200 Elevator › carriage", doc: "A-0200 Elevator", error: no },
+    { studio: "A-0200 Elevator › elevator main", doc: "A-0200 Elevator", error: no },
+    { studio: "A-0600 Climber › main", doc: "A-0600 Climber", error: no },
+    { studio: "Intake › Rollers", doc: "Intake", error: "the Show code view did not appear within 20 s" }] };
+  const c = caveats(study);
+  assert.deepEqual(c.filter((x) => x.kind === "Show code not offered").map((x) => [x.where, x.detail.split(":")[0]]),
+    [["A-0200 Elevator", "2 Part Studios"], ["A-0600 Climber", "1 Part Studios"]]);
+  assert.deepEqual(c.filter((x) => x.kind === "Part Studio code not read").map((x) => x.where), ["Intake › Rollers"]);
+  // 469-2026: one studio without the entry among readable ones stays a per-studio caveat.
+  const one = caveats({ code: [{ studio: "main › the belts", doc: "main", error: no }, { studio: "main › Part Studio 3", doc: "main", usage: { features: [] } }] });
+  assert.deepEqual(one.filter((x) => /Show code|code not read/.test(x.kind)).map((x) => [x.kind, x.where]), [["Part Studio code not read", "main › the belts"]]);
+});
+
+test("with no Show code, only names shaped like a FeatureScript's default count as untied custom features (5940-2025)", () => {
+  const list = ["Swerve outline", "Electronics layout", "#bumperSpacing = 3/16", "pivot attacher thingymajiggy", "Delete P-0208",
+    "P-0226 (aka P-0215B)", "Finish sheet metal model 1", "Parametric Part Numbers 1", "Corner break 2", "Chain Generator 1",
+    "Spur gear (? teeth)", "Robot belt 5", "Parts (3)", "P-0201", "P-0202", "P-0203"];
+  assert.deepEqual(matchPartsToFeatures(list, null).customUnmatched, ["Chain Generator 1", "Spur gear (? teeth)", "Robot belt 5"]);
 });

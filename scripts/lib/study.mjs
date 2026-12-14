@@ -105,7 +105,7 @@ const COTS_RE = new RegExp([
   // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
   "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
   // 1678 (2025): connectors, a Limelight's fan model, an e-chain, the Vivid Hosting VH-109 radio (FRC's radio from 2025).
-  "\\bvh-?109\\b", "\\brj45\\b", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
+  "\\bvh-?109\\b", "\\brj45\\b", "\\bov\\d{4}\\b", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
   "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
 // A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;

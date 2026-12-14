@@ -300,6 +300,7 @@ export function sameMotorSets(rows) {
 const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
+  ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
@@ -558,7 +559,7 @@ export function deriveSources(code, study = {}) {
   return [...by.values()].sort((a, b) => b.studios.length - a.studios.length);
 }
 
-const BUILTIN_NAME_RE = /^(sketch|extrude|revolve|sweep|loft|fillet|chamfer|shell|draft|plane|mirror|boolean|split|transform|delete part|pattern|linear pattern|circular pattern|curve pattern|hole|thicken|enclose|rib|wrap|helix|move face|replace face|offset surface|delete face|modify fillet|variable|mate connector|derived|sheet metal|flange|bend|composite part|ø .*)\b/i;
+const BUILTIN_NAME_RE = /^(sketch|extrude|revolve|sweep|loft|fillet|chamfer|shell|draft|plane|mirror|boolean|split|transform|delete part|pattern|linear pattern|circular pattern|curve pattern|hole|thicken|enclose|rib|wrap|helix|move face|replace face|offset surface|delete face|modify fillet|variable|mate connector|derived|sheet metal|finish sheet metal|flange|bend|corner break|composite part|ø .*)\b/i;
 // Built-in Show-code calls that make bodies.
 const MAKER_RE = /^(extrude|revolve|sweep|loft|thicken|enclose|derive|importDerived|sheetMetal|linearPattern|circularPattern|curvePattern|mirror|transform|fCuboid|fCylinder|cube|cylinder|sphere|opExtrude)/i;
 // Custom features that change parts rather than make them (469's "Part Lighten" and "Fillet All Edges"): which parts
@@ -567,7 +568,7 @@ const MAKER_RE = /^(extrude|revolve|sweep|loft|thicken|enclose|derive|importDeri
 // Dogbones, corner overcuts and laser joints (3005) relieve or slot existing plates for cutting.
 const MODIFIER_RE = /fillet|chamfer|lighten|pocket|lattice|isogrid|\bholes?\b|edge|bevel|engrave|label|\btext\b|counterbore|countersink|shell|rib|converter|dogbone|overcut|relief|joint/i;
 // Features that never make or change parts (layout helpers).
-const NO_PART_RE = /^(origin cube|frc design functions|variable|configuration|named view)|variables?\b/i;  // 3005's refVariables
+const NO_PART_RE = /^(origin cube|frc design functions|variable|configuration|named view|parametric part numbers)|variables?\b/i;  // 3005's refVariables
 // Part-name shapes that only a generator makes, with the feature-name test that marks the generator.
 const SIGNATURES = [
   { part: /^tube \d.*"x/i, feature: /tube|box ?tube|converter/i, library: "Tube Converter (or a box-tube feature)" },
@@ -651,7 +652,11 @@ export function matchPartsToFeatures(list, usage = null) {
   // name, or by its library when only the symbol is known ("myFeature [e8db1f4]", not "myFeature").
   const tiedLibs = new Set(matched.map((m) => m.library).filter(Boolean));
   const customLooking = (usage ? makers.filter((f) => !tiedLibs.has(f.library)).map((f) => (f.ui === f.call ? f.library : f.ui))
-    : features.filter((f) => !BUILTIN_NAME_RE.test(f) && !parts.includes(f))).filter(makesParts);
+    // Without Show code a renamed built-in ("pivot plate", "Swerve outline") looks custom: only names still in a
+    // feature's default shape ("Chain Generator 1", "Spur gear (? teeth)", "Hex Shaft (WCP)") count (5940-2025, a
+    // view-only link share).
+    : features.filter((f) => !BUILTIN_NAME_RE.test(f) && !parts.includes(f) && !/^#/.test(f) &&
+      (/\s\d+$/.test(f) || /\(((\?|\d+)\s*\w+|[A-Z]{2,})\)$/.test(f)))).filter(makesParts);
   const tied = new Set(matched.map((m) => m.feature));
   const customUnmatched = parts.length > 1 ? [...new Set(customLooking.filter((f) => !tied.has(f)))] : [];
   const names = Object.fromEntries(customs.map((f) => [f.fid, f.ui]));  // Show-code fid -> feature-list name
@@ -763,7 +768,10 @@ export function caveats(study) {
   const simplified = new Map();
   // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
   const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
-  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? ""))) {
+  // An assembly that still holds motors hides none (5940-2025: "Simplified Swerve X2i" with its Kraken X60s).
+  const holdsMotor = (r) => r.isAssembly && rows.some((x) => String(x.item).startsWith(`${r.item}.`) && /kraken|falcon|\bneo\b|vortex|minion|brushless motor/i.test(x.name ?? ""));
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
+    !rows.some((p) => p.isAssembly && String(x.item).startsWith(`${p.item}.`) && p.name === x.name && holdsMotor(p)))) {
     simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
   }
   for (const [name, n] of simplified) {
@@ -846,7 +854,18 @@ export function caveats(study) {
   for (const d of (study.linkedDocs ?? []).filter((x) => !x.accessible)) {
     add("linked document not readable", d.instance, d.reason ?? "could not open", "Can the subsystem documents be shared too?");
   }
-  for (const c of (study.code ?? []).filter((x) => x.error)) add("Part Studio code not read", c.studio, c.error);
+  // A view-only link share offers no Show code in a Part Studio's tab menu (only "Open in new browser tab" and
+  // "Applications"; 5940-2025, 2026-12-13), though public documents and our own do: one caveat per document.
+  // Only when no studio of the document offered it: one missing entry among readable studios is a slow menu (469's
+  // "the belts"), not the share.
+  const NO_ENTRY_RE = /no Show code entry/i;
+  const byDoc = new Map();
+  for (const c of study.code ?? []) byDoc.set(c.doc, [...(byDoc.get(c.doc) ?? []), c]);
+  const hiddenDocs = new Set([...byDoc].filter(([, cs]) => cs.every((c) => c.error && NO_ENTRY_RE.test(c.error))).map(([d]) => d));
+  for (const doc of hiddenDocs) {
+    add("Show code not offered", doc, `${byDoc.get(doc).length} Part Studios: the tab menu has no Show code, as in a view-only link share; their feature lists are read instead`);
+  }
+  for (const c of (study.code ?? []).filter((x) => x.error && !hiddenDocs.has(x.doc))) add("Part Studio code not read", c.studio, c.error);
   for (const c of study.code ?? []) {
     if (c.match?.customUnmatched?.length) {
       add("custom feature not tied to parts", c.studio, c.match.customUnmatched.join("; "), null);

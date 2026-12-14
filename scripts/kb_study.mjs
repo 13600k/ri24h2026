@@ -633,8 +633,12 @@ async function readCode(studio, eid, doc) {
   const entry = { studio, doc, eid };
   try {
     entry.usage = featureUsage(await readShowCode(page, elementUrl(eid)), catalog);
-    if (!features[studio]) features[studio] = await featureListOf();
   } catch (e) { entry.error = String(e?.message ?? e).split("\n")[0]; }
+  // The feature list shows even where Show code doesn't (a view-only link share; 5940-2025, 2026-12-13).
+  try {
+    if (!page.url().includes(`/e/${eid}`)) await page.goto(elementUrl(eid));
+    if (!features[studio]) features[studio] = await featureListOf();
+  } catch (e) { entry.listError = String(e?.message ?? e).split("\n")[0]; }
   code.push(entry);
   return true;
 }

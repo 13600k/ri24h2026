@@ -113,9 +113,11 @@ From the BOM, re-derived after this robot's rule fixes. Counts are **pieces** (e
 
 ## Feature scripts
 
-Not readable:
+Show code isn't readable:
 - Six of the seven subsystem documents don't open through the enterprise link ("did not open", 2026-12-13).
-- The drivetrain document opens, but its Part Studios offer no "Show code" entry in this view. This is new: earlier link shares either opened with Show code or not at all.
+- The drivetrain document opens, but a view-only link share's tab menu holds no Show code (only "Open in new browser tab" and "Applications"; checked on 5940-2025 the same day). Its six feature lists were read instead (`--only features`).
+  - "Part Studio 1" is the frame: sketches, folders "tube side", "center rails", "belivipan" (bellypan), "Sheet metal bumper" and "bumpers", a **Tube Converter**, and Derived parts (one is the 120 A main breaker).
+  - "Limelight Mount" starts from a Derived part and a mate connector. The WCP 1109 studios and "Limelight Mount - Part 4" are imported STEP files.
 
 What the BOM shows of the team's tools:
 - **A gear generator:** "Spur gear (41 teeth)" and "Spur gear (40 teeth)" carry the default name of the catalogued "Spur gear" custom feature.
@@ -140,7 +142,7 @@ The sweep's caveats list, answered. 1678 isn't the user's team, so there is no o
 - **Material spelled several ways (noted):** "6061-T6" and "Aluminum - 6061".
 - **Printed parts without the plastic (noted):** 21 pieces say only "3D Printed", mostly configurable spacers. *Estimate:* PLA or Markforged Onyx, like the 36T elevator pulley.
 - **Linked documents not readable (open):** Elevator and Pivot, Orbit Indexer, End Effector Rembrandts Style, Algae Intake, Poof Climber and Orbit Intake.
-- **Part Studio code not read (open):** the drivetrain document's six studios: Limelight Mount, Limelight Mount - Part 4, WCP 1109 001 and 002, Part Studio 1 and 4.
+- **Show code not offered, 1678-2025-B-0100 Drivetrain (resolved, a link-share limit):** the six studios' feature lists were read instead; see Feature scripts.
 - **Nested tree read short (resolved from the BOM):** the tree read of Drivetrain returned only its Reference Cube, but the BOM lists its 181 rows. The tree read missed it; the counts above use the BOM.
 - **Suppressed "reference tube" in the climber (resolved):** a reference body, already left out of the BOM.
 - **Old versions (resolved):** the earlier Rembrandts-style climber and WCP end effector (CD post 15) are not in this assembly. The team's release page links the old climber as a separate document.
@@ -148,6 +150,7 @@ The sweep's caveats list, answered. 1678 isn't the user's team, so there is no o
   - The `1678-25-P-0701` numbering is a recognised pattern now; coverage went from 2% to 61%.
   - Connectors (RJ45, terminals), Limelight fan models, e-chains, vendor CAD files with numeric names ("139700_EP01", "141138_SW") and the VH-109 radio are bought now.
   - The BOM read no longer toggles a panel that was already open, and it clicks the visible "Expand all". On this enterprise page both had failed: the first sweep read only the top level.
+  - Where Show code is hidden, the feature lists are still read, and the caveat is one per document.
 
 ## Dimensions seen
 

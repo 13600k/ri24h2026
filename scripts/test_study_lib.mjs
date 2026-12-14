@@ -115,7 +115,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "rebuild-jeff V1 am-4667 1 Stage Climber in a Box" }, { name: "10-32 Thin Jam Nut (WCP-0326)" }, { name: "10-24 Nylock" },
     // 1678 (2025): network and power connectors, a Limelight's fan, an e-chain and vendor CAD files with numeric names.
     { name: "Straight RJ45 Connector" }, { name: "terminal with cover_1" }, { name: "LL fan model" }, { name: "echain" },
-    { name: "139700_EP01" }, { name: "141138_SW" }, { name: "VH-109" }]) {
+    { name: "139700_EP01" }, { name: "141138_SW" }, { name: "VH-109" },
+    // 5940 (2025): an Arducam module named by its OmniVision sensor.
+    { name: "Simplified OV2311 Cam" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
