@@ -619,6 +619,46 @@
    "team": 1987,
    "year": 2026,
    "why": "robot reveal: dye rotor hopper, turret (study 1987-2026)"
+  },
+  {
+   "id": 520806,
+   "url": "https://www.chiefdelphi.com/t/how-did-ctrl-alt-defeat-do-it/520806",
+   "title": "How did CTRL ALT DEFEAT do it?",
+   "team": 9470,
+   "year": 2026,
+   "why": "2026 Archimedes winners' design approach, answered by the team (study 9470-2026); no CAD release thread found"
+  },
+  {
+   "id": 522276,
+   "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276",
+   "title": "1706 Ratchet Rockers 2026 CAD Release - Mirage (Champs Version)",
+   "team": 1706,
+   "year": 2026,
+   "why": "2026 CAD release: dual turrets, dual spindexers (study 1706-2026)"
+  },
+  {
+   "id": 520715,
+   "url": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715",
+   "title": "FRC 6800 Valor - 2026 Robot CAD Release",
+   "team": 6800,
+   "year": 2026,
+   "why": "2026 CAD release of Downpour (study 6800-2026)"
+  },
+  {
+   "id": 515759,
+   "url": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot/515759",
+   "title": "FRC 6800 Valor - 2026 Robot",
+   "team": 6800,
+   "year": 2026,
+   "why": "robot reveal and 2026 technical binder (study 6800-2026)"
+  },
+  {
+   "id": 524289,
+   "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289",
+   "title": "Team 604 Quixilver - 2026 Robot CAD and Code Release",
+   "team": 604,
+   "year": 2026,
+   "why": "2026 CAD and code release of Toploader: single-stream turret, serializer (study 604-2026)"
   }
  ]
 }
