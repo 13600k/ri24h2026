@@ -443,7 +443,7 @@ export function massSummary(rows, header = []) {
     if (kg === null) { missing += 1; continue; }
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
-    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
+    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|panel|standoff|spacer|tray|connector|housing|cable|lead|wire|terminal/i.test(r.name);
     // Level by level: "1: Drivetrain & Bumpers" (3005-2025) names the whole drivetrain, not its bumpers.
     const bumperLevel = (n) => /bumper|\bbmp\d/i.test(n) && !/drive ?train|drive ?base|chassis|\bdtn/i.test(n);
     // Some teams put the bumper parts straight into the drivetrain with no bumper assembly (9470-2026: "…-BACKING" in

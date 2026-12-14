@@ -666,6 +666,10 @@ test("massSummary: bumper backing and foam loose in the drivetrain are bumper pa
   assert.equal(m.bumpersLb, 4);
   assert.equal(m.robotLb, 4);
   assert.deepEqual(m.heaviestTeamParts.filter((p) => p.bumper).map((p) => p.name), ["9470-2026-DRI-ALU125-BACKING", "9470-2026-DRI-FOAM"]);
+  // 6800 (2026): the battery's panel and standoff are its mount, not the battery.
+  const batt = massSummary([row("1", { name: "Robot Battery", mass: "12.89 lb", source: "cots" }),
+    row("2", { name: "Battery Bottom Panel", mass: "0.637 lb", source: "team" }), row("3", { name: "Battery Standoff", mass: "0.073 lb", source: "team" })], ["Item", "Mass"]);
+  assert.equal(batt.batteryLb, 12.89);
   // 6800 (2026): a shooter's "Feeder Backing" and "Hood Backing" are plates, not bumpers.
   const shooter = massSummary([row("1", { isAssembly: true, name: "VR26A-2000E Shooter", group: "VR26A-2000E Shooter" }),
     row("1.1", { name: "Feeder Backing", material: "Polycarbonate", mass: "2 lb", group: "VR26A-2000E Shooter", source: "team" }),

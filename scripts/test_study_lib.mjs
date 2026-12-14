@@ -140,7 +140,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "1678-25-P-0701" }, { name: "1678-2025-B-0101" }, { name: "Fan Shroud" },
     // 1706 (2026): its own code on stock cut from a WCP tube, whose SKU sits in Part number; team-coded standoffs.
     { name: "A-RB-10-001-BACK", partNumber: "WCP-1428" }, { name: "C-RB-20-101_PLATE_INTAKE" }, { name: "RB-70-105" },
-    { name: "RB-50-A-7.281-TT" }]) {
+    { name: "RB-50-A-7.281-TT" },
+    // 6800 (2026): a team part number beats COTS words in the name ("battery").
+    { name: "Battery Bottom Panel", partNumber: "VR26P-1136B" }, { name: "Battery Standoff", partNumber: "VR26P-1137B" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   // Vendor numbers that look alike stay bought.
