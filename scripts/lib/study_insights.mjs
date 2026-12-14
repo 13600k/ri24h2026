@@ -42,6 +42,8 @@ const FAMILIES = [
   [/\btpu\b/i, "TPU", true], [/3d[- ]?print|\bprinted\b/i, "printed (plastic not given)", true],
   [/glass.?filled nylon|nylon.*(gf|glass|cf|carbon)|(glass|carbon|\bcf|\bgf)\b.*nylon/i, "filled nylon"], [/\bnylon\b/i, "nylon"],
   [/polycarb/i, "polycarbonate"], [/polyprop|\bsrpp\b/i, "polypropylene"], [/acetal|delrin|\bpom\b/i, "acetal (Delrin)"],
+  // Foam before polyethylene: 9470's bumper "crosslinked hdpe foam" is foam. Foam-core boards are not (carbon fibre below).
+  [/^(?!.*(sandwi?c?h|board)).*(\bfoam\b|\bxpe\b)/i, "foam"],
   [/\bhdpe\b|uhmw|polyethylene/i, "polyethylene (HDPE/UHMW)"], [/carbon fi|\bcf\b|sandwi?ch board/i, "carbon fibre"],
   [/(300 series|30[0-9]\b).*stainless|stainless.*\b30[0-9]\b/i, "stainless steel (300 series)"],
   [/(400 series|4[0-9]{2}\b).*stainless|stainless.*\b4[0-9]{2}\b/i, "stainless steel (400 series)"],
@@ -96,6 +98,13 @@ export function stockOf(row) {
   }
   const rod = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:od\\s*)?round\\s*(?:stock|rod|bar)\\b`, "i").exec(t);
   if (rod) return { kind: "rod", diameter: num(rod[1]), ...lengthOf(t) };
+  // A material-and-thickness code in the name (9470-2026: "-ALU25-" is 1/4" aluminium, "-POLY125-" 1/8"
+  // polycarbonate); on a roller or tube it is the wall.
+  const code = /-(?:ALU|AL|POLY|PC|SRPP|HDPE|UHMW|CF|G10|DELRIN|STEEL)(\d{2,4})-/i.exec(row.name ?? "");
+  if (code) {
+    const v = Number(`0.${code[1]}`);
+    return /roller|tube/i.test(row.name) ? { kind: "round tube", wall: v } : { kind: "plate", thickness: v };
+  }
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
   if (thick) return { kind: "plate", thickness: num(thick[1]) };
   if (/\b(plate|gusset|panel|sheet|bellypan|belly pan)\b/i.test(t)) return { kind: "plate" };
@@ -310,6 +319,7 @@ const CODE_PATTERNS = [
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
   ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
   ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
+  ["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", /^\d{3,5}-\d{2}(?:\d{2})?-[A-Z]{2}[A-Z0-9]*(?:-[A-Z0-9]+)*\b/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
@@ -419,7 +429,12 @@ export function massSummary(rows, header = []) {
     const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
     // Level by level: "1: Drivetrain & Bumpers" (3005-2025) names the whole drivetrain, not its bumpers.
     const bumperLevel = (n) => /bumper|\bbmp\d/i.test(n) && !/drive ?train|drive ?base|chassis|\bdtn/i.test(n);
-    const isBumper = !isBattery && [r.group ?? "", ...path].some(bumperLevel);
+    // Some teams put the bumper parts straight into the drivetrain with no bumper assembly (9470-2026: "…-BACKING" in
+    // 1/8" 5052 and "…-FOAM" in crosslinked foam), so the part's own name or its foam material marks it too. Foam-core
+    // boards (2910's "CF Foam Sandwhich Board", 316's "Foamcore") and foam wheels or rollers are not bumpers.
+    const ownBumper = (/\bbacking\b|\bfoam\b|pool noodle|backer rod/i.test(r.name) || /foam|pool noodle|backer rod/i.test(r.material ?? "")) &&
+      !/sandwi?c?h|board|core|wheel|roller|tread|intake/i.test(`${r.name} ${r.material ?? ""}`);
+    const isBumper = !isBattery && ([r.group ?? "", ...path].some(bumperLevel) || ownBumper);
     if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
     else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
     if (r.source === "team") {
