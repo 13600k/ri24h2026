@@ -377,7 +377,8 @@ async function readBom() {
   const headers = () => page.evaluate(() => [...document.querySelectorAll("os-table.os-bom-table .os-th")].map((h) => h.innerText.trim()));
   // Name tells team parts apart; Material is what the team assigned. Version views may refuse new columns (they
   // refused Name in 469-2026): the error is noted and sourcing.materialColumn says whether materials were readable.
-  // What the Add-column list offers is recorded (bomColumnsOffered); Mass and Appearance are added when offered.
+  // What the Add-column list offers is recorded (bomColumnsOffered); Mass and Appearance are added when offered, and so
+  // is Quantity, which a team's BOM template can leave out (1706-2026: every row then read as one piece).
   let offered = [];
   try {
     if (!(await page.locator(".os-add-property-dropdown span").filter({ visible: true }).count())) {
@@ -388,7 +389,7 @@ async function readBom() {
       .map((t) => t.trim()).filter(Boolean))];
   } catch (e) { note("bom columns offered", e); }
   const has = (label) => offered.some((o) => o.toLowerCase() === label.toLowerCase());
-  for (const label of ["Name", "Material", ...["Mass", "Appearance"].filter(has)]) {
+  for (const label of ["Name", "Material", ...["Quantity", "Mass", "Appearance"].filter(has)]) {
     if ((await headers()).some((h) => h.toLowerCase() === label.toLowerCase())) continue;
     try {
       // The dropdown stays open after a pick (Escape doesn't close it), and clicking the add button again would only

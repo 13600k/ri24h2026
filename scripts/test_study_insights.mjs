@@ -353,6 +353,16 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   assert.equal(clash[0].where, "BOM");
   assert.match(clash[0].detail, /^2 team parts/);
   assert.match(clash[0].detail, /PETGHF.*3D Printed PLA/);
+  // 1706 (2026): block stand-ins for swerve modules ("Block Thrifty Swerve Narrow A") hold no motors; and a BOM template
+  // with no Quantity column counts every row as one piece.
+  const blocks = deriveStudy({ instances: [{ name: "A-RB-10-CHASSIS <1>" }],
+    bom: [row("1", { isAssembly: true, name: "A-RB-10-CHASSIS", source: "team" }),
+      row("1.1", { name: "Block Thrifty Swerve Narrow A", source: "cots" }), row("1.2", { name: "Block Thrifty Swerve Narrow B", source: "cots" })],
+    bomHeader: ["Item", "Name", "Material", "Part number", "Mass", "Appearance"] });
+  assert.deepEqual(caveats(blocks).filter((c) => c.kind === "simplified COTS model").map((c) => c.where),
+    ["Block Thrifty Swerve Narrow A", "Block Thrifty Swerve Narrow B"]);
+  assert.match(caveats(blocks).find((c) => c.kind === "no Quantity column")?.detail ?? "", /one piece/);
+  assert.equal(caveats({ ...blocks, bomHeader: ["Item", "Quantity", "Name"] }).find((c) => c.kind === "no Quantity column"), undefined);
 });
 
 test("caveats skip off-robot instances and tell pinned versions from stale contents", () => {

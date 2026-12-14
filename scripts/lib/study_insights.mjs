@@ -809,14 +809,14 @@ export function caveats(study) {
   for (const i of onRobot.filter((x) => (x.badges ?? []).some((b) => /degrees of freedom/i.test(b)))) {
     add("floating instance", i.name, "has degrees of freedom (not fixed)");
   }
-  // A "Simplified …" stand-in for a COTS assembly (1987: "Simplified Swerve X2") is one body: the motors and parts
+  // A "Simplified …" or "Block …" stand-in for a COTS assembly (1987: "Simplified Swerve X2"; 1706: "Block Thrifty Swerve Narrow A") is one body: the motors and parts
   // inside the real thing are not in the BOM, so motor counts and mass come out low.
   const simplified = new Map();
   // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
   const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
   // An assembly that still holds motors hides none (5940-2025: "Simplified Swerve X2i" with its Kraken X60s).
   const holdsMotor = (r) => r.isAssembly && rows.some((x) => String(x.item).startsWith(`${r.item}.`) && /kraken|falcon|\bneo\b|vortex|minion|brushless motor/i.test(x.name ?? ""));
-  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b|^block\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
     !rows.some((p) => p.isAssembly && String(x.item).startsWith(`${p.item}.`) && p.name === x.name && holdsMotor(p)))) {
     simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
   }
@@ -925,6 +925,10 @@ export function caveats(study) {
     add("team part with a vendor-style name", "BOM", [...new Set(vendorish)].slice(0, 6).join("; "), "Are these bought parts?");
   }
   if ((study.bomHeader ?? []).length && !(study.bomHeader ?? []).some((h) => /^name$/i.test(h))) add("no Name column", "BOM", "part names not readable");
+  // A team's BOM template can leave out Quantity (1706-2026): every row then counts as one piece.
+  if ((study.bomHeader ?? []).length && !(study.bomHeader ?? []).some((h) => /^(quantity|qty)$/i.test(h))) {
+    add("no Quantity column", "BOM", "every row counts as one piece, so pieces, motors and mass come out low; rerun with --only bom to add the column");
+  }
   for (const col of ["Mass", "Appearance"]) {
     if ((study.bomColumnsOffered ?? []).includes(col) && !(study.bomHeader ?? []).includes(col)) add(`no ${col} column`, "BOM", `${col} was offered but not added`);
   }
