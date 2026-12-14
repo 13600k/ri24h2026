@@ -96,8 +96,8 @@ From Show code in all 28 Part Studios of the seven linked subsystem documents, p
 
 - **Folders everywhere.** 3005 files almost every feature into a folder named after the part it makes ("Top & Bottom Panels (8)", "Shooter Stage 1 Pulley (14)"; 38 folders in 3A Launcher Structure). In the UI only the folders show, so the study takes feature names from Show code.
 - **Custom FeatureScripts by number of features:**
-  - **Surface Text, 85:** engraves each part's code on the part itself. 22 are renamed after the part they label ("3A09"), and the "SURGE" lettering on the diverter is one too.
-  - **A shaft generator** (`myFeature [e8db1f4]`, 25, in 8 studios): it models the bought REV tapped hex shafts and names each with its REV number ("3A13: Shooter Shaft (REV-21-2817)"). Identified with the API in 3A.
+  - **Surface Text, 86:** engraves each part's code on the part itself. 22 are renamed after the part they label ("3A09"), and the "SURGE" lettering on the diverter is one too.
+  - **A shaft generator** (`myFeature [e8db1f4]`, 36, in 13 studios): it models the bought REV tapped hex shafts and names each with its REV number ("3A13: Shooter Shaft (REV-21-2817)"). Identified with the API in 3A.
   - **Line of Holes, 24:** hole patterns in the holed tube and plates (4A, 4B, 7A).
   - **Fillet All Edges, 23.**
   - **Tube Converter, 20:** 1A, 3A, 4A, 7A.
@@ -106,7 +106,8 @@ From Show code in all 28 Part Studios of the seven linked subsystem documents, p
   - **Lighten, 4.**
   - **Extrude Individual, 3:** in 4A it makes the tube blanks 4A01–4A08, which Tube Converter then turns into tube (API).
   - **Spur gear, 1:** 3A40 Pivot Gear (API).
-  - **`myFeature [e8e543b]`, 6:** touches small PLA prints (4A33, 4A34; API), so probably a print generator.
+  - **`myFeature [e8e543b]`, 15, in 5 studios:** touches small PLA prints (4A33, 4A34; API), so probably a print generator.
+  - **Timing Belt Pulley, 8:** pulleys in 3A, not tied to parts by name ("Timing Belt Pulley 4–8").
   - **`myFeature [edbfe26]`, 1** (template "#gentype #teeth", in 4B): a gear or pulley generator by its name; not confirmed.
   - **refVariables:** variables only.
 - **The exact map from two API calls** (evalFeatureScript, 2026-12-12; in total 60 part-feature ties):
@@ -114,6 +115,8 @@ From Show code in all 28 Part Studios of the seven linked subsystem documents, p
   - 3A Launcher Structure: the shaft generator → 3A13, 3A28–3A30, 3A33; Spur gear → 3A40; the belt feature → the 65t, 90t and 100t 3 mm belts.
 
   Every other tie came from names; a library tied in one studio counts as known in the others.
+- **Derived from a block CAD (traced 2026-12-14):** 9 studios (1A, 2A, 3A, 4A, 4B, 5A, 5C, 7A, 9A) start with a Derived feature from one private Part Studio (document `05587a7f…`), *likely* the 2024 Block CAD the talk describes. Three more studios derive from another private source (`d58686ed…`; 4C, 4E, 5A), and spacers and end plugs derive from their own document.
+- **Re-read 2026-12-14:** a parser fix found calls it had missed (a call that follows other feature blocks inside its own; a Derived feature whose source sits on later lines). The counts above are from the re-read; the API ties are kept.
 - **Lesson for our designs:** plates and tubes start as blanks (Extrude Individual), then Tube Converter, Line of Holes, Lighten and the CNC relief features finish them. Every part carries its code twice: in its name and engraved on it. Bought shafts are modelled by a generator that fills in the vendor number.
 
 ## Caveats
@@ -137,6 +140,7 @@ The sweep's caveats list (study.json `caveats`), answered:
 - **Part Studios named as old (noted):** "OLD - 4D: Camera Mount" and "OLD - 4G: LL Mount" in 4: Pivot.
 - **Feature list incomplete (noted):** the climber document's LIMELIGHT3GCAD_STEP studio, a Limelight 3G imported as STEP whose 35 bodies repeat names. Its parts are not in the robot's BOM; the climber's BOM carries 2 ArduCams and a 7A30 Limelight 3G Mount.
 - **Custom feature not tied (noted):** `myFeature [edbfe26]` in 4B Pivot Drive, one use; probably a gear or pulley generator (see Feature scripts). No API call was spent on a single use.
+- **Custom feature not tied, 3A Timing Belt Pulley 4–8 (noted, found by the 2026-12-14 re-read):** pulley features beside the 3 mm belts; the pulleys are in the BOM by size. No API call.
 - **Materials (noted):** 49 team rows have none. The spelling drift and the "RSL" Material cell are above.
 - **Nested instances (noted):** one level under each subassembly (97 instances), nothing is hidden. The suppressed ones are:
   - in 2: Intake, a 2F01 plate, two screws and a "Part 3";

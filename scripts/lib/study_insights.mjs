@@ -186,7 +186,7 @@ const CAMERAS = [
   ["Limelight 4", /limelight 4/i], ["Limelight 3G", /limelight 3g/i], ["Limelight 3", /limelight 3\b/i], ["Limelight 2", /limelight 2/i],
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
-const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
 /** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
  *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
 function notDevice(r) {
@@ -417,7 +417,9 @@ export function massSummary(rows, header = []) {
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
     const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
-    const isBumper = !isBattery && /bumper|\bbmp\d/i.test(`${r.group ?? ""} ${path.join(" ")}`);
+    // Level by level: "1: Drivetrain & Bumpers" (3005-2025) names the whole drivetrain, not its bumpers.
+    const bumperLevel = (n) => /bumper|\bbmp\d/i.test(n) && !/drive ?train|drive ?base|chassis|\bdtn/i.test(n);
+    const isBumper = !isBattery && [r.group ?? "", ...path].some(bumperLevel);
     if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
     else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
     if (r.source === "team") {
@@ -507,12 +509,22 @@ export function libraryNames(features, catalog = {}) {
 export function featureUsage(code, catalog = {}) {
   const known = new Map(Object.values(catalog).map((e) => [`${e.did}/${e.eid}`, e.name]));
   const blocks = [...String(code).matchAll(/features\.(\w+) = function\(id\)/g)];
-  const features = blocks.map((m, i) => {
-    const body = code.slice(m.index, blocks[i + 1]?.index ?? code.length);
+  const features = blocks.map((m) => {
     const fid = m[1];
-    const call = new RegExp(`(?:${NS_RE}::)?(\\w+)\\(context, id \\+ "${fid}"`).exec(body);
-    const nameTemplate = /"Feature Name" : "((?:[^"\\]|\\.)*)"/.exec(body)?.[1] ?? null;
-    if (!call) return { fid, call: null, library: null, nameTemplate };
+    // The call usually sits in the feature's own block, but a block can hold other blocks before its call
+    // (3005-2025-block: sketches wrapped in `if (true) { ... }`), so search on from the block's start. Ids are unique.
+    const callRe = new RegExp(`(?:${NS_RE}::)?(\\w+)\\(context, id \\+ "${fid}"`, "g");
+    callRe.lastIndex = m.index;
+    const call = callRe.exec(code);
+    const lead = code.slice(m.index, call ? call.index : m.index + 2000);
+    const NAME_RE = /"Feature Name" : "((?:[^"\\]|\\.)*)"/g;
+    if (!call) return { fid, call: null, library: null, nameTemplate: [...lead.matchAll(NAME_RE)].pop()?.[1] ?? null };
+    // The call's parameters run to the next feature's annotation: usually one line, but a Derived feature's
+    // buildFunction can span lines (3005-2024: `function() { return d…::v…::e…::m…::build(); }`).
+    const from = call.index + call[0].length;
+    const next = code.indexOf("annotation {", from);
+    const body = code.slice(from, Math.min(next < 0 ? code.length : next, from + 6000));
+    const nameTemplate = [...lead.matchAll(NAME_RE)].pop()?.[1] ?? [...body.matchAll(NAME_RE)][0]?.[1] ?? null;
     const [, did, , eid, , symbol] = call;
     if (!eid) {
       const out = { fid, call: symbol, library: null, nameTemplate };
@@ -556,10 +568,13 @@ export function deriveSources(code, study = {}) {
     for (const f of c.usage?.features ?? []) {
       if (!f.derivedFrom) continue;
       const { did, vid, eid } = f.derivedFrom;
-      const k = `${did ?? "same"}/${eid}`;
+      // No did: the studio's own document, which for a linked document's studio is that document, not the robot's.
+      const home = !did && c.doc && c.doc !== "main" ? c.doc : null;
+      const k = `${did ?? home ?? "same"}/${eid}`;
       if (!by.has(k)) {
-        const same = !did || did === ownDid;
-        by.set(k, { did: did ?? null, eid, vid, doc: same ? `this document${tabName.has(eid) ? ` › ${tabName.get(eid)}` : ""}` : docOf(did), studios: [] });
+        const same = !home && (!did || did === ownDid);
+        const doc = home ? `${home} (same document)` : same ? `this document${tabName.has(eid) ? ` › ${tabName.get(eid)}` : ""}` : docOf(did);
+        by.set(k, { did: did ?? null, eid, vid, doc, studios: [] });
       }
       const e = by.get(k);
       if (!e.studios.includes(c.studio)) e.studios.push(c.studio);
@@ -839,7 +854,8 @@ export function caveats(study) {
   }
   // Tab folders hold Part Studios and assemblies the tab bar doesn't list (5460-2025: "Chassis - 1XX"); their ids
   // are not element ids.
-  for (const t of (study.tabs ?? []).filter((x) => x.type === "other" && x.eid && !/^[0-9a-f]{24}$/.test(x.eid) && !/import/i.test(x.eid))) {
+  const opened = new Set((study.tabs ?? []).map((x) => x.folder).filter(Boolean));
+  for (const t of (study.tabs ?? []).filter((x) => x.type === "other" && x.eid && !/^[0-9a-f]{24}$/.test(x.eid) && !/import/i.test(`${x.eid} ${x.name}`) && !opened.has(x.name))) {
     add("tab folders not opened", t.name, "a tab folder: the Part Studios and assemblies inside it were not read");
   }
   // An imported model (5460-2025, from SolidWorks) carries no masses: the BOM mass says nothing.

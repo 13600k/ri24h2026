@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { wrapperOf, wrappedBom, parseStudyArgs, pickMainAssembly, normalizeBomRows, studyRecord, slug, needsReconnect, joinBomGroups, contentBox, isEditableWorkspace, tabType, orderTabs,
   parseInstanceTitle, classifyBom, classifySource, sourcingSummary, markOffRobot, uniqueSlug,
   parseNotesHeader, excludedInstances, pickChassisInstance, linkedTargets, contextTargets, finishStudy, isOwnDocument,
-  featureListIncomplete } from "./lib/study.mjs";
+  featureListIncomplete, isTabFolder } from "./lib/study.mjs";
 
 const URL = "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9";
 
@@ -33,6 +33,8 @@ test("wrapperOf and wrappedBom find a robot wrapped in one top-level assembly (3
   assert.equal(wrappedBom(bom.slice(0, 4)), false);
   assert.equal(pickChassisInstance([{ name: "Drivebase Assembly <1>" }, { name: "Turret Assembly <1>" }], bom).name, "Drivebase Assembly <1>");
   assert.equal(parseStudyArgs(["--url", URL, "--key", "359-2026", "--only", "shots"]).only, "shots");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025-block", "--only", "code"]).only, "code");
+  assert.equal(parseStudyArgs(["--url", URL, "--key", "3005-2025", "--only", "folders"]).only, "folders");
 });
 
 test("parseStudyArgs reads url and key, defaults maxElements to 12", () => {
@@ -367,4 +369,10 @@ test("markOffRobot takes excluded BOM paths for parts inside visible subassembli
   const out = markOffRobot(rows, [], { useHidden: false, excluded: ["INT0000", "SHT0000 › SHT1000 Shooter", "SHT0000 › SHT2000 Turret › DTN4004"] });
   assert.deepEqual(out.filter((r) => r.offRobot).map((r) => r.item), ["1.1", "1.1.1", "1.2.1", "1.2.1.1", "2", "2.1"]);
   assert.deepEqual(excludedInstances({ instances: { A: "as-built", B: "superseded", "C › D": "excluded", E: "duplicate" } }), ["B", "C › D", "E"]);
+});
+
+test("isTabFolder: a folder tab, not an element or the import folder (3005-2025, 5460-2025)", () => {
+  assert.equal(isTabFolder({ name: "TOWER", eid: "Jc3UmZVKpeKjpVa+", type: "other" }), true);
+  assert.equal(isTabFolder({ name: "CAD Imports", eid: "CADImportBlobs", type: "other" }), false);
+  assert.equal(isTabFolder({ name: "2G: Tower Drag Chain", eid: "c5e8a8284a25268b21c2e81e", type: "partstudio" }), false);
 });

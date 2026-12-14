@@ -2,7 +2,7 @@
 import { caveats, deriveStudy, materialFamily } from "./study_insights.mjs";
 
 export const USAGE = "usage: node scripts/kb_study.mjs --url <onshape document url> --key <team-year[-suffix]> [--max-elements N]\n" +
-  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N] [--only bom|nested|robot|features|shots]";
+  "       [--copy-of <original url>] [--hidden-off-robot] [--max-code N] [--max-linked N] [--max-per-linked N] [--only bom|nested|robot|features|code|folders|shots]";
 const KEY_RE = /^(\d+-\d{4}|[a-z][a-z0-9]*)(-[a-z0-9]+)*$/;
 
 /** {url, key, maxElements, copyOf, hiddenOffRobot, maxCode, maxLinked, maxPerLinked}: maxCode caps Part Studios whose
@@ -29,8 +29,8 @@ export function parseStudyArgs(argv) {
     throw new Error(`--url must be an Onshape document URL\n${USAGE}`);
   }
   if (!out.key || !KEY_RE.test(out.key)) throw new Error(`--key must look like 4946-2026 or 469-2026-intake\n${USAGE}`);
-  if (out.only !== null && !["bom", "robot", "features", "nested", "shots"].includes(out.only)) {
-    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots) or "features" (re-read empty feature lists), merged into the saved study\n${USAGE}`);
+  if (out.only !== null && !["bom", "robot", "features", "code", "folders", "nested", "shots"].includes(out.only)) {
+    throw new Error(`--only takes "bom" (re-read instances and BOM), "nested" (re-read instances and one level of the tree), "robot" (re-take the framed robot shots), "shots" (re-take the framed robot and isolated shots), "features" (re-read empty feature lists) "code" (re-read Show code that failed or missed calls) or "folders" (read the Part Studios inside tab folders), merged into the saved study\n${USAGE}`);
   }
   if (out.copyOf !== null) {
     const doc = (u) => u.match(/\/documents\/([0-9a-f]{24})/)?.[1];
@@ -348,6 +348,11 @@ export function isEditableWorkspace(url, toolTitles) {
 }
 
 /** Tab kind from its data-icon-src (or element type) string. */
+/** A tab folder (its id is not an element id), other than the import folder, which holds no features. */
+export function isTabFolder(t) {
+  return t.type === "other" && Boolean(t.eid) && !/^[0-9a-f]{24}$/.test(t.eid) && !/import/i.test(`${t.eid} ${t.name}`);
+}
+
 export function tabType(icon) {
   const s = String(icon ?? "");
   if (/variable/i.test(s)) return "variables";

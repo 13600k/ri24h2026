@@ -531,6 +531,9 @@ test("an imported model: tab folders not opened, and masses missing (5460-2025, 
     bom: [row("1", { isAssembly: true, name: "5460-FRC25-101-A01", source: "team" }), ...rows], bomHeader: ["Item", "Name", "Material", "Mass"] });
   const c = caveats(study);
   assert.deepEqual(c.filter((x) => x.kind === "tab folders not opened").map((x) => x.where), ["Chassis - 1XX"]);
+  // A folder whose contents were read (tabs tagged with it) raises nothing (3005-2025's elevator TOWER).
+  const read = caveats({ ...study, tabs: [...study.tabs, { name: "1A: Frame", eid: "a".repeat(24), type: "partstudio", folder: "Chassis - 1XX" }] });
+  assert.equal(read.filter((x) => x.kind === "tab folders not opened").length, 0);
   assert.equal(c.filter((x) => x.kind === "masses missing").length, 1);
 });
 
@@ -547,4 +550,67 @@ test("electricsInventory counts a model split into bodies once, and knows a Krak
   const e = electricsInventory(rows);
   assert.deepEqual(e.motors, { "Kraken X60": 3, BAG: 1 });
   assert.deepEqual(electricsInventory([row("1", { name: "Limelight 4_NO FOV", qty: 2, pieces: 2 })]).cameras, { "Limelight 4": 2 });
+  // 3005-2025: a gearbox's motor input kit is not the motor.
+  assert.deepEqual(electricsInventory([row("1", { name: "REV-21-2130", description: "Vortex MAXPlanetary Input Kit" }),
+    row("2", { name: "NEO Vortex Brushless Motor (REV-21-1652)" })]).motors, { "NEO Vortex": 1 });
+});
+
+test("featureUsage finds a call that follows other feature blocks inside its own (3005-2025-block)", () => {
+  const code = [
+    "        features.FA_0 = function(id)",
+    "            {",
+    "                annotation { 'unused' : true }",
+    "                var features = features;",
+    "                if (true)",
+    "                {",
+    "                    features.FB_1 = function(id)",
+    "                    {",
+    "                        annotation { \"Feature Name\" : \"Extrude 1\" }",
+    "                        extrude(context, id + \"FB_1\", { \"endBound\" : BoundingType.UP_TO_SURFACE });",
+    "                    };",
+    "                    annotation { \"Feature Name\" : \"Climber\" }",
+    `                    dc57a832e944b213c9c260d03::v4a845f553c8f8a7cfa73883f::eab966e2f92057abc10669ebc::m614d1e951a2cb1756261b3ba::myFeature(context, id + "FA_0", { "title" : "Block CAD Wiring" });`,
+    "                }",
+    "            };"].join("\n");
+  const u = featureUsage(code, {});
+  assert.deepEqual(u.features.map((f) => [f.fid, f.call, f.nameTemplate]), [["FA_0", "myFeature", "Climber"], ["FB_1", "extrude", "Extrude 1"]]);
+  assert.deepEqual(u.extrudeBounds, { UP_TO_SURFACE: 1 });
+  assert.equal(u.features[0].eid, "ab966e2f92057abc10669ebc");
+});
+
+test("massSummary: a drivetrain named with its bumpers is not all bumper (3005-2025)", () => {
+  const rows = [row("1", { isAssembly: true, name: "1: Drivetrain & Bumpers", group: "1: Drivetrain & Bumpers" }),
+    row("1.1", { name: "1A01: Rear Tube", mass: "2 lb", group: "1: Drivetrain & Bumpers" }),
+    row("1.2", { isAssembly: true, name: "1-03: Bumpers", group: "1: Drivetrain & Bumpers" }),
+    row("1.2.1", { name: "1B01: Bumper Backing", mass: "3 lb", group: "1: Drivetrain & Bumpers" })];
+  const m = massSummary(rows, ["Item", "Mass"]);
+  assert.equal(m.bumpersLb, 3);
+  assert.equal(m.robotLb, 2);
+});
+
+test("deriveSources: a linked document's derive from its own tabs names that document (3005-2025 molds)", () => {
+  const code = [{ studio: "5: Coral Serializer (PUBLIC) › 5D: Flapper Mold", doc: "5: Coral Serializer (PUBLIC)",
+    usage: { features: [{ fid: "F1", call: "importDerived", derivedFrom: { did: null, vid: null, eid: "d54ade2daa355b50a6895c8d" } }] } }];
+  assert.deepEqual(deriveSources(code, { url: "https://cad.onshape.com/documents/" + "b".repeat(24) + "/w/" + "c".repeat(24) + "/e/" + "d".repeat(24) }).map((d) => d.doc),
+    ["5: Coral Serializer (PUBLIC) (same document)"]);
+});
+
+test("featureUsage traces a Derived feature whose build function spans lines (3005-2024 1A: Chassis)", () => {
+  const code = [
+    "        features.F3fNkzABsHyAaea_0 = function(id)",
+    "            {",
+    "                    annotation { \"Feature Name\" : \"Derived 1\" }",
+    "                    importDerived(context, id + \"F3fNkzABsHyAaea_0\", { \"parts\" : qUnion([q1]), \"buildFunction\" : function()",
+    "                                    {",
+    "                                        return d05587a7fc911364357e66321::va9fff8133655b040d702424c::ef1410e760305f009687d4169::m2c078474b6c7cdd860756c84::build();",
+    "                                    } });",
+    "            };",
+    "        features.FB_1 = function(id)",
+    "            {",
+    "                    annotation { \"Feature Name\" : \"Extrude 1\" }",
+    "                    extrude(context, id + \"FB_1\", { \"endBound\" : BoundingType.BLIND });",
+    "            };"].join("\n");
+  const u = featureUsage(code, {});
+  assert.deepEqual(u.features[0].derivedFrom, { did: "05587a7fc911364357e66321", vid: "a9fff8133655b040d702424c", eid: "f1410e760305f009687d4169" });
+  assert.deepEqual(u.extrudeBounds, { BLIND: 1 });
 });
