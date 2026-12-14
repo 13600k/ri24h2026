@@ -36801,15 +36801,8 @@
  "numbering": {
   "patterns": [
    {
-    "pattern": "letters+digits (SHT1101A, INT_MK2_1100-C)",
-    "count": 1,
-    "examples": [
-     "WCP-1010 (2L13: 12t Steel Spur Gear (20 DP, 8mm SplineXS Bore) (WCP-1010))"
-    ]
-   },
-   {
     "pattern": "code before a colon (3A35: …)",
-    "count": 121,
+    "count": 122,
     "examples": [
      "1: Drivetrain & Bumpers",
      "1-01: Drivetrain",

@@ -322,6 +322,7 @@ const CODE_PATTERNS = [
   ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
   ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
   ["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", /^\d{3,5}-\d{2}(?:\d{2})?-[A-Z]{2}[A-Z0-9]*(?:-[A-Z0-9]+)*\b/],
+  ["prefix-season-kind-number-revision (6800: VR26P-2044E)", /^[A-Z]{1,3}\d{2}[A-Z]-\d{4}[A-Z]?\b/],
   ["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", /^(?:[A-Z]-)?[A-Z]{2}-(?:\d{2}|XX)-(?:\d{3}|[A-Z]-\d)/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
@@ -334,8 +335,18 @@ export function numberingScheme(rows) {
   const team = rows.filter((r) => r.source === "team" && !r.offRobot && !r.ecad);
   const out = CODE_PATTERNS.map(([pattern]) => ({ pattern, count: 0, examples: [] }));
   for (const r of team) {
-    const name = (r.partNumber && !/^(n\/?a|-+)$/i.test(r.partNumber) ? r.partNumber : r.name || "").trim();
-    const i = CODE_PATTERNS.findIndex(([, re]) => re.test(name) || re.test((r.name ?? "").trim()));
+    // The Part number's code first (1987 "PRT-077"; 6800 "VR26P-2044E", on a part still called "Part 1" or named after
+    // the connector it holds, "SB120 Mount"), unless it is a vendor SKU: 1706's "A-RB-10-001-BACK" keeps the stock's
+    // "WCP-1428" there, and the name carries the team code.
+    const pn = (r.partNumber && !/^(n\/?a|-+)$/i.test(r.partNumber) ? r.partNumber : "").trim();
+    const own = (r.name ?? "").trim();
+    const genericAt = CODE_PATTERNS.findIndex(([p]) => p.startsWith("generic"));
+    const at = (t) => (t ? CODE_PATTERNS.findIndex(([, re]) => re.test(t)) : -1);
+    const vendorPn = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-/i.test(pn);
+    const [iName, iPn] = [at(own), vendorPn ? -1 : at(pn)];
+    const useName = iName >= 0 && (iPn < 0 || iPn === genericAt);
+    const i = useName ? iName : iPn;
+    const name = useName ? own : pn;
     if (i < 0) continue;
     out[i].count += 1;
     // A code from the Part number column is shown with its part's name (1987: "PRT-077 (arm plate)").
@@ -435,8 +446,11 @@ export function massSummary(rows, header = []) {
     // Some teams put the bumper parts straight into the drivetrain with no bumper assembly (9470-2026: "…-BACKING" in
     // 1/8" 5052 and "…-FOAM" in crosslinked foam), so the part's own name or its foam material marks it too. Foam-core
     // boards (2910's "CF Foam Sandwhich Board", 316's "Foamcore") and foam wheels or rollers are not bumpers.
-    const ownBumper = (/\bbacking\b|\bfoam\b|pool noodle|backer rod/i.test(r.name) || /foam|pool noodle|backer rod/i.test(r.material ?? "")) &&
-      !/sandwi?c?h|board|core|wheel|roller|tread|intake/i.test(`${r.name} ${r.material ?? ""}`);
+    // "Backing" alone names other plates too (6800-2026: a shooter's "Feeder Backing" and "Hood Backing"), so it counts
+    // only in the drivetrain or frame.
+    const inDrive = [r.group ?? "", ...path].some((n) => /drive|chassis|frame|\bdt|\bdri\b/i.test(n));
+    const ownBumper = ((/\bbacking\b/i.test(r.name) && inDrive) || /\bfoam\b|pool noodle|backer rod/i.test(r.name) ||
+      /foam|pool noodle|backer rod/i.test(r.material ?? "")) && !/sandwi?c?h|board|core|wheel|roller|tread|intake/i.test(`${r.name} ${r.material ?? ""}`);
     const isBumper = !isBattery && ([r.group ?? "", ...path].some(bumperLevel) || ownBumper);
     if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
     else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);

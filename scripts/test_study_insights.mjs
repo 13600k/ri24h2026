@@ -174,6 +174,13 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   // 1706 (2026): robot, subsystem and number, with a revision letter in front ("A-RB-10-001-BACK", "RB-70-105").
   const rb = numberingScheme(["A-RB-10-001-BACK", "C-RB-20-101_PLATE_INTAKE", "RB-70-105", "RB-50-A-7.281-TT", "Part 37"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(rb.patterns.map((p) => [p.pattern, p.count]), [["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
+  // A team code in the name wins over the stock SKU in Part number (1706: "A-RB-10-001-BACK" cut from "WCP-1428").
+  const cut = numberingScheme([{ name: "A-RB-10-001-BACK", partNumber: "WCP-1428", source: "team" }]);
+  assert.deepEqual(cut.patterns.map((p) => [p.pattern, p.count]), [["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", 1]]);
+  // 6800 (2026): prefix, season, kind and number with a revision letter in Part number ("VR26P-2044E"), often on a "Part 1".
+  const vr = numberingScheme([{ name: "Part 1", partNumber: "VR26P-2044E", source: "team" }, { name: "SB120 Mount", partNumber: "VR26P-1139B", source: "team" },
+    { name: "VR26A-2000E Shooter", source: "team" }, { name: "Part 2", source: "team" }]);
+  assert.deepEqual(vr.patterns.map((p) => [p.pattern, p.count]), [["prefix-season-kind-number-revision (6800: VR26P-2044E)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
   // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
   const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
@@ -645,6 +652,11 @@ test("massSummary: bumper backing and foam loose in the drivetrain are bumper pa
   assert.equal(m.bumpersLb, 4);
   assert.equal(m.robotLb, 4);
   assert.deepEqual(m.heaviestTeamParts.filter((p) => p.bumper).map((p) => p.name), ["9470-2026-DRI-ALU125-BACKING", "9470-2026-DRI-FOAM"]);
+  // 6800 (2026): a shooter's "Feeder Backing" and "Hood Backing" are plates, not bumpers.
+  const shooter = massSummary([row("1", { isAssembly: true, name: "VR26A-2000E Shooter", group: "VR26A-2000E Shooter" }),
+    row("1.1", { name: "Feeder Backing", material: "Polycarbonate", mass: "2 lb", group: "VR26A-2000E Shooter", source: "team" }),
+    row("1.2", { name: "Hood Backing", material: "Aluminum - 6061", mass: "1 lb", group: "VR26A-2000E Shooter", source: "team" })], ["Item", "Mass"]);
+  assert.equal(shooter.bumpersLb, 0);
 });
 
 test("deriveSources: a linked document's derive from its own tabs names that document (3005-2025 molds)", () => {
