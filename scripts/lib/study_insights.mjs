@@ -898,6 +898,25 @@ export function caveats(study) {
   const unnamedPrint = s.families?.team?.["printed (plastic not given)"];
   if (unnamedPrint) add("printed parts without the plastic", "BOM", `${unnamedPrint} printed team pieces say only "3D printed"`);
   if (s.nonMaterials?.length) add("material field misused", "BOM", `team parts with a non-material: ${s.nonMaterials.join(", ")}`);
+  // A material code in the name that the Material column contradicts (9470-2026: "…-PETGHF-…" and "…-PA6CF-…" parts
+  // set to "3D Printed PLA"): the name is usually the real material, the column a default.
+  const NAME_MATERIAL = [[/^PETG/i, (f) => f === "PETG"], [/^PLA$/i, (f) => f === "PLA"], [/^PA\d*CF$|^PACF$|^NYLON/i, (f) => /nylon/.test(f)],
+    [/^TPU/i, (f) => f === "TPU"], [/^ABS$/i, (f) => f === "ABS"], [/^ALU\d*$/i, (f) => /aluminium/.test(f)],
+    [/^POLY\d*$/i, (f) => f === "polycarbonate"], [/^SRPP\d*$/i, (f) => f === "polypropylene"]];
+  const clashes = [];
+  for (const r of rows) {
+    if (r.source !== "team" || r.offRobot || r.isAssembly || !r.material) continue;
+    const fam = materialFamily(r.material)?.family;
+    if (!fam || fam === "not a material") continue;
+    for (const token of String(r.name ?? "").split("-")) {
+      const rule = NAME_MATERIAL.find(([re]) => re.test(token));
+      if (rule && !rule[1](fam)) { clashes.push(`${r.name} (${token}, Material "${r.material}")`); break; }
+    }
+  }
+  if (clashes.length) {
+    add("material in the name differs", "BOM", `${clashes.length} team parts: ${[...new Set(clashes)].slice(0, 4).join("; ")}`,
+      "The name likely gives the real material and the column a default; trust which?");
+  }
   const vendorish = rows.filter((r) => r.source === "team" && !r.offRobot && !r.isAssembly && VENDOR_STYLE_RE.test(r.name ?? "") &&
     !/custom|print/i.test(`${r.name} ${r.description}`)).map((r) => r.name);
   if (vendorish.length) {

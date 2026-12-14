@@ -12876,6 +12876,12 @@
    "ask": null
   },
   {
+   "kind": "material in the name differs",
+   "where": "BOM",
+   "detail": "3 team parts: PLA-STNDF-1.7000000000000002-0.19690000000000002-0.375 (PLA, Material \"Aluminum - 6061\"); PLA-STNDF-0.24000000000000002-1.01-1.25 (PLA, Material \"Aluminum - 6061\"); PLA-STNDF-2.8125-0.21000000000000002-0.375 (PLA, Material \"Aluminum - 6061\")",
+   "ask": "The name likely gives the real material and the column a default; trust which?"
+  },
+  {
    "kind": "Show code not offered",
    "where": "A-0100 Drivebase",
    "detail": "2 Part Studios: the tab menu has no Show code, as in a view-only link share; their feature lists are read instead",

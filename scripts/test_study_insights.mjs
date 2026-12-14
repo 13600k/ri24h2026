@@ -338,6 +338,20 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   const generic = caveats(sub).find((c) => c.kind === "generic name");
   assert.equal(generic.where, "Assembly 1 <1>");
   assert.match(generic.detail, /a subassembly with a generic name/);
+  // 9470 (2026): names code the print material ("…-PETGHF-…", "…-PA6CF-…") while the Material column says PLA.
+  const coded = deriveStudy({ instances: [{ name: "9470-2026-DTASSEM <1>" }],
+    bom: [row("1", { isAssembly: true, name: "9470-2026-DTASSEM", source: "team" }),
+      row("1.1", { name: "9470-2026-DRI-PETGHF-BATTERYMOUNTSPACER", source: "team", material: "3D Printed PLA" }),
+      row("1.2", { name: "9470-2026-HOP-PA6CF-24tROLLERHUB", source: "team", material: "3D Printed PLA" }),
+      row("1.3", { name: "9470-2026-SHO-PETGHF-HOODHUB", source: "team", material: "PETG" }),
+      row("1.4", { name: "9470-2026-SHO-ALU25-MAIN", source: "team", material: "Aluminum - 6061" }),
+      row("1.5", { name: "9470-2026-SHO-POLY125-RAMP", source: "team", material: "Polycarbonate" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const clash = caveats(coded).filter((c) => c.kind === "material in the name differs");
+  assert.equal(clash.length, 1);
+  assert.equal(clash[0].where, "BOM");
+  assert.match(clash[0].detail, /^2 team parts/);
+  assert.match(clash[0].detail, /PETGHF.*3D Printed PLA/);
 });
 
 test("caveats skip off-robot instances and tell pinned versions from stale contents", () => {
