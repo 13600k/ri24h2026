@@ -198,7 +198,8 @@ const CAMERAS = [
   ["Limelight 4", /limelight 4/i], ["Limelight 3G", /limelight 3g/i], ["Limelight 3", /limelight 3\b/i], ["Limelight 2", /limelight 2/i],
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
-const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+// "Support" and "billet" are mounts too, and a plural ("VR26A-1400A Limelights", 6800-2026) names a group of devices.
+const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer|support|billet|limelights|cameras)\b/i;
 /** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
  *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
 function notDevice(r) {

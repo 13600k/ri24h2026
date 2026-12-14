@@ -606,6 +606,12 @@ test("electricsInventory counts a model split into bodies once, and knows a Krak
   // 3005-2025: a gearbox's motor input kit is not the motor.
   assert.deepEqual(electricsInventory([row("1", { name: "REV-21-2130", description: "Vortex MAXPlanetary Input Kit" }),
     row("2", { name: "NEO Vortex Brushless Motor (REV-21-1652)" })]).motors, { "NEO Vortex": 1 });
+  // 6800 (2026): supports and billets are mounts, and an assembly named for its cameras ("VR26A-1400A Limelights") is a group.
+  assert.deepEqual(electricsInventory([row("1", { isAssembly: true, name: "VR26A-1400A Limelights", group: "VR26A-1000A Chassis" }),
+    row("1.1", { name: "Limelight 4 Camera", qty: 2, pieces: 2, group: "VR26A-1000A Chassis" }),
+    row("1.2", { name: "Side Limelight Support", qty: 4, pieces: 4, group: "VR26A-1000A Chassis" }),
+    row("1.3", { name: "Side Limelight Billet", qty: 2, pieces: 2, group: "VR26A-1000A Chassis" }),
+    row("2", { name: "Front Limelight Support", qty: 2, pieces: 2, group: "VR26A-2000E Shooter" })]).cameras, { "Limelight 4": 2 });
   // 1706 (2026): a motor modelled as an assembly holding itself, then a plain motor row of the same name: two motors.
   assert.deepEqual(electricsInventory([row("1", { isAssembly: true, name: "A-RB-70-Spindexer" }),
     row("1.14", { isAssembly: true, name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" }),
