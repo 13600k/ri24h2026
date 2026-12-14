@@ -133,7 +133,7 @@ The sweep's caveats list (study.json `caveats`), answered. 2910 isn't the user's
 - Hex shafts: 1/2" hex, 24.5" to 26.813" (BOM).
 - Feeder wheels: 2.25" compliant, 35A, 1" wide, nine across (BOM).
 - Swerve lowering spacers: 1/16" (BOM).
-- *Estimate* from `robot-right`: the robot is about 19" tall above the bumper bottom, and the frame about 26" square.
+- *Estimate* from `robot-right`: the robot is about 19" tall above the bumper bottom, and the frame about 26" square. The bumper bottom sits at least 2.5" off the floor (`rebuilt-2026-bumper-zone`), so the top is about 21.5" up, just under the trench arm's 22.25" (`rebuilt-2026-trench`). So the robot is *likely* built to pass under it.
 
 ## Reference shots
 
