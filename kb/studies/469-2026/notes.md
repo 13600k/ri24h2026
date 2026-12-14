@@ -219,6 +219,7 @@ The sweep's caveats list (study.json `caveats`), answered. The user's answers of
 - **Materials (noted):** 63 team part rows have none, mostly "Part N" leftovers, hopper parts and camera-mount pieces. The spelling drift is above.
 - **Vendor-style team part:** `4" Brass Flywheel (1/2" Triangle Bore)` is probably bought (the user can confirm).
 - **Part Studios named as old (noted):** "SPACER Copy 1" in 469_2026_DTN.
+- **Tab folders not opened, "CAM" and "Stub Rollers" (open; caveat added 2026-12-13):** two tab folders in Main. The sweep reads only the tab bar, so the Part Studios and assemblies inside them were not read (no feature lists or Show code). The BOM and shots don't depend on them.
 - **Code not read and features not tied (noted):** "the belts" (Show code timed out; its feature list ties every belt), and `myFeature [ee182af]` in Roller Floor (one use).
 
 ## Dimensions seen

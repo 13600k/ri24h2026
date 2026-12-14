@@ -178,9 +178,9 @@ export function hardwareSummary(rows) {
 
 // Motors and cameras by model. Rows named after one but not one (back caps, pinions, mounts) are skipped.
 const MOTORS = [
-  ["Kraken X60", /kraken x60/i], ["Kraken X44", /kraken x44/i], ["Falcon 500", /falcon 500/i], ["Minion", /\bminion\b/i],
+  ["Kraken X60", /kraken x60|\bwcp-0940\b/i], ["Kraken X44", /kraken x44/i], ["Falcon 500", /falcon 500/i], ["Minion", /\bminion\b/i],
   ["NEO Vortex", /\bvortex\b/i], ["NEO 550", /\bneo ?550\b/i], ["NEO", /\bneo\b/i], ["CIM", /\b(mini ?)?cim\b/i],
-  ["775", /\b775\b/i], ["BAG", /\bbag motor\b/i],
+  ["775", /\b775\b/i], ["BAG", /\bbag motor\b|\bwith bag\b/i],
 ];
 const CAMERAS = [
   ["Limelight 4", /limelight 4/i], ["Limelight 3G", /limelight 3g/i], ["Limelight 3", /limelight 3\b/i], ["Limelight 2", /limelight 2/i],
@@ -190,7 +190,8 @@ const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adap
 /** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
  *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
 function notDevice(r) {
-  if (NOT_DEVICE_RE.test(r.name ?? "")) return true;
+  // "Limelight 4_NO FOV" (5460-2025) is the camera without its field-of-view body.
+  if (NOT_DEVICE_RE.test(String(r.name ?? "").replace(/no[ _-]?fov\b/i, ""))) return true;
   const named = [...MOTORS, ...CAMERAS].some(([, re]) => re.test(r.name ?? ""));
   return !named && NOT_DEVICE_RE.test(r.description ?? "");
 }
@@ -201,10 +202,17 @@ function notDevice(r) {
 export function electricsInventory(rows) {
   const out = { motors: {}, cameras: {}, byGroup: {}, motorPieces: 0, cameraPieces: 0 };
   const counted = [];
+  // Onshape gives identical parts one row. Sibling rows in a run with one name are the bodies of one imported model
+  // (5460-2025, from SolidWorks: 36 rows "VersaPlanetary v2 Two Stage 100_1 with BAG", 3 rows "WCP-0940"): one device.
+  const parentOf = (item) => item.split(".").slice(0, -1).join(".");
+  let prev = null;
   for (const r of rows) {
     if (r.offRobot) continue;
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
+    const body = prev && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
+    prev = { name: r.name, parent: parentOf(item) };
+    if (body) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
     if (notDevice(r)) continue;
     const motor = MOTORS.find(([, re]) => re.test(text))?.[0];
@@ -301,6 +309,7 @@ const CODE_PATTERNS = [
   ["letters+digits (SHT1101A, INT_MK2_1100-C)", /^[A-Z]{2,5}(?:_?MK\d+)?[_-]?\d{3,4}[A-Z]?(?:[-_][A-Z0-9]{1,3})?\b/],
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
   ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
+  ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
@@ -827,6 +836,17 @@ export function caveats(study) {
   if (robotLb > 135) {
     add("BOM mass too high", "BOM", `${robotLb} lb without battery and bumpers (${study.mass.totalLb} lb in all): well over the weight limit, so duplicates or parts not on the robot are still in the BOM`,
       "Which subassemblies are not on the robot?");
+  }
+  // Tab folders hold Part Studios and assemblies the tab bar doesn't list (5460-2025: "Chassis - 1XX"); their ids
+  // are not element ids.
+  for (const t of (study.tabs ?? []).filter((x) => x.type === "other" && x.eid && !/^[0-9a-f]{24}$/.test(x.eid) && !/import/i.test(x.eid))) {
+    add("tab folders not opened", t.name, "a tab folder: the Part Studios and assemblies inside it were not read");
+  }
+  // An imported model (5460-2025, from SolidWorks) carries no masses: the BOM mass says nothing.
+  const partRows = rows.filter((r) => !r.isAssembly);
+  const noMass = partRows.filter((r) => !parseMass(r.mass)).length;
+  if ((study.bomHeader ?? []).includes("Mass") && partRows.length >= 20 && noMass / partRows.length > 0.9) {
+    add("masses missing", "BOM", `${noMass} of ${partRows.length} part rows have no mass (an imported model?): the BOM mass is not the robot's`);
   }
   if (rows.some((r) => r.isAssembly) && !rows.some((r) => r.depth > 0)) {
     add("BOM not expanded", "BOM", "assemblies but no child rows were read; counts cover top-level rows only", null);

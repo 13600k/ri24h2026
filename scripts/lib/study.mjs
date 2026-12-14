@@ -105,7 +105,7 @@ const COTS_RE = new RegExp([
   // 1987 (2026): WCP Swerve X2/X2i/XS modules, bought springs, a network switch.
   "swerve x(2i?|s)\\b", "\\bx2i\\b", "network switch", "brainboxes", "constant force spring",
   // 1678 (2025): connectors, a Limelight's fan model, an e-chain, the Vivid Hosting VH-109 radio (FRC's radio from 2025).
-  "\\bvh-?109\\b", "\\brj45\\b", "\\bov\\d{4}\\b", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
+  "\\bvh-?109\\b", "\\brj45\\b", "\\bov\\d{4}\\b", "brainbox", "\\bterminal\\b", "\\be-?chain\\b", "\\bfan (model|assembly)\\b", "^ll fan\\b",
   "\\bsprings?\\b(?!\\s*(holders?|guides?|mounts?|plates?|brackets?|blocks?|caps?|retainers?|posts?|supports?|seats?))"].join("|"), "i");
 // A team-made mount carries the bought part's name ("Limelight Plate", "toob bearing plate", "Battery Bracket").
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
@@ -392,9 +392,20 @@ export function pickChassisInstance(instances, bom) {
     if (group && DRIVE_RE.test(`${r.name} ${r.description}`)) score.set(group, (score.get(group) ?? 0) + 1);
   }
   const visible = instances.filter((i) => !i.hidden && !i.suppressed);
-  const ranked = visible.map((i) => ({ i, s: (score.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
+  const rank = (sc) => visible.map((i) => ({ i, s: (sc.get(base(i.name)) ?? 0) + (DRIVE_RE.test(i.name) ? 5 : 0) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
-  return ranked[0]?.i ?? null;
+  const ranked = rank(score);
+  if (ranked.length) return ranked[0].i;
+  // Nothing drive-like by name (5460-2025, an import named by codes, its modules only by SKU): the group that holds
+  // the battery, roboRIO, power distribution or bumpers is the drivetrain.
+  const fallback = new Map();
+  group = null;
+  for (const r of bom) {
+    if (r.depth < depth) continue;
+    if (r.depth === depth) group = base(r.name || r.description);
+    if (group && /battery|roborio|\bpd[hp]\b|power distribution|\bbumpers?\b/i.test(`${r.name} ${r.description}`)) fallback.set(group, (fallback.get(group) ?? 0) + 1);
+  }
+  return rank(fallback)[0]?.i ?? null;
 }
 
 /** True when the BOM's only top-level row is an assembly holding two or more subassemblies: a wrapper around the whole

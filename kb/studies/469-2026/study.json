@@ -29176,6 +29176,18 @@
    "ask": "Did all 6 cameras run at competition?"
   },
   {
+   "kind": "tab folders not opened",
+   "where": "CAM",
+   "detail": "a tab folder: the Part Studios and assemblies inside it were not read",
+   "ask": null
+  },
+  {
+   "kind": "tab folders not opened",
+   "where": "Stub Rollers",
+   "detail": "a tab folder: the Part Studios and assemblies inside it were not read",
+   "ask": null
+  },
+  {
    "kind": "team parts without material",
    "where": "BOM",
    "detail": "55 team part rows have no material",
@@ -29228,7 +29240,7 @@
  "electrics": {
   "motors": {
    "Kraken X60": 9,
-   "Kraken X44": 11
+   "Kraken X44": 10
   },
   "cameras": {
    "Limelight 3G": 2,
@@ -29244,7 +29256,7 @@
     "cameras": 0
    },
    "SHT4000_V2": {
-    "motors": 4,
+    "motors": 3,
     "cameras": 0
    },
    "SHT1100": {
@@ -29268,7 +29280,7 @@
     "cameras": 1
    }
   },
-  "motorPieces": 20,
+  "motorPieces": 19,
   "cameraPieces": 6,
   "sameMotorSets": []
  },

@@ -117,7 +117,9 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     { name: "Straight RJ45 Connector" }, { name: "terminal with cover_1" }, { name: "LL fan model" }, { name: "echain" },
     { name: "139700_EP01" }, { name: "141138_SW" }, { name: "VH-109" },
     // 5940 (2025): an Arducam module named by its OmniVision sensor.
-    { name: "Simplified OV2311 Cam" }]) {
+    { name: "Simplified OV2311 Cam" },
+    // 5460 (2025): the Brainboxes switch under a shorter name.
+    { name: "SW-005 (Brainbox Switch)" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   for (const r of [{ name: "Support Bracket" }, { name: "Ring Floor" }, { name: "Part 3" }, { name: "INT_MK2_1101C Gearbox" },
@@ -306,6 +308,12 @@ test("pickChassisInstance frames shots on the drivetrain, linkedTargets and cont
     { name: "Old <1>", hidden: true, linkedUrl: L("5") }, { name: "SHT0000 <2>", linkedUrl: L("1") }];
   assert.equal(pickChassisInstance(instances, bom).name, "469_2026A_DTN_0000 <1>");
   assert.equal(pickChassisInstance([{ name: "Shooter <1>" }], []), null);
+  // 5460 (2025), a SolidWorks import named by codes, its modules by SKU ("WCP-1601 (FL)"): the group holding the
+  // battery, roboRIO and bumpers is the drivetrain.
+  const sw = [bomRow("1", { isAssembly: true, name: "5460-FRC25-402-A02" }), bomRow("1.1", { name: "REV-21-2104 (Max Planetary Output)" }),
+    bomRow("2", { isAssembly: true, name: "5460-FRC25-101-A01" }), bomRow("2.1", { name: "WCP-1601 (FL)" }), bomRow("2.2", { name: "Battery-12V" }),
+    bomRow("2.3", { name: "am-3000a (NI roboRIO 2)" }), bomRow("2.4", { name: "BUMPERS (2025)" })];
+  assert.equal(pickChassisInstance([{ name: "5460-FRC25-402-A02 <1>" }, { name: "5460-FRC25-101-A01 <1>" }], sw).name, "5460-FRC25-101-A01 <1>");
   assert.deepEqual(linkedTargets(instances, bom).map((i) => i.name), ["SHT0000 <1>", "469_2026A_DTN_0000 <1>"]);
   assert.deepEqual(contextTargets(instances, bom).map((i) => i.name), ["Part 3 <2>"]);
 });

@@ -161,6 +161,9 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
   const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
+  // 5460 (2025): team, season, subsystem number, kind letter and number.
+  const season = numberingScheme(["5460-FRC25-101-D20", "5460-FRC25-304-A02", "Part 1"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(season.patterns.map((p) => [p.pattern, p.count]), [["team-season-subsystem-kind (5460-FRC25-101-D20)", 2], ["generic (Part 3, Part Studio 2)", 1]]);
 });
 
 test("duplicateAssemblies flags 469's repeated turret, the top-level intake gearbox and two indexer versions", () => {
@@ -519,4 +522,29 @@ test("with no Show code, only names shaped like a FeatureScript's default count 
     "P-0226 (aka P-0215B)", "Finish sheet metal model 1", "Parametric Part Numbers 1", "Corner break 2", "Chain Generator 1",
     "Spur gear (? teeth)", "Robot belt 5", "Parts (3)", "P-0201", "P-0202", "P-0203"];
   assert.deepEqual(matchPartsToFeatures(list, null).customUnmatched, ["Chain Generator 1", "Spur gear (? teeth)", "Robot belt 5"]);
+});
+
+test("an imported model: tab folders not opened, and masses missing (5460-2025, imported from SolidWorks)", () => {
+  const rows = Array.from({ length: 20 }, (_, i) => row(`1.${i + 1}`, { name: `5460-FRC25-101-D${i}`, source: "team", mass: "No value" }));
+  const study = deriveStudy({ instances: [{ name: "5460-FRC25-101-A01 <1>" }],
+    tabs: [{ name: "5460-FRC25-000-A00", eid: "13558d082f98b072d1624b4d", type: "assembly" }, { name: "Chassis - 1XX", eid: "lyhCOjVHXkOhZ1kG", type: "other" }],
+    bom: [row("1", { isAssembly: true, name: "5460-FRC25-101-A01", source: "team" }), ...rows], bomHeader: ["Item", "Name", "Material", "Mass"] });
+  const c = caveats(study);
+  assert.deepEqual(c.filter((x) => x.kind === "tab folders not opened").map((x) => x.where), ["Chassis - 1XX"]);
+  assert.equal(c.filter((x) => x.kind === "masses missing").length, 1);
+});
+
+test("electricsInventory counts a model split into bodies once, and knows a Kraken X60 by its WCP number (5460-2025)", () => {
+  const rows = [row("1", { isAssembly: true, name: "5460-FRC25-402-A02" }),
+    ...["1.14", "1.15", "1.16"].map((i) => row(i, { name: "WCP-0940", group: "5460-FRC25-402-A02" })),
+    row("1.17", { name: "5460-FRC25-402-D12", group: "5460-FRC25-402-A02" }),
+    row("2", { isAssembly: true, name: "5460-FRC25-304-A02" }),
+    ...Array.from({ length: 36 }, (_, i) => row(`2.${73 + i}`, { name: "VersaPlanetary v2 Two Stage 100_1 with BAG", group: "5460-FRC25-304-A02" })),
+    row("3", { isAssembly: true, name: "5460-FRC25-201-A01" }),
+    row("3.1", { isAssembly: true, name: "WCP-0940 - Kraken X60_Cypress Board", group: "5460-FRC25-201-A01" }),
+    row("3.1.1", { name: "Body", group: "5460-FRC25-201-A01" }),
+    row("3.2", { isAssembly: true, name: "WCP-0940 - Kraken X60_Cypress Board (1)", group: "5460-FRC25-201-A01" })];
+  const e = electricsInventory(rows);
+  assert.deepEqual(e.motors, { "Kraken X60": 3, BAG: 1 });
+  assert.deepEqual(electricsInventory([row("1", { name: "Limelight 4_NO FOV", qty: 2, pieces: 2 })]).cameras, { "Limelight 4": 2 });
 });
