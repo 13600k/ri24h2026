@@ -91,7 +91,8 @@ export function normalizeBomRows(rows, header) {
 // 21-737785 (CTRE), 91251A355 (McMaster), FR8ZZ-HexHD / R4ZZ (bearings).
 // Teams often leave the vendor number in the Name instead (3005-2024: "REV-21-2062", "6926K51_Compression Lug").
 // Belt codes too: "410-5M-09" (2910-2026) is a 410 mm HTD 5M belt, 9 mm wide.
-const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$/i;
+// Kaydon Reali-Slim thin-section bearings go by catalogue number ("KC080XP0", a turret bearing in 1706-2026).
+const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$|^k[a-g]\d{3}[a-z]{2}\d$/i;
 // Words that only COTS parts carry in their name or description (FRCDesignLib fills these in).
 const COTS_RE = new RegExp([
   "bearing", "bushing", "hex shaft", "rounded hex", "hex adapter", "spur gear", "pulley", "sprocket", "\\bbelt\\b",

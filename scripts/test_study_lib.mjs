@@ -144,7 +144,8 @@ test("classifySource: vendor SKUs and COTS words are cots, other named rows team
     assert.equal(classifySource(bomRow("1.1", r)), "team", JSON.stringify(r));
   }
   // Vendor numbers that look alike stay bought.
-  for (const r of [{ name: "WCP-0972 Rev2" }, { name: "REV-21-2120" }, { name: "TTB-TUBE-008" }]) {
+  // 1706 (2026): a Kaydon Reali-Slim thin-section bearing named by its catalogue number is the turret bearing.
+  for (const r of [{ name: "WCP-0972 Rev2" }, { name: "REV-21-2120" }, { name: "TTB-TUBE-008" }, { name: "KC080XP0" }, { name: "KA040CP0" }]) {
     assert.equal(classifySource(bomRow("1.1", r)), "cots", JSON.stringify(r));
   }
   assert.equal(classifySource(bomRow("1.1")), "unknown");
