@@ -204,7 +204,7 @@
    "id": "rebuilt-2026-bump",
    "topic": "game",
    "mechanism_kind": null,
-   "statement": "2026 REBUILT BUMP: four structures, each 73 in wide, 44.4 in deep and 6.513 in tall, either side of each HUB (5.5). The top is 0.5 in HDPE ramps at 15 degrees, sloping down to the NEUTRAL ZONE on one side and the ALLIANCE ZONE on the other. Robots drive over it. The frame, intake and wheelbase need clearance for a 15-degree ramp and a 6.5 in crest, and extensions may not lift the bumpers out of the bumper zone on it (G410).",
+   "statement": "2026 REBUILT BUMP: four structures, each 73 in wide, 44.4 in deep and 6.513 in tall, either side of each HUB (5.5). The profile is peaked, with no flat top: two 0.5 in HDPE ramps at 15 degrees, each 22.2 in long horizontally, meet at a 6.51 in crest, and each ramp's toe sits 0.61 in above the floor (drawing GE-26100). One ramp slopes down to the NEUTRAL ZONE, the other to the ALLIANCE ZONE. A level robot straddling the crest needs a belly clearance of (W/2) tan 15 deg (2.91 in for a 21.75 in wheelbase) not to touch it, but low robots cross anyway by scraping (see rebuilt-2026-bump-scrape). Extensions may not lift the bumpers out of the bumper zone on it (G410, R108).",
    "value": {
     "typical": 6.513,
     "unit": "in"
@@ -219,6 +219,10 @@
     {
      "url": "https://www.frcmanual.com/2026/arena#_55-bump",
      "where": "5.5 BUMP"
+    },
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/FieldAssets/2026-field-dimension-dwgs.pdf",
+     "where": "Field drawing GE-26100 'BUMP', sheet 2 of 2 (PDF page 20, rev B, 2025-12-10): peaked profile, 22.20 in ramps, 0.61 in toe"
     }
    ]
   },
@@ -305,6 +309,21 @@
     {
      "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
      "where": "R501 Allowable motors"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-bump-scrape",
+   "topic": "game",
+   "mechanism_kind": "swerve",
+   "statement": "2026 REBUILT: robots with low ground clearance still cross the peaked BUMP by driving over it at full speed and scraping the belly across the crest. Early in the season teams assumed a low robot could not cross it (a level 21.75 in wheelbase needs 2.91 in of belly clearance to clear the crest), but testing showed momentum carries it over. So a low trench robot need not avoid the BUMP. Design the belly for the scrape instead: a smooth bellypan underside, wear strips at the crest contact line, and nothing hanging below the pan.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/FieldAssets/2026-field-dimension-dwgs.pdf",
+     "where": "User, 2026-12-14, in the Trench Drum 2026 design session: 'robots with low ground clearance can still go over the bump by going full speed and scraping the belly across'. Bump geometry from drawing GE-26100."
     }
    ]
   }
