@@ -9,5 +9,237 @@
     "import": "Kraken::import(path : \"15710549e439233462c28b22/d30a4e26d86f871b72651e91/1dc57d78f0c1662b9387c89f\", version : \"93f98811d4bb92ae23b8a78a\");",
     "configuration": {},
     "notes": "Part Studio 'Kraken X60 Part Studio' in public doc 'Motor & Servos Parts' (V90); default configuration verified in the spike. Orientation (verified 2026-12-11 with evMateConnector): shaft axis = Z through the origin, mounting face on z = 0, shaft points +Z, body extends -Z. Carries one mate connector of its own on the shaft axis at z = +1.471 in, Z along the shaft (so an instance adds a mate connector to the Part Studio). To mount on top of a plate with the shaft down: transform = toWorld(coordSystem(vector(x, y, plateTop), vector(1, 0, 0), vector(0, 0, -1))). FRCDesignApp inserts the Assembly wrapper instead: doc 'Motors & Servos' did 1e490f667f2060acc06d66b0, vid 10c0d00e492c5231f90f1b24, eid f000b0eb12c83199847430dc, config params List_XdfqJYPEo77Non (Back Cap Type), Simplified_Model, List_UJv4xof9ltWjt1 (Vendor)."
+  },
+  "sds-mk5n": {
+    "name": "SDS MK5n swerve module (FRCDesignLib, doc 'Swerve' V240)",
+    "did": "698e922b5304f1d6a2b06339",
+    "vid": "e2be45d7a7b04de7af674d87",
+    "eid": "b0de6e64ae93a2d955f5c9a2",
+    "partId": null,
+    "isAssembly": true,
+    "import": null,
+    "configuration": {},
+    "notes": "ROUTE 2 (assembly only): Assembly 'SDS MK5n' in public doc 'Swerve' (V240; sibling 'SDS MK5i'). The FRCDesignApp search 'SDS MK5n' inserts it with defaults in one click (also 'Block Swerve - SDS MK5n' wrapper). Its instances are sub-assemblies, no single Part Studio. Config params: Side List_wyMvaEnHstXiqn (A|B); Drive Motor List_qSxsoSqcOfOttB (Kraken X60|NEO Vortex|NEO V1.1|None); Steering Motor List_ERuGED33HAJFIo (Kraken X44|None); Simplified_Motors (bool); Wheel List_li1GyRs9OtEEUY (Molded Spike Grip|Billet w/ Neoprene); Swerve_Lift (bool); Corner Blocks List_VVhME38ZicAjnm (None|Below Frame|Above Frame|Both); L Plate Config List_vGUz1V23Bw4Na6 (Below Frame|Below Frame Lowering Blocks|Below Frame Custom|Above Frame|None); Custom_Color (bool). Gear-ratio options are not in the top-level config (probably inside 'SDS MK5n Top Assembly'; not opened). Measured in Onshape (Measure tool, defaults): wheel 4.000 in dia x about 2.25 in wide, wheel axis 1.75 in below the assembly Origin; Origin = centreline of the frame tube corner at the top of the 2 in tube (0.5 in inside the L-plate outer edge); frame tube bottom = Origin - 2.000 in = 1.75 in above the floor; L plate bottom = Origin - 2.313 in = 1.44 in above the floor; turret plate sits Origin..Origin+0.19 in; wheel bottom (floor) = Origin - 3.75 in; module top about Origin + 2.4 in = about 6.2 in above the floor (read from the bolt heads, +-0.2 in); L plate legs 5.625 in, module about 6.1 in square; wheel axis runs diagonally (45 deg) in plan, about 2.1 in from the Origin in X and in Y (about 2.6 in from the outer frame faces, +-0.3 in)."
+  },
+  "kraken-x44": {
+    "name": "Kraken X44 Brushless Motor (FRCDesignLib)",
+    "did": "15710549e439233462c28b22",
+    "vid": "d30a4e26d86f871b72651e91",
+    "eid": "a34a21b2bfa0e199c0b98c91",
+    "partId": null,
+    "isAssembly": false,
+    "import": "KrakenX44::import(path : \"15710549e439233462c28b22/d30a4e26d86f871b72651e91/a34a21b2bfa0e199c0b98c91\", version : \"6adf3538bca1b04a38578014\");",
+    "configuration": {},
+    "notes": "Part Studio 'Kraken X44 Brushless Motor' in public doc 'Motor & Servos Parts' (V90), the same doc as the X60. Config params: Include_Back_Cap (bool), Simplified_Model (bool), List_8SlhIsDr34jl3l Vendor (WCP|CTRE); {} gives the defaults. FRCDesignApp inserts the Assembly wrapper in doc 'Motors & Servos' (eid f1f0f9c5f908d4c8913aa92d, same did/vid as the X60 wrapper) with Include_ReFire_Board_Case, List_ASfBggz0UCMdFB, List_VjPLKnBihlFPVK, Simplified_Model. Orientation expected to match the X60 (shaft +Z from a face at z=0, body -Z) but UNVERIFIED for the X44."
+  },
+  "rev-pdh": {
+    "name": "REV Power Distribution Hub, 'PDH Composite Setup' (FRCDesignLib)",
+    "did": "40c7074f3a9150f7c3476a13",
+    "vid": "f3bf32edd8ceb438992a2696",
+    "eid": "9b5953b29867a65e13ea2b18",
+    "partId": null,
+    "isAssembly": false,
+    "import": "PDH::import(path : \"40c7074f3a9150f7c3476a13/f3bf32edd8ceb438992a2696/9b5953b29867a65e13ea2b18\", version : \"5e5c167e36199b8b6044e912\");",
+    "configuration": {
+      "Simplified_Model": true
+    },
+    "notes": "Part Studio 'PDH Composite Setup' (composite of the PDH and its breakers) in a public REV doc; the app's wrapper (doc 913294293c53429a987b0e72, Assembly eid 0ef93e9d0e823b55448015a0, 'Power Distribution Hub (PDH)') puts it in an assembly with a 'Breakers (20)' sub-assembly. Only config param: Simplified_Model (bool; the wrapper uses true). Same doc also holds 'Simplified PDH' (eid 611b36b0cef04e18a3fe6800) and 'PDP 2.0' (01cfa615e2eac02ab59c66d8). Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "roborio-2": {
+    "name": "roboRIO 2.0 (FRCDesignLib, doc 'Control System')",
+    "did": "913294293c53429a987b0e72",
+    "vid": "1935affef663e243a4b4ba57",
+    "eid": "9ab551bdb91ea59eeb4479be",
+    "partId": null,
+    "isAssembly": false,
+    "import": "RoboRIO::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/9ab551bdb91ea59eeb4479be\", version : \"4dce2a34f59df1f802733e7c\");",
+    "configuration": {
+      "List_R6YWKHRSC1KYBK": "roboRIO_2_0",
+      "Simplified_Model": true
+    },
+    "notes": "Part Studio 'roboRIO' in public doc 'Control System' (V pinned above). Config: List_R6YWKHRSC1KYBK Version (id roboRIO_2_0 = roboRIO 2.0; other option roboRIO 1.0), Simplified_Model (bool). The doc also holds the other control-system Part Studios used here. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "canivore": {
+    "name": "CTRE CANivore (FRCDesignLib)",
+    "did": "913294293c53429a987b0e72",
+    "vid": "1935affef663e243a4b4ba57",
+    "eid": "08a4635ea91cab75a731c3b8",
+    "partId": null,
+    "isAssembly": false,
+    "import": "CANivore::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/08a4635ea91cab75a731c3b8\", version : \"a6d0a9ff12b72515032c240f\");",
+    "configuration": {},
+    "notes": "Part Studio 'CANivore' in doc 'Control System'. Config: Simplified_Model (bool), List_eBe456Dy6cOopq Vendor (CTRE|West Coast Products); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "pigeon-2": {
+    "name": "CTRE Pigeon 2.0 (FRCDesignLib)",
+    "did": "990a1de0f0e5dded8f3cec1b",
+    "vid": "b569e2bd005e19abd4ac33e7",
+    "eid": "c66c89d2f1fea1f4b1621f12",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Pigeon2::import(path : \"990a1de0f0e5dded8f3cec1b/b569e2bd005e19abd4ac33e7/c66c89d2f1fea1f4b1621f12\", version : \"706ef605d1dc6425182c543d\");",
+    "configuration": {},
+    "notes": "Part Studio 'Pigeon 2.0' in a public sensors doc (also holds Limelight 4, CANcoder, CANrange). Config: Simplified_Model (bool), List_yVzSd4gNuX93p7 Vendor (CTRE|West Coast Products|AndyMark); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "vh-109": {
+    "name": "Vivid-Hosting VH-109 radio (FRCDesignLib)",
+    "did": "913294293c53429a987b0e72",
+    "vid": "1935affef663e243a4b4ba57",
+    "eid": "5afcc0ad45a27fa157b0e1c7",
+    "partId": null,
+    "isAssembly": false,
+    "import": "VH109::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/5afcc0ad45a27fa157b0e1c7\", version : \"263b340b72a8a38659fb96d8\");",
+    "configuration": {},
+    "notes": "Part Studio 'Robot Radio (VH-109) (2025+)' in doc 'Control System'. Config: List_ALYeZCjGyZ1ngP Vendor (WCP|AndyMark); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "main-breaker": {
+    "name": "120A main breaker (AndyMark am-0282, FRCDesignLib)",
+    "did": "913294293c53429a987b0e72",
+    "vid": "1935affef663e243a4b4ba57",
+    "eid": "36a27db0718a30acff00a6b0",
+    "partId": null,
+    "isAssembly": false,
+    "import": "MainBreaker::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/36a27db0718a30acff00a6b0\", version : \"585444ff8b937e0e2a813979\");",
+    "configuration": {},
+    "notes": "Part Studio '120A Main Breaker' in doc 'Control System'. No configuration. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "battery": {
+    "name": "FRC 12 V SLA battery, ES17-12 (FRCDesignLib)",
+    "did": "913294293c53429a987b0e72",
+    "vid": "1935affef663e243a4b4ba57",
+    "eid": "d4fb95979d4ad65e959318a5",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Battery::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/d4fb95979d4ad65e959318a5\", version : \"4cab69ed3f599524b9776991\");",
+    "configuration": {},
+    "notes": "Part Studio 'Robot Battery' in doc 'Control System'. Config: List_p5tKom34Lg4sIZ Vendor (MK Battery default|AndyMark|Interstate Batteries|West Coast Products|CTRE|REV Robotics). The app also offers 'Horizontal Battery' mate connector names inside its Assembly wrapper. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "limelight-4": {
+    "name": "Limelight 4 camera (FRCDesignLib)",
+    "did": "990a1de0f0e5dded8f3cec1b",
+    "vid": "b569e2bd005e19abd4ac33e7",
+    "eid": "03f2744db9cafed2bb5baeee",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Limelight4::import(path : \"990a1de0f0e5dded8f3cec1b/b569e2bd005e19abd4ac33e7/03f2744db9cafed2bb5baeee\", version : \"5f63d7180722450db932796f\");",
+    "configuration": {
+      "Show_FOV": false
+    },
+    "notes": "Part Studio 'Limelight 4 Camera' in the same public sensors doc as the Pigeon 2.0. Config: Show_FOV (bool; the app's insert has false), FOV_Distance (length, 0.127 m in the app URL), List_WHBUcwmKRiHOz7 Vendor (Limelight|AndyMark). Set Show_FOV false so no FOV solid lands in the robot. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "bearing-fr8zz": {
+    "name": "1/2 in hex flanged bearing, FR8ZZ-HexHD style, 1.125 in OD (FRCDesignLib)",
+    "did": "836cd26e60025118646fa104",
+    "vid": "012dfd9839386d9ff4af51d2",
+    "eid": "9fe8615fbcd734feb310f8f1",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Bearing::import(path : \"836cd26e60025118646fa104/012dfd9839386d9ff4af51d2/9fe8615fbcd734feb310f8f1\", version : \"0eacb182c42f76b9e916c0f1\");",
+    "configuration": {},
+    "notes": "Part Studio 'Flanged Radial Bearing' in a public bearings doc. Defaults give the 1/2 in hex bore x 1.125 in OD x 0.313 in WD flanged bearing (the FRCDesignApp search 'FR8ZZ' result), so {} is right. Config: List_ov2tlpSsgPV0v3 Vendor (Generic default|West Coast Products|REV Robotics|AndyMark|The Thrifty Bot|SWYFT Robotics|VEX Robotics|Swerve Drive Specialties); List_RoqEXBA4BSMIR1 Dimensions (40 options, default '1/2 Rounded Hex ID x 1.125 OD x 0.313 WD', also '1/2 Hex Bore x 1.125 OD x 0.313 WD', 1 in OD, 0.875 in OD, 3/8 in and metric sizes). Option value ids not captured (only the default is used). Orientation (from one screenshot): axis Z, origin at the bore centre on the top (+Z) face, flange at the top, body extends -Z. Verify before relying on it."
+  },
+  "htd-pulley-9mm": {
+    "name": "HTD 5 mm pulley, 9 mm wide, 1/2 in hex bore (WCP-1420 family, FRCDesignLib)",
+    "did": "7348c911d6b36d3b222c1dfe",
+    "vid": "5db200ca6057ca8ec4e643fd",
+    "eid": "b568cf62768f549c2f067e7c",
+    "partId": null,
+    "isAssembly": false,
+    "import": "HTDPulley::import(path : \"7348c911d6b36d3b222c1dfe/5db200ca6057ca8ec4e643fd/b568cf62768f549c2f067e7c\", version : \"6d6f16d6248e74f86263364a\");",
+    "configuration": {
+      "List_b49DPDa7oomn2X": "_24t_x"
+    },
+    "notes": "Part Studio 'HTD 5mm Pulley - 1/2\" Hex Bore (WCP)'. One config param List_b49DPDa7oomn2X (label Configuration). Options (labels): 15t x 9mm (default), 15t x 15mm, 18t x 9mm, 18t x 15mm, 20t x 9mm, 20t x 15mm, 24t x 9mm, 24t x 15mm, 30t x 9mm, 30t x 15mm, 36t x 9mm, 36t x 15mm. There is NO 12T. Option ids are mangled, not the label: the FRCDesignApp dialog choice '24t x 9mm' produced the URL value '_24t_x' (read from 'Open linked document'); ids for the other options were not captured, so the rest are unverified (likely '_15t_x', '_18t_x' ... but 9 mm vs 15 mm may collide). Check the value before using any option other than 24t x 9mm and the default. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "hex-collar-half": {
+    "name": "1/2 in hex clamping shaft collar (WCP-0799, FRCDesignLib)",
+    "did": "871d0cad06b1c23db69c5d1e",
+    "vid": "96dcf73d9a1fac9d5508c552",
+    "eid": "ae638d8101eddb77d8923298",
+    "partId": null,
+    "isAssembly": false,
+    "import": "HexCollar::import(path : \"871d0cad06b1c23db69c5d1e/96dcf73d9a1fac9d5508c552/ae638d8101eddb77d8923298\", version : \"a032abe0ff00ebe56ff7a668\");",
+    "configuration": {},
+    "notes": "Part Studio 'Shaft Collar (WCP)'. Config List_8GAUJIoEJosI82 Bore: 8mm SplineXS, 8mm Round, 3/8 Round, 3/8 Hex, 1/2 Round, 1/2 Hex (default), 1/2 Hex (Split), 1/2 Hex (High Strength), 1/2 Hex (High Strength, Balanced). {} gives the 1/2 in hex clamping collar. Option ids not captured. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "hex-spacer-half": {
+    "name": "1/2 in hex shaft spacer (AM, FRCDesignLib)",
+    "did": "c4dcc85e670893bc8e75e785",
+    "vid": "2073a074395a6cc522f964d8",
+    "eid": "a0fe5a98ea2e56e86865e9d5",
+    "partId": null,
+    "isAssembly": false,
+    "import": "HexSpacer::import(path : \"c4dcc85e670893bc8e75e785/2073a074395a6cc522f964d8/a0fe5a98ea2e56e86865e9d5\", version : \"e6cad5006da62ed49a2f7b45\");",
+    "configuration": {
+      "List_T26E8xkjP3jv8L": "_1_2__Polycarbonate_Hex_Spacer__1_4__L__20mm_OD_"
+    },
+    "notes": "Part Studio '1/2\" Hex Shaft Spacer (AM)'. One config param List_T26E8xkjP3jv8L (Configuration): 1/16 in L (default), 0.100 in, 1/8 in, 3/16 in, 1/4 in, 3/8 in, 1/2 in (all 20 mm OD polycarbonate), 0.570 in L 1-1/8 in OD polypropylene, 1 in L. Length is by option, not a free length. The value above is the id the FRCDesignApp dialog produced for 1/4 in L (read from the linked-document URL); other option ids not captured. Other vendors' spacers (WCP 1/32 in, REV, TTB, VEX) are separate Part Studios in the library. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "pinion-10dp-10t": {
+    "name": "10 DP 10-tooth pinion, 1/2 in hex bore (WCP-0750, FRCDesignLib)",
+    "did": "8ca1bcd2ce433ef31ae559db",
+    "vid": "3b6bb2afc54c21e3691d79c4",
+    "eid": "07e6944fe89c0aca35b9df4e",
+    "partId": null,
+    "isAssembly": false,
+    "import": "Pinion10DP::import(path : \"8ca1bcd2ce433ef31ae559db/3b6bb2afc54c21e3691d79c4/07e6944fe89c0aca35b9df4e\", version : \"804eb49e5180768d66a168ac\");",
+    "configuration": {},
+    "notes": "Part Studio '10 DP Gear - 1/2\" Hex Bore (WCP)'. Config List_6s7mczplvX20rM (Configuration): 10t Steel (the app inserts it with the URL value 'Default', so {} = the first option, probably steel; confirm), 10t Aluminum. A VEX equivalent exists (217-8036). Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "maxplanetary": {
+    "name": "REV MAXPlanetary (FRCDesignLib)",
+    "did": "5661b13bbebaf6fd4bef03aa",
+    "vid": "4a9838de07dbe8da58d76f67",
+    "eid": "8cff3f98b55cf5a01ff67a7d",
+    "partId": null,
+    "isAssembly": true,
+    "import": null,
+    "configuration": {
+      "List_Brw1eqtcmfjE0L": "Default",
+      "List_H7Bw7XQ4fReBPu": "Default",
+      "List_bZx1S6facIhH62": "NEO_Vortex",
+      "List_lbcgM13OfRAwGb": "Default",
+      "List_rMf5mSMyISc6sN": "Default",
+      "List_wQzu1BDizzIdxZ": "Default"
+    },
+    "notes": "ROUTE 2 (assembly only): Assembly 'MAXPlanetary (REV)' (19 instances: input kits, stages, spacers) in a public REV doc; the FRCDesignApp result 'MAXPlanetary (REV)' inserts it with the config shown. Its first instance is a Part Studio ('550/775 Input Plate' in doc 253b208e677fb77810c38163) but there is no single Part Studio for the gearbox. 'Block MAXPlanetary' is a separate Block-library entry. Param labels and option values were not captured."
+  },
+  "cycloidal": {
+    "name": "Thrifty Cycloidal (TTB-0300, FRCDesignLib)",
+    "did": "5661b13bbebaf6fd4bef03aa",
+    "vid": "4a9838de07dbe8da58d76f67",
+    "eid": "9111f0a5986d7fbfc7fd59b0",
+    "partId": null,
+    "isAssembly": true,
+    "import": null,
+    "configuration": {
+      "List_LISdYKKWzBbXbP": "Default",
+      "List_ZJLS9AyJtkUZN0": "Default",
+      "Motor_Angle_Offset": "0.0 radian",
+      "Simplified_Motor": true
+    },
+    "notes": "ROUTE 2 (assembly only): Assembly 'Thrifty Cycloidal (TTB)' (16 instances: Main Gearbox, Output Adapter, Motor Mounting Plate, Motors, Arm Kit) in the same REV/Thrifty doc as the MAXPlanetary; no single Part Studio (its first instance is a folder). Config as the app inserts it; labels not captured."
+  },
+  "flex-wheel-2in": {
+    "name": "2 in Thrifty Squish wheel, 45A, 1 in wide, 1/2 in hex bore (TTB-0032; stand-in for a 2 in flex wheel)",
+    "did": "8293a9c30ec90f3f3078fde2",
+    "vid": "f080f573743e308adfbe756d",
+    "eid": "56ec2597f3ebfddba9d41d6b",
+    "partId": null,
+    "isAssembly": false,
+    "import": "SquishWheel::import(path : \"8293a9c30ec90f3f3078fde2/f080f573743e308adfbe756d/56ec2597f3ebfddba9d41d6b\", version : \"e289591b3b1de2906b1a59e8\");",
+    "configuration": {},
+    "notes": "Part Studio 'Squish Wheel (TTB)' in public doc 'Wheels'. Config List_dtFj2KIvGGsvF7 Outer Diameter: 2\" (default), 3\", 4\". No 2 in WCP flex wheel exists in the library (WCP flex wheels are 1.625/3/5 in), so the Squish wheel is the 2 in flex/squish roller. Option ids not captured; {} = 2 in. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+  },
+  "compliant-wheel-2in": {
+    "name": "2 in ION compliant wheel, 30A, 1/2 in hex bore (REV-21-2029, FRCDesignLib)",
+    "did": "8293a9c30ec90f3f3078fde2",
+    "vid": "f080f573743e308adfbe756d",
+    "eid": "bd49ba5a3feb9b44c7ed00b7",
+    "partId": null,
+    "isAssembly": false,
+    "import": "IONWheel::import(path : \"8293a9c30ec90f3f3078fde2/f080f573743e308adfbe756d/bd49ba5a3feb9b44c7ed00b7\", version : \"ea632fbff301dca0b2ed0d3c\");",
+    "configuration": {},
+    "notes": "Part Studio 'ION Compliant Wheel (REV)' in public doc 'Wheels' (same doc as the Squish wheel). Config List_XsVsi4dWZoD7P0 (Configuration): 2 in Soft 30A (default), 2 in Medium 40A, 2 in Hard 60A, 3 in Soft/Medium, 4 in Soft/Medium; Simplified_Model (bool). Not a WCP wheel (WCP's compliant wheel was not found). {} = 2 in soft. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
   }
 }
