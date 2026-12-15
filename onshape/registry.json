@@ -154,6 +154,24 @@
         "eid": "28af772391011046c147d33a",
         "source": null,
         "notes": "Holds one 'Premade smoke' feature; push premade_smoke.fs with --partstudio here."
+      },
+      "spike_const_a": {
+        "type": "featurestudio",
+        "eid": "adf0dae0490fa67c9b1f941e",
+        "source": "onshape/featurescript/scratch/spike_const_a.fs",
+        "notes": "Same-document import spike, 2026-12-14"
+      },
+      "spike_user_b": {
+        "type": "featurestudio",
+        "eid": "0169d52da5219d24298d4126",
+        "source": "onshape/featurescript/scratch/spike_user_b.fs",
+        "notes": "Same-document import spike, 2026-12-14"
+      },
+      "Spike import": {
+        "type": "partstudio",
+        "eid": "5af925a0684ddc54c52f66cb",
+        "source": null,
+        "notes": "Same-document import spike, 2026-12-14"
       }
     },
     "notes": "Throwaway document (named 'ri24h-spike' until 2026-12-11) for spikes and premade-feature smoke tests; safe to experiment in or delete."
