@@ -28,6 +28,8 @@ Design doc: `docs/superpowers/specs/2026-12-14-trench-drum-2026-design.md`. Rule
 | No Part Lighten on the SRPP arms | 2.5 in bands of 0.78 g/cc SRPP; pockets would save under 0.1 lb | ~0.1 lb |
 | Hood plates pivot on the drum shaft (FR8ZZ in a hub on each plate), outboard of the belt layer | Turning about the drum axis, as 9470 and 6800 do | — |
 | Bellypan pockets cut through (Isogrid lattice) | FRC pans are routed through; electronics bolt to ribs and nodes | Add solid islands under the electronics if mounting is awkward |
+| Capacity below the plan's 40-FUEL target (about 14 stowed, 24 deployed) | Under 21.75 in the stowed intake takes the front 5.5 in of the hopper and the drum and hood the back 9 in; v1 keeps the simple fixed-plus-sliding walls | Fewer FUEL per cycle than 9470 (20+ plus 12 staged); next iteration: longer moving walls or a hopper that overhangs the deployed intake |
+| MAXPlanetaries bolt to their plates by the Motor Mounting MAXPLANETARY face pattern (left floor plate for the intake pivot, right shooter plate for the hood) | The gearbox carries the pivot and rack loads; its own output face is the mount | — |
 | Robot Shaft premade deferred | Wiring it needs a survey dialog in the browser and a rewrite of every shaft call; placeholders are named and listed | BOM shows placeholder shafts |
 | Limelights deferred | Mounts depend on the final hood; FRCDesignLib has the Limelight 4 | Vision not yet placed |
 | Shafts and motor pulleys are placeholders | Robot Shaft premade not wired (needs a sketch point + completed dialog); the WCP pulley's Kraken-spline bore option not captured | BOM shows stand-ins |
@@ -81,12 +83,15 @@ All five regenerate (`onshape_push.mjs` ok, shots in `screenshots/trench-drum-20
 
 - **Rollers are bare 2 in polycarbonate tube.** 4946 puts 2.25 in compliant wheels on its intake rollers and 2910 feeds with compliant wheels. The plan chose rigid tubes for foam FUEL; add grip tape or wheels if pickup slips.
 - **The floor has three rollers plus a ramp.** 2910 runs five rollers the whole way and 9470 uses flex-wheel axles; ours is shorter because the ramp has to clear the front modules.
+- **Tight clearances rest on a measured number.** The cross tube, the floor plates and the shooter plates sit 0.25 in over `MODULE_TOP` (6.4 in = measured 6.2 in + 0.2 in uncertainty). A module swap must re-run the Block CAD fit checks.
+- **No side wall over the feeder** between the hopper walls' end (y −1 in) and about y 6 in, above the shooter plates' sloping front edge. Add polycarbonate cheeks if FUEL spills.
 - **Qwen triage** (2026-12-15) flagged the intake pivot roller's "free" right end and the pivot motor "outside the arm". Both are misreads: the indexer's right floor plate carries that end, and the motor sits inboard (x −9.75 to −6.9).
 
 ## COTS status
 
 - **Route 1 (in code), FRCDesignLib:** Kraken X60 and X44, FR8ZZ bearings, WCP HTD pulleys (ids probed: `_20t_x_9mm`, `_24t_x`), WCP 10T 10DP pinion, battery, PDH, 120 A breaker, roboRIO 2, VH-109, CANivore, Pigeon 2.
-- **Route 2 (Robot assembly):** 4× SDS MK5n on the drivetrain corner mate connectors, 2× MAXPlanetary on `pivotGearboxMate` (intake) and `hoodGearboxMate` (shooter).
+- **Route 2 (Robot assembly):** 4× SDS MK5n fastened to the drivetrain corner mate connectors; 2× MAXPlanetary fastened at the intake pivot hole (left floor plate) and the shooter's hood bore (right plate), body inboard.
+  - **Unverified:** that the MAXPlanetary's own origin Z is its output axis, and interference between each gearbox and its Kraken. The front view shows both in line; check with a section view before building.
 - **Placeholders (named "placeholder"):**
   - 1/2 in hex and round shafts (Robot Shaft premade not wired);
   - motor HTD pulleys with a hex bore instead of the Kraken spline;

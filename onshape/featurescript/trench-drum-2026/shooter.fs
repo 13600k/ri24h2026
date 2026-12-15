@@ -78,7 +78,6 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
                     b += 1;
                 }
             }
-            Layout::cutX(context, id + "hoodBore", hoodShaft, BORE_D / 2, plates[1]);   // the hood gearbox's output boss
             step = "X60 bolt patterns and bosses";
             // X60 bolt patterns and bosses (Motor Mounting, CIM-like 2 in pattern).
             for (var s in [-1, 1])
@@ -91,6 +90,11 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
                     opDeleteBodies(context, id + ("motorPointDelete" ~ (s + 1) ~ i), { "entities" : qCreatedBy(id + ("motorPoint" ~ (s + 1) ~ i), EntityType.BODY) });
                 }
             }
+            // The hood MAXPlanetary's face pattern on the right plate (boss for its output, four #10 holes on a 2 in circle), before the pockets
+            // so they leave material round it.
+            motorMounting(context, id + "hoodGearboxHoles", { "origin" : Layout::sketchPointX(context, id + "hoodGearboxCentre", sp + pt, hoodShaft, 1),
+                        "merge" : plates[1], "pattern" : MotorMounting::MountingPattern.MAXPLANETARY, "numHoles" : MotorMounting::NumHoles.FOUR });
+            opDeleteBodies(context, id + "hoodGearboxCentreDelete", { "entities" : qCreatedBy(id + "hoodGearboxCentre", EntityType.BODY) });
             step = "Pockets";
             // Pockets: ribs run between the shafts, as 6800's and 9470's plates do.
             const hubs = [drum, motors[0], motors[1], fly, hoodShaft, feeders[0], feeders[1], floorLast];

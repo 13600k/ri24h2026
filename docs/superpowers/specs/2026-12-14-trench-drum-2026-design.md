@@ -76,15 +76,15 @@ It is modelled on 9470, 6800, 2910 and 316, and on kyle-dumper for the block CAD
 - Arm rollers sit at FUEL centre height in front (2022-style: the ball climbs over the front roller) and over the bumper corner.
 - Stowed, the front roller stands straight above the pivot and the stowed intake closes the hopper's front.
 - The arms are 1/4 in SRPP (9470).
-- The pivot is driven by an X60 and cycloidal reducer coaxial with it (6800); the rollers by an X60 at the front roller's end (9470).
-- Swing reach is 11.04 in; bumper clearance is 0.71 in.
+- The pivot is driven by an X60 and a MAXPlanetary coaxial with it (after 6800's coaxial pivot reducers), the gearbox bolted to the left floor plate by its face pattern; the rollers by an X60 inline at the front roller's left end (9470), with stock 60T belts to the other two. Acetal hard stops near the pivot set the deployed and stowed angles.
+- Swing reach is 11.04 in; bumper clearance is 0.86 in (with the measured MK5n).
 
 **Hopper.**
 - Polycarbonate walls 24 in apart, four FUEL across.
 - Sliding wall sections move out 6.5 in with the intake (9470, 316).
 
 **Roller floor.**
-- Four 2 in rollers on a line sloping down about 18° toward the shooter, plus a polycarbonate ramp over the front modules from the pivot roller.
+- The intake's pivot idler roller hands FUEL to a polycarbonate ramp over the front modules, then three 2 in floor rollers 62.5 mm apart (stock 45T belts) on a line sloping down toward the shooter, the last driven by an inline X60.
 - An X60 inline at the last roller.
 - Electronics and the battery sit under the floor.
 
@@ -92,7 +92,7 @@ It is modelled on 9470, 6800, 2910 and 316, and on kyle-dumper for the block CAD
 - A 4 in drum, 23.75 in long, with its axis at (y 8, z 13.5) in.
 - FUEL enters at the drum's front, low (140°), from two feeder rollers, and rides up the front under the hood, compressed 0.375 in (9470).
 - It leaves backward, over the robot's back, at the hood's exit angle.
-- The hood turns about the drum axis on arc racks, with an exit angle of 40–60°. An X44 with a planetary on a jackshaft behind the drum drives pinions on racks cut into outboard hood plates.
+- The hood turns about the drum axis, with an exit angle of 40–60°: its outboard plates pivot on the drum shaft (a bearing in each plate's hub). An X44 on a MAXPlanetary, bolted to the right shooter plate behind and above the drum, drives a WCP 10T 10 DP pinion on a 75T arc rack cut into the right hood plate only (a planetary cannot pass a shaft through to the other side).
 - Four drum X60s sit inboard behind the drum, belted outboard.
 - A brass flywheel on a jackshaft adds inertia (9470, 2910 and 6800 all have one).
 
@@ -112,10 +112,11 @@ The browser is one resource with one holder at a time.
 
 ## Known weaknesses (for review)
 
-- **Capacity.** The rough estimate is 14 FUEL stowed and 24 deployed, plus a couple staged at the feeder. 9470 holds 20+ plus 12 staged. The stowed intake takes the front 5.5 in of the hopper, and the drum and hood take the back 9 in.
+- **Capacity misses the plan's 40-FUEL target.** The rough estimate is 14 FUEL stowed and 24 deployed, plus a couple staged at the feeder; 9470 holds 20+ plus 12 staged. Under the 21.75 in cap, the stowed intake takes the front 5.5 in of the hopper and the drum and hood the back 9 in. The next iteration should lengthen the moving walls or let the deployed hopper overhang the intake (ruled in REFERENCES.md).
 - **Climbing the intake.** The ball climbs about 50° from the front roller to the roller over the bumper. Prototype it; an extra roller or a top guide may be needed.
 - **Hood range.** It is limited to 40–60° by the FUEL entry under the hood's lower edge.
-- **Provisional module numbers.** Frame height and module size wait on the FRCDesignLib model.
+- **No side wall over the feeder.** The hopper walls end at y −1 in; from there to about y 6 in, FUEL staged at the feeder is held only by the shooter plate's sloping front edge (up to centre height) and the hood sheet above. Add a polycarbonate cheek on each plate if FUEL spills there.
+- **Module numbers are measured, with ±0.2 in uncertainty.** Frame bottom 1.75 in, footprint 6.1 in and top 6.2 in come from the FRCDesignLib MK5n (Task 6). The cross tube, the floor plates and the shooter plates clear the module tops by 0.25 in, so a module swap must re-run the fit checks.
 
 ## Left to the builder
 

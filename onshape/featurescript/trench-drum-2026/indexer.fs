@@ -79,9 +79,12 @@ export const trenchDrumIndexer = defineFeature(function(context is Context, id i
                 plates = append(plates, qCreatedBy(pid, EntityType.BODY));
             }
             step = "Pivot holes";
-            // Pivot holes: the right plate clamps the intake's dead pivot shaft (1/2 in); the left takes the pivot gearbox's output boss.
+            // Pivot holes: the right plate clamps the intake's dead pivot shaft (1/2 in); the left carries the pivot MAXPlanetary by its face
+            // pattern (Motor Mounting MAXPLANETARY: 1.125 in boss, four #10 holes on a 2 in circle), cut from the outer face.
             Layout::cutX(context, id + "pivotHoleR", pivot, 0.25 * inch, plates[1]);
-            Layout::cutX(context, id + "pivotHoleL", pivot, BEARING_BORE / 2, plates[0]);
+            motorMounting(context, id + "pivotGearboxHoles", { "origin" : Layout::sketchPointX(context, id + "pivotGearboxCentre", -hi - PLATE_T, pivot, -1),
+                        "merge" : plates[0], "pattern" : MotorMounting::MountingPattern.MAXPLANETARY, "numHoles" : MotorMounting::NumHoles.FOUR });
+            opDeleteBodies(context, id + "pivotGearboxCentreDelete", { "entities" : qCreatedBy(id + "pivotGearboxCentre", EntityType.BODY) });
             const bothPlates = qUnion(plates);
             for (var i = 0; i < size(centres) - 1; i += 1)   // the last roller turns in the shooter side plates
                 Layout::cutX(context, id + ("bore" ~ i), centres[i], BEARING_BORE / 2, bothPlates);
