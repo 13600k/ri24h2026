@@ -77,6 +77,38 @@ test("materialProblems follows shared helpers from a robot's other Feature Studi
   assert.deepEqual(materialProblems('const p = Layout::polar(c, r, a);', helpers), []);
 });
 
+// FeatureScript reserves these words (the parser rejects them as names: "mismatched input 'box' expecting ID"), and they read like
+// ordinary names, so they keep coming back. Each cost a failed push (2026-12-14, twice for `box`).
+const RESERVED_NAMES = ["box", "case", "catch", "default", "switch", "try", "typecheck", "undefined", "operator", "in", "as", "new"];
+
+/** Reserved words used as a const, var, parameter or function name. */
+export function reservedNameProblems(text) {
+  const code = stripComments(text).replace(/"(?:[^"\\]|\\.)*"/g, '""');
+  const names = [...code.matchAll(/\b(?:const|var|function)\s+(\w+)/g)].map((m) => m[1]);
+  return [...new Set(names.filter((n) => RESERVED_NAMES.includes(n)))].map((n) => `uses the reserved word '${n}' as a name`);
+}
+
+test("reservedNameProblems catches reserved words used as names", () => {
+  assert.deepEqual(reservedNameProblems("const box = evBox3d(context, {});"), ["uses the reserved word 'box' as a name"]);
+  assert.deepEqual(reservedNameProblems("function box(context is Context) {}"), ["uses the reserved word 'box' as a name"]);
+  assert.deepEqual(reservedNameProblems('const bb = evBox3d(context, {}); // const box in a comment\nconst s = "var box";'), []);
+});
+
+test("robot FeatureScript uses no reserved words as names", () => {
+  const registry = JSON.parse(readFileSync(join(REPO_ROOT, "onshape", "registry.json"), "utf8"));
+  const bad = {};
+  for (const [key, robot] of Object.entries(registry.robots ?? {})) {
+    if (robot.status !== "active") continue;
+    const dir = join(REPO_ROOT, "onshape", "featurescript", key);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((n) => n.endsWith(".fs"))) {
+      const problems = reservedNameProblems(readFileSync(join(dir, f), "utf8"));
+      if (problems.length) bad[`${key}/${f}`] = problems;
+    }
+  }
+  assert.deepEqual(bad, {});
+});
+
 test("active robots give every modelled part a material", () => {
   const registry = JSON.parse(readFileSync(join(REPO_ROOT, "onshape", "registry.json"), "utf8"));
   const bad = {};

@@ -35,16 +35,20 @@ export const FRAME_HALF = FRAME_SIZE / 2;
 export const RAIL_W = 1 * inch;                   // 2x1x1/8 on edge: 1 in face up, 2 in tall
 export const RAIL_H = 2 * inch;
 export const RAIL_WALL = 0.125 * inch;
-export const FRAME_BOTTOM = 1.0 * inch;           // provisional: set from the inserted swerve module (drivetrain.fs)
+export const FRAME_BOTTOM = 1.75 * inch;          // SDS MK5n default: 2 in tube between its L plate and turret (measured, Task 6)
 export const FRAME_TOP = FRAME_BOTTOM + RAIL_H;
 export const BELLYPAN_T = 0.090 * inch;           // bottom-mounted, pocketed
 export const SKID_T = 0.125 * inch;               // HDPE wear strips under the pan: low robots scrape over the BUMP
 export const SKID_W = 1.0 * inch;
 export const SKID_X = 3.0 * inch;                 // strip centres at +-SKID_X
 export const SKID_HALF_LEN = 9.0 * inch;
-export const MODULE_INSET = 2.625 * inch;         // wheel axis from the frame's outer edge (provisional)
-export const MODULE_HALF = 2.375 * inch;          // half of the module's square footprint (provisional)
-export const MODULE_TOP = 7.25 * inch;            // top of the module's motors above the floor (provisional)
+// SDS MK5n (FRCDesignLib "Swerve" V240, default config; measured in the browser, Task 6 report): wheel axis about 2.6 in in from the
+// outer frame faces, a 6.1 in square footprint from the outer corner, motors about 6.2 in (+-0.2) above the floor.
+export const MODULE_INSET = 2.6 * inch;           // wheel axis from the frame's outer edge
+export const MODULE_FOOTPRINT = 6.1 * inch;       // square, from the frame's outer corner
+export const MODULE_INNER = FRAME_HALF - MODULE_FOOTPRINT;  // the footprint's inner faces, in x and in y
+export const MODULE_TOP = 6.4 * inch;             // measured 6.2 in, plus its uncertainty
+export const MODULE_L_PLATE_T = 0.31 * inch;      // L plate under the rails
 export const WHEEL_D = 4 * inch;
 
 // ---------- Bumpers ----------
@@ -61,20 +65,31 @@ export const HOPPER_FRONT = -7.75 * inch;         // fixed walls start behind th
 export const HOPPER_BACK = -1.0 * inch;           // and end at the shooter side plates
 export const HOPPER_MOVING_LEN = 6.5 * inch;      // the moving walls slide out this far with the intake
 export const HOPPER_MOVING_BOTTOM = 10.5 * inch;
+export const HOPPER_MOVING_WALL_LEN = HOPPER_MOVING_LEN + 1.0 * inch; // a 6.5 in slot plus ends; overlaps the fixed wall 1 in when deployed
 
 // ---------- Roller floor (slopes down to the feeder) ----------
 export const FLOOR_ROLLER_D = 2 * inch;
 export const FLOOR_LINE_FRONT = vector(-12.25, 8.5) * inch;  // roller-centre line, through the intake pivot
 export const FLOOR_LINE_BACK = vector(0.0, 4.56) * inch;
-export const FLOOR_ROLLER_Y = [-7.0 * inch, -4.6 * inch, -2.3 * inch, 0 * inch];
-export const FLOOR_RAMP_Y = [-10.75 * inch, -8.0 * inch];      // polycarbonate ramp over the front modules, pivot roller to floor
+export const FLOOR_COS = (FLOOR_LINE_BACK[0] - FLOOR_LINE_FRONT[0]) / norm(FLOOR_LINE_BACK - FLOOR_LINE_FRONT);
+// Spaced 2.46 in along the floor line: 20T-20T HTD 5 mm pulleys on a stock 45T belt (pt-centre-distance-from-belt).
+export const FLOOR_ROLLER_PITCH = 62.5 * millimeter;
+// Three driven rollers nearest the shooter (roller-floor-live-wheels-plus-rollers); a fourth would overhang the front module's top.
+export const FLOOR_ROLLER_Y = [-2 * FLOOR_ROLLER_PITCH * FLOOR_COS, -FLOOR_ROLLER_PITCH * FLOOR_COS, 0 * inch];
+export const FLOOR_RAMP_Y = [-10.75 * inch, FLOOR_ROLLER_Y[0] - FLOOR_ROLLER_D / 2 - 0.15 * inch]; // polycarbonate ramp over the front modules
 export const FLOOR_RAMP_T = 0.125 * inch;
 
 // ---------- Intake (slapdown over the front bumper), deployed positions ----------
 export const INTAKE_PIVOT = vector(-12.25, 8.5) * inch;      // also the pivot roller, which hands FUEL to the floor
-export const INTAKE_R2 = vector(-17.25, 9.0) * inch;         // over the bumper's top front corner
-export const INTAKE_R15 = vector(-19.6, 6.1) * inch;
 export const INTAKE_R1 = vector(-22.0, 3.25) * inch;         // front roller at about FUEL centre height
+export const INTAKE_R2 = vector(-17.25, 9.0) * inch;         // over the bumper's top front corner
+// R15 sits off the R1-R2 line, bulging outward, so both arm belts are stock 60T HTD 5 mm on 20T pulleys (C = (300 - 100) / 2 mm,
+// pt-centre-distance-from-belt) and FUEL rides a convex roller arc. The pivot roller is an idler: no belt reaches it.
+export const INTAKE_C_ARM = 100 * millimeter;
+const INTAKE_SPAN = INTAKE_R2 - INTAKE_R1;
+const INTAKE_SPAN_U = INTAKE_SPAN / norm(INTAKE_SPAN);
+export const INTAKE_R15 = (INTAKE_R1 + INTAKE_R2) / 2 + vector(-INTAKE_SPAN_U[1], INTAKE_SPAN_U[0]) *
+        sqrt(INTAKE_C_ARM ^ 2 - (norm(INTAKE_SPAN) / 2) ^ 2);
 export const INTAKE_ROLLER_D = 2 * inch;
 export const INTAKE_PLATE_R = 1.25 * inch;                   // arm plate material around each roller
 export const INTAKE_PLATE_X = 12.25 * inch;                  // inner face of the 1/4 in SRPP arm plates
@@ -97,15 +112,26 @@ export const HOOD_RACK_R = 3.75 * inch;                      // arc rack behind 
 export const HOOD_ROLLER_D = 1.25 * inch;
 export const SHOOTER_PLATE_X = 12 * inch;                    // inner face of the 1/4 in side plates
 export const PLATE_T = 0.25 * inch;
+// Side-plate outline (y, z): notched above the back modules, its front edge sloping back under the hood.
+export const SHOOTER_PLATE_OUTLINE = [vector(-1.0, 3.0) * inch, vector(MODULE_INNER - 0.25 * inch, 3.0 * inch), vector(MODULE_INNER - 0.25 * inch, MODULE_TOP + 0.25 * inch),
+        vector(13.25 * inch, MODULE_TOP + 0.25 * inch), vector(13.25, 15.25) * inch, vector(12.25, 17.75) * inch, vector(9.75, 17.75) * inch,
+        vector(6.25, 15.5) * inch, vector(1.5, 9.0) * inch, vector(-1.0, 7.0) * inch];
 export const BELT_LAYER = [12.25 * inch, 12.85 * inch];      // outboard belt and pulley layer
 export const HOOD_PLATE_LAYER = [12.95 * inch, 13.2 * inch]; // hood plates ride outermost
 export const BALL_ENTRY_ANGLE = 140 * degree;                // FUEL meets the drum here (front, low)
 export const FEEDER_ROLLERS = [vector(2.75, 5.0) * inch, vector(6.0, 6.05) * inch];
 export const FEEDER_D = 2 * inch;
 export const DRUM_MOTORS = [vector(11.75, 9.75) * inch, vector(11.75, 12.25) * inch]; // two each side, inboard
-export const FLYWHEEL_AXIS = vector(10.5, 8.25) * inch;      // brass flywheel on a jackshaft (9470, 2910, 6800)
+export const FLYWHEEL_AXIS = vector(10.5, 8.75) * inch;      // brass flywheel on a jackshaft (9470, 2910, 6800); bore 0.69 in above the plate notch
 export const FLYWHEEL_D = 4 * inch;
-export const HOOD_JACKSHAFT = vector(11.0, 16.5) * inch;     // X44 + planetary, pinions on the arc racks
+export const HOOD_JACKSHAFT = vector(11.0, 16.5) * inch;     // X44 + MAXPlanetary on the right plate; its output carries the pinion
+export const HOOD_DRIVE_LEN = 3.9 * inch;                    // X44 (about 1.7 in) on a two-stage MAXPlanetary (about 2.2 in)
+
+// ---------- Stations on the side rails' tops between the modules (y ranges), so brackets never overlap ----------
+export const FLOOR_PLATE_LEGS = [[-MODULE_INNER + 0.25 * inch, -MODULE_INNER + 1.75 * inch], [-3.25 * inch, -1.0 * inch]];
+export const BUMPER_SIDE_BRACKET_Y = [-4.5 * inch, 4.0 * inch];   // 2 in wide
+export const SHOOTER_BRACKET_Y = [[0.8 * inch, 2.0 * inch], [5.4 * inch, 7.0 * inch]];
+export const BUMPER_END_BRACKET_X = [5.5 * inch, 1.5 * inch];     // front (clear of the modules), back (clear of the climber reserve)
 
 // ---------- Electronics ----------
 export const BATTERY_BOX = { "x" : [-3.55 * inch, 3.55 * inch], "y" : [-11.0 * inch, -4.4 * inch] }; // lying flat, 3 in tall
@@ -181,7 +207,7 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
         cuboid(context, id + "frame" + "back", -fh, fh, fh - RAIL_W, fh, fb, ft);
         cuboid(context, id + "frame" + "left", -fh, -fh + RAIL_W, -fh + RAIL_W, fh - RAIL_W, fb, ft);
         cuboid(context, id + "frame" + "right", fh - RAIL_W, fh, -fh + RAIL_W, fh - RAIL_W, fb, ft);
-        const mIn = fh - MODULE_INSET - MODULE_HALF;   // inner edge of the module footprint
+        const mIn = MODULE_INNER;   // inner edge of the module footprint
         cuboid(context, id + "frame" + "panA", -mIn, mIn, -fh, fh, fb - BELLYPAN_T, fb);
         cuboid(context, id + "frame" + "panB", -fh, fh, -mIn, mIn, fb - BELLYPAN_T, fb);
         for (var s in [-1, 1])
@@ -192,17 +218,17 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
         blocks = append(blocks, finishBlock(context, id, "frame", "FRAME", color(0.6, 0.6, 0.62), 9));
 
         const corners = [["moduleFL", "MODULE FL", -1, -1], ["moduleFR", "MODULE FR", 1, -1], ["moduleBL", "MODULE BL", -1, 1], ["moduleBR", "MODULE BR", 1, 1]];
-        const mOut = fh - MODULE_INSET + MODULE_HALF;
         for (var c in corners)
         {
             const sx = c[2];
             const sy = c[3];
-            const xr = sx > 0 ? [mIn, mOut] : [-mOut, -mIn];
-            const yr = sy > 0 ? [mIn, mOut] : [-mOut, -mIn];
+            const xr = sx > 0 ? [mIn, fh] : [-fh, -mIn];
+            const yr = sy > 0 ? [mIn, fh] : [-fh, -mIn];
             const xt = sx > 0 ? [mIn, fh - RAIL_W] : [-fh + RAIL_W, -mIn];
             const yt = sy > 0 ? [mIn, fh - RAIL_W] : [-fh + RAIL_W, -mIn];
-            cuboid(context, id + c[0] + "wheel", xr[0], xr[1], yr[0], yr[1], 0 * inch, fb - BELLYPAN_T);
-            cuboid(context, id + c[0] + "tab", xt[0], xt[1], yt[0], yt[1], fb - BELLYPAN_T, ft);
+            cuboid(context, id + c[0] + "wheel", xt[0], xt[1], yt[0], yt[1], 0 * inch, fb - MODULE_L_PLATE_T);
+            cuboid(context, id + c[0] + "plate", xr[0], xr[1], yr[0], yr[1], fb - MODULE_L_PLATE_T, fb);
+            cuboid(context, id + c[0] + "tab", xt[0], xt[1], yt[0], yt[1], fb, ft);
             cuboid(context, id + c[0] + "motors", xr[0], xr[1], yr[0], yr[1], ft, MODULE_TOP);
             blocks = append(blocks, finishBlock(context, id, c[0], c[1], color(0.22, 0.22, 0.25), 5.5));
         }
@@ -233,7 +259,11 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
         const hw = HOPPER_WALL_T;
         for (var s in [-1, 1])
         {
-            cuboid(context, id + "hopperFixed" + ("wall" ~ (s + 1)), s > 0 ? hi : -hi - hw, s > 0 ? hi + hw : -hi, HOPPER_FRONT, HOPPER_BACK, ft, HEIGHT_CAP);
+            // Stepped over the front module, as the detailed floor and pivot plates are.
+            const step = -MODULE_INNER + 0.25 * inch;
+            cuboid(context, id + "hopperFixed" + ("wall" ~ (s + 1)), s > 0 ? hi : -hi - hw, s > 0 ? hi + hw : -hi, step, HOPPER_BACK, ft, HEIGHT_CAP);
+            cuboid(context, id + "hopperFixed" + ("wallFront" ~ (s + 1)), s > 0 ? hi : -hi - hw, s > 0 ? hi + hw : -hi, HOPPER_FRONT, step,
+                MODULE_TOP + 0.25 * inch, HEIGHT_CAP);
         }
         cuboid(context, id + "hopperFixed" + "tie", -hi - hw, hi + hw, HOPPER_BACK - RAIL_W, HOPPER_BACK, HEIGHT_CAP - RAIL_W, HEIGHT_CAP);
         blocks = append(blocks, finishBlock(context, id, "hopperFixed", "HOPPER FIXED", color(0.55, 0.75, 1.0, 0.35), 3));
@@ -264,8 +294,7 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
 
         // ---- Shooter: side plates, drum motors and belts, jackshafts ----
         const sp = SHOOTER_PLATE_X;
-        const plate = [vector(HOPPER_BACK, ft), vector(8.25 * inch, ft), vector(8.25 * inch, MODULE_TOP + 0.25 * inch),
-                vector(fh - 0.25 * inch, MODULE_TOP + 0.25 * inch), vector(fh - 0.25 * inch, 17 * inch), vector(HOPPER_BACK, 17 * inch)];
+        const plate = SHOOTER_PLATE_OUTLINE;
         prismX(context, id + "shooter" + "plateR", plate, sp, sp + PLATE_T);
         prismX(context, id + "shooter" + "plateL", plate, -sp - PLATE_T, -sp);
         for (var i = 0; i < size(DRUM_MOTORS); i += 1)
@@ -276,8 +305,8 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
         capsuleChain(context, id + "shooter" + "beltR", [DRUM_MOTORS[0], DRUM_AXIS, DRUM_MOTORS[1]], 0.75 * inch, BELT_LAYER[0], BELT_LAYER[1]);
         capsuleChain(context, id + "shooter" + "beltL", [DRUM_MOTORS[0], DRUM_AXIS, FLYWHEEL_AXIS, DRUM_MOTORS[1]], 0.75 * inch, -BELT_LAYER[1], -BELT_LAYER[0]);
         cylX(context, id + "shooter" + "flyShaft", FLYWHEEL_AXIS, 0.25 * inch, -BELT_LAYER[1], BELT_LAYER[1]);
-        cylX(context, id + "shooter" + "hoodShaft", HOOD_JACKSHAFT, 0.25 * inch, -BELT_LAYER[1] - 0.05 * inch, BELT_LAYER[1] + 0.05 * inch);
-        cylX(context, id + "shooter" + "hoodMotor", HOOD_JACKSHAFT, 1.0 * inch, -2.25 * inch, 2.25 * inch);
+        cylX(context, id + "shooter" + "hoodShaft", HOOD_JACKSHAFT, 0.25 * inch, sp, HOOD_PLATE_LAYER[1]);
+        cylX(context, id + "shooter" + "hoodMotor", HOOD_JACKSHAFT, 1.0 * inch, sp - HOOD_DRIVE_LEN, sp);   // X44 + MAXPlanetary, right plate
         blocks = append(blocks, finishBlock(context, id, "shooter", "SHOOTER", color(0.55, 0.25, 0.75), 16));
 
         cylX(context, id + "drum" + "drum", DRUM_AXIS, DRUM_D / 2, -DRUM_HALF_LEN, DRUM_HALF_LEN);
@@ -298,7 +327,7 @@ export const trenchDrumBlockCad = defineFeature(function(context is Context, id 
         hoodBlock(context, id + "hood", HOOD_EXIT_MIN);
         blocks = append(blocks, finishBlock(context, id, "hood", "HOOD MOVING", color(0.1, 0.7, 0.7), 4.5));
 
-        cuboid(context, id + "climber" + "space", -8.25 * inch, -2.75 * inch, 11.9 * inch, fh - 0.1 * inch, 3.25 * inch, 15.5 * inch);
+        cuboid(context, id + "climber" + "space", -MODULE_INNER + 0.25 * inch, -2.65 * inch, 11.9 * inch, fh - 0.2 * inch, ft, 15.5 * inch);
         blocks = append(blocks, finishBlock(context, id, "climber", "CLIMBER RESERVE", color(1, 1, 1, 0.25), 0));
 
         // ---- Ghosts: the other end of every motion ----
@@ -486,7 +515,7 @@ function movingHopper(context is Context, id is Id, dy is ValueWithUnits)
 {
     const x0 = HOPPER_INNER_HALF + HOPPER_WALL_T;
     const y0 = HOPPER_FRONT + dy;
-    const y1 = HOPPER_FRONT + HOPPER_MOVING_LEN + dy;
+    const y1 = HOPPER_FRONT + HOPPER_MOVING_WALL_LEN + dy;
     cuboid(context, id + "wallR", x0, x0 + HOPPER_WALL_T, y0, y1, HOPPER_MOVING_BOTTOM, HEIGHT_CAP);
     cuboid(context, id + "wallL", -x0 - HOPPER_WALL_T, -x0, y0, y1, HOPPER_MOVING_BOTTOM, HEIGHT_CAP);
     cuboid(context, id + "tie", -x0 - HOPPER_WALL_T, x0 + HOPPER_WALL_T, y0 - 0.5 * inch, y0, HEIGHT_CAP - 0.5 * inch, HEIGHT_CAP);
@@ -515,19 +544,19 @@ function hoodBlock(context is Context, id is Id, theta is ValueWithUnits)
 }
 
 /** A box between the given limits (all lengths). */
-function cuboid(context is Context, id is Id, x0, x1, y0, y1, z0, z1)
+export function cuboid(context is Context, id is Id, x0, x1, y0, y1, z0, z1)
 {
     fCuboid(context, id, { "corner1" : vector(x0, y0, z0), "corner2" : vector(x1, y1, z1) });
 }
 
 /** A cylinder along X through side-view point p, from x0 to x1. */
-function cylX(context is Context, id is Id, p is Vector, r is ValueWithUnits, x0 is ValueWithUnits, x1 is ValueWithUnits)
+export function cylX(context is Context, id is Id, p is Vector, r is ValueWithUnits, x0 is ValueWithUnits, x1 is ValueWithUnits)
 {
     fCylinder(context, id, { "bottomCenter" : vector(x0, p[0], p[1]), "topCenter" : vector(x1, p[0], p[1]), "radius" : r });
 }
 
 /** A side-view polygon (y, z points) extruded along X from x0 to x1. */
-function prismX(context is Context, id is Id, pts is array, x0 is ValueWithUnits, x1 is ValueWithUnits)
+export function prismX(context is Context, id is Id, pts is array, x0 is ValueWithUnits, x1 is ValueWithUnits)
 {
     const sketchId = id + "sketch";
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(x0, 0 * inch, 0 * inch), vector(1, 0, 0), vector(0, 1, 0)) });
@@ -539,7 +568,7 @@ function prismX(context is Context, id is Id, pts is array, x0 is ValueWithUnits
 }
 
 /** Circles of radius r at each side-view point, joined by straight bands: a plate around rollers, or a belt path. */
-function capsuleChain(context is Context, id is Id, pts is array, r is ValueWithUnits, x0 is ValueWithUnits, x1 is ValueWithUnits)
+export function capsuleChain(context is Context, id is Id, pts is array, r is ValueWithUnits, x0 is ValueWithUnits, x1 is ValueWithUnits)
 {
     for (var i = 0; i < size(pts); i += 1)
     {
@@ -554,16 +583,113 @@ function capsuleChain(context is Context, id is Id, pts is array, r is ValueWith
 }
 
 /** An annular sector about side-view point c, between angles a and b (theta convention above); rIn may be 0. */
-function sector(context is Context, id is Id, c is Vector, rIn is ValueWithUnits, rOut is ValueWithUnits, a is ValueWithUnits, b is ValueWithUnits,
+export function sector(context is Context, id is Id, c is Vector, rIn is ValueWithUnits, rOut is ValueWithUnits, a is ValueWithUnits, b is ValueWithUnits,
     x0 is ValueWithUnits, x1 is ValueWithUnits)
 {
     const n = 16;
     var pts = [];
     for (var i = 0; i <= n; i += 1)
         pts = append(pts, polar(c, rOut, a + (b - a) * i / n));
-    for (var i = n; i >= 0; i -= 1)
-        pts = append(pts, polar(c, rIn, a + (b - a) * i / n));
+    if (rIn > 0 * inch)
+    {
+        for (var i = n; i >= 0; i -= 1)
+            pts = append(pts, polar(c, rIn, a + (b - a) * i / n));
+    }
+    else
+    {
+        pts = append(pts, c);
+    }
     prismX(context, id, pts, x0, x1);
+}
+
+// ---- Shared detail helpers (used by every subsystem file through Layout::) ----
+
+/** A tube along X through side-view point p, outer radius ro and inner radius ri. */
+export function tubeX(context is Context, id is Id, p is Vector, ro is ValueWithUnits, ri is ValueWithUnits, x0 is ValueWithUnits, x1 is ValueWithUnits)
+{
+    cylX(context, id, p, ro, x0, x1);
+    cylX(context, id + "core", p, ri, x0 - 0.1 * inch, x1 + 0.1 * inch);
+    opBoolean(context, id + "hollow", { "tools" : qCreatedBy(id + "core", EntityType.BODY), "targets" : qCreatedBy(id, EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION });
+}
+
+/** A round hole of radius r along X through side-view point p, cut from `targets`. */
+export function cutX(context is Context, id is Id, p is Vector, r is ValueWithUnits, targets is Query)
+{
+    cylX(context, id + "tool", p, r, -20 * inch, 20 * inch);
+    opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "tool", EntityType.BODY), "targets" : targets,
+                "operationType" : BooleanOperationType.SUBTRACTION });
+}
+
+/** A sketch point at side-view point p on the plane x = x0, the plane's normal along s * X (s = 1 or -1); deleted with its sketch body. */
+export function sketchPointX(context is Context, id is Id, x0 is ValueWithUnits, p is Vector, s is number) returns Query
+{
+    const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(vector(x0, 0 * inch, 0 * inch), vector(s, 0, 0), vector(0, s, 0)) });
+    skPoint(sk, "p", { "position" : toSketchX(p, s) });
+    skSolve(sk);
+    return sketchEntityQuery(id, EntityType.VERTEX, "p");
+}
+
+/** Side-view point (y, z) in a sketch whose normal is s * X and x axis s * Y (its y axis is then +Z). */
+export function toSketchX(p is Vector, s is number) returns Vector
+{
+    return vector(s * p[0], p[1]);
+}
+
+/** Places one FRCDesignLib Part Studio instance by its bounding box, for parts whose native orientation is unverified. Instantiates
+ *  it, takes its thinnest box axis as its own axis (the shaft axis of a pulley, bearing, collar, spacer or gear; the thickness of a
+ *  flat board or battery), and moves it so that axis lies along `frame`'s Z (reversed with `flip`) and its box centre lands on
+ *  frame's origin, or with `sit` the centre of its bottom face. Returns the box extents along (frame X, frame Y, frame Z). */
+export function placeCots(context is Context, id is Id, build is function, configuration is map, name is string, frame is CoordSystem,
+    sit is boolean, flip is boolean) returns Vector
+{
+    const inst = newInstantiator(id + "inst");
+    addInstance(inst, build, { "configuration" : configuration, "name" : name });
+    instantiate(context, inst);
+    const all = qCreatedBy(id + "inst", EntityType.BODY);
+    const bb = evBox3d(context, { "topology" : qBodyType(all, BodyType.SOLID), "tight" : true });
+    const ext = bb.maxCorner - bb.minCorner;
+    var axis = 0;
+    for (var i in [1, 2])
+    {
+        if (ext[i] < ext[axis])
+            axis = i;
+    }
+    const units = [X_DIRECTION, Y_DIRECTION, Z_DIRECTION];
+    const zN = flip ? -units[axis] : units[axis];
+    const xN = units[(axis + 1) % 3];
+    var o = (bb.minCorner + bb.maxCorner) / 2;
+    if (sit)
+        o = o - zN * (ext[axis] / 2);
+    opTransform(context, id + "place", { "bodies" : all, "transform" : toWorld(frame) * fromWorld(coordSystem(o, xN, zN)) });
+    return vector(ext[(axis + 1) % 3], ext[(axis + 2) % 3], ext[axis]);
+}
+
+/** A 1/2 in hex shaft along X through side-view point p, from x0 to x1: a placeholder until the Robot Shaft premade is wired up
+ *  (REFERENCES.md lists it). `round` gives a 1/2 in round dead shaft instead. */
+export function shaftX(context is Context, id is Id, p is Vector, x0 is ValueWithUnits, x1 is ValueWithUnits, round is boolean)
+{
+    if (round)
+    {
+        cylX(context, id, p, 0.25 * inch, x0, x1);
+    }
+    else
+    {
+        var pts = [];
+        for (var i = 0; i < 6; i += 1)
+            pts = append(pts, polar(p, 0.25 * inch / cos(30 * degree), (30 + 60 * i) * degree));
+        prismX(context, id, pts, x0, x1);
+    }
+    nameAndMaterial(context, qCreatedBy(id, EntityType.BODY), (round ? "1/2 in round dead shaft" : "1/2 in hex shaft") ~ " (placeholder: Robot Shaft)",
+        round ? "Steel 4140" : "Aluminum 7075-T6", round ? 7.85 : 2.81, color(0.45, 0.45, 0.5));
+}
+
+/** Name, material (density in g/cm^3) and colour for every part in `parts`. */
+export function nameAndMaterial(context is Context, parts is Query, name is string, materialName is string, density is number, look is Color)
+{
+    setProperty(context, { "entities" : parts, "propertyType" : PropertyType.NAME, "value" : name });
+    setProperty(context, { "entities" : parts, "propertyType" : PropertyType.MATERIAL, "value" : material(materialName, density * gram / centimeter ^ 3) });
+    setProperty(context, { "entities" : parts, "propertyType" : PropertyType.APPEARANCE, "value" : look });
 }
 
 /** Unites every body made under id + key into one part and gives it a name, colour and an estimate material for `massLb`. */
