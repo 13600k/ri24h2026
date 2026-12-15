@@ -1,0 +1,123 @@
+# Trench Drum 2026: design
+
+Date: 2026-12-14. Onshape: "Trench Drum 2026" in "Claude FRC Robots" (`robots.trench-drum-2026` in `onshape/registry.json`).
+Plan: `~/.claude/plans/robot-cad-practice-create-dazzling-lollipop-*.md`.
+
+## Intent
+
+This is robot CAD practice. The user asked for a 2026 FRC robot designed in a new document, using what the agent has learned:
+- the REBUILT manual facts;
+- 14 studied 2026 robots;
+- the curated patterns (swerve, intake, indexer, shooter, bumper, high-fidelity block CAD);
+- the user's 2026-12-11 review of Test Robot: import COTS from FRCDesignLib, give every modelled part a material, stand 2x1 rails on edge.
+
+Success means the CAD looks and fits like human REBUILT CAD, and its numbers trace to the manual and the studied robots.
+
+The user left the archetype and the climber to the agent.
+
+## Goals, non-goals, anti-goals
+
+**Goals:**
+- A complete scoring robot: swerve, an over-bumper intake, a hopper and roller floor, and a full-width drum shooter with an adjustable hood.
+- It always fits under the TRENCH.
+- A block CAD with fit checks in code, then subsystem Part Studios in robot coordinates, inserted whole into one assembly.
+
+**Non-goals for v1:**
+- a climber (only a reserved volume);
+- wiring runs;
+- fasteners.
+
+**Anti-goals** (failure even if it regenerates):
+- modelled COTS;
+- parts without a material;
+- rails lying flat;
+- numbers that contradict the manual;
+- anything over 21.75 in, or past the frame perimeter in the start configuration.
+
+## Constraints (rules-check.md, checked against the manual)
+
+| Rule | Value |
+|---|---|
+| Perimeter (R104) | ≤ 110 in (27 in square frame: 108 in) |
+| Height cap (R107; TRENCH 5.6) | 30 in overall; this design holds itself to 21.75 in, 0.5 in under the TRENCH's 22.25 in |
+| Extension (R105, R106) | ≤ 12 in past the perimeter, one side at a time |
+| Bumpers (R402–R406) | must fill 2.5–5.75 in entirely; this design runs them 2.0–6.5 in, with 3/4 in plywood and 2.5 in padding (3.25 in deep, under the 4 in limit) |
+| BUMP | peaked: 15° ramps, 6.51 in crest, no flat top. A level 21.75 in wheelbase would need 2.91 in of belly clearance, but low robots scrape across at full speed (the user, 2026-12-14). So the belly carries HDPE skids and nothing hangs below the pan |
+| FUEL | 5.91 in foam balls |
+
+## Approaches considered
+
+**1. Trench drum shooter (chosen).** A low robot with:
+- a slapdown intake;
+- a roller floor;
+- a full-width fixed drum shooter with a hood that turns about the drum on arc racks.
+
+It is modelled on 9470, 6800, 2910 and 316, and on kyle-dumper for the block CAD. It has the most references of any group and is the simplest design that competed at a high level.
+
+**2. Turret plus dye rotor** (1987, 4946, 604, 1706). It shoots on the move, but it is far more complex: a ring bearing, a slip ring or coaxial drive, and a centre column.
+
+**3. Roller floor plus turret** (359, 469). A middle path, with fewer references.
+
+## Decisions (the agent's calls)
+
+**Coordinates.** Vehicle coordinates: origin on the floor at the robot centre, +Z up, front −Y, robot right +X.
+
+**Master variables.** They live in `layout.fs` as exported constants. Each subsystem file imports it with `Layout::import`, a same-document import.
+- Onshape updates the import version itself when `layout.fs` changes (the Task 4 spike).
+- `onshape_push.mjs` syncs the version from the live editor before pushing, and writes it back to the repo file.
+
+**Frame.**
+- 27 in square, 2x1x1/8 6061 rails on edge.
+- 0.090 in bottom-mounted bellypan, with HDPE skids under the centre line.
+- Swerve from FRCDesignLib: SDS MK5n preferred, Kraken X60 drive and X44 steer.
+
+**Intake.**
+- Slapdown pivot at (y −12.25, z 8.5) in, just above the front modules; the pivot roller hands FUEL to the floor.
+- Arm rollers sit at FUEL centre height in front (2022-style: the ball climbs over the front roller) and over the bumper corner.
+- Stowed, the front roller stands straight above the pivot and the stowed intake closes the hopper's front.
+- The arms are 1/4 in SRPP (9470).
+- The pivot is driven by an X60 and cycloidal reducer coaxial with it (6800); the rollers by an X60 at the front roller's end (9470).
+- Swing reach is 11.04 in; bumper clearance is 0.71 in.
+
+**Hopper.**
+- Polycarbonate walls 24 in apart, four FUEL across.
+- Sliding wall sections move out 6.5 in with the intake (9470, 316).
+
+**Roller floor.**
+- Four 2 in rollers on a line sloping down about 18° toward the shooter, plus a polycarbonate ramp over the front modules from the pivot roller.
+- An X60 inline at the last roller.
+- Electronics and the battery sit under the floor.
+
+**Shooter.**
+- A 4 in drum, 23.75 in long, with its axis at (y 8, z 13.5) in.
+- FUEL enters at the drum's front, low (140°), from two feeder rollers, and rides up the front under the hood, compressed 0.375 in (9470).
+- It leaves backward, over the robot's back, at the hood's exit angle.
+- The hood turns about the drum axis on arc racks, with an exit angle of 40–60°. An X44 with a planetary on a jackshaft behind the drum drives pinions on racks cut into outboard hood plates.
+- Four drum X60s sit inboard behind the drum, belted outboard.
+- A brass flywheel on a jackshaft adds inertia (9470, 2910 and 6800 all have one).
+
+**Climber.** A reserved volume behind the drum, left of centre.
+
+**Mass.**
+- Block estimate: 93.5 lb without battery and bumpers.
+- The detail target is ≤ 112 lb; the studied REBUILT robots are 108–112.
+
+## Delegation (the user's request)
+
+- **The agent (Opus):** the design and all FeatureScript.
+- **Sonnet:** browser chores, the manual check, push tooling, COTS look-ups, the assembly and the reviews.
+- **Qwen:** screenshot triage and drafting. It costs no usage.
+
+The browser is one resource with one holder at a time.
+
+## Known weaknesses (for review)
+
+- **Capacity.** The rough estimate is 14 FUEL stowed and 24 deployed, plus a couple staged at the feeder. 9470 holds 20+ plus 12 staged. The stowed intake takes the front 5.5 in of the hopper, and the drum and hood take the back 9 in.
+- **Climbing the intake.** The ball climbs about 50° from the front roller to the roller over the bumper. Prototype it; an extra roller or a top guide may be needed.
+- **Hood range.** It is limited to 40–60° by the FUEL entry under the hood's lower edge.
+- **Provisional module numbers.** Frame height and module size wait on the FRCDesignLib model.
+
+## Left to the builder
+
+- Fasteners, wiring runs and pocketing patterns.
+- Exact belt and chain sizes: set from stock lengths with the premade generators.
