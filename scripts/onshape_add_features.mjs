@@ -78,11 +78,14 @@ async function acceptDialog(page, result) {
   }
   if (!ready) return { ...result, added: false, error: "the feature dialog never finished loading (60 s)" };
   await page.waitForTimeout(1000);
-  await page.locator(".feature-dialog .button-ok").filter({ visible: true }).first().click();
-  // A big feature can take a while to regenerate before the dialog closes.
+  const ok = page.locator(".feature-dialog .button-ok").filter({ visible: true }).first();
+  await ok.click();
+  // A big feature can take a while to regenerate before the dialog closes. A dialog that still shows its loading slider ignores the
+  // click (seen 2026-12-14 with parameterless features), so click OK again every 10 s while it stays open.
   for (let i = 0; i < 120; i++) {
     await page.waitForTimeout(500);
     if (!(await dialogState(page))) return { ...result, added: true, error: null };
+    if (i % 20 === 19) await ok.click().catch(() => {});
   }
   const text = ((await dialogState(page))?.text ?? "").replace(/\s+/g, " ").slice(0, 200);
   await cancelOpenDialog(page);
