@@ -643,26 +643,39 @@ export function toSketchX(p is Vector, s is number) returns Vector
 export function placeCots(context is Context, id is Id, build is function, configuration is map, name is string, frame is CoordSystem,
     sit is boolean, flip is boolean) returns Vector
 {
-    const inst = newInstantiator(id + "inst");
-    addInstance(inst, build, { "configuration" : configuration, "name" : name });
-    instantiate(context, inst);
-    const all = qCreatedBy(id + "inst", EntityType.BODY);
-    const bb = evBox3d(context, { "topology" : qBodyType(all, BodyType.SOLID), "tight" : true });
-    const ext = bb.maxCorner - bb.minCorner;
-    var axis = 0;
-    for (var i in [1, 2])
+    var stage = "instantiate";
+    try
     {
-        if (ext[i] < ext[axis])
-            axis = i;
+        const inst = newInstantiator(id + "inst");
+        addInstance(inst, build, { "configuration" : configuration, "name" : name });
+        instantiate(context, inst);
+        stage = "measure";
+        const all = qCreatedBy(id + "inst", EntityType.BODY);
+        const solids = qBodyType(all, BodyType.SOLID);
+        if (size(evaluateQuery(context, solids)) == 0)
+            throw regenError("no solid bodies (" ~ size(evaluateQuery(context, all)) ~ " bodies in all)");
+        const bb = evBox3d(context, { "topology" : solids, "tight" : true });
+        const ext = bb.maxCorner - bb.minCorner;
+        var axis = 0;
+        for (var i in [1, 2])
+        {
+            if (ext[i] < ext[axis])
+                axis = i;
+        }
+        const units = [X_DIRECTION, Y_DIRECTION, Z_DIRECTION];
+        const zN = flip ? -units[axis] : units[axis];
+        const xN = units[(axis + 1) % 3];
+        var o = (bb.minCorner + bb.maxCorner) / 2;
+        if (sit)
+            o = o - zN * (ext[axis] / 2);
+        stage = "move";
+        opTransform(context, id + "place", { "bodies" : all, "transform" : toWorld(frame) * fromWorld(coordSystem(o, xN, zN)) });
+        return vector(ext[(axis + 1) % 3], ext[(axis + 2) % 3], ext[axis]);
     }
-    const units = [X_DIRECTION, Y_DIRECTION, Z_DIRECTION];
-    const zN = flip ? -units[axis] : units[axis];
-    const xN = units[(axis + 1) % 3];
-    var o = (bb.minCorner + bb.maxCorner) / 2;
-    if (sit)
-        o = o - zN * (ext[axis] / 2);
-    opTransform(context, id + "place", { "bodies" : all, "transform" : toWorld(frame) * fromWorld(coordSystem(o, xN, zN)) });
-    return vector(ext[(axis + 1) % 3], ext[(axis + 2) % 3], ext[axis]);
+    catch (e)
+    {
+        throw regenError("placeCots " ~ name ~ " failed at " ~ stage ~ ": " ~ toString(e));
+    }
 }
 
 /** A 1/2 in hex shaft along X through side-view point p, from x0 to x1: a placeholder until the Robot Shaft premade is wired up
