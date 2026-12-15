@@ -43,7 +43,7 @@
     "configuration": {
       "Simplified_Model": true
     },
-    "notes": "Part Studio 'PDH Composite Setup' (composite of the PDH and its breakers) in a public REV doc; the app's wrapper (doc 913294293c53429a987b0e72, Assembly eid 0ef93e9d0e823b55448015a0, 'Power Distribution Hub (PDH)') puts it in an assembly with a 'Breakers (20)' sub-assembly. Only config param: Simplified_Model (bool; the wrapper uses true). Same doc also holds 'Simplified PDH' (eid 611b36b0cef04e18a3fe6800) and 'PDP 2.0' (01cfa615e2eac02ab59c66d8). Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'PDH Composite Setup' (composite of the PDH and its breakers) in a public REV doc; the app's wrapper (doc 913294293c53429a987b0e72, Assembly eid 0ef93e9d0e823b55448015a0, 'Power Distribution Hub (PDH)') puts it in an assembly with a 'Breakers (20)' sub-assembly. Only config param: Simplified_Model (bool; the wrapper uses true). Same doc also holds 'Simplified PDH' (eid 611b36b0cef04e18a3fe6800) and 'PDP 2.0' (01cfa615e2eac02ab59c66d8). Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 4.5 x 8.94 x 1.56 in (Simplified_Model true)."
   },
   "roborio-2": {
     "name": "roboRIO 2.0 (FRCDesignLib, doc 'Control System')",
@@ -57,7 +57,7 @@
       "List_R6YWKHRSC1KYBK": "roboRIO_2_0",
       "Simplified_Model": true
     },
-    "notes": "Part Studio 'roboRIO' in public doc 'Control System' (V pinned above). Config: List_R6YWKHRSC1KYBK Version (id roboRIO_2_0 = roboRIO 2.0; other option roboRIO 1.0), Simplified_Model (bool). The doc also holds the other control-system Part Studios used here. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'roboRIO' in public doc 'Control System' (V pinned above). Config: List_R6YWKHRSC1KYBK Version (id roboRIO_2_0 = roboRIO 2.0; other option roboRIO 1.0), Simplified_Model (bool). The doc also holds the other control-system Part Studios used here. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 5.75 x 5.64 x 1.37 in (roboRIO_2_0, Simplified_Model true)."
   },
   "canivore": {
     "name": "CTRE CANivore (FRCDesignLib)",
@@ -68,7 +68,7 @@
     "isAssembly": false,
     "import": "CANivore::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/08a4635ea91cab75a731c3b8\", version : \"a6d0a9ff12b72515032c240f\");",
     "configuration": {},
-    "notes": "Part Studio 'CANivore' in doc 'Control System'. Config: Simplified_Model (bool), List_eBe456Dy6cOopq Vendor (CTRE|West Coast Products); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'CANivore' in doc 'Control System'. Config: Simplified_Model (bool), List_eBe456Dy6cOopq Vendor (CTRE|West Coast Products); {} = defaults. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 2.25 x 1.55 x 0.75 in."
   },
   "pigeon-2": {
     "name": "CTRE Pigeon 2.0 (FRCDesignLib)",
@@ -79,7 +79,7 @@
     "isAssembly": false,
     "import": "Pigeon2::import(path : \"990a1de0f0e5dded8f3cec1b/b569e2bd005e19abd4ac33e7/c66c89d2f1fea1f4b1621f12\", version : \"706ef605d1dc6425182c543d\");",
     "configuration": {},
-    "notes": "Part Studio 'Pigeon 2.0' in a public sensors doc (also holds Limelight 4, CANcoder, CANrange). Config: Simplified_Model (bool), List_yVzSd4gNuX93p7 Vendor (CTRE|West Coast Products|AndyMark); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'Pigeon 2.0' in a public sensors doc (also holds Limelight 4, CANcoder, CANrange). Config: Simplified_Model (bool), List_yVzSd4gNuX93p7 Vendor (CTRE|West Coast Products|AndyMark); {} = defaults. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 1.84 x 1.77 x 0.5 in (Simplified_Model true)."
   },
   "vh-109": {
     "name": "Vivid-Hosting VH-109 radio (FRCDesignLib)",
@@ -90,7 +90,7 @@
     "isAssembly": false,
     "import": "VH109::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/5afcc0ad45a27fa157b0e1c7\", version : \"263b340b72a8a38659fb96d8\");",
     "configuration": {},
-    "notes": "Part Studio 'Robot Radio (VH-109) (2025+)' in doc 'Control System'. Config: List_ALYeZCjGyZ1ngP Vendor (WCP|AndyMark); {} = defaults. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'Robot Radio (VH-109) (2025+)' in doc 'Control System'. Config: List_ALYeZCjGyZ1ngP Vendor (WCP|AndyMark); {} = defaults. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 4.61 x 2.12 x 1.18 in."
   },
   "main-breaker": {
     "name": "120A main breaker (AndyMark am-0282, FRCDesignLib)",
@@ -101,7 +101,7 @@
     "isAssembly": false,
     "import": "MainBreaker::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/36a27db0718a30acff00a6b0\", version : \"585444ff8b937e0e2a813979\");",
     "configuration": {},
-    "notes": "Part Studio '120A Main Breaker' in doc 'Control System'. No configuration. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio '120A Main Breaker' in doc 'Control System'. No configuration. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 2.89 x 1.9 x 1.74 in."
   },
   "battery": {
     "name": "FRC 12 V SLA battery, ES17-12 (FRCDesignLib)",
@@ -112,7 +112,7 @@
     "isAssembly": false,
     "import": "Battery::import(path : \"913294293c53429a987b0e72/1935affef663e243a4b4ba57/d4fb95979d4ad65e959318a5\", version : \"4cab69ed3f599524b9776991\");",
     "configuration": {},
-    "notes": "Part Studio 'Robot Battery' in doc 'Control System'. Config: List_p5tKom34Lg4sIZ Vendor (MK Battery default|AndyMark|Interstate Batteries|West Coast Products|CTRE|REV Robotics). The app also offers 'Horizontal Battery' mate connector names inside its Assembly wrapper. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
+    "notes": "Part Studio 'Robot Battery' in doc 'Control System'. Config: List_p5tKom34Lg4sIZ Vendor (MK Battery default|AndyMark|Interstate Batteries|West Coast Products|CTRE|REV Robotics). The app also offers 'Horizontal Battery' mate connector names inside its Assembly wrapper. Instantiates in code (Trench Drum 2026 drivetrain, 2026-12-15); placed by bounding box (thinnest axis up), box 6.58 x 7.1 x 3 in."
   },
   "limelight-4": {
     "name": "Limelight 4 camera (FRCDesignLib)",
@@ -241,5 +241,6 @@
     "import": "IONWheel::import(path : \"8293a9c30ec90f3f3078fde2/f080f573743e308adfbe756d/bd49ba5a3feb9b44c7ed00b7\", version : \"ea632fbff301dca0b2ed0d3c\");",
     "configuration": {},
     "notes": "Part Studio 'ION Compliant Wheel (REV)' in public doc 'Wheels' (same doc as the Squish wheel). Config List_XsVsi4dWZoD7P0 (Configuration): 2 in Soft 30A (default), 2 in Medium 40A, 2 in Hard 60A, 3 in Soft/Medium, 4 in Soft/Medium; Simplified_Model (bool). Not a WCP wheel (WCP's compliant wheel was not found). {} = 2 in soft. Native orientation UNVERIFIED (not measured; place with evMateConnector or a one-instance push before relying on it)."
-  }
+  },
+  "_note_addInstance_name": "addInstance's 'name' option must not contain spaces or punctuation: 'Main breaker' or 'roboRIO 2' give a bare 'Execution error' at instantiate(). Leave 'name' out; the library part names are used."
 }

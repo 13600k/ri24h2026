@@ -1,6 +1,6 @@
 FeatureScript 3132;
 import(path : "onshape/std/geometry.fs", version : "3132.0");
-Layout::import(path : "ca8bceee19e30266aea8d06d", version : "e8fa386f062726f88b26d3ac");
+Layout::import(path : "ca8bceee19e30266aea8d06d", version : "c2309b9859f6609a55b5663c");
 TubeConverter::import(path : "95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/7f62400703032fab9a7a3320", version : "fd1a825a7ff078f0d72ff512");
 Isogrid::import(path : "95c00401c440b44ad8799ef5/8c57684b10a0dd810f1a0877/0d7c22c952c5c2ee2cfb1e43", version : "af876715f824ca3c49680165");
 Primitive::import(path : "9cffa92db8b62219498f89af/9e8d47e3cbc6491d8e85582c/0b6d82737663bae0da0618d3", version : "d51b836621b88ea402bba068");
@@ -21,8 +21,8 @@ Pigeon2::import(path : "990a1de0f0e5dded8f3cec1b/b569e2bd005e19abd4ac33e7/c66c89
 // - Two HDPE wear strips under the pan take the scrape over the BUMP's crest, so nothing else touches it.
 // - Grommeted wire holes through the side rails beside the electronics, cut with the premade Primitive.
 // - Electronics from FRCDesignLib (cots.json), flat on the bellypan: battery and main breaker in front, the PDH under the floor,
-//   roboRIO 2, VH-109, CANivore and Pigeon 2 under the feeder. The breaker, roboRIO, radio and Pigeon are assembly inserts on named
-//   "Mount:" mate connectors (their Part Studios do not instantiate in code). The SDS MK5n modules are assembly-only (route 2): this studio emits
+//   roboRIO 2, VH-109, CANivore and Pigeon 2 under the feeder, all instanced in code (route 1). The SDS MK5n modules are
+//   assembly-only (route 2): this studio emits
 //   a mate connector at each frame corner (tube centrelines, tube top: the module's own origin) for the Drivetrain assembly.
 // Premade wrappers are generated at the end: node scripts/premade.mjs sync onshape/featurescript/trench-drum-2026/drivetrain.fs.
 
@@ -120,22 +120,16 @@ export const trenchDrumDrivetrain = defineFeature(function(context is Context, i
             const panTop = Layout::FRAME_BOTTOM;
             const up = function(x, y) { return coordSystem(vector(x, y, panTop), X_DIRECTION, Z_DIRECTION); };
             const upTurned = function(x, y) { return coordSystem(vector(x, y, panTop), Y_DIRECTION, Z_DIRECTION); };   // long side across
-            // Route 1 (code) where the library Part Studio instantiates; the breaker, roboRIO 2, VH-109 and Pigeon 2 Part Studios fail
-            // to instantiate ("Execution error", any configuration; 2026-12-15), so they go into the Drivetrain assembly (route 2) on the
-            // named mate connectors below.
+            // All route 1 (code). (An addInstance "name" with a space gives "Execution error"; placeCots passes none.)
             const parts = [
                     ["battery", Battery::build, {}, "Battery", 0, -7.85, true],
                     ["pdh", PDH::build, { "Simplified_Model" : true }, "PDH", 0, -2.2, true],
-                    ["canivore", CANivore::build, {}, "CANivore", 5.6, 2.2, false]
+                    ["canivore", CANivore::build, {}, "CANivore", 5.6, 2.2, false],
+                    ["breaker", MainBreaker::build, {}, "Main breaker", 5.6, -9.0, false],
+                    ["roborio", RoboRIO::build, { "List_R6YWKHRSC1KYBK" : "roboRIO_2_0", "Simplified_Model" : true }, "roboRIO 2", -4.2, 4.2, false],
+                    ["radio", VH109::build, {}, "VH-109 radio", 2.4, 4.8, false],
+                    ["pigeon", Pigeon2::build, { "Simplified_Model" : true }, "Pigeon 2", 2.2, 1.6, false]
                 ];
-            const route2 = [["Main breaker", 5.6, -9.0], ["roboRIO 2", -4.2, 4.2], ["VH-109 radio", 2.4, 4.8], ["Pigeon 2", 2.2, 1.6]];
-            for (var k = 0; k < size(route2); k += 1)
-            {
-                const mid = id + ("mate" ~ k);
-                opMateConnector(context, mid, { "coordSystem" : up(route2[k][1] * inch, route2[k][2] * inch), "owner" : pan });
-                setProperty(context, { "entities" : qCreatedBy(mid, EntityType.BODY), "propertyType" : PropertyType.NAME,
-                            "value" : "Mount: " ~ route2[k][0] });
-            }
             var ext = {};
             var failed = [];
             for (var q in parts)
