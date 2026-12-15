@@ -40,6 +40,81 @@
           "source": null
         }
       }
+    },
+    "trench-drum-2026": {
+      "name": "Trench Drum 2026",
+      "status": "active",
+      "notes": "2026 REBUILT trench drum shooter: low (< 22.25 in) swerve robot with a slapdown intake, roller floor and full-width drum shooter with an arc-rack hood. Plan: ~/.claude/plans/robot-cad-practice-create-dazzling-lollipop-*.md; design doc docs/superpowers/specs/2026-12-14-trench-drum-2026-design.md.",
+      "did": "fd4ccefc878d12a50bf8e9e5",
+      "wid": "f8faa60012c8029cebcada40",
+      "url": "https://cad.onshape.com/documents/fd4ccefc878d12a50bf8e9e5/w/f8faa60012c8029cebcada40",
+      "elements": {
+        "layout": {
+          "type": "featurestudio",
+          "eid": "ca8bceee19e30266aea8d06d",
+          "source": "onshape/featurescript/trench-drum-2026/layout.fs"
+        },
+        "drivetrain": {
+          "type": "featurestudio",
+          "eid": "69fb0a6008def1883247db31",
+          "source": "onshape/featurescript/trench-drum-2026/drivetrain.fs"
+        },
+        "bumpers": {
+          "type": "featurestudio",
+          "eid": "6caf051544f1301c67ecb09a",
+          "source": "onshape/featurescript/trench-drum-2026/bumpers.fs"
+        },
+        "intake": {
+          "type": "featurestudio",
+          "eid": "4ea114bf9a8d82231c004d6b",
+          "source": "onshape/featurescript/trench-drum-2026/intake.fs"
+        },
+        "indexer": {
+          "type": "featurestudio",
+          "eid": "8d989dab63174a118fc45f4c",
+          "source": "onshape/featurescript/trench-drum-2026/indexer.fs"
+        },
+        "shooter": {
+          "type": "featurestudio",
+          "eid": "ac1d1aa506668e5f7d42e097",
+          "source": "onshape/featurescript/trench-drum-2026/shooter.fs"
+        },
+        "Block CAD": {
+          "type": "partstudio",
+          "eid": "2d1f54fc3605517f0def61ed",
+          "source": null
+        },
+        "Drivetrain": {
+          "type": "partstudio",
+          "eid": "fe8a9ba732c174e072261eb5",
+          "source": null
+        },
+        "Bumpers": {
+          "type": "partstudio",
+          "eid": "96c9b47a628937ea8c0bb4ae",
+          "source": null
+        },
+        "Intake": {
+          "type": "partstudio",
+          "eid": "584d93ad47416002e9e7c133",
+          "source": null
+        },
+        "Indexer": {
+          "type": "partstudio",
+          "eid": "020bea534aa1fdcaa3a82729",
+          "source": null
+        },
+        "Shooter": {
+          "type": "partstudio",
+          "eid": "1750e1042d3a0732fc2cccfc",
+          "source": null
+        },
+        "Robot": {
+          "type": "assembly",
+          "eid": "3a2a3858e6f163802ac454e5",
+          "source": null
+        }
+      }
     }
   },
   "scratch": {
