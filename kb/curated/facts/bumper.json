@@ -50,6 +50,36 @@
      "where": "Exercise 5: Bumper Mounting \u203a Instructions"
     }
    ]
+  },
+  {
+   "id": "bumper-backing-2026-variety",
+   "topic": "bumper",
+   "mechanism_kind": "bumper",
+   "statement": "2026 bumper backings vary: 1706 buys 1/8 in 5052-H32 U channel formed with holes on a 1 in pattern, filled with 2.75-3 in PE foam; 9470 uses 1/8 in 5052 and crosslinked foam (9.2 lb); 6800 (9.8 lb) and 604 (12.2 lb) use birch plywood.",
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/11",
+     "where": "post 11: '1/8\" 5052-H32 with holes on a 1\" pattern', '~2.75-3\" PE Foam'",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "DRI-ALU125-BACKING, DRI-FOAM",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "VR25A-1200A Bumper: Birch, Thrifty Foam",
+     "robot": "6800-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "Front/Back Bumper Assembly: Birch plates",
+     "robot": "604-2026"
+    }
+   ]
   }
  ]
 }

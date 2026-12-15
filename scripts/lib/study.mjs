@@ -91,7 +91,8 @@ export function normalizeBomRows(rows, header) {
 // 21-737785 (CTRE), 91251A355 (McMaster), FR8ZZ-HexHD / R4ZZ (bearings).
 // Teams often leave the vendor number in the Name instead (3005-2024: "REV-21-2062", "6926K51_Compression Lug").
 // Belt codes too: "410-5M-09" (2910-2026) is a 410 mm HTD 5M belt, 9 mm wide.
-const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$/i;
+// Kaydon Reali-Slim thin-section bearings go by catalogue number ("KC080XP0", a turret bearing in 1706-2026).
+const SKU_RE = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-|^\d{2,3}-\d{4,6}\b|^\d{4,5}[a-z]\d{1,4}(?![a-z0-9])|^f?r\d+zz|^\d{2,4}-[35]m-\d{1,2}$|^k[a-g]\d{3}[a-z]{2}\d$/i;
 // Words that only COTS parts carry in their name or description (FRCDesignLib fills these in).
 const COTS_RE = new RegExp([
   "bearing", "bushing", "hex shaft", "rounded hex", "hex adapter", "spur gear", "pulley", "sprocket", "\\bbelt\\b",
@@ -111,6 +112,11 @@ const COTS_RE = new RegExp([
 const MOUNT_RE = /\b(mounts?|brackets?|holders?|plates?|covers?|guards?|supports?|deflectors?|shields?|cradles?|trays?|guides?)\b/i;
 // A team's part code before a colon: 3005-2024 numbers every part and assembly this way.
 const TEAM_CODE_RE = /^[0-9A-Z]{1,5}([-_][0-9A-Z]{1,5})?:\s/;
+// Robot-subsystem-number codes, with an optional revision letter (1706-2026: "A-RB-10-001-BACK", "RB-70-105",
+// standoffs "RB-50-A-7.281-TT"). Cut stock keeps the stock's SKU in Part number ("WCP-1428"), but the part is made.
+// A team part number in the Part number column (6800-2026: "VR26P-1136B", prefix, season, P for part, number, revision).
+const TEAM_PN_RE = /^[A-Z]{1,3}\d{2}[A-Z]-\d{4}[A-Z]?$/;
+const TEAM_RB_RE = /^(?:[A-Z]-)?[A-Z]{2}-(?:\d{2}|XX)-(?:\d{3}|[A-Z]-\d)/;
 // Digit groups as a part number in the Name (2910-2026: "21-01-04" subsystem-assembly-part, "32-17 Hood Assembly").
 // Thread sizes ("10-32 Thin Jam Nut", "12-24") are not part numbers.
 const TEAM_DIGITS_RE = /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(-\d{1,3}[A-Za-z]?)?(\s|$)/;
@@ -141,7 +147,7 @@ export function classifySource(row) {
   // "custom" and "3D printed" parts, and team-coded names ("3A35: Pivot Sprocket", "2-06: Short Shaft Pulley Roller") are the team's own,
   // whatever COTS words follow.
   if (/\bcustom\b|\b3d[- ]printed\b/i.test(words) || TEAM_CODE_RE.test((row.name ?? "").trim()) ||
-    TEAM_DIGITS_RE.test((row.name ?? "").trim())) return "team";
+    TEAM_DIGITS_RE.test((row.name ?? "").trim()) || TEAM_RB_RE.test((row.name ?? "").trim()) || TEAM_PN_RE.test(pn)) return "team";
   const name = (row.name ?? "").trim();
   if (SKU_RE.test(pn) || SKU_RE.test(name) || FILE_NAME_RE.test(name) || VENDOR_FILE_RE.test(name) || (row.vendor ?? "").trim()) return "cots";
   if (COTS_RE.test(words)) return MOUNT_RE.test(name) ? "team" : "cots";

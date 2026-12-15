@@ -42,6 +42,8 @@ const FAMILIES = [
   [/\btpu\b/i, "TPU", true], [/3d[- ]?print|\bprinted\b/i, "printed (plastic not given)", true],
   [/glass.?filled nylon|nylon.*(gf|glass|cf|carbon)|(glass|carbon|\bcf|\bgf)\b.*nylon/i, "filled nylon"], [/\bnylon\b/i, "nylon"],
   [/polycarb/i, "polycarbonate"], [/polyprop|\bsrpp\b/i, "polypropylene"], [/acetal|delrin|\bpom\b/i, "acetal (Delrin)"],
+  // Foam before polyethylene: 9470's bumper "crosslinked hdpe foam" is foam. Foam-core boards are not (carbon fibre below).
+  [/^(?!.*(sandwi?c?h|board)).*(\bfoam\b|\bxpe\b)/i, "foam"],
   [/\bhdpe\b|uhmw|polyethylene/i, "polyethylene (HDPE/UHMW)"], [/carbon fi|\bcf\b|sandwi?ch board/i, "carbon fibre"],
   [/(300 series|30[0-9]\b).*stainless|stainless.*\b30[0-9]\b/i, "stainless steel (300 series)"],
   [/(400 series|4[0-9]{2}\b).*stainless|stainless.*\b4[0-9]{2}\b/i, "stainless steel (400 series)"],
@@ -96,8 +98,18 @@ export function stockOf(row) {
   }
   const rod = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:od\\s*)?round\\s*(?:stock|rod|bar)\\b`, "i").exec(t);
   if (rod) return { kind: "rod", diameter: num(rod[1]), ...lengthOf(t) };
+  // A material-and-thickness code in the name (9470-2026: "-ALU25-" is 1/4" aluminium, "-POLY125-" 1/8"
+  // polycarbonate); on a roller or tube it is the wall.
+  const code = /-(?:ALU|AL|POLY|PC|SRPP|HDPE|UHMW|CF|G10|DELRIN|STEEL)(\d{2,4})-/i.exec(row.name ?? "");
+  if (code) {
+    const v = Number(`0.${code[1]}`);
+    // "…-ALU25-ROLLERMOUNTINGPLATE" is a plate that holds a roller.
+    const isTube = /roller|tube/i.test(row.name) && !/plate|mount|bracket|cap|hub|support|spacer/i.test(row.name);
+    return isTube ? { kind: "round tube", wall: v } : { kind: "plate", thickness: v };
+  }
   const thick = new RegExp(`${NUM}"?\\s*(?:in\\s*)?(?:thick|plate|sheet)`, "i").exec(t);
-  if (thick) return { kind: "plate", thickness: num(thick[1]) };
+  // A part number before "PLATE" is not a thickness (1706: "C-RB-20-101_PLATE_INTAKE"); plates are under 2" thick.
+  if (thick && num(thick[1]) < 2) return { kind: "plate", thickness: num(thick[1]) };
   if (/\b(plate|gusset|panel|sheet|bellypan|belly pan)\b/i.test(t)) return { kind: "plate" };
   return null;
 }
@@ -186,7 +198,8 @@ const CAMERAS = [
   ["Limelight 4", /limelight 4/i], ["Limelight 3G", /limelight 3g/i], ["Limelight 3", /limelight 3\b/i], ["Limelight 2", /limelight 2/i],
   ["Limelight", /limelight/i], ["Arducam", /arducam|uc-?844|ov9281|ov2311/i], ["camera", /\bcamera\b/i],
 ];
-const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer)\b/i;
+// "Support", "billet" and "shield" (604-2026) are mounts too, and a plural ("VR26A-1400A Limelights", 6800-2026) names a group of devices.
+const NOT_DEVICE_RE = /\b(cap|shaft|pinion|gear|pulley|sprocket|mount|plate|adapter|input|spacer|bracket|key|holder|case|cover|shroud|frustum|fov|field of view|cable|wire|harness|standoff|nut|screw|washer|support|billet|shield|limelights|cameras)\b/i;
 /** A mount, cover or part for a device rather than the device. The Description counts when the Name doesn't name a
  *  device itself (2910-2026 names parts by number: "32-01-38", description "Limelight Mount"). */
 function notDevice(r) {
@@ -210,8 +223,9 @@ export function electricsInventory(rows) {
     if (r.offRobot) continue;
     const item = String(r.item ?? "");
     if (counted.some((c) => item.startsWith(`${c}.`))) continue;
-    const body = prev && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
-    prev = { name: r.name, parent: parentOf(item) };
+    // Only after a plain row: a motor modelled as an assembly, then a plain row of that name, are two motors (1706-2026).
+    const body = prev && !prev.isAssembly && prev.name === r.name && prev.parent === parentOf(item) && !r.isAssembly;
+    prev = { name: r.name, parent: parentOf(item), isAssembly: Boolean(r.isAssembly) };
     if (body) continue;
     const text = `${r.name ?? ""} ${r.description ?? ""}`;
     if (notDevice(r)) continue;
@@ -310,6 +324,9 @@ const CODE_PATTERNS = [
   ["code before a colon (3A35: …)", /^[0-9A-Z]{1,5}(?:[-_][0-9A-Z]{1,5})?:\s/],
   ["kind letter and number (P-0101, A-0100)", /^[A-Z]-\d{4}\b/],
   ["team-season-subsystem-kind (5460-FRC25-101-D20)", /^\d{3,5}-[A-Z]{2,4}\d{2}-\d{3}-[A-Z]\d{2}\b/],
+  ["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", /^\d{3,5}-\d{2}(?:\d{2})?-[A-Z]{2}[A-Z0-9]*(?:-[A-Z0-9]+)*\b/],
+  ["prefix-season-kind-number-revision (6800: VR26P-2044E)", /^[A-Z]{1,3}\d{2}[A-Z]-\d{4}[A-Z]?\b/],
+  ["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", /^(?:[A-Z]-)?[A-Z]{2}-(?:\d{2}|XX)-(?:\d{3}|[A-Z]-\d)/],
   ["team-year-kind-number (1678-25-P-0701)", /^\d{3,5}-\d{2}(?:\d{2})?-(?:[A-Z]-)?\d{3,4}\b/],
   ["digit groups (21-01-04, 32-17 …)", /^(?!(?:4|6|8|10|12)-(?:24|32|36|40)\b)\d{2}-\d{2}(?:-\d{1,3}[A-Za-z]?)?(?:\s|$)/],
   ["generic (Part 3, Part Studio 2)", /^(part|part studio|body|sketch|extrude|assembly)\s*\d+$/i],
@@ -321,8 +338,18 @@ export function numberingScheme(rows) {
   const team = rows.filter((r) => r.source === "team" && !r.offRobot && !r.ecad);
   const out = CODE_PATTERNS.map(([pattern]) => ({ pattern, count: 0, examples: [] }));
   for (const r of team) {
-    const name = (r.partNumber && !/^(n\/?a|-+)$/i.test(r.partNumber) ? r.partNumber : r.name || "").trim();
-    const i = CODE_PATTERNS.findIndex(([, re]) => re.test(name) || re.test((r.name ?? "").trim()));
+    // The Part number's code first (1987 "PRT-077"; 6800 "VR26P-2044E", on a part still called "Part 1" or named after
+    // the connector it holds, "SB120 Mount"), unless it is a vendor SKU: 1706's "A-RB-10-001-BACK" keeps the stock's
+    // "WCP-1428" there, and the name carries the team code.
+    const pn = (r.partNumber && !/^(n\/?a|-+)$/i.test(r.partNumber) ? r.partNumber : "").trim();
+    const own = (r.name ?? "").trim();
+    const genericAt = CODE_PATTERNS.findIndex(([p]) => p.startsWith("generic"));
+    const at = (t) => (t ? CODE_PATTERNS.findIndex(([, re]) => re.test(t)) : -1);
+    const vendorPn = /^(wcp|ttb|rev|am|sds|ctre|vex|mcm|tb|swyft|ss)-/i.test(pn);
+    const [iName, iPn] = [at(own), vendorPn ? -1 : at(pn)];
+    const useName = iName >= 0 && (iPn < 0 || iPn === genericAt);
+    const i = useName ? iName : iPn;
+    const name = useName ? own : pn;
     if (i < 0) continue;
     out[i].count += 1;
     // A code from the Part number column is shown with its part's name (1987: "PRT-077 (arm plate)").
@@ -416,10 +443,18 @@ export function massSummary(rows, header = []) {
     if (kg === null) { missing += 1; continue; }
     // The weight limit leaves out the battery and the bumpers, which the BOM includes (4946: 12.9 lb and 21.6 lb).
     // Bumpers are often a subassembly inside the drivetrain (469: 469_2026A_DTN_0000 › BMP0000), so every ancestor counts.
-    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|connector|housing|cable|lead|wire|terminal/i.test(r.name);
+    const isBattery = /\bbattery\b/i.test(r.name) && !/bracket|mount|holder|strap|plate|panel|standoff|spacer|tray|connector|housing|cable|lead|wire|terminal/i.test(r.name);
     // Level by level: "1: Drivetrain & Bumpers" (3005-2025) names the whole drivetrain, not its bumpers.
     const bumperLevel = (n) => /bumper|\bbmp\d/i.test(n) && !/drive ?train|drive ?base|chassis|\bdtn/i.test(n);
-    const isBumper = !isBattery && [r.group ?? "", ...path].some(bumperLevel);
+    // Some teams put the bumper parts straight into the drivetrain with no bumper assembly (9470-2026: "…-BACKING" in
+    // 1/8" 5052 and "…-FOAM" in crosslinked foam), so the part's own name or its foam material marks it too. Foam-core
+    // boards (2910's "CF Foam Sandwhich Board", 316's "Foamcore") and foam wheels or rollers are not bumpers.
+    // "Backing" alone names other plates too (6800-2026: a shooter's "Feeder Backing" and "Hood Backing"), so it counts
+    // only in the drivetrain or frame.
+    const inDrive = [r.group ?? "", ...path].some((n) => /drive|chassis|frame|\bdt|\bdri\b/i.test(n));
+    const ownBumper = ((/\bbacking\b/i.test(r.name) && inDrive) || /\bfoam\b|pool noodle|backer rod/i.test(r.name) ||
+      /foam|pool noodle|backer rod/i.test(r.material ?? "")) && !/sandwi?c?h|board|core|wheel|roller|tread|intake/i.test(`${r.name} ${r.material ?? ""}`);
+    const isBumper = !isBattery && ([r.group ?? "", ...path].some(bumperLevel) || ownBumper);
     if (isBattery) battery += kg * (r.pieces ?? r.qty ?? 1);
     else if (isBumper) bumpers += kg * (r.pieces ?? r.qty ?? 1);
     if (r.source === "team") {
@@ -792,14 +827,14 @@ export function caveats(study) {
   for (const i of onRobot.filter((x) => (x.badges ?? []).some((b) => /degrees of freedom/i.test(b)))) {
     add("floating instance", i.name, "has degrees of freedom (not fixed)");
   }
-  // A "Simplified …" stand-in for a COTS assembly (1987: "Simplified Swerve X2") is one body: the motors and parts
+  // A "Simplified …" or "Block …" stand-in for a COTS assembly (1987: "Simplified Swerve X2"; 1706: "Block Thrifty Swerve Narrow A") is one body: the motors and parts
   // inside the real thing are not in the BOM, so motor counts and mass come out low.
   const simplified = new Map();
   // Only assemblies that hold motors matter here; a "Simplified MPM" (469, 4946) hides nothing worth counting.
   const motorBearing = /swerve|module|gearbox|planetary|\bmk\d|\bx2i?\b|maxswerve|drive/i;
   // An assembly that still holds motors hides none (5940-2025: "Simplified Swerve X2i" with its Kraken X60s).
   const holdsMotor = (r) => r.isAssembly && rows.some((x) => String(x.item).startsWith(`${r.item}.`) && /kraken|falcon|\bneo\b|vortex|minion|brushless motor/i.test(x.name ?? ""));
-  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
+  for (const r of rows.filter((x) => !x.offRobot && /\bsimplified\b|^block\b(?!\s*cad\b)/i.test(x.name ?? "") && motorBearing.test(x.name ?? "") && !holdsMotor(x) &&
     !rows.some((p) => p.isAssembly && String(x.item).startsWith(`${p.item}.`) && p.name === x.name && holdsMotor(p)))) {
     simplified.set(r.name, (simplified.get(r.name) ?? 0) + (r.pieces ?? r.qty ?? 1));
   }
@@ -883,12 +918,35 @@ export function caveats(study) {
   const unnamedPrint = s.families?.team?.["printed (plastic not given)"];
   if (unnamedPrint) add("printed parts without the plastic", "BOM", `${unnamedPrint} printed team pieces say only "3D printed"`);
   if (s.nonMaterials?.length) add("material field misused", "BOM", `team parts with a non-material: ${s.nonMaterials.join(", ")}`);
+  // A material code in the name that the Material column contradicts (9470-2026: "…-PETGHF-…" and "…-PA6CF-…" parts
+  // set to "3D Printed PLA"): the name is usually the real material, the column a default.
+  const NAME_MATERIAL = [[/^PETG/i, (f) => f === "PETG"], [/^PLA$/i, (f) => f === "PLA"], [/^PA\d*CF$|^PACF$|^NYLON/i, (f) => /nylon/.test(f)],
+    [/^TPU/i, (f) => f === "TPU"], [/^ABS$/i, (f) => f === "ABS"], [/^ALU\d*$/i, (f) => /aluminium/.test(f)],
+    [/^POLY\d*$/i, (f) => f === "polycarbonate"], [/^SRPP\d*$/i, (f) => f === "polypropylene"]];
+  const clashes = [];
+  for (const r of rows) {
+    if (r.source !== "team" || r.offRobot || r.isAssembly || !r.material) continue;
+    const fam = materialFamily(r.material)?.family;
+    if (!fam || fam === "not a material") continue;
+    for (const token of String(r.name ?? "").split("-")) {
+      const rule = NAME_MATERIAL.find(([re]) => re.test(token));
+      if (rule && !rule[1](fam)) { clashes.push(`${r.name} (${token}, Material "${r.material}")`); break; }
+    }
+  }
+  if (clashes.length) {
+    add("material in the name differs", "BOM", `${clashes.length} team parts: ${[...new Set(clashes)].slice(0, 4).join("; ")}`,
+      "The name likely gives the real material and the column a default; trust which?");
+  }
   const vendorish = rows.filter((r) => r.source === "team" && !r.offRobot && !r.isAssembly && VENDOR_STYLE_RE.test(r.name ?? "") &&
     !/custom|print/i.test(`${r.name} ${r.description}`)).map((r) => r.name);
   if (vendorish.length) {
     add("team part with a vendor-style name", "BOM", [...new Set(vendorish)].slice(0, 6).join("; "), "Are these bought parts?");
   }
   if ((study.bomHeader ?? []).length && !(study.bomHeader ?? []).some((h) => /^name$/i.test(h))) add("no Name column", "BOM", "part names not readable");
+  // A team's BOM template can leave out Quantity (1706-2026): every row then counts as one piece.
+  if ((study.bomHeader ?? []).length && !(study.bomHeader ?? []).some((h) => /^(quantity|qty)$/i.test(h))) {
+    add("no Quantity column", "BOM", "every row counts as one piece, so pieces, motors and mass come out low; rerun with --only bom to add the column");
+  }
   for (const col of ["Mass", "Appearance"]) {
     if ((study.bomColumnsOffered ?? []).includes(col) && !(study.bomHeader ?? []).includes(col)) add(`no ${col} column`, "BOM", `${col} was offered but not added`);
   }

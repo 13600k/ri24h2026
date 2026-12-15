@@ -18,6 +18,79 @@
      "robot": "4946-2026"
     }
    ]
+  },
+  {
+   "id": "turret-1706-thin-section-bearing",
+   "topic": "turret",
+   "mechanism_kind": "turret",
+   "statement": "1706 rides each turret on an 8 in bore Kaydon Reali-Slim thin-section bearing (KC080XP0, 0.84 lb), turned through an 8 DP pinion printed in PAHT-CF cut tight for 3-4x less backlash, worn in at about 50% speed until current fell to 10-15 A, then greased; two CANcoders give absolute angle by the Chinese remainder theorem.",
+   "value": {
+    "typical": 8,
+    "unit": "in bore"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/15",
+     "where": "posts 15, 18: 8 DP, PAHT-CF, backlash, wear-in",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/6",
+     "where": "posts 5, 6: two CANcoders per turret, Chinese remainder theorem",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+     "where": "A-RB-10-CHASSIS: KC080XP0 x2, CANcoder x4, A-RB-80-TURRET Turret Gear",
+     "robot": "1706-2026"
+    }
+   ]
+  },
+  {
+   "id": "turret-604-slider-bearing",
+   "topic": "turret",
+   "mechanism_kind": "turret",
+   "statement": "604's turret hangs from a polycarbonate top plate on a slider bearing: a segmented polycarbonate ring against a 6061 gear plate, with PETG spacers between them set by trial for clearance and plenty of moly grease (no reaction with the polycarbonate); one Kraken X60 turns it through #25 chain and a 10T 10 DP steel spur.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/15",
+     "where": "posts 1, 15, 19: polycarbonate ring and aluminium gear, PETG spacers, moly grease",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "Turret Base Assembly: Base Plate Gear 6061 1.537 lb; Turret Rotation Gearbox: Kraken X60, 10T 10 DP steel spur",
+     "robot": "604-2026"
+    }
+   ]
+  },
+  {
+   "id": "turret-single-stream-tradeoff",
+   "topic": "turret",
+   "mechanism_kind": "turret",
+   "statement": "604 chose a single-stream turret for shooting and feeding on the move although its prototype serializer fed about 15 fuel/s single stream against about 23 full width; serialization, not the launcher or intake, limited throughput.",
+   "value": {
+    "typical": 15,
+    "unit": "fuel/s"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/1",
+     "where": "post 1: '~15BPS single stream vs ~23BPS for full-width'; 'Serialization was identified as the limiting factor'",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "DPC Assembly feeding one Turret Assembly",
+     "robot": "604-2026"
+    }
+   ]
   }
  ]
 }

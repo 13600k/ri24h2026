@@ -42,6 +42,10 @@ test("materialFamily groups the spellings teams use (469, 3005, 4946 BOMs)", () 
   assert.equal(fam("Carbon Fiber Nylon"), "filled nylon");
   assert.equal(fam("WCP Bumper Foam"), "foam");
   assert.equal(fam("Pool Noodle"), "foam", "359 (2026) names its bumper noodles' material");
+  // 9470 (2026): bumper foam set to "crosslinked hdpe foam" is foam (soft goods), not HDPE plate.
+  assert.equal(fam("crosslinked hdpe foam"), "foam");
+  assert.equal(processOf({ name: "9470-2026-DRI-FOAM", material: "crosslinked hdpe foam", source: "team" }), "soft goods");
+  assert.equal(fam("HDPE (High-Density Polyethylene)"), "polyethylene (HDPE/UHMW)");
   // 359 (2026): polycarbonate roller tubes named by length; birch bumper plywood.
   assert.equal(processOf({ name: "Deadaxle Tube_24.75_in", material: "Polycarbonate" }), "cut tube");
   assert.notEqual(processOf({ name: "Tube Plug", material: "Aluminum - 6061" }), "cut tube");
@@ -79,6 +83,15 @@ test("stockOf reads tube and plate stock from names (469 Roller Floor, 3005 clim
   assert.deepEqual(stockOf({ name: '12.625" 1" od tube' }), { kind: "round tube", od: 1 });
   assert.deepEqual(stockOf({ name: "cross tube left" }), { kind: "tube" });
   assert.deepEqual(stockOf({ name: '1/8" plate' }), { kind: "plate", thickness: 0.125 });
+  // 9470 (2026) codes material and thickness into names: ALU25 is 1/4" aluminium, POLY125 1/8" polycarbonate.
+  assert.deepEqual(stockOf({ name: "9470-2026-SHO-ALU25-MAIN" }), { kind: "plate", thickness: 0.25 });
+  assert.deepEqual(stockOf({ name: "9470-2026-DCMP-INT-SRPP25-MAINPLATE" }), { kind: "plate", thickness: 0.25 });
+  assert.deepEqual(stockOf({ name: "9470-2026-SHO-POLY125-HOODROLLER" }), { kind: "round tube", wall: 0.125 });
+  assert.equal(stockOf({ name: "9470-2026-SHO-PETGHF-HOODHUB" }), null);
+  assert.deepEqual(stockOf({ name: "9470-2026-DCMP-INT-ALU25-ROLLERMOUNTINGPLATE" }), { kind: "plate", thickness: 0.25 });
+  // 1706 (2026): "C-RB-20-101_PLATE_INTAKE" is plate number 101, not 101" thick.
+  assert.deepEqual(stockOf({ name: "C-RB-20-101_PLATE_INTAKE" }), { kind: "plate" });
+  assert.deepEqual(stockOf({ name: "C-RB-20-106_PLATE_GEARBOX" }), { kind: "plate" });
   assert.deepEqual(stockOf({ name: "Left Side Primary Plate" }), { kind: "plate" });
   assert.equal(stockOf({ name: "Spacer A" }), null);
 });
@@ -158,6 +171,19 @@ test("numberingScheme finds 469- and 3005-style codes and generic names", () => 
   const team = numberingScheme(["1678-25-P-0701", "1678-2025-B-0101", "1678-25-P-124", "1678-25-1128", "Part 31"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(team.patterns.map((p) => [p.pattern, p.count]), [["team-year-kind-number (1678-25-P-0701)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
   assert.equal(team.coverage, 0.8);
+  // 9470 (2026): team, year, subsystem, then material and thickness ("9470-2026-SHO-ALU25-MAIN", "…-DCMP-INT-…").
+  const mat = numberingScheme(["9470-2026-SHO-ALU25-MAIN", "9470-2026-DCMP-INT-SRPP25-MAINPLATE", "9470-2026-DRUMROLLER", "Part 1"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(mat.patterns.map((p) => [p.pattern, p.count]), [["team-year-subsystem-material (9470-2026-SHO-ALU25-MAIN)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
+  // 1706 (2026): robot, subsystem and number, with a revision letter in front ("A-RB-10-001-BACK", "RB-70-105").
+  const rb = numberingScheme(["A-RB-10-001-BACK", "C-RB-20-101_PLATE_INTAKE", "RB-70-105", "RB-50-A-7.281-TT", "Part 37"].map((name) => ({ name, source: "team" })));
+  assert.deepEqual(rb.patterns.map((p) => [p.pattern, p.count]), [["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", 4], ["generic (Part 3, Part Studio 2)", 1]]);
+  // A team code in the name wins over the stock SKU in Part number (1706: "A-RB-10-001-BACK" cut from "WCP-1428").
+  const cut = numberingScheme([{ name: "A-RB-10-001-BACK", partNumber: "WCP-1428", source: "team" }]);
+  assert.deepEqual(cut.patterns.map((p) => [p.pattern, p.count]), [["robot-subsystem-number (1706: A-RB-10-001, RB-70-105)", 1]]);
+  // 6800 (2026): prefix, season, kind and number with a revision letter in Part number ("VR26P-2044E"), often on a "Part 1".
+  const vr = numberingScheme([{ name: "Part 1", partNumber: "VR26P-2044E", source: "team" }, { name: "SB120 Mount", partNumber: "VR26P-1139B", source: "team" },
+    { name: "VR26A-2000E Shooter", source: "team" }, { name: "Part 2", source: "team" }]);
+  assert.deepEqual(vr.patterns.map((p) => [p.pattern, p.count]), [["prefix-season-kind-number-revision (6800: VR26P-2044E)", 3], ["generic (Part 3, Part Studio 2)", 1]]);
   // 5940 (2025): a kind letter and four digits, "P-0101" parts and "A-0100 Drivebase" assemblies.
   const letter = numberingScheme(["P-0101", "P-0140", "A-0100 Drivebase", "Rio Shroud"].map((name) => ({ name, source: "team" })));
   assert.deepEqual(letter.patterns.map((p) => [p.pattern, p.count]), [["kind letter and number (P-0101, A-0100)", 3]]);
@@ -326,6 +352,33 @@ test("caveats list what a study must answer: duplicates, loose parts, errors, ma
   const generic = caveats(sub).find((c) => c.kind === "generic name");
   assert.equal(generic.where, "Assembly 1 <1>");
   assert.match(generic.detail, /a subassembly with a generic name/);
+  // 9470 (2026): names code the print material ("…-PETGHF-…", "…-PA6CF-…") while the Material column says PLA.
+  const coded = deriveStudy({ instances: [{ name: "9470-2026-DTASSEM <1>" }],
+    bom: [row("1", { isAssembly: true, name: "9470-2026-DTASSEM", source: "team" }),
+      row("1.1", { name: "9470-2026-DRI-PETGHF-BATTERYMOUNTSPACER", source: "team", material: "3D Printed PLA" }),
+      row("1.2", { name: "9470-2026-HOP-PA6CF-24tROLLERHUB", source: "team", material: "3D Printed PLA" }),
+      row("1.3", { name: "9470-2026-SHO-PETGHF-HOODHUB", source: "team", material: "PETG" }),
+      row("1.4", { name: "9470-2026-SHO-ALU25-MAIN", source: "team", material: "Aluminum - 6061" }),
+      row("1.5", { name: "9470-2026-SHO-POLY125-RAMP", source: "team", material: "Polycarbonate" })],
+    bomHeader: ["Item", "Name", "Material"] });
+  const clash = caveats(coded).filter((c) => c.kind === "material in the name differs");
+  assert.equal(clash.length, 1);
+  assert.equal(clash[0].where, "BOM");
+  assert.match(clash[0].detail, /^2 team parts/);
+  assert.match(clash[0].detail, /PETGHF.*3D Printed PLA/);
+  // 1706 (2026): block stand-ins for swerve modules ("Block Thrifty Swerve Narrow A") hold no motors; and a BOM template
+  // with no Quantity column counts every row as one piece.
+  const blocks = deriveStudy({ instances: [{ name: "A-RB-10-CHASSIS <1>" }],
+    bom: [row("1", { isAssembly: true, name: "A-RB-10-CHASSIS", source: "team" }),
+      row("1.1", { name: "Block Thrifty Swerve Narrow A", source: "cots" }), row("1.2", { name: "Block Thrifty Swerve Narrow B", source: "cots" })],
+    bomHeader: ["Item", "Name", "Material", "Part number", "Mass", "Appearance"] });
+  assert.deepEqual(caveats(blocks).filter((c) => c.kind === "simplified COTS model").map((c) => c.where),
+    ["Block Thrifty Swerve Narrow A", "Block Thrifty Swerve Narrow B"]);
+  assert.match(caveats(blocks).find((c) => c.kind === "no Quantity column")?.detail ?? "", /one piece/);
+  // 3005-2025-block: "BLOCK CAD - DRIVETRAIN" is the team's block-CAD body, not a COTS stand-in.
+  const blockCad = deriveStudy({ ...blocks, bom: [blocks.bom[0], row("1.1", { name: "BLOCK CAD - DRIVETRAIN", source: "team" })] });
+  assert.deepEqual(caveats(blockCad).filter((c) => c.kind === "simplified COTS model"), []);
+  assert.equal(caveats({ ...blocks, bomHeader: ["Item", "Quantity", "Name"] }).find((c) => c.kind === "no Quantity column"), undefined);
 });
 
 test("caveats skip off-robot instances and tell pinned versions from stale contents", () => {
@@ -553,6 +606,20 @@ test("electricsInventory counts a model split into bodies once, and knows a Krak
   // 3005-2025: a gearbox's motor input kit is not the motor.
   assert.deepEqual(electricsInventory([row("1", { name: "REV-21-2130", description: "Vortex MAXPlanetary Input Kit" }),
     row("2", { name: "NEO Vortex Brushless Motor (REV-21-1652)" })]).motors, { "NEO Vortex": 1 });
+  // 6800 (2026): supports and billets are mounts, and an assembly named for its cameras ("VR26A-1400A Limelights") is a group.
+  assert.deepEqual(electricsInventory([row("1", { isAssembly: true, name: "VR26A-1400A Limelights", group: "VR26A-1000A Chassis" }),
+    row("1.1", { name: "Limelight 4 Camera", qty: 2, pieces: 2, group: "VR26A-1000A Chassis" }),
+    row("1.2", { name: "Side Limelight Support", qty: 4, pieces: 4, group: "VR26A-1000A Chassis" }),
+    row("1.3", { name: "Side Limelight Billet", qty: 2, pieces: 2, group: "VR26A-1000A Chassis" }),
+    row("2", { name: "Front Limelight Support", qty: 2, pieces: 2, group: "VR26A-2000E Shooter" })]).cameras, { "Limelight 4": 2 });
+  // 604 (2026): a camera's shield is not a camera; 604 models only the mounts.
+  assert.deepEqual(electricsInventory([row("1", { name: "Rear Camera Shield", group: "Superstructure Assembly" }),
+    row("2", { name: "Side Camera Shield", qty: 2, pieces: 2, group: "Superstructure Assembly" })]).cameras, {});
+  // 1706 (2026): a motor modelled as an assembly holding itself, then a plain motor row of the same name: two motors.
+  assert.deepEqual(electricsInventory([row("1", { isAssembly: true, name: "A-RB-70-Spindexer" }),
+    row("1.14", { isAssembly: true, name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" }),
+    row("1.14.1", { name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" }),
+    row("1.15", { name: "Kraken X44 Brushless Motor", group: "A-RB-70-Spindexer" })]).motors, { "Kraken X44": 2 });
 });
 
 test("featureUsage finds a call that follows other feature blocks inside its own (3005-2025-block)", () => {
@@ -586,6 +653,31 @@ test("massSummary: a drivetrain named with its bumpers is not all bumper (3005-2
   const m = massSummary(rows, ["Item", "Mass"]);
   assert.equal(m.bumpersLb, 3);
   assert.equal(m.robotLb, 2);
+});
+
+test("massSummary: bumper backing and foam loose in the drivetrain are bumper parts (9470-2026)", () => {
+  // 9470 puts its bumpers straight into 9470-2026-DTASSEM, with no bumper assembly: 1/8" 5052 backing and foam.
+  const g = "9470-2026-DTASSEM";
+  const rows = [row("1", { isAssembly: true, name: g, group: g }),
+    row("1.1", { name: "9470-2026-DRI-ALU125-BACKING", material: "Aluminum - 5052", mass: "3 lb", group: g, source: "team" }),
+    row("1.2", { name: "9470-2026-DRI-FOAM", material: "crosslinked hdpe foam", mass: "1 lb", group: g, source: "team" }),
+    row("1.3", { name: "Tube 2\"x1\"x18.5\"", material: "6061-T6", mass: "2 lb", group: g, source: "team" }),
+    // Not bumpers: a foam-core composite panel (2910's board) and a foam intake wheel.
+    row("1.4", { name: "Belly panel", material: "CF Foam Sandwhich Board", mass: "1 lb", group: g, source: "team" }),
+    row("1.5", { name: "4\" Foam Wheel", material: "Foam", mass: "1 lb", group: g, source: "cots" })];
+  const m = massSummary(rows, ["Item", "Mass"]);
+  assert.equal(m.bumpersLb, 4);
+  assert.equal(m.robotLb, 4);
+  assert.deepEqual(m.heaviestTeamParts.filter((p) => p.bumper).map((p) => p.name), ["9470-2026-DRI-ALU125-BACKING", "9470-2026-DRI-FOAM"]);
+  // 6800 (2026): the battery's panel and standoff are its mount, not the battery.
+  const batt = massSummary([row("1", { name: "Robot Battery", mass: "12.89 lb", source: "cots" }),
+    row("2", { name: "Battery Bottom Panel", mass: "0.637 lb", source: "team" }), row("3", { name: "Battery Standoff", mass: "0.073 lb", source: "team" })], ["Item", "Mass"]);
+  assert.equal(batt.batteryLb, 12.89);
+  // 6800 (2026): a shooter's "Feeder Backing" and "Hood Backing" are plates, not bumpers.
+  const shooter = massSummary([row("1", { isAssembly: true, name: "VR26A-2000E Shooter", group: "VR26A-2000E Shooter" }),
+    row("1.1", { name: "Feeder Backing", material: "Polycarbonate", mass: "2 lb", group: "VR26A-2000E Shooter", source: "team" }),
+    row("1.2", { name: "Hood Backing", material: "Aluminum - 6061", mass: "1 lb", group: "VR26A-2000E Shooter", source: "team" })], ["Item", "Mass"]);
+  assert.equal(shooter.bumpersLb, 0);
 });
 
 test("deriveSources: a linked document's derive from its own tabs names that document (3005-2025 molds)", () => {

@@ -144,6 +144,7 @@ The sweep's caveats list, answered. 5940 isn't the user's team, so only the cabl
 - **Custom features not tied to parts (noted):** Chain Generator 1, Spur gear (? teeth), Robot belt 5. Without Show code they can't be mapped; the chain and belt rows show what they made.
 - **Team parts without material (noted):** 25 rows.
 - **Material spelled several ways (noted):** "Aluminum - 6061" and "6061-T6"; "3D Printed PLA" and "PLA".
+- **Material in the name differs (likely a slip, open; caveat added 2026-12-14 with 9470-2026):** three generated standoffs named `PLA-STNDF-<length>-<ID>-<OD>` have Material "Aluminum - 6061". They are the only `PLA-STNDF` rows. The name says printed PLA and the material says aluminium; a printed standoff is *likely*, so the Material cell is probably a default left unchanged (open).
 - **Rules fixed with this robot (2026-12-13):**
   - A "Simplified Swerve X2i" that still holds its motors no longer reports them missing.
   - `P-0101`/`A-0100` numbering is recognised (coverage 0% → 50%).

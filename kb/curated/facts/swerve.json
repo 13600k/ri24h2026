@@ -109,6 +109,26 @@
      "robot": "4946-2026"
     }
    ]
+  },
+  {
+   "id": "swerve-chassis-sized-for-indexer",
+   "topic": "swerve",
+   "mechanism_kind": "swerve",
+   "statement": "Indexer-first robots shape the drivetrain around it: 1706 chose Thrifty Swerve Narrow modules to keep its twin spindexers as large as possible, and 604 chose a 27 in square frame to fit a round serializer bucket without custom swerves or chamfered corners.",
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/4",
+     "where": "post 4: Thrifty Narrow 'to keep our spindexer as big as possible'",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/1",
+     "where": "post 1: '27\" square chassis to maximize area available for the serializer'",
+     "robot": "604-2026"
+    }
+   ]
   }
  ]
 }

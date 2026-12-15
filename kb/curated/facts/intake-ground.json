@@ -120,6 +120,46 @@
      "where": "Rollers \u203a Roller Locations"
     }
    ]
+  },
+  {
+   "id": "intake-independent-arms",
+   "topic": "intake-ground",
+   "mechanism_kind": "intake-ground",
+   "statement": "The opposite of driving both arms from one shaft: 604 drives each intake arm with its own Kraken X44 so the arms can flex endstop to endstop without damage, after the linked arms of its 2024 slapdown broke chain; motors stay inside the frame and belts carry power to the rollers.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/1",
+     "where": "post 1: 'Intake arms driven independently ... one x44 on each side'",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "Intake Gearbox Assembly: Kraken X44 x2, Arm Chain x2, Kraken X60 x2",
+     "robot": "604-2026"
+    }
+   ]
+  },
+  {
+   "id": "intake-arm-plate-material-trade",
+   "topic": "intake-ground",
+   "mechanism_kind": "intake-ground",
+   "statement": "Intake arm plate material is a trade-off: 9470 moved from polycarbonate (cracked) and aluminium tube (bent) to 1/4 in SRPP; 604 chose polycarbonate over SRPP because SRPP deforms permanently and would change the belt centre distance.",
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://www.youtube.com/watch?v=XGmvdWVnzsw",
+     "where": "Behind the Bumpers interview: polycarbonate cracked, SRPP 'even though it's more expensive'",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/1",
+     "where": "post 1: 'Polycarbonate chosen over SRPP to avoid permanent deformation'",
+     "robot": "604-2026"
+    }
+   ]
   }
  ]
 }

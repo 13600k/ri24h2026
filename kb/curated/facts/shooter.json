@@ -56,6 +56,119 @@
      "where": "Compression & Wrap \u203a Feeder"
     }
    ]
+  },
+  {
+   "id": "shooter-1706-12in-cylinder",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "1706 packed each of its two turret shooters (a 5 in aluminium flywheel, 3 in and 1 in urethane wheels geared from one Kraken X60, plus one X44) inside a 12 in diameter cylinder, a hard constraint set by the twin-turret layout; its off-season B bot's is 14 in.",
+   "value": {
+    "typical": 12,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/7",
+     "where": "post 7: 'making it all fit in a 12\" diameter cylinder ... a strict design constraint'",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+     "where": "A-RB-50-SHOOTER x2: Aluminum Flywheel 5\", 3\" and 1\" Solid Urethane Wheels, Kraken X60 + X44",
+     "robot": "1706-2026"
+    }
+   ]
+  },
+  {
+   "id": "shooter-6800-four-fuel-wide",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "6800 widened its drum shooter to four fuel (about 23.6 in of 5.91 in fuel) on a square frame by setting the side plates in on spacers to win every inch; five Kraken X60s drive the drum, a 3.48 lb 6061 flywheel and the feeder.",
+   "value": {
+    "typical": 4,
+    "unit": "fuel wide"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715/14",
+     "where": "post 14: 'we had to get out every 1\" on the width of our shooter in order to get it to be 4 fuel wide'",
+     "robot": "6800-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "VR26A-2000E Shooter: 5 Kraken X60, Flywheel 3.483 lb 6061, Flywheel Motor Plate x2, 3rd Motor Plate",
+     "robot": "6800-2026"
+    }
+   ]
+  },
+  {
+   "id": "shooter-9470-drum-ratios",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "9470's full-width drum runs on four Kraken X60s at 16:26 with a 4 in brass flywheel belted 54:15 on a jackshaft for inertia; two X60s at 12:30 drive the feeder rollers, which stage about 12 fuel.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.youtube.com/watch?v=XGmvdWVnzsw",
+     "where": "Behind the Bumpers interview: drum '16 to 26', feeder 12:30, flywheel 54:15, staging 12",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "9470-2026-DRUMASSEM: 26T printed pulleys, 54T/15T flywheel pulleys, 4 + 2 Kraken X60",
+     "robot": "9470-2026"
+    }
+   ]
+  },
+  {
+   "id": "shooter-feeder-roller-stiffness",
+   "topic": "shooter",
+   "mechanism_kind": "shooter",
+   "statement": "Polycarbonate feeder rollers flex enough to vary compression and exit angle: 6800 dropped its reverse shot for inconsistency and planned an aluminium top roller.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715/15",
+     "where": "post 15: polycarbonate feeder rollers vary 'the compression and exit angle of the shots'",
+     "robot": "6800-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "VR26A-2000E Shooter: feeder rollers Part 1 Polycarbonate + Part 2 Silicone Rubber",
+     "robot": "6800-2026"
+    }
+   ]
+  },
+  {
+   "id": "hood-arc-rack-about-drum",
+   "topic": "shooter",
+   "mechanism_kind": "hood",
+   "statement": "Full-width drum shooters in 2026 turn the hood about the drum on large arc racks cut into the hood side plates, driven by one Kraken X44: 9470 (10T 10 DP gears), 6800 (a 'Shooter Hood Gear' sector, about 71.8:1 by a team post) and 2910's ReBlitz (a curved rack).",
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "9470-2026-DRUMASSEM: SHO-ALU25 side plates with arc racks, Kraken X44, 10T 10 DP spur gears",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "VR26A-2000E Shooter: Hood Plate x2, Shooter Hood Gear, Hood Motor Plate, Kraken X44",
+     "robot": "6800-2026"
+    },
+    {
+     "url": "https://2910.onshape.com/documents/dfb391aac173a4555d00a5b5/w/3dc64f602735252892b0e47b/e/6c654da4eb6b1710fb0900bd?aa=true",
+     "where": "32 - R2 Shooter & Feeder: hood set through a curved rack, Kraken X44",
+     "robot": "2910-2026-reblitz"
+    }
+   ]
   }
  ]
 }

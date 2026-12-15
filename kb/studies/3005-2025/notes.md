@@ -104,7 +104,7 @@ From the BOM, re-derived after this batch's rule fixes. Counts are **pieces**. A
     - **Urethane, 30:** moulded rollers.
     - Steels 52; carbon fibre 12; polycarbonate 6; birch 4 (bumper panels).
 - **Team parts with no material: 13 rows;** 10 more carry a non-material (below).
-- **Naming:** `<subsystem><studio letter><nn>: <Name>`, e.g. `1A01: Rear Tube`, `2L13: 12t Steel Spur Gear`, `4C03 - Left Guide Block`. Subassemblies are `<n>-<nn>: Name` (`2-05: 2x1 Gearbox`). 121 team rows match "code before a colon". The studio-letter codes without a colon (`2A01`, `2B02`) and the dash form (`4C03 - …`) count as generic letters+digits. 13 rows are "Part N".
+- **Naming:** `<subsystem><studio letter><nn>: <Name>`, e.g. `1A01: Rear Tube`, `2L13: 12t Steel Spur Gear`, `4C03 - Left Guide Block`. Subassemblies are `<n>-<nn>: Name` (`2-05: 2x1 Gearbox`). 122 team rows match "code before a colon" (121 before the 2026-12-14 rule that a vendor SKU in Part number gives way to the name's code: `2L13: 12t Steel Spur Gear` keeps `WCP-1010` there). The studio-letter codes without a colon (`2A01`, `2B02`) and the dash form (`4C03 - …`) count as generic letters+digits. 13 rows are "Part N".
 - **Appearance:** PLA is blue, aluminium dark grey, polypropylene dark grey, polycarbonate translucent; the derived electronics blocks keep their block colours (magenta power, green control, orange Ethernet).
 - **Mass (BOM):** 120.8 lb in all, with 40 rows that have no mass.
   - Battery: 15.9 lb (the block's lead block).

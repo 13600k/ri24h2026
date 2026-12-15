@@ -82,6 +82,66 @@
      "robot": "1987-2026"
     }
    ]
+  },
+  {
+   "id": "dye-rotor-604-dpc",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "604's 'Dynamic Point of Capture' dye rotor spins inside a round birch-plywood bucket, split in two for battery access; separate Kraken X60s for rotation (MAXPlanetary, #25 chain) and up-feed let software tune their ratio, 2 in omni wheels ease the infeed, and fuel climbs a corrugated-plastic tube into the turret.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/1",
+     "where": "post 1: Serializer section",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "DPC Assembly: MAXPlanetary, DPC Inner/Outer Chain, 3 x 2\" Omni Wheel, birch Front/Back Base, Chefs Hat",
+     "robot": "604-2026"
+    }
+   ]
+  },
+  {
+   "id": "spindexer-1706-anti-jam-slope",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "1706 runs twin spindexers, each a turntable with a printed spiral cone on its own Kraken X44; a plate sloping up out of the intake stopped fuel jamming under the spindexer wall, which had dented the wall and stopped the intake retracting.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/1706-ratchet-rockers-2026-cad-release-mirage-champs-version/522276/9",
+     "where": "posts 8, 9: sloped plate to reduce jamming, 'worked very well after ... a few iterations'",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+     "where": "A-RB-70-Spindexer: 2 Kraken X44, 81L #25 chain, printed PLA cones",
+     "robot": "1706-2026"
+    }
+   ]
+  },
+  {
+   "id": "roller-floor-live-wheels-plus-rollers",
+   "topic": "indexer",
+   "mechanism_kind": "indexer",
+   "statement": "Roller floors feeding a full-width shooter put live axles of 2 in squish or flex wheels nearest the feeder and plain rollers further out: 9470 has 42 flex wheels on 3 axles and 5 dead-axle rollers on one Kraken X60 (16:48); 6800 has 46 squish and 6 urethane wheels on 3 axles and 4 stub rollers on two X44s.",
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "hopprerdcmp: 42 x 2\" flex wheel 30A, 8 rollers, Kraken X60",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "VR26A-4100E Hotdog Bed: 46 x 2\" Thrifty Squish Wheel, 6 x 2\" Solid Urethane, 4 Stub Rollers, 2 Kraken X44",
+     "robot": "6800-2026"
+    }
+   ]
   }
  ]
 }

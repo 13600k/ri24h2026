@@ -144,7 +144,7 @@ The sweep's caveats list (study.json `caveats`), answered. 1987 isn't the user's
 
 - Drivetrain tubes: 2x1, 16.5" and 21.5" (BOM). Rotor wall supports: 2x1, 13.001" (BOM). Turret column: 1.5x1.5 tube (BOM).
 - Hood spring: constant force, 50" travel, 16.5 lb (BOM; the tech book says 10 lb). Drivetrain springs: 10.6 lb, two (BOM). *Likely* the umbilical's tensioner, which the tech book places below the brainpan (p.12).
-- Dye rotor: 22" diameter, 8-fuel ring, 50-fuel hopper (tech book p.10). Robot height 21.75", to pass under the trench (tech book p.5).
+- Dye rotor: 22" diameter, 8-fuel ring, 50-fuel hopper (tech book p.10). Robot height 21.75", to pass under the trench (tech book p.5): the trench arm clears 22.25" (`rebuilt-2026-trench`), leaving 0.5".
 - *Estimate* from `robot-top`: a frame about 27" x 24" inside the bumpers, and the intake reaches about 8" past the front bumper when deployed.
 
 ## Reference shots

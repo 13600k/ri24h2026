@@ -33,7 +33,7 @@ The view-only link opens none of the four subsystem documents, so no Part Studio
 
 ## Overview
 
-A low, square, box-shaped robot. The feeder is named for the field's trench (*likely*: the robot is built to drive under it). Fuel comes in at the front, rides a floor of rollers to the back, and leaves through a wide shooter. Nothing turns: there is no turret, so the drivetrain aims.
+A low, square, box-shaped robot. The feeder is named for the field's trench (*likely*: the robot is built to drive under it, which needs it under the 22.25" clearance beneath a trench arm, `rebuilt-2026-trench`; the CAD gives no overall height to check). Fuel comes in at the front, rides a floor of rollers to the back, and leaves through a wide shooter. Nothing turns: there is no turret, so the drivetrain aims.
 
 Top-level layout (`robot-top`, `robot-front`, `robot-right`):
 

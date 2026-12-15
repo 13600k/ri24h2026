@@ -30103,7 +30103,7 @@
  "electrics": {
   "motors": {
    "Kraken X60": 9,
-   "Kraken X44": 10
+   "Kraken X44": 11
   },
   "cameras": {
    "Limelight 3G": 2,
@@ -30119,7 +30119,7 @@
     "cameras": 0
    },
    "SHT4000_V2": {
-    "motors": 3,
+    "motors": 4,
     "cameras": 0
    },
    "SHT1100": {
@@ -30143,7 +30143,7 @@
     "cameras": 1
    }
   },
-  "motorPieces": 19,
+  "motorPieces": 20,
   "cameraPieces": 6,
   "sameMotorSets": []
  },

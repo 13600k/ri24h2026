@@ -106,6 +106,96 @@
      "where": "Materials \u203a Polycarbonate \u203a Sheet Thickness"
     }
    ]
+  },
+  {
+   "id": "structure-604-print-materials",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "604 prints mostly 100% infill PETG and more TPU each year because PETG shatters on impact; it avoids PLA (it softens in a hot car) and carbon-fibre filament (health precaution); 95A TPU tube plugs at 100% infill and 4 walls last 1-2 events.",
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/11",
+     "where": "post 11: PETG, TPU, PLA and PA",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://www.chiefdelphi.com/t/team-604-quixilver-2026-robot-cad-and-code-release/524289/6",
+     "where": "post 6: TPU tube plugs",
+     "robot": "604-2026"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-cad-mass",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "REBUILT robots studied so far weigh 108-112 lb in their CAD BOM without battery and bumpers, under the 115 lb limit: 9470 107.9, 1706 109.9, 604 111.4, 6800 112.3 lb.",
+   "value": {
+    "min": 107.9,
+    "max": 112.3,
+    "unit": "lb"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "study mass summary",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+     "where": "study mass summary",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "study mass summary",
+     "robot": "604-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "study mass summary",
+     "robot": "6800-2026"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-motor-count",
+   "topic": "structure",
+   "mechanism_kind": null,
+   "statement": "REBUILT robots studied so far run about 18-21 motors counting swerve: 9470 19 (14 Kraken X60, 5 X44), 6800 about 19, 1706 about 21 and 604 about 18, where the swerve motors are hidden in simplified modules.",
+   "value": {
+    "min": 18,
+    "max": 21,
+    "unit": "motors"
+   },
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+     "where": "19 motors in the BOM",
+     "robot": "9470-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+     "where": "13 in the BOM + 8 in Block Thrifty Swerve",
+     "robot": "1706-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+     "where": "11 in the BOM + 8 in Simplified Swerve X2",
+     "robot": "6800-2026"
+    },
+    {
+     "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+     "where": "10 in the BOM + WCP Swerve X2",
+     "robot": "604-2026"
+    }
+   ]
   }
  ]
 }

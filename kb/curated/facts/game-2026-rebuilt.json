@@ -1,0 +1,312 @@
+{
+ "facts": [
+  {
+   "id": "rebuilt-2026-robot-weight",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT: the robot may weigh at most 115 lb without bumpers and battery (R103), and 135 lb with bumpers (R408). These are the same limits as 2025.",
+   "value": {
+    "max": 115,
+    "unit": "lb"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), Section 8.1, R103, and 8.4, R408"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R103 ROBOT weight limit; R408 Weight limit with BUMPERS"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-starting-size",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT: in its starting configuration the robot perimeter may be at most 110 in (R104; 2025 allowed 120 in). The robot may be at most 30 in tall, and nothing may overhang the perimeter except bumpers and minor protrusions (R102). A 27 x 27 in square frame has a 108 in perimeter.",
+   "value": {
+    "max": 110,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), Section 8.1, R102 and R104"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R104 STARTING CONFIGURATION - max size"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-height-limit",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT: the robot may never be taller than 30 in, at any time in the match (R107, enforced by G413). Unlike 2025, nothing extends upward, so elevators and tall arms have no use. To drive under a TRENCH the robot must also be under 22.25 in while it passes (see rebuilt-2026-trench). R107 measures height as if the robot rested on a flat floor, so a robot tilted on the BUMP doesn't break it.",
+   "value": {
+    "max": 30,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), Section 8.1, R107; G413"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R107 ROBOT vertical extension limit"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-extension",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT: a robot may extend at most 12 in beyond its robot perimeter (R105), over one side only at a time (R106). A round section of perimeter counts as infinitely many sides, and the extension may not reach outside the projection of that side. So an intake deploys out one side, with a hopper that extends out the same side. Extensions may not lift the bumpers out of the bumper zone on the carpet, BUMP or TOWER BASE (R108, G410).",
+   "value": {
+    "max": 12,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), Section 8.1, R105, R106 and R108"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R105 horizontal extension limit; R106 one direction at a time"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-bumper-zone",
+   "topic": "game",
+   "mechanism_kind": "bumper",
+   "statement": "2026 REBUILT bumpers fill the bumper zone, 2.5 in to 5.75 in above whatever surface the robot is driving on (R405). Padding is at least 2.25 in deep and 4.5 in tall (pool noodles, backer rod, PE or EVA closed-cell foam, or floor tiles). Backing is at least 4.5 in tall, with a cloth cover and a rigid fastening system (R402). Bumpers may extend at most 4 in from the perimeter, with hard parts at most 1.25 in out and padding at least 2 in past them (R403, R404). Corners are filled with 2.25 in of uncompressed padding (R406). Gaps are under 1.25 in, except one larger gap if 5 in of perimeter either side of each corner is covered (R401). Inspection tolerance is 0.25 in.",
+   "value": {
+    "min": 2.5,
+    "max": 5.75,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), Section 8.4 BUMPER Rules, R401-R406"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R402 BUMPER construction; R405 BUMPER ZONE"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-fuel",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT FUEL, the only scoring element: a 5.91 in (15.0 cm) high-density foam ball weighing 0.448-0.500 lb (AndyMark am-5801, section 5.10.1). A robot may control any number of FUEL (5.10), so hoppers are sized by the robot rather than by a rule. Four FUEL side by side take about 23.6 in.",
+   "value": {
+    "typical": 5.91,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.10 SCORING ELEMENTS and 5.10.1 FUEL"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_5101-fuel",
+     "where": "5.10.1 FUEL"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-fuel-staging",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT staging: 504 FUEL per match (6.3.4). That is 24 in each DEPOT, 24 in each OUTPOST CHUTE, up to 8 preloaded in each robot (fully supported by it), and 360-408 spread across the NEUTRAL ZONE. District Championships and Championship may stage up to 600.",
+   "value": {
+    "typical": 504,
+    "max": 600,
+    "unit": "FUEL"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 6.3.4 SCORING ELEMENTS"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/game-details",
+     "where": "6.3.4 SCORING ELEMENTS"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-hub",
+   "topic": "game",
+   "mechanism_kind": "shooter",
+   "statement": "2026 REBUILT HUB: a 47 x 47 in structure whose centre is 158.6 in from its alliance wall. It has a 41.7 in hexagonal opening on top, with the front edge 72 in above the carpet (5.4). FUEL counts once it passes the opening and the sensor array, and it leaves through four exits into the NEUTRAL ZONE. A net at the back blocks shots from most prohibited areas. A robot may launch into its HUB only while its bumpers are at least partly in its ALLIANCE ZONE (G407). Shooters therefore lob over a 72 in lip from up to about 158 in away, and a 30 in robot is far below it.",
+   "value": {
+    "typical": 72,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.4 HUB, 6.5.1 and G407"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_54-hub",
+     "where": "5.4 HUB"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-trench",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT TRENCH: four structures, each 65.65 in wide, 47 in deep and 40.25 in tall, running from the guardrail to the BUMP on both sides of the field. The space under each TRENCH arm is 50.34 in wide and 22.25 in tall (5.6). A robot under 22.25 in tall can drive under it between the zones without crossing a BUMP. That is why many 2026 robots are low, with low shooters or turrets.",
+   "value": {
+    "max": 22.25,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.6 TRENCH"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_56-trench",
+     "where": "5.6 TRENCH"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-bump",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT BUMP: four structures, each 73 in wide, 44.4 in deep and 6.513 in tall, either side of each HUB (5.5). The top is 0.5 in HDPE ramps at 15 degrees, sloping down to the NEUTRAL ZONE on one side and the ALLIANCE ZONE on the other. Robots drive over it. The frame, intake and wheelbase need clearance for a 15-degree ramp and a 6.5 in crest, and extensions may not lift the bumpers out of the bumper zone on it (G410).",
+   "value": {
+    "typical": 6.513,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.5 BUMP and G410"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_55-bump",
+     "where": "5.5 BUMP"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-tower",
+   "topic": "game",
+   "mechanism_kind": "climber",
+   "statement": "2026 REBUILT TOWER (5.8): two uprights 32.25 in apart hold three RUNGS of 1-1/4 in Schedule 40 pipe (1.66 in OD), with centres at 27 in (LOW), 45 in (MID) and 63 in (HIGH), 18 in apart. Each rung extends 5.875 in beyond the outer face of each upright. The uprights are 72.1 in tall, 1.5 in thick and 3.5 in deep. The TOWER BASE is a 39 x 45.18 in steel plate with edges 0.2-0.3 in tall. LEVEL 1 means off the carpet and base, LEVEL 2 means bumpers fully above the LOW RUNG, and LEVEL 3 means bumpers fully above the MID RUNG, touching only rungs, uprights, the TOWER WALL, supports, FUEL or another robot (6.5.2). Points: LEVEL 1 in AUTO 15 (2 robots max); in TELEOP, LEVEL 1 10, LEVEL 2 20, LEVEL 3 30 (Table 6-4). The 30 in height limit holds while climbing (R107), and robots may not fully support a partner (G414).",
+   "value": {
+    "min": 27,
+    "max": 63,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.8 TOWER, 6.5.2, Table 6-4"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_58-tower",
+     "where": "5.8 TOWER"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-outpost-depot",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT human-player feeds. The OUTPOST CHUTE holds about 25 FUEL behind a door, and its opening is 31.8 x 7 in with the bottom 28.1 in above the floor (5.9.2). The CORRAL opening at the base is 32 x 7 in, 1.88 in off the floor and split by a 1.66 in pipe; robots may push FUEL out through it (G405). A DEPOT is a 42 x 27 in area along the alliance wall holding 24 FUEL, bounded by 3 in wide steel barriers about 1.125 in tall (5.7). Intakes need to clear the barrier to sweep a DEPOT.",
+   "value": {
+    "typical": 28.1,
+    "unit": "in"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 5.7 DEPOT and 5.9.2 OUTPOST"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/arena#_592-outpost",
+     "where": "5.9.2 OUTPOST"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-match-shifts",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT match timing (6.4, Table 6-2): AUTO 20 s, then TELEOP 2:20, made of a 10 s TRANSITION SHIFT, four 25 s ALLIANCE SHIFTS and a 30 s END GAME. Both HUBS are active in AUTO, TRANSITION and END GAME. In the shifts only one HUB is active, alternating, and the alliance that scored more in AUTO has its HUB inactive first (6.4.1). FUEL in an inactive HUB scores nothing. Bonus RP thresholds at regionals and districts: ENERGIZED 100 FUEL, SUPERCHARGED 360 FUEL, TRAVERSAL 50 TOWER points (Table 6-5; higher at championships). The design consequence, an inference: robots gather and hold FUEL while their HUB is inactive and empty it fast while it is active, so hopper capacity and fire rate both matter.",
+   "value": {
+    "typical": 160,
+    "unit": "s"
+   },
+   "era": "modern",
+   "confidence": "high",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 6.4 MATCH Periods, 6.4.1 HUB Status, Tables 6-2 to 6-5"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/game-details",
+     "where": "6.4 MATCH Periods; 6.5.3 Point Values"
+    }
+   ]
+  },
+  {
+   "id": "rebuilt-2026-motors",
+   "topic": "game",
+   "mechanism_kind": null,
+   "statement": "2026 REBUILT motors (R501, Table 8-1): the listed motors are allowed in any quantity. They include WCP Kraken X60 and X44, the new CTRE Minion (WCP-1691), REV NEO, NEO 550 and NEO Vortex, Falcon 500 and older brushed motors. The manual's note under R501 says the limit is power, not count: many motors drawing current at once drop the battery voltage, which can trip the main breaker or the roboRIO brownout. Power distribution channels also limit how many can be wired.",
+   "value": null,
+   "era": "modern",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+     "where": "2026 Game Manual (version TU22), 8.5 Motors & Actuators, R501 Table 8-1"
+    },
+    {
+     "url": "https://www.frcmanual.com/2026/robot-construction-rules-(r)",
+     "where": "R501 Allowable motors"
+    }
+   ]
+  }
+ ]
+}

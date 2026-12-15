@@ -192,6 +192,38 @@
    "url": "https://cad.onshape.com/documents/be7ecb57773083221899273d/w/3ffbf14ecde31212fdcb4a6a/e/fe6648ecf44d2b65b2b452a4",
    "why": "RoboChargers 2025 Reefscape robot 'Relay', top-level assembly (public), detailed on the Block CAD; sent by the user 2026-12-13",
    "status": "studied"
+  },
+  {
+   "key": "9470-2026",
+   "team": 9470,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/df5df9d647afc82eacfe76aa/w/20fc10e9586929e958bf55cb/e/e5fa7af36676060afb455bc2",
+   "status": "studied",
+   "why": "Ctrl-Alt-Defeat 2026 REBUILT Championship robot (public workspace): Archimedes winners, a low 'trench dumper' with a full-width drum shooter, arc-rack hood and roller floor"
+  },
+  {
+   "key": "1706-2026",
+   "team": 1706,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6",
+   "status": "studied",
+   "why": "Ratchet Rockers 2026 REBUILT 'Mirage', Championship A bot (public workspace): two turrets on Reali-Slim bearings with shooters packed in 12 in cylinders, twin spindexers and a sliding intake"
+  },
+  {
+   "key": "6800-2026",
+   "team": 6800,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+   "status": "studied",
+   "why": "Valor 2026 REBUILT 'Downpour', the rebuilt Einstein robot (public workspace): a four-fuel-wide drum shooter with a sector-gear hood, 'hotdog' roller floor, pivoting intake and sliding hopper; not the March turret robot now called Drizzle"
+  },
+  {
+   "key": "604-2026",
+   "team": 604,
+   "year": 2026,
+   "url": "https://cad.onshape.com/documents/0baaf96036e07596972c4d48/w/7236f4fc3d9cbd0caa07ab6c/e/e54d06e7bb840dd08bd9d927",
+   "status": "studied",
+   "why": "Quixilver 2026 REBUILT 'Toploader' (public workspace): a single-stream turret on a polycarbonate slider bearing, fed by a 'Dynamic Point of Capture' dye-rotor serializer in a plywood bucket, with independent intake arms and a corrugated-plastic hopper"
   }
  ]
 }
