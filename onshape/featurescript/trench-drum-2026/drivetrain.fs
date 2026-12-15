@@ -20,7 +20,8 @@ Pigeon2::import(path : "990a1de0f0e5dded8f3cec1b/b569e2bd005e19abd4ac33e7/c66c89
 // - The 0.090 in 6061 bellypan bolts under the rails, notched for the modules, pocketed by the premade Isogrid.
 // - Two HDPE wear strips under the pan take the scrape over the BUMP's crest, so nothing else touches it.
 // - Grommeted wire holes through the side rails beside the electronics, cut with the premade Primitive.
-// - Electronics from FRCDesignLib (cots.json), flat on the bellypan: battery and main breaker in front, the PDH under the floor,
+// - Electronics from FRCDesignLib (cots.json), flat on the bellypan: battery and main breaker in front (not central-rear as planned:
+//   the drum, flywheel and six shooter motors already load the back, so the battery balances them; ruled in REFERENCES.md), the PDH under the floor,
 //   roboRIO 2, VH-109, CANivore and Pigeon 2 under the feeder, all instanced in code (route 1). The SDS MK5n modules are
 //   assembly-only (route 2): this studio emits
 //   a mate connector at each frame corner (tube centrelines, tube top: the module's own origin) for the Drivetrain assembly.
@@ -76,7 +77,7 @@ export const trenchDrumDrivetrain = defineFeature(function(context is Context, i
             isogridPattern(context, id + "panPockets", {
                         "regions" : qClosestTo(qOwnedByBody(pan, EntityType.FACE), vector(0 * inch, 0 * inch, fb - Layout::BELLYPAN_T)),
                         "bodies" : pan,
-                        "depth" : 2 * Layout::BELLYPAN_T,
+                        "depth" : 2 * Layout::BELLYPAN_T,      // through: a lattice pan, as FRC pans are routed; electronics bolt to the ribs and nodes
                         "dimLen" : 2.5 * inch,
                         "rib" : 0.25 * inch
                     });

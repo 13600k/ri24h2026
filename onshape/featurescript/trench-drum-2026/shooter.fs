@@ -66,13 +66,17 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
             }
             const bothPlates = qUnion(plates);
             step = "Bearing bores for every shaft that cross";
-            // Bearing bores for every shaft that crosses the plates.
+            // Bearing bores where a shaft crosses a plate: [axis, sides (-1 left, +1 right) that carry a bearing]. The feeder and floor X60s
+            // sit inline at one end of their rollers (feeder 0: right; feeder 1 and the last floor roller: left), so that end has none.
+            const supports = [[drum, [-1, 1]], [fly, [-1, 1]], [feeders[0], [-1]], [feeders[1], [1]], [floorLast, [1]]];
             var b = 0;
-            const shafts = [drum, fly, feeders[0], feeders[1], floorLast];
-            for (var at in shafts)
+            for (var sup in supports)
             {
-                Layout::cutX(context, id + ("bore" ~ b), at, BORE_D / 2, bothPlates);
-                b += 1;
+                for (var s in sup[1])
+                {
+                    Layout::cutX(context, id + ("bore" ~ b), sup[0], BORE_D / 2, plates[s > 0 ? 1 : 0]);
+                    b += 1;
+                }
             }
             Layout::cutX(context, id + "hoodBore", hoodShaft, BORE_D / 2, plates[1]);   // the hood gearbox's output boss
             step = "X60 bolt patterns and bosses";
@@ -110,7 +114,6 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
             }
             step = "Angle brackets bolt each plate to the to";
             // Angle brackets bolt each plate to the top of its side rail, at the stations layout.fs keeps clear of the bumper brackets and the
-            step = "bearing flanges";
             // bearing flanges.
             var brackets = [];
             for (var s in [-1, 1])
@@ -185,6 +188,7 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
                     guides = append(guides, { "c" : sketchEntityQuery(loopId, EntityType.EDGE, "c" ~ k), "i" : true, "t" : true });
                 }
                 beltChainGen(context, id + ("belt" ~ (s + 1)), { "guides" : guides });
+                opDeleteBodies(context, id + ("beltCirclesDelete" ~ (s + 1)), { "entities" : qCreatedBy(loopId, EntityType.BODY) });
             }
 
             step = "Drum motors";
@@ -203,20 +207,34 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
             addInstance(inst, Kraken::build, { "transform" : toWorld(coordSystem(vector(-sp + fl, feeders[1][0], feeders[1][1]), Y_DIRECTION, X_DIRECTION)) });
             instantiate(context, inst);
 
-            step = "COTS from FRCDesignLib, placed by boundi";
-            // ---- COTS from FRCDesignLib, placed by bounding box (orientations checked on the screenshots) ----
             step = "Bearings";
+            // ---- COTS from FRCDesignLib, placed by bounding box (orientations checked on the screenshots) ----
             // Bearings: the flange end outboard, the bearing's inner end flush with the plate's inner face.
             var n = 0;
-            for (var s in [-1, 1])
+            for (var sup in supports)
             {
-                for (var at in shafts)
+                for (var s in sup[1])
                 {
                     Layout::placeCots(context, id + ("bearing" ~ n), Bearing::build, {}, "FR8ZZ flanged bearing",
-                        coordSystem(vector(s * sp, at[0], at[1]), Y_DIRECTION, vector(s, 0, 0)), true, false);
+                        coordSystem(vector(s * sp, sup[0][0], sup[0][1]), Y_DIRECTION, vector(s, 0, 0)), true, false);
                     n += 1;
                 }
             }
+            // The hood plates pivot on the drum shaft: a bearing in each plate's hub, inner end on the plate's inner face.
+            for (var s in [-1, 1])
+            {
+                Layout::placeCots(context, id + ("hoodBearing" ~ (s + 1)), Bearing::build, {}, "FR8ZZ flanged bearing (hood pivot)",
+                    coordSystem(vector(s * Layout::HOOD_PLATE_LAYER[0], drum[0], drum[1]), Y_DIRECTION, vector(s, 0, 0)), true, false);
+            }
+            step = "Shafts";
+            // Placeholder 1/2 in hex shafts (Robot Shaft not wired): the drum's runs out through the hood plates' bearings; the feeders' stop
+            // short of their motor plates. The hood pinion rides the MAXPlanetary's own output shaft (assembly insert).
+            const out = sp + pt + 0.2 * inch;
+            const drumReach = Layout::HOOD_PLATE_LAYER[1] + 0.1 * inch;
+            Layout::shaftX(context, id + "drumShaft", drum, -drumReach, drumReach, false);
+            Layout::shaftX(context, id + "flyShaft", fly, -beltX - 0.3 * inch, out, false);
+            Layout::shaftX(context, id + "feederShaft0", feeders[0], -out, sp - fl - 0.5 * inch, false);
+            Layout::shaftX(context, id + "feederShaft1", feeders[1], -sp + fl + 0.5 * inch, out, false);
             step = "Pulleys in the belt layer";
             // Pulleys in the belt layer: 24T on the drum and on each motor, 15T on the flywheel jackshaft (left loop).
             const pulley24 = { "List_b49DPDa7oomn2X" : "_24t_x" };
@@ -235,7 +253,6 @@ export const trenchDrumShooter = defineFeature(function(context is Context, id i
                 coordSystem(vector(-beltX, fly[0], fly[1]), Y_DIRECTION, -X_DIRECTION), false, false);
             step = "Hood drive";
             // Hood drive: Kraken X44 on a MAXPlanetary (assembly-only, Shooter assembly) whose face sits on the right plate's inner face; the
-            step = "WCP 10T 10 DP pinion on its output meets";
             // WCP 10T 10 DP pinion on its output meets the rack on the right hood plate.
             const hoodLayer = Layout::HOOD_PLATE_LAYER;
             Layout::placeCots(context, id + "pinion", Pinion10DP::build, {}, "Hood pinion 10T 10DP",
@@ -296,6 +313,7 @@ function hood(context is Context, id is Id, theta is ValueWithUnits)
         const x1 = s > 0 ? layer[1] : -layer[0];
         Layout::sector(context, pid + "front", c, 0 * inch, Layout::HOOD_PLATE_R, theta - 5 * degree, theta + Layout::HOOD_SPAN + 5 * degree, x0, x1);
         Layout::sector(context, pid + "arm", c, 0 * inch, rackPitch - 0.125 * inch, theta - 120 * degree, theta - 4 * degree, x0, x1);
+        Layout::cylX(context, pid + "hub", c, 1.0 * inch, x0, x1);      // full ring of plate round the pivot bearing
         // Arc rack (right plate only, where the pinion is): a 75T 10 DP gear about the drum axis (3.75 in pitch radius), kept only where
         // the pinion meets it over the travel.
         if (s > 0)

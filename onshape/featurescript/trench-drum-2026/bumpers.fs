@@ -1,6 +1,6 @@
 FeatureScript 3132;
 import(path : "onshape/std/geometry.fs", version : "3132.0");
-Layout::import(path : "ca8bceee19e30266aea8d06d", version : "e8fa386f062726f88b26d3ac");
+Layout::import(path : "ca8bceee19e30266aea8d06d", version : "c2309b9859f6609a55b5663c");
 
 // Bumpers for Trench Drum 2026 (registry robots.trench-drum-2026), Part Studio "Bumpers".
 // Source of truth: onshape/featurescript/trench-drum-2026/bumpers.fs. Push with scripts/onshape_push.mjs; never edit in Onshape.
@@ -35,10 +35,12 @@ export const trenchDrumBumpers = defineFeature(function(context is Context, id i
                 const tag = half < 0 ? "Front" : "Back";
                 const hid = id + (half < 0 ? "front" : "back");
                 const yEdge = half * fh;
+                step = "Backing";
                 // Plywood backing: the end piece spans the corners; the side pieces run from the corner to mid-side.
                 Layout::cuboid(context, hid + "endBacking", -fh - bt, fh + bt, yEdge, yEdge + half * bt, z0, z1);
                 for (var s in [-1, 1])
                     Layout::cuboid(context, hid + ("sideBacking" ~ (s + 1)), s * fh, s * (fh + bt), 0 * inch, yEdge, z0, z1);
+                step = "Foam";
                 // Foam padding outside the backing, full depth around the corners.
                 Layout::cuboid(context, hid + "endPad", -bo, bo, yEdge + half * bt, half * bo, z0, z1);
                 for (var s in [-1, 1])
@@ -53,6 +55,7 @@ export const trenchDrumBumpers = defineFeature(function(context is Context, id i
                 Layout::nameAndMaterial(context, backing, tag ~ " bumper backing", "Birch plywood", 0.68, color(0.85, 0.72, 0.5));
                 Layout::nameAndMaterial(context, pad, tag ~ " bumper padding", "PE foam (closed cell, 2.2 lb/ft3)", 0.035, color(0.8, 0.1, 0.1));
 
+                step = "Brackets";
                 // Brackets: an aluminium angle on top of a rail, its slotted leg against the rail's outer face, inside the perimeter, at the
                 // stations layout.fs keeps clear of the modules, the floor plate flanges and the shooter brackets.
                 const endX = Layout::BUMPER_END_BRACKET_X[half < 0 ? 0 : 1];
@@ -66,6 +69,7 @@ export const trenchDrumBumpers = defineFeature(function(context is Context, id i
                 for (var b in ["endBracket2", "sideBracket0", "sideBracket2"])
                     Layout::nameAndMaterial(context, qCreatedBy(hid + b, EntityType.BODY), tag ~ " bumper bracket", "Aluminum 6061-T6", 2.70, color(0.75, 0.75, 0.78));
 
+                step = "Mate connector";
                 // A mate connector at each half's centre, for the robot assembly.
                 opMateConnector(context, hid + "mate", {
                             "coordSystem" : coordSystem(vector(0 * inch, half * (bo - 0.01 * inch), (z0 + z1) / 2), vector(1, 0, 0), vector(0, 0, 1)),

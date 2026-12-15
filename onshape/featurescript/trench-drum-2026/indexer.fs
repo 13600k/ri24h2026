@@ -63,7 +63,6 @@ export const trenchDrumIndexer = defineFeature(function(context is Context, id i
 
             step = "Floor and pivot side plates";
             // ---- Floor and pivot side plates: carry the intake pivot over the front module, the floor rollers and the ramp; a front leg behind
-            step = "the module and a back leg come down to b";
             //      the module and a back leg come down to bent flanges on the side rails ----
             const outline = [vector(yFront, overModule), vector(moduleBack, overModule), vector(moduleBack, flangeZ), vector(frontLeg[1], flangeZ),
                     vector(frontLeg[1], f(frontLeg[1]) - 1.5 * inch), vector(backLeg[0], f(backLeg[0]) - 1.5 * inch), vector(backLeg[0], flangeZ),
@@ -172,7 +171,6 @@ export const trenchDrumIndexer = defineFeature(function(context is Context, id i
             }
             step = "Guide bolt holes near the front of each ";
             // Guide bolt holes near the front of each fixed wall: a shoulder bolt in each rides a slot in the moving wall (fasteners are left
-            step = "to the builder";
             // to the builder). The moving walls hang from the bolts at the back and from the intake at the front.
             const guideY = hf + 0.5 * inch;
             for (var k = 0; k < size(SLOT_Z); k += 1)
