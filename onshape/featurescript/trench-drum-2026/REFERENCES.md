@@ -22,7 +22,13 @@ Design doc: `docs/superpowers/specs/2026-12-14-trench-drum-2026-design.md`. Rule
 | Hood: 75T 10DP arc rack on the right plate only; WCP 10T pinion on an X44 + MAXPlanetary at the jackshaft | A planetary cannot pass a shaft through, so the drive is one-sided | Hood twist; add a left rack if it binds |
 | Flywheel axis (10.5, 8.75) | Keeps 0.25 in of plate above the bore notch | — |
 | All electronics instanced in code; only the MK5n and the two MAXPlanetaries are assembly inserts | The "Execution error" was the addInstance `name` (spaces), not the parts | — |
-| Battery under the ramp, long side across | Lowest, most central free spot | Battery swap needs the intake raised (open item) |
+| Battery and breaker in front, under the ramp, long side across (the plan said central-rear) | The drum, flywheel and six shooter motors load the back; the battery balances them, in the lowest free spot | Battery swap needs the intake raised (open item); CG moves back if swapped |
+| Intake R1 motor inline at R1's left end; belt A leaves R1's right end through the right arm | A Kraken has no through shaft, so the motor cannot sit between the roller and its pulley (review, 2026-12-15) | — |
+| Intake hard stops: 1/2 in acetal buttons on the floor plates' outer faces, in the arms' plane 0.6 in out from the pivot, at deployed and stowed | Further out, the deployed stop leaves the frame perimeter | High contact load near the pivot; move to a bumper-top stop if they wear |
+| No Part Lighten on the SRPP arms | 2.5 in bands of 0.78 g/cc SRPP; pockets would save under 0.1 lb | ~0.1 lb |
+| Hood plates pivot on the drum shaft (FR8ZZ in a hub on each plate), outboard of the belt layer | Turning about the drum axis, as 9470 and 6800 do | — |
+| Bellypan pockets cut through (Isogrid lattice) | FRC pans are routed through; electronics bolt to ribs and nodes | Add solid islands under the electronics if mounting is awkward |
+| Robot Shaft premade deferred | Wiring it needs a survey dialog in the browser and a rewrite of every shaft call; placeholders are named and listed | BOM shows placeholder shafts |
 | Limelights deferred | Mounts depend on the final hood; FRCDesignLib has the Limelight 4 | Vision not yet placed |
 | Shafts and motor pulleys are placeholders | Robot Shaft premade not wired (needs a sketch point + completed dialog); the WCP pulley's Kraken-spline bore option not captured | BOM shows stand-ins |
 | Sonnet for the final review | The user asked for efficient use of the usage limit | A subtle miss; findings are adjudicated by the agent |
@@ -51,6 +57,7 @@ All fit checks pass:
 - **BUMP:** the belly is 1.54 in off the floor against the 2.92 in needed to straddle level, so it scrapes across on the HDPE skids (2026-12-15).
 - **Capacity (rough):** 14 FUEL stowed, 24 deployed.
 - **Block mass:** 93.5 lb without battery and bumpers (target 112, limit 115).
+- **Modelled mass (Robot assembly BOM, 2026-12-15):** 80.65 lb without battery and bumpers, 105.08 lb in all (`bom-summary.md`). It is lower than the block estimate because wiring, fasteners and tensioners are not modelled; budget about 10 lb for them.
 
 ### Deviations
 
