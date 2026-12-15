@@ -75,3 +75,25 @@ export function pushResult({ notices = [], features = [], screenshots = [], part
   }
   return { ok: errors.length === 0, errors, screenshots };
 }
+
+// A same-document import: bare 24-hex element id as the path (no slashes), optional `Namespace::` prefix.
+const SAME_DOC_IMPORT = /(import\s*\(\s*path\s*:\s*")([0-9a-f]{24})("\s*,\s*version\s*:\s*")([^"]*)(")/g;
+
+/**
+ * Onshape advances the version of same-document imports itself when the imported Feature Studio changes, so the
+ * live editor's version is newer than the repo file's. Copy the editor's version into every same-document import
+ * line of `repoText` whose path also appears in `editorText` with a different version.
+ * Cross-document and std imports are untouched. Returns {text, changed: [{path, from, to}]}.
+ */
+export function syncSameDocImports(repoText, editorText) {
+  const live = new Map();
+  for (const m of editorText.matchAll(SAME_DOC_IMPORT)) live.set(m[2], m[4]);
+  const changed = [];
+  const text = repoText.replace(SAME_DOC_IMPORT, (whole, a, path, b, version, c) => {
+    const to = live.get(path);
+    if (to === undefined || to === version) return whole;
+    changed.push({ path, from: version, to });
+    return a + path + b + to + c;
+  });
+  return { text, changed };
+}

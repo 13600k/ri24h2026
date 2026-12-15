@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parsePushArgs, pushResult, isOnshapeElementUrl, elementIdFromUrl } from "./lib/push.mjs";
+import { parsePushArgs, pushResult, isOnshapeElementUrl, elementIdFromUrl, syncSameDocImports } from "./lib/push.mjs";
 
 const FS = "https://cad.onshape.com/documents/196400c771818e55d175f702/w/1c4f33a9147957d3b1c743fa/e/efab01736aa0822529c18d39";
 const PS = "https://cad.onshape.com/documents/196400c771818e55d175f702/w/1c4f33a9147957d3b1c743fa/e/5acef9f0a4d73647cccb081b";
@@ -94,4 +94,37 @@ test("elementIdFromUrl returns the element id or null", () => {
   assert.equal(elementIdFromUrl(FS + "?renderMode=0"), "efab01736aa0822529c18d39");
   assert.equal(elementIdFromUrl("https://cad.onshape.com/documents"), null);
   assert.equal(elementIdFromUrl("not a url"), null);
+});
+
+const SD = (ns, path, v) => `${ns}import(path : "${path}", version : "${v}");`;
+const P1 = "ca8bceee19e30266aea8d06d";
+const P2 = "adf0dae0490fa67c9b1f941e";
+
+test("syncSameDocImports bumps namespaced and bare lines to the editor's version", () => {
+  const r = syncSameDocImports(`a\n${SD("Layout::", P1, "old")}\nb`, `x\n${SD("", P1, "new")}\n`);
+  assert.equal(r.text, `a\n${SD("Layout::", P1, "new")}\nb`);
+  assert.deepEqual(r.changed, [{ path: P1, from: "old", to: "new" }]);
+  const r2 = syncSameDocImports(SD("", P1, "old"), SD("L::", P1, "new"));
+  assert.equal(r2.text, SD("", P1, "new"));
+});
+
+test("syncSameDocImports leaves cross-document and std imports alone", () => {
+  const cross = `S::import(path : "${"a".repeat(24)}/${"b".repeat(24)}/${P1}", version : "old");`;
+  const std = `import(path : "onshape/std/geometry.fs", version : "3132.0");`;
+  const repo = `${std}\n${cross}`;
+  const r = syncSameDocImports(repo, `import(path : "onshape/std/geometry.fs", version : "9");\n${SD("", P1, "new")}\n${cross.replace("old", "new")}`);
+  assert.equal(r.text, repo);
+  assert.deepEqual(r.changed, []);
+});
+
+test("syncSameDocImports: no editor line or same version means unchanged", () => {
+  const repo = SD("L::", P1, "v1");
+  assert.deepEqual(syncSameDocImports(repo, "nothing here"), { text: repo, changed: [] });
+  assert.deepEqual(syncSameDocImports(repo, SD("", P1, "v1")), { text: repo, changed: [] });
+});
+
+test("syncSameDocImports handles several imports", () => {
+  const r = syncSameDocImports(`${SD("A::", P1, "o1")}\n${SD("B::", P2, "o2")}`, `${SD("", P2, "n2")}\n${SD("", P1, "n1")}`);
+  assert.equal(r.text, `${SD("A::", P1, "n1")}\n${SD("B::", P2, "n2")}`);
+  assert.deepEqual(r.changed, [{ path: P1, from: "o1", to: "n1" }, { path: P2, from: "o2", to: "n2" }]);
 });

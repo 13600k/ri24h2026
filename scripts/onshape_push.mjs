@@ -4,12 +4,12 @@
 //
 //   node scripts/onshape_push.mjs --file <fs> --url <featureStudioUrl> [--partstudio <url>] [--shots <dir>]
 //
-// Prints {"ok": bool, "errors": [str], "screenshots": [path]}. Exit 0 if ok, 2 if not, 1 on bad arguments.
-import { readFileSync, mkdirSync, existsSync } from "node:fs";
+// Prints {"ok": bool, "errors": [str], "screenshots": [path], "importsSynced": [{path, from, to}]}. Exit 0 if ok, 2 if not, 1 on bad arguments.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { connect, REPO_ROOT } from "./lib/browser.mjs";
 import { premadeProblems } from "./lib/premade.mjs";
-import { parsePushArgs, pushResult, elementIdFromUrl } from "./lib/push.mjs";
+import { parsePushArgs, pushResult, elementIdFromUrl, syncSameDocImports } from "./lib/push.mjs";
 
 // After a proven commit, time for the compile notices to refresh.
 const NOTICES_SETTLE_MS = 4000;
@@ -23,7 +23,7 @@ try {
   console.error(e.message);
   process.exit(1);
 }
-const source = readFileSync(opts.file, "utf8");
+let source = readFileSync(opts.file, "utf8");
 
 // Premade-feature wrappers are generated from onshape/catalog/features.json: never push stale ones.
 const catalogPath = join(REPO_ROOT, "onshape", "catalog", "features.json");
@@ -167,10 +167,18 @@ async function takeShots(page, dir) {
 
 const { browser, context } = await connect();
 let result;
+let importsSynced = [];
 try {
   // Always load it fresh: a tab left open for hours shows "session has timed out" and takes no clicks.
   const studio = await openElement(context, opts.url, (p) => p.waitForSelector(".ace_editor", { timeout: 60000 }), { reload: true });
   await studio.waitForTimeout(1500);
+  // Onshape advances same-document import versions itself; keep the live ones instead of reverting to stale repo text.
+  const synced = syncSameDocImports(source, await getText(studio));
+  importsSynced = synced.changed;
+  if (importsSynced.length) {
+    source = synced.text;
+    writeFileSync(opts.file, source);
+  }
   const commitError = await commitSource(studio, source);
   await studio.waitForTimeout(NOTICES_SETTLE_MS);
   const notices = await readNotices(studio);
@@ -187,6 +195,7 @@ try {
   }
   result = pushResult({ notices, features, screenshots, commitError,
     partStudioChecked: !!opts.partstudio && !commitError, regenSettled });
+  result.importsSynced = importsSynced;
 } catch (e) {
   result = { ok: false, errors: [`push failed: ${e.message.split("\n")[0]}`], screenshots: [] };
 } finally {

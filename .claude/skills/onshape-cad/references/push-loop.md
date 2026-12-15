@@ -67,6 +67,7 @@ Ns::import(path : "<did>/<vid>/<eid>", version : "<element microversion>");
 - `geometry.fs` imports the whole standard library and `common.fs` a subset. Individual std modules can't be imported on their own.
 - Imports from another document work the same for a Part Studio and a Feature Studio. Let the Feature Studio's Import dialog write the line: Search tools → "Import" → Other documents → search or paste URL → pick the element. It fills in the right microversion.
 - Put a namespace (`Ns::`) on every cross-document import, to avoid symbol clashes.
+- Same-document imports use the element id as the path: `Layout::import(path : "<eid>", version : "<mv>");` (Import dialog → Current document → Feature Studios). Onshape advances their `version` itself whenever the imported studio changes (verified 2026-12-14 in Scratch). `onshape_push.mjs` therefore reads the live editor text first, copies the live version into each same-document import line of the repo file, pushes that, writes it back to `--file`, and lists the changes in `importsSynced`.
 - Runtime messages give `line:col` in our file plus frames inside imported modules (paths like `<did>/<vid>/<eid>`).
 
 ## Materials (every part you model)
