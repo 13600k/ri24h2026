@@ -609,7 +609,9 @@ export function tubeX(context is Context, id is Id, p is Vector, ro is ValueWith
 {
     cylX(context, id, p, ro, x0, x1);
     cylX(context, id + "core", p, ri, x0 - 0.1 * inch, x1 + 0.1 * inch);
-    opBoolean(context, id + "hollow", { "tools" : qCreatedBy(id + "core", EntityType.BODY), "targets" : qCreatedBy(id, EntityType.BODY),
+    // The core's id is a child of id, so qCreatedBy(id) holds it too: take it out of the targets.
+    opBoolean(context, id + "hollow", { "tools" : qCreatedBy(id + "core", EntityType.BODY),
+                "targets" : qSubtraction(qCreatedBy(id, EntityType.BODY), qCreatedBy(id + "core", EntityType.BODY)),
                 "operationType" : BooleanOperationType.SUBTRACTION });
 }
 
@@ -647,7 +649,7 @@ export function placeCots(context is Context, id is Id, build is function, confi
     try
     {
         const inst = newInstantiator(id + "inst");
-        addInstance(inst, build, { "configuration" : configuration, "name" : name });
+        addInstance(inst, build, { "configuration" : configuration });   // "name" must be identifier-safe; the library names suffice
         instantiate(context, inst);
         stage = "measure";
         const all = qCreatedBy(id + "inst", EntityType.BODY);
