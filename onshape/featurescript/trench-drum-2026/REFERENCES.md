@@ -11,9 +11,20 @@ Design doc: `docs/superpowers/specs/2026-12-14-trench-drum-2026-design.md`. Rule
 | Cross the BUMP by scraping; HDPE skids under the belly | The user, 2026-12-14: low robots go over at full speed and scrape the belly. KB fact `rebuilt-2026-bump-scrape` | Belly wear; skids are replaceable |
 | Bumper 2.0–6.5 in | R405 "entirely filling" 2.5–5.75 in, with margin both ways (rules-check.md) | None found |
 | Subsystems import `layout.fs` (same-document import) | The Task 4 spike: Onshape advances the version itself; the push syncs it | Stale constants, caught by fit checks and shots |
-| Intake pivot drive coaxial: X60 and cycloidal at the left end of the pivot | No room beside the front modules for a chain drive; 6800 drives its pivots through TTB cycloidals | Fuel lane over the drive housing is a dead section |
+| Intake pivot drive coaxial: X60 and MAXPlanetary at the left end of the pivot; the left arm sits on the gearbox output hex, the right arm rides an FR8 bearing on a dead shaft clamped in the right floor plate | No room beside the front modules for a chain drive; the MAXPlanetary is in FRCDesignLib (assembly insert on `pivotGearboxMate`) | Fuel lane over the drive housing is a dead section; one-sided drive twists the arms (tied by the arm tie and rollers) |
 | Front roller and feeder motors inline at roller ends | 9470 drives its intake rollers with X60s at the front corners | The outer 3 in of those rollers is undriven |
 | Shoot backward over the robot's back | Motors fit only behind the drum; 9470's drum motors sit at the back | Driver aims with the back toward the HUB |
+| Shared helpers (cuboid, tubeX, shaftX, placeCots, nameAndMaterial …) live in `layout.fs` and are imported | One place to fix a helper; the material lint follows them | A helper change regenerates every studio |
+| Floor: three 2 in rollers 62.5 mm apart on 45T belts, behind a ramp over the front modules; one inline X60 on the last roller, no reduction (speed set in software) | Stock belts; the ramp clears the module tops | Weaker grip than 9470's flex-wheel axles; motor runs slow |
+| Intake R15 roller placed so both arm belts are stock 60T | Stock belts, no idlers | Roller spacing set by the belt, not by FUEL |
+| Floor plates: 3/16 in 6061, also carry the intake pivot; legs flanged to the side rails | One plate per side does two jobs | Plate flex under intake impacts |
+| Moving hopper walls 7.5 in long on slots; actuation not modelled | Space claimed; the intake-driven linkage is a later task | Capacity deployed (24) unproven |
+| Hood: 75T 10DP arc rack on the right plate only; WCP 10T pinion on an X44 + MAXPlanetary at the jackshaft | A planetary cannot pass a shaft through, so the drive is one-sided | Hood twist; add a left rack if it binds |
+| Flywheel axis (10.5, 8.75) | Keeps 0.25 in of plate above the bore notch | — |
+| All electronics instanced in code; only the MK5n and the two MAXPlanetaries are assembly inserts | The "Execution error" was the addInstance `name` (spaces), not the parts | — |
+| Battery under the ramp, long side across | Lowest, most central free spot | Battery swap needs the intake raised (open item) |
+| Limelights deferred | Mounts depend on the final hood; FRCDesignLib has the Limelight 4 | Vision not yet placed |
+| Shafts and motor pulleys are placeholders | Robot Shaft premade not wired (needs a sketch point + completed dialog); the WCP pulley's Kraken-spline bore option not captured | BOM shows stand-ins |
 | Sonnet for the final review | The user asked for efficient use of the usage limit | A subtle miss; findings are adjudicated by the agent |
 
 ## Block CAD (`layout.fs`, Part Studio "Block CAD")
@@ -33,11 +44,11 @@ Workflow: `kb/curated/patterns/workflow-high-fidelity-block-cad.md`.
 ### Fit-check summary (feature info, 2026-12-14)
 
 All fit checks pass:
-- **Intake swing:** reach 11.04 in past the frame; bumper clearance 0.71 in.
+- **Intake swing:** reach 11.04 in past the frame; bumper clearance 0.86 in (2026-12-15, after the measured MK5n).
 - **Hood at 40°:** the lower edge clears FUEL by 3.18 in, and the shot clears the hood motor by 0.44 in.
 - **Hood at 60°:** the lower edge clears FUEL by 0.57 in, and the shot clears the hood motor by 1.91 in.
 - **Drum entry:** FUEL is pinched 0.01 in by the second feeder roller, and 0.37 in by the drum and hood.
-- **BUMP:** the belly is 0.78 in off the floor against the 2.91 in needed to straddle level, so it scrapes across on the HDPE skids.
+- **BUMP:** the belly is 1.54 in off the floor against the 2.92 in needed to straddle level, so it scrapes across on the HDPE skids (2026-12-15).
 - **Capacity (rough):** 14 FUEL stowed, 24 deployed.
 - **Block mass:** 93.5 lb without battery and bumpers (target 112, limit 115).
 
@@ -47,6 +58,30 @@ All fit checks pass:
 - **The ball climbs about 50°** from the front intake roller to the roller over the bumper. Prototype it.
 - **Qwen triage of the front and top shots:** no real findings. It misread the TRENCH reference plate as a floating part.
 
-## COTS still to import
+## Subsystem studios (2026-12-15)
 
-Task 6 is resolving them.
+All five regenerate (`onshape_push.mjs` ok, shots in `screenshots/trench-drum-2026/<subsystem>/`).
+
+| Studio | What it holds | References compared |
+|---|---|---|
+| Drivetrain | On-edge 2x1x1/8 rails (Tube Converter), 0.090 isogrid bellypan (Isogrid), HDPE skids, wire holes (Primitive); battery, PDH, breaker, roboRIO 2, VH-109, CANivore, Pigeon 2 from FRCDesignLib; MK5n corner mate connectors | 316/359/604/1706 electronics facts (KB `brief electronics`); 1987-2026 top view |
+| Bumpers | Two halves, 3/4 birch + 2.5 in PE foam, full-depth corners, slotted angle brackets | KB `brief bumper`: 4946-2026 bumpers, R405 fact |
+| Intake | SRPP arms, three 2 in polycarbonate rollers on 60T belts, inline X60 on R1, pivot X60 + MAXPlanetary connector, idler pivot roller | KB `brief intake-ground`: 4946-2026 Intake v3 (compliant wheels, FR8ZZ, HTD), 604 arm drive fact |
+| Indexer | Floor/pivot plates, ramp, three belted rollers, inline floor X60, fixed and sliding hopper walls, ties | KB `brief indexer`: 316-2026 right view, kyle-dumper SHT5000 |
+| Shooter | Pocketed side plates (Motor Mounting, Part Lighten), 4 in drum + sleeve on four X60s, brass flywheel, two feeder X60s, hood on a 75T arc rack (Spur Gear) with an X44 | KB `brief shooter`/`hood`: 2910-2026 R2 Shooter & Feeder iso, 9470/6800 hood facts |
+
+### Deviations from the references
+
+- **Rollers are bare 2 in polycarbonate tube.** 4946 puts 2.25 in compliant wheels on its intake rollers and 2910 feeds with compliant wheels. The plan chose rigid tubes for foam FUEL; add grip tape or wheels if pickup slips.
+- **The floor has three rollers plus a ramp.** 2910 runs five rollers the whole way and 9470 uses flex-wheel axles; ours is shorter because the ramp has to clear the front modules.
+- **Qwen triage** (2026-12-15) flagged the intake pivot roller's "free" right end and the pivot motor "outside the arm". Both are misreads: the indexer's right floor plate carries that end, and the motor sits inboard (x −9.75 to −6.9).
+
+## COTS status
+
+- **Route 1 (in code), FRCDesignLib:** Kraken X60 and X44, FR8ZZ bearings, WCP HTD pulleys (ids probed: `_20t_x_9mm`, `_24t_x`), WCP 10T 10DP pinion, battery, PDH, 120 A breaker, roboRIO 2, VH-109, CANivore, Pigeon 2.
+- **Route 2 (Robot assembly):** 4× SDS MK5n on the drivetrain corner mate connectors, 2× MAXPlanetary on `pivotGearboxMate` (intake) and `hoodGearboxMate` (shooter).
+- **Placeholders (named "placeholder"):**
+  - 1/2 in hex and round shafts (Robot Shaft premade not wired);
+  - motor HTD pulleys with a hex bore instead of the Kraken spline;
+  - roller tubes, drum tube and sleeve, which are stock cut to length (modelled, with materials).
+- **Not yet placed:** Limelight 4 ×2, hex collars and spacers.

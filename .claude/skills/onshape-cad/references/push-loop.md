@@ -70,6 +70,19 @@ Ns::import(path : "<did>/<vid>/<eid>", version : "<element microversion>");
 - Same-document imports use the element id as the path: `Layout::import(path : "<eid>", version : "<mv>");` (Import dialog → Current document → Feature Studios). Onshape advances their `version` itself whenever the imported studio changes (verified 2026-12-14 in Scratch). `onshape_push.mjs` therefore reads the live editor text first, copies the live version into each same-document import line of the repo file, pushes that, writes it back to `--file`, and lists the changes in `importsSynced`.
 - Runtime messages give `line:col` in our file plus frames inside imported modules (paths like `<did>/<vid>/<eid>`).
 
+## Runtime errors with no detail (0 calls)
+
+The push reports "Error regenerating." or "Execution error" with no line. Before spending an API call on `getFeatureStatus`:
+
+- **Name the step.** Wrap the feature body in a step tracker: `var step = "start";`, `step = "<label>";` before each block, and a catch that rethrows `regenError("failed at step '" ~ step ~ "': " ~ toString(e))`. The push output then names the step and the error code. A throwaway script that turns each 8-space `// ` comment into a step does it in one pass.
+- **Usual causes, in the order found on Trench Drum 2026:**
+  - a name declared twice in one scope (`const pan` for a query, then again for a height);
+  - a reserved word as a name (`box`; `npm test` lints for it);
+  - an `addInstance` `"name"` with a space ([cots](cots.md));
+  - a guessed configuration id;
+  - `BOOLEAN_SAME_INPUT`: `qCreatedBy(id)` also returns bodies made under child ids (`id + "core"`), so a subtraction whose targets are `qCreatedBy(id)` and whose tool is `qCreatedBy(id + "core")` subtracts the core from itself. Use `qSubtraction`, or give the main body its own child id.
+- Premade features that make sketch bodies or mate connectors leave non-solid bodies in `qCreatedBy(id)`: filter with `qBodyType(..., BodyType.SOLID)` before a boolean.
+
 ## Materials (every part you model)
 
 Every part a subsystem file models gets a material, so the BOM says what to cut it from and the mass properties are real. COTS inserts bring their own materials. `npm test` (`scripts/test_fs_lint.mjs`) fails an `active` robot's `.fs` that models parts but never sets one.

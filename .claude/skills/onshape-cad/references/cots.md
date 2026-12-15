@@ -34,9 +34,8 @@ for (var i = 0; i < size(points); i += 1)
 {
     addInstance(inst, Kraken::build, {
                 "transform" : transform(points[i]),          // or toWorld(coordSystem) for a full frame
-                "configuration" : {},                          // {paramId : value} from cots.json; {} = default
-                "name" : "Kraken " ~ i                         // optional instance name
-            });
+                "configuration" : {}                           // {paramId : value} from cots.json; {} = default
+            });                                                // no "name": see below
 }
 instantiate(context, inst);
 ```
@@ -44,6 +43,9 @@ instantiate(context, inst);
 - `transform(vector)` translates. For a rotation, use `toWorld(coordSystem(origin, xAxis, zAxis))`, or compose with `rotationAround(line(...), angle)`.
 - Record each part's native orientation in its catalog `notes`, for example the shaft axis and where the face plane sits.
 - Configuration values: enum parameters take the enum value name as a string, booleans `true`/`false`, quantities a value with units. Read the parameter IDs free in the browser, from the Part Studio's Configuration panel or the FRCDesignApp insert dialog. Or use `getConfiguration`, which costs 1 call ([api-recipes](api-recipes.md)).
+- **Leave out `"name"`.** A name with a space ("Main breaker", "Floor Kraken X60") makes `instantiate` fail with a bare "Execution error" (verified 2026-12-15; single words like "Battery" pass). The library part names are used anyway.
+- **Configuration value ids are not the labels.** Probe them in code: `instantiate` each candidate inside `try { } catch { }` and report which pass with `throw regenError(...)`. One push tests twenty ids. Example: the WCP HTD pulley's "20t x 9mm" is `_20t_x_9mm` but "24t x 9mm" is `_24t_x` (cots.json).
+- To place by size rather than by a measured native frame, `Layout::placeCots` in `onshape/featurescript/trench-drum-2026/layout.fs` measures the instance's box and turns its thinnest axis onto a target frame's Z.
 - An instance becomes real parts in *our* Part Studio. It shows in the Parts list and in the BOM, with the source's part names.
 
 ## Route 2: FRCDesignApp panel (0 calls; verified)
