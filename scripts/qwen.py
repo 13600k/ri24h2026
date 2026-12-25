@@ -25,8 +25,8 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 REPO = Path(__file__).resolve().parents[1]
-DEFAULT_BASE = "http://mw1max.tailb804be.ts.net:8787/v1"
-DEFAULT_MODEL = "Qwen 3.8"
+DEFAULT_BASE = "http://derby2.tailb804be.ts.net:8420/v1"
+DEFAULT_MODEL = "qwen-3.8"
 SLOTS = 2
 TIMEOUT_S = 300
 

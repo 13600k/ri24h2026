@@ -77,13 +77,13 @@ class QwenTests(unittest.TestCase):
 
     def test_sends_auth_model_and_prompt(self):
         self.start()
-        r = self.run_qwen("hello there", "--model", "Qwen 3.8-LP")
+        r = self.run_qwen("hello there", "--model", "qwen-3.8-lp")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.strip(), "stub-reply")
         req = self.stub.requests[0]
         self.assertEqual(req["path"], "/v1/chat/completions")
         self.assertEqual(req["auth"], "Bearer " + KEY)
-        self.assertEqual(req["body"]["model"], "Qwen 3.8-LP")
+        self.assertEqual(req["body"]["model"], "qwen-3.8-lp")
         self.assertEqual(req["body"]["messages"][-1]["content"][0]["text"], "hello there")
 
     def test_schema_sets_response_format(self):
